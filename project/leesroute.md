@@ -2,9 +2,9 @@
 
 | Deel | De vraag | Kern | Verdieping |
 |---|---|---|---|
-| [1 Context](#deel-1-context) | Waarvoor bestaat OKx | 8 min | optioneel, 12 min |
+| [1 Context](#deel-1-context) | Waarvoor bestaat OKx | 9 min | optioneel, 12 min |
 | [2 Historisch overzicht](#deel-2-historisch-overzicht) | Hoe is het zo gelopen | 1 min | optioneel, 10 min |
-| [3 Scope](#deel-3-scope) | Waar houdt het op | 5 min | optioneel, 50 min |
+| [3 Scope](#deel-3-scope) | Waar houdt het op | 4 min | optioneel, 50 min |
 | [4 De gedeelde taal](#deel-4-de-gedeelde-taal) | Hoe bouwen we dat op | 5 min | optioneel, 33 min |
 | [5 Producten](#deel-5-producten) | Wat komt eruit | 4 min | optioneel, 70 min |
 | [6 Architectuurbesluiten](#deel-6-architectuurbesluiten) | Waarop steunt dat | 1 min | optioneel, 23 min |
@@ -13,7 +13,6 @@
 
 Kern: 31 minuten, met de managementsamenvatting in deel 1. Alles: ongeveer drie uur.
 
-**Developer bij een leverancier?** De interactieketen onderwijsaanbod ligt ter review in [Public PR 141](https://github.com/Npuls-OKx/Public/pull/141). De review-instructie bovenaan die pull request brengt je in een kwartier bij het contract, uitgaande van leerroute 1 en Jochem.
 
 Wat hier staat is grotendeels **concept** en **voorstel**: een uitwerking om op te schieten. Niets is bekrachtigd door de sector, en release 0.0.1 van augustus 2026 kreeg geen review. Per stap hieronder zegt de statusregel waar dat deel op staat.
 
@@ -29,7 +28,11 @@ Jochem volgt een reguliere opleiding (leerroute 1). Een school regelt voor hem v
 
 ![Jochem, een opleiding: de stappen van instelling en student, met wat, wanneer, wie en behaald als specificatie, aanbod, verbintenis en resultaat](img/studentreis-jochem-20261113.png)
 
-Kyra combineert twee opleidingen binnen haar instelling (leerroute 4). Sinead volgt een module zonder opleiding (leerroute 7). Beide zijn voorbeelden van Npuls uit het hbo; de leerroutes gelden voor elke sector. Met elke student komen er vragen bij:
+Toch blijft er veel onzichtbaar. Elk team beschrijft zijn eigen opleiding, ook waar twee opleidingen grotendeels hetzelfde leren. In het voorbeeld hieronder delen twee technische opleidingen 70 procent van hun inhoud, en vindt de instelling die overlap met de hand, door te vergelijken, te overleggen en samen te plannen.
+
+![Het wat is voor 70 procent hetzelfde: twee opleidingen met overlappende inhoud, momenten en schaarse docenten en lokalen](img/wat-voor-70-procent-hetzelfde-20261113.png)
+
+Met meer keuze komen er vragen bij. Kyra combineert twee opleidingen binnen haar instelling (leerroute 4). Sinead volgt een module zonder opleiding (leerroute 7). Beide zijn voorbeelden van Npuls uit het hbo; de leerroutes gelden voor elke sector.
 
 | Jochem, een opleiding | Kyra, twee opleidingen | Sinead, geen opleiding |
 |---|---|---|
@@ -38,17 +41,25 @@ Kyra combineert twee opleidingen binnen haar instelling (leerroute 4). Sinead vo
 | Aanbod houden bij krimp? | Passen de roosters? | Past het naast werk? |
 | Wanneer een keuzedeel kiezen? | Samen les, apart toetsen? | Telt het later mee? |
 
-*De drie studenten en hun leerroutetekening, met de zes andere routes van Npuls: [de leerroutes met hun keten](../architecture/docs/specificatie/leerroute-uitwerking/img/README.md).*
+![Keuzemogelijkheden ontleed: vier niveaus van binnen de eigen opleiding tot over sectoren heen, met de leerroutetekeningen van Npuls erbij](img/visueel/keuzeniveaus.svg)
 
-Achter veel van die vragen zit overlap die niemand ziet. In het voorbeeld uit het deck leren twee technische opleidingen voor 70 procent hetzelfde, terwijl elk team het op zijn eigen manier beschrijft. Vandaag vindt een instelling zulke overlap met de hand, door te vergelijken, te overleggen en samen te plannen.
+*De negen leerroutetekeningen van Npuls, voluit en op formaat: [de leerroutes met hun keten](../architecture/docs/specificatie/leerroute-uitwerking/img/README.md).*
 
-![Het wat is voor 70 procent hetzelfde: twee opleidingen met overlappende inhoud, momenten en schaarse docenten en lokalen](img/wat-voor-70-procent-hetzelfde-20261113.png)
+Elk niveau hoger brengt partijen buiten de eigen muren in beeld, en vraagt daarmee meer afspraken, meer uitwisseling en meer beschrijflast. Vandaag maakt elke school, en vaak elk team, die afspraken zelf, tussen dezelfde systemen. Een instelling kiest zelf welk niveau bij haar past.
 
-*De twee beelden hierboven komen uit het deck van de meekijksessie van 13 november 2026. De opleidingen, de aantallen en de 70 procent zijn een voorbeeld van de spreker en geen meting.*
+![Systemen in een school wisselen de hele dag gegevens uit: vandaag negentien eigen afspraken tussen twee teams en zes gedeelde systemen, met het OKx-profiel op elke lijn dezelfde afspraak](img/visueel/wat-okx-doet.svg)
+
+Daar zit de oplossing: een afspraak die op elke lijn dezelfde is. Beschrijven alle systemen wat, wanneer, wie en behaald op dezelfde manier, dan begrijpen zij elkaar, binnen een school en tussen scholen. Dan wordt overlap zichtbaar, stelt het systeem voor waar nu handwerk zit, is een bewijs leesbaar voor een andere aanbieder, en is aanbod te delen tussen teams en scholen.
+
+![Van een afspraak naar een ecosysteem: dezelfde beschrijving, systemen die elkaar begrijpen, en vraag en aanbod die meebewegen](img/van-een-afspraak-naar-een-ecosysteem-20261113.png)
+
+*De beelden van Jochem, de overlap en het ecosysteem komen uit het deck van de meekijksessie van 13 november 2026. De opleidingen, de aantallen en de 70 procent in het tweede beeld zijn een voorbeeld van de spreker en geen meting.*
+
+OKx legt die afspraak vast; de systemen blijven van de instelling en de leverancier. Zo'n afspraak draagt een voorwaarde, en levert waarde voor de student, de instelling en de leverancier tegelijk.
 
 ![Voorschrijven met een voorwaarde: de redenering van ambitie naar systemen, de waarde voor drie groepen, de tegenvraag van een leverancier en de uitdaging voor OKx](img/visueel/aanleiding.svg)
 
-De afspraak die daarbij hoort draagt een voorwaarde, en levert waarde voor de student, de instelling en de leverancier tegelijk. Voluit staat die redenering in [de aanleiding](context.md#aanleiding).
+Voluit staat die redenering in [de aanleiding](context.md#aanleiding).
 
 OKx legt gestandaardiseerde koppelingen vast voor de onderwijslogistiek, zodat een student binnen en later buiten de eigen instelling onderwijs kan kiezen en volgen terwijl de administratie meebeweegt. Het project valt onder de transformatiehub Wendbaar georganiseerd onderwijs van Npuls, in samenwerking met Digitale sectorvoorzieningen.
 
@@ -62,7 +73,7 @@ Kern: de [managementsamenvatting](context.md#managementsamenvatting), 5 minuten.
 
 | | |
 |---|---|
-| Beantwoordt | Welke vragen Jochem, Kyra en Sinead oproepen, waarom de werkwijze in de weg zit, waar OKx staat, en hoe het werk van probleem naar product loopt |
+| Beantwoordt | Welke vragen Jochem, Kyra en Sinead oproepen, hoe een gedeelde afspraak die beantwoordt, en hoe het werk van probleem naar product loopt |
 | Overslaan | De demo na deel 3 van het deck: die loopt langs de producten uit deel 5 hieronder |
 | Status | Presentatie van 13 november 2026. Het deck gebruikt nog de productnamen van voor de product breakdown v0.2.0 |
 | Omvang | 34 slides, een sessie van 60 minuten met de demo |
@@ -159,16 +170,6 @@ OKx werkt daarbij onderaan de keten. De lagen erboven zijn conceptueel, en de ka
 OKx consumeert alles wat boven laag 6 ligt: de kaders van NORA, de visie van Npuls, de ketenafspraken van ROSA, de doel- en referentiearchitectuur van de sector, en het koppelvlakontwerp van MOKA. Die lagen leveren wel een vorm en een werkwijze, en zelden een antwoord op de vraag wat de sector wil kunnen. Laag 5 vult een sjabloon per koppelvlak, maar zegt niet welk koppelvlak er moet zijn. Laag 4 beschrijft hoe een instelling werkt, niet welke keuzevrijheid zij haar studenten wil geven. Daardoor begint OKx elke uitwerking bij een vraag die een laag hoger beantwoord had kunnen zijn.
 
 Daar komt de reikwijdte bij. De horizon loopt over sectoren heen, en mbo, hbo en wo dragen elk een eigen kwalificatiekader, een eigen administratie en een eigen referentiearchitectuur. Elke afspraak die over die grens heen moet werken, moet in drie stelsels tegelijk kloppen.
-
-![Iedereen wil dit, de werkwijze zit in de weg: de student wil een leerroute die past, de instelling tijd voor onderwijs, en ertussen regelt elk team het zelf](img/werkwijze-zit-in-de-weg-20261113.png)
-
-De student wil een leerroute die past, en de instelling wil tijd voor onderwijs. Wat ertussen zit is de werkwijze: elk team regelt het zelf. Daarbovenop verandert de arbeidsmarkt, krimpt het aantal studenten, is docenttijd schaars, en zijn de systemen ingericht rond het diploma.
-
-![Groter probleem, meer lagen: vijf treden van een programmeur tot teams van architecten, met OKx op de bovenste trede](img/groter-probleem-meer-lagen-20261113.png)
-
-Hoe groter het probleem, hoe meer lagen er tussen belanghebbende en bouwer zitten. OKx werkt op de bovenste trede, bij ecosystemen die op elkaar moeten aansluiten. De uitwerkingen van OKx zijn fijnmazig, tot op processtap, en de fundamenten van de sector liggen op hoofdlijnen. Ze zijn een inspiratiebron voor de sector, en borgen is de volgende opgave.
-
-*Beide beelden uit het deck van de meekijksessie van 13 november 2026.*
 
 Welke leerroutes eerst aan bod komen, staat in de [basisuitgangspunten](context.md#basisuitgangspunten): prioriteit bij 1, 2, 3, 4 en 7. De [negen leerroutes van Npuls](../architecture/docs/specificatie/leerroute-uitwerking/img/README.md) staan als tekening bij elkaar, met per route de keten van persona, uitwerking, scenario's en de uitwerking in het informatiemodel.
 
@@ -295,7 +296,7 @@ Projectmanagement plant en stuurt. Domeinarchitectuur beschrijft het onderwijsdo
 
 | Keten | Stand |
 |---|---|
-| Onderwijsaanbod | [Op `dev` in meta](../architecture/docs/specificatie/interactieketen-onderwijsaanbod/README.md), met zeven interactiespecificaties. Ter review bij leveranciers in [Public PR 141](https://github.com/Npuls-OKx/Public/pull/141) |
+| Onderwijsaanbod | [Op `dev` in meta](../architecture/docs/specificatie/interactieketen-onderwijsaanbod/README.md), met zeven interactiespecificaties, en ter review bij leveranciers |
 | Student-instroom | Voorstel in [meta PR 387](https://github.com/Npuls-OKx/meta/pull/387) |
 | Keuzedelen | De proefopzet uit [meta PR 364](https://github.com/Npuls-OKx/meta/pull/364) wordt herschreven in de vorm van de keten onderwijsaanbod ([#594](https://github.com/Npuls-OKx/meta/issues/594)) |
 
@@ -303,7 +304,7 @@ Daarnaast loopt de proef met een OpenAPI-document per component in [meta PR 377]
 
 ![Interactieketens in concept: drie ketens over fase 1, 2, 3 en 6 van de acht fasen van leerroute 1](img/interactieketens-in-concept-20261103.png)
 
-*Drie ketens in concept, over vier van de acht fasen. Uit het deck voor de werkgroep OKx van 3 november 2026; de keten onderwijsaanbod is sindsdien ter review bij leveranciers.*
+*Drie ketens in concept, over vier van de acht fasen. Uit het deck voor de werkgroep OKx van 3 november 2026.*
 
 ### Status van de producten
 
@@ -325,13 +326,13 @@ Wie verder wil, opent een applicatiecomponent met zijn interactiepatroon en een 
 
 ### Verdieping: de interactieketens
 
-[De keten onderwijsaanbod](../architecture/docs/specificatie/interactieketen-onderwijsaanbod/README.md), ter review in [Public PR 141](https://github.com/Npuls-OKx/Public/pull/141)
+[De keten onderwijsaanbod](../architecture/docs/specificatie/interactieketen-onderwijsaanbod/README.md)
 
 | | |
 |---|---|
 | Beantwoordt | Hoe een keten loopt van de waarde voor student en instelling tot een machineleesbaar contract |
-| Overslaan | De casus, de schema's, de voorbeeldpayloads en de werkbrieven; de review-instructie in Public PR 141 wijst de route |
-| Status | Voorstel, op `dev` in meta en ter review bij leveranciers. Dit is de herziening van de koppelvlakspecificaties: de keten begint bij de waarde en trekt die door naar de koppelingen. [Public PR 100](https://github.com/Npuls-OKx/Public/pull/100) legt de dienstlaag eronder. De twee vormen komen nog samen |
+| Overslaan | De casus, de schema's, de voorbeeldpayloads en de werkbrieven; de leeswijzer van de keten wijst de route |
+| Status | Voorstel, op `dev` in meta. Dit is de herziening van de koppelvlakspecificaties: de keten begint bij de waarde en trekt die door naar de koppelingen. [Public PR 100](https://github.com/Npuls-OKx/Public/pull/100) legt de dienstlaag eronder. De twee vormen komen nog samen |
 | Omvang | 1975 woorden voor de keten onderwijsaanbod, 17 minuten |
 
 ### Verdieping: de OKE-vorm tegenover de scope van OKx
