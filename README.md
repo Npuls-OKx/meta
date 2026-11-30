@@ -10,7 +10,7 @@ Dat is geen schema van een voorziening die OKx bouwt. Het landschap waar het ove
 
 *De hoofdplaat informatiestromen, versie 1.7.2, getekend uit het ArchiMate-model: welke componenten een instelling kent en welke gegevens tussen hen bewegen. Links de onderwijsontwikkeling, rechts de onderwijsuitvoering. Elke pijl is een kandidaat voor een afspraak.*
 
-Drie studenten laten zien waarom dat ertoe doet. Voor Jochem, die een reguliere opleiding volgt, regelt elke school het al redelijk goed. Kyra combineert twee opleidingen, en dan moet de school weten welke inhoud overlapt en of een resultaat meetelt. Sinead volgt een module zonder opleiding, en dan moet de school weten of zij mag instromen en wat haar bewijs waard is. Hun vragen staan in [deel 1 van de leesroute](project/leesroute.md#deel-1-context).
+Voor Jochem, die een reguliere opleiding volgt, regelt elke school het al redelijk goed. Kyra combineert twee opleidingen, en dan moet de school weten welke inhoud overlapt en of een resultaat meetelt. Sinead volgt een module zonder opleiding, en dan moet de school weten of zij mag instromen en wat haar bewijs waard is. Hun vragen staan in [deel 1 van de leesroute](project/leesroute.md#deel-1-context).
 
 Dit is de publieke werkomgeving waar die afspraken ontstaan, in het open en samen met de sector. Wat releasebaar is verhuist naar [`Npuls-OKx/Public`](https://github.com/Npuls-OKx/Public); bestaat een document in beide repositories, dan is de versie daar de vastgelegde en de versie hier de werkversie. OKx is onderdeel van [Npuls, pijler Leren Zonder Drempels](https://npuls.nl/onderwerpen/ontsluiten-onderwijsaanbod). Waar OKx aansluit op bestaande standaarden en referentiearchitecturen staat in [`project/context.md`](project/context.md#standaarden-en-referentiearchitecturen).
 
@@ -45,7 +45,7 @@ Een leesroute brengt een lezer in een vaste volgorde langs wat hij nodig heeft. 
 
 | Lezer | Route | Stand |
 |---|---|---|
-| Wie nieuw aanhaakt bij OKx | [Leesroute OKx](project/leesroute.md): acht delen door beide repositories, langs context, historie, scope, de gedeelde taal, producten, besluiten, beheer en vervolg | 46 minuten, met verdieping drie uur |
+| Wie nieuw aanhaakt bij OKx | [Leesroute OKx](project/leesroute.md): acht delen door beide repositories, langs context, historie, scope, de gedeelde taal, producten, besluiten, beheer en vervolg | 31 minuten, met verdieping drie uur |
 | Een developer bij een leverancier die de interactieketen onderwijsaanbod reviewt | [Public PR 141](https://github.com/Npuls-OKx/Public/pull/141), met de review-instructie bovenaan: vier stappen, uitgaande van leerroute 1 en Jochem | Ter review. In een kwartier bij het contract, in drie kwartier de keten naast je eigen koppelingen |
 | Wie wil bouwen tegen een koppelvlak, de implementerende partijen | [Koppelvlakspecificaties in Public](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/README.md), met de leesvolgorde daar | Alles staat er als concept. De bouwfase begint later; wat nu kan is meelezen en bijdragen aan de specificatie |
 | Wie wil bijdragen | [`CONTRIBUTING.md`](CONTRIBUTING.md) voor de werkwijze en [`project/bijdragen-voor-beginners.md`](project/bijdragen-voor-beginners.md) voor de eerste stappen | 20 minuten. Een eigen route volgt in de beheerfase |

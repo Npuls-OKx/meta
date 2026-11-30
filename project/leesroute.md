@@ -2,16 +2,16 @@
 
 | Deel | De vraag | Kern | Verdieping |
 |---|---|---|---|
-| [1 Context](#deel-1-context) | Waarvoor bestaat OKx | 6 min | optioneel, 12 min |
-| [2 Historisch overzicht](#deel-2-historisch-overzicht) | Hoe is het zo gelopen | 2 min | optioneel, 10 min |
-| [3 Scope](#deel-3-scope) | Waar houdt het op | 15 min | optioneel, 50 min |
-| [4 De gedeelde taal](#deel-4-de-gedeelde-taal) | Hoe bouwen we dat op | 8 min | optioneel, 33 min |
-| [5 Producten](#deel-5-producten) | Wat komt eruit | 11 min | optioneel, 70 min |
-| [6 Architectuurbesluiten](#deel-6-architectuurbesluiten) | Waarop steunt dat | 6 min | optioneel, 23 min |
-| [7 Release en beheer](#deel-7-release-en-beheer) | Hoe blijft het in leven | 4 min | optioneel, 9 min |
-| [8 Vervolg](#deel-8-vervolg) | Waar stap ik in | 3 min | |
+| [1 Context](#deel-1-context) | Waarvoor bestaat OKx | 8 min | optioneel, 12 min |
+| [2 Historisch overzicht](#deel-2-historisch-overzicht) | Hoe is het zo gelopen | 1 min | optioneel, 10 min |
+| [3 Scope](#deel-3-scope) | Waar houdt het op | 5 min | optioneel, 50 min |
+| [4 De gedeelde taal](#deel-4-de-gedeelde-taal) | Hoe bouwen we dat op | 5 min | optioneel, 33 min |
+| [5 Producten](#deel-5-producten) | Wat komt eruit | 4 min | optioneel, 70 min |
+| [6 Architectuurbesluiten](#deel-6-architectuurbesluiten) | Waarop steunt dat | 1 min | optioneel, 23 min |
+| [7 Release en beheer](#deel-7-release-en-beheer) | Hoe blijft het in leven | 1 min | optioneel, 9 min |
+| [8 Vervolg](#deel-8-vervolg) | Waar stap ik in | 6 min | |
 
-Kern: 46 minuten. Alles: ongeveer drie uur.
+Kern: 31 minuten, met de managementsamenvatting in deel 1. Alles: ongeveer drie uur.
 
 **Developer bij een leverancier?** De interactieketen onderwijsaanbod ligt ter review in [Public PR 141](https://github.com/Npuls-OKx/Public/pull/141). De review-instructie bovenaan die pull request brengt je in een kwartier bij het contract, uitgaande van leerroute 1 en Jochem.
 
@@ -19,17 +19,17 @@ Wat hier staat is grotendeels **concept** en **voorstel**: een uitwerking om op 
 
 ![De producten van OKx op de statusladder, met het werk dat beweegt tussen status 1 en 4](img/visueel/status-nu.svg)
 
-Leestijd is de woordtelling gedeeld door honderdtwintig woorden per minuut, het tempo waarop architectuurmateriaal leest dat een lezer moet kunnen navertellen. Per stap staat de status van het materiaal met de lopende pull request erbij; de route schrijft geen statuswaarde over.
+Leestijd is de woordtelling gedeeld door honderdtwintig woorden per minuut, naar boven afgerond, het tempo waarop architectuurmateriaal leest dat een lezer moet kunnen navertellen. De kern telt de tekst van elk deel zonder de verdiepingen; de beelden en diagrammen tellen niet mee. Per stap staat de status van het materiaal met de lopende pull request erbij; de route schrijft geen statuswaarde over.
 
 ## Deel 1, context
 
 **Waarvoor bestaat OKx, en waarom lost het bestaande dat niet op?**
 
-Drie studenten laten zien waar het knelt. Jochem volgt een reguliere opleiding (leerroute 1). Een school regelt voor hem vier dingen: wat hij leert, wanneer, dat hij erbij hoort, en wat hij behaalt. Dat doet elke instelling al, en het gaat redelijk goed.
+Jochem volgt een reguliere opleiding (leerroute 1). Een school regelt voor hem vier dingen: wat hij leert, wanneer, dat hij erbij hoort, en wat hij behaalt. Dat doet elke instelling al, en het gaat redelijk goed.
 
 ![Jochem, een opleiding: de stappen van instelling en student, met wat, wanneer, wie en behaald als specificatie, aanbod, verbintenis en resultaat](img/studentreis-jochem-20261113.png)
 
-Kyra combineert twee opleidingen binnen haar instelling (leerroute 4). Sinead volgt een module zonder opleiding (leerroute 7). Met elke student komen er vragen bij:
+Kyra combineert twee opleidingen binnen haar instelling (leerroute 4). Sinead volgt een module zonder opleiding (leerroute 7). Beide zijn voorbeelden van Npuls uit het hbo; de leerroutes gelden voor elke sector. Met elke student komen er vragen bij:
 
 | Jochem, een opleiding | Kyra, twee opleidingen | Sinead, geen opleiding |
 |---|---|---|
@@ -40,11 +40,11 @@ Kyra combineert twee opleidingen binnen haar instelling (leerroute 4). Sinead vo
 
 *De drie studenten en hun leerroutetekening, met de zes andere routes van Npuls: [de leerroutes met hun keten](../architecture/docs/specificatie/leerroute-uitwerking/img/README.md).*
 
-Achter veel van die vragen zit overlap die niemand ziet. Mechatronica en Drone engineering leren voor 70 procent hetzelfde, maar elk team beschrijft het op zijn eigen manier. Vandaag vindt een instelling die overlap met de hand, door te vergelijken, te overleggen en samen te plannen, voor elke student opnieuw.
+Achter veel van die vragen zit overlap die niemand ziet. In het voorbeeld uit het deck leren twee technische opleidingen voor 70 procent hetzelfde, terwijl elk team het op zijn eigen manier beschrijft. Vandaag vindt een instelling zulke overlap met de hand, door te vergelijken, te overleggen en samen te plannen.
 
 ![Het wat is voor 70 procent hetzelfde: twee opleidingen met overlappende inhoud, momenten en schaarse docenten en lokalen](img/wat-voor-70-procent-hetzelfde-20261113.png)
 
-*De twee beelden hierboven komen uit het deck van de meekijksessie van 13 november 2026.*
+*De twee beelden hierboven komen uit het deck van de meekijksessie van 13 november 2026. De opleidingen, de aantallen en de 70 procent zijn een voorbeeld van de spreker en geen meting.*
 
 ![Voorschrijven met een voorwaarde: de redenering van ambitie naar systemen, de waarde voor drie groepen, de tegenvraag van een leverancier en de uitdaging voor OKx](img/visueel/aanleiding.svg)
 
@@ -63,9 +63,9 @@ Kern: de [managementsamenvatting](context.md#managementsamenvatting), 5 minuten.
 | | |
 |---|---|
 | Beantwoordt | Welke vragen Jochem, Kyra en Sinead oproepen, waarom de werkwijze in de weg zit, waar OKx staat, en hoe het werk van probleem naar product loopt |
-| Overslaan | Deel 4 van het deck, de demo: die loopt langs de producten uit deel 5 hieronder |
+| Overslaan | De demo na deel 3 van het deck: die loopt langs de producten uit deel 5 hieronder |
 | Status | Presentatie van 13 november 2026. Het deck gebruikt nog de productnamen van voor de product breakdown v0.2.0 |
-| Omvang | 34 slides, 45 minuten met de vragen aan de zaal |
+| Omvang | 34 slides, een sessie van 60 minuten met de demo |
 
 ### Verdieping: het projectplan
 
@@ -166,7 +166,7 @@ De student wil een leerroute die past, en de instelling wil tijd voor onderwijs.
 
 ![Groter probleem, meer lagen: vijf treden van een programmeur tot teams van architecten, met OKx op de bovenste trede](img/groter-probleem-meer-lagen-20261113.png)
 
-Hoe groter het probleem, hoe meer lagen er tussen belanghebbende en bouwer zitten. OKx werkt op de bovenste trede, bij ecosystemen die op elkaar moeten aansluiten. Daar zit ook de lastigste uitdaging: de uitwerkingen van OKx zijn fijnmazig, tot op processtap, en de fundamenten van de sector liggen op hoofdlijnen. Borgen in de sector is daarom de volgende opgave.
+Hoe groter het probleem, hoe meer lagen er tussen belanghebbende en bouwer zitten. OKx werkt op de bovenste trede, bij ecosystemen die op elkaar moeten aansluiten. De uitwerkingen van OKx zijn fijnmazig, tot op processtap, en de fundamenten van de sector liggen op hoofdlijnen. Ze zijn een inspiratiebron voor de sector, en borgen is de volgende opgave.
 
 *Beide beelden uit het deck van de meekijksessie van 13 november 2026.*
 
@@ -245,7 +245,7 @@ Het werk loopt nu via de reis van een instelling, per leerroute, in drie lagen.
 | Leerroute scenario | Wat de instelling doet per fase, met de componenten en objecttypen die daarbij oplichten | [leerroute scenario van leerroute 1](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/kaderscenario's/leerroute-1-regulier.md) |
 | Leerroute scenario uitwerking in het informatiemodel | Per doorloopstap welke objecten ontstaan, veranderen en stromen, met de bron erbij | [`leerroute-uitwerking-model-lr1-jochem.md`](../architecture/model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md) |
 
-Leerroute 1 draagt die drie lagen. De leerroute scenario uitwerking in het informatiemodel staat op `dev` sinds [PR 314](https://github.com/Npuls-OKx/meta/pull/314), met acht fasen, een plaat per processtap, een bijlage per begrippenfamilie en het regelregister; fase 4 wordt herzien in [PR 586](https://github.com/Npuls-OKx/meta/pull/586). Wat het deck van de meekijksessie wat, wanneer, wie en behaald noemt, heet in die uitwerking specificatie, aanbod, verbintenis en resultaat. Leerroute 2 en 3 staan in de milestone [Instellingsreizen per leerroute](https://github.com/Npuls-OKx/meta/milestone/24). De maat: een instelling herkent zich voor ongeveer tachtig procent in zo'n beschrijving, en de rest is lokale variant die als variant wordt vastgelegd.
+Leerroute 1 draagt die drie lagen. De leerroute scenario uitwerking in het informatiemodel staat op `dev` sinds [PR 314](https://github.com/Npuls-OKx/meta/pull/314), met acht fasen, een plaat per processtap, een bijlage per begrippenfamilie en het regelregister; fase 4 wordt herzien in [PR 586](https://github.com/Npuls-OKx/meta/pull/586). Wat het deck van de meekijksessie wat, wanneer, wie en behaald noemt, komt overeen met specificatie, aanbod, verbintenis en resultaat in die uitwerking. Leerroute 2 en 3 staan in de milestone [Instellingsreizen per leerroute](https://github.com/Npuls-OKx/meta/milestone/24). De maat: een instelling herkent zich voor ongeveer tachtig procent in zo'n beschrijving, en de rest is lokale variant die als variant wordt vastgelegd.
 
 Daarnaast loopt een tweede lijn: de capabilities van de voorziening, oftewel wat een functiegebied moet kunnen, los van het product waarin dat landt. De leerroute scenario uitwerking in het informatiemodel verbindt die twee lijnen, want daar staat per doorloopstap welke objecten bewegen. Het onderzoek naar die verhouding staat in [#422](https://github.com/Npuls-OKx/meta/issues/422).
 
@@ -289,11 +289,9 @@ OKx levert een set specificaties van de koppelingen tussen de componenten in de 
 
 *De product breakdown, versie 0.2.0. Per product de bron, de rol en de prioriteit: [product breakdown OKx](../architecture/product-breakdown/README.md).*
 
-Projectmanagement plant en stuurt. Domeinarchitectuur beschrijft het onderwijsdomein: het leerroute scenario, de leerroute scenario uitwerking in het informatiemodel, het informatiemodel OKx met de begrippenlijst, en het ArchiMate-model met de applicatiediensten. Solutionarchitectuur beschrijft hoe OKx dat oplost, van interactieketens tot operaties. Het eindproduct is per interactieketen een koppelvlakspecificatie met een eigen release, met de OEAPI-profielen en de conformiteitstesten erbij.
+Projectmanagement plant en stuurt. Domeinarchitectuur beschrijft het onderwijsdomein: het leerroute scenario, de leerroute scenario uitwerking in het informatiemodel, het informatiemodel OKx met de begrippenlijst, en het ArchiMate-model met de applicatiediensten. Solutionarchitectuur beschrijft hoe OKx dat oplost, van interactieketens tot operaties. Het eindproduct is per interactieketen een koppelvlakspecificatie met een eigen release, met de OEAPI-profielen erbij. De conformiteitstesten en de adoptiedocumenten staan op de plaat en vallen buiten de huidige scope.
 
 ### Interactieketens
-
-De interactieketens zijn het werk dat nu naar de sector gaat.
 
 | Keten | Stand |
 |---|---|
