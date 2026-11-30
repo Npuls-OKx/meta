@@ -45,7 +45,7 @@ Een leesroute brengt een lezer in een vaste volgorde langs wat hij nodig heeft. 
 
 | Lezer | Route | Stand |
 |---|---|---|
-| Wie nieuw aanhaakt bij OKx | [Leesroute OKx](project/leesroute.md): acht delen door beide repositories, langs context, historie, scope, de gedeelde taal, producten, besluiten, beheer en vervolg | 31 minuten, met verdieping drie uur |
+| Wie nieuw aanhaakt bij OKx | [Leesroute OKx](project/leesroute.md): acht delen door beide repositories, langs context, historie, scope, de gedeelde taal, producten, besluiten, beheer en vervolg | 33 minuten, met verdieping drie uur |
 | Een developer bij een leverancier die de interactieketen onderwijsaanbod reviewt | [Public PR 141](https://github.com/Npuls-OKx/Public/pull/141), met de review-instructie bovenaan: vier stappen, uitgaande van leerroute 1 en Jochem | Ter review. In een kwartier bij het contract, in drie kwartier de keten naast je eigen koppelingen |
 | Wie wil bouwen tegen een koppelvlak, de implementerende partijen | [Koppelvlakspecificaties in Public](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/README.md), met de leesvolgorde daar | Alles staat er als concept. De bouwfase begint later; wat nu kan is meelezen en bijdragen aan de specificatie |
 | Wie wil bijdragen | [`CONTRIBUTING.md`](CONTRIBUTING.md) voor de werkwijze en [`project/bijdragen-voor-beginners.md`](project/bijdragen-voor-beginners.md) voor de eerste stappen | 20 minuten. Een eigen route volgt in de beheerfase |

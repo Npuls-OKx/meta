@@ -2,7 +2,7 @@
 
 | Deel | De vraag | Kern | Verdieping |
 |---|---|---|---|
-| [1 Context](#deel-1-context) | Waarvoor bestaat OKx | 9 min | optioneel, 12 min |
+| [1 Context](#deel-1-context) | Waarvoor bestaat OKx | 11 min | optioneel, 12 min |
 | [2 Historisch overzicht](#deel-2-historisch-overzicht) | Hoe is het zo gelopen | 1 min | optioneel, 10 min |
 | [3 Scope](#deel-3-scope) | Waar houdt het op | 4 min | optioneel, 50 min |
 | [4 De gedeelde taal](#deel-4-de-gedeelde-taal) | Hoe bouwen we dat op | 5 min | optioneel, 33 min |
@@ -11,7 +11,7 @@
 | [7 Release en beheer](#deel-7-release-en-beheer) | Hoe blijft het in leven | 1 min | optioneel, 9 min |
 | [8 Vervolg](#deel-8-vervolg) | Waar stap ik in | 6 min | |
 
-Kern: 31 minuten, met de managementsamenvatting in deel 1. Alles: ongeveer drie uur.
+Kern: 33 minuten, met de managementsamenvatting in deel 1. Alles: ongeveer drie uur.
 
 
 Leestijd is de woordtelling gedeeld door honderdtwintig woorden per minuut, naar boven afgerond, het tempo waarop architectuurmateriaal leest dat een lezer moet kunnen navertellen. De kern telt de tekst van elk deel zonder de verdiepingen; de beelden en diagrammen tellen niet mee. Per stap staat de status van het materiaal met de lopende pull request erbij; de route schrijft geen statuswaarde over.
@@ -19,6 +19,14 @@ Leestijd is de woordtelling gedeeld door honderdtwintig woorden per minuut, naar
 ## Deel 1, context
 
 **Waarvoor bestaat OKx, en waarom lost het bestaande dat niet op?**
+
+In Nederland kun je op verschillende manieren studeren. Npuls onderscheidt negen leerroutes in drie groepen: de standaardroute (regulier, temporiseren, versnellen), het personaliseren van de diplomaroute (binnen de instelling, buiten de instelling binnen de sector, over sectoren heen) en modulair studeren (vrije keuze, bundelen, stapelen). Alle negen staan met een persona in [Leerroutes wendbaar georganiseerd onderwijs](https://npuls.nl/kennisbank/leerroutes-wendbaar-georganiseerd-onderwijs).
+
+Het meeste onderwijs volgt leerroute 1: je schrijft je in voor een opleiding en volgt de reguliere route. Die route is aanbodgestuurd. De instelling ontwerpt, plant en roostert het onderwijs vooraf, en de student volgt wat er wordt aangeboden; alleen de keuzedelen kiest hij zelf. Het ontwerp loopt van boven naar beneden: van het landelijke kwalificatiedossier via de opleiding en haar onderdelen naar het rooster.
+
+In [Npuls](https://npuls.nl/beloften) werken alle mbo-scholen, hogescholen en universiteiten samen aan onderwijs dat wendbaar is georganiseerd: de lerende heeft regie op de eigen leer- en ontwikkelroute, met naast het bestaande pad meer keuzemogelijkheden, op eigen tempo, gepersonaliseerd en modulair. Npuls helpt instellingen die verschuiving te maken met pilots en adoptieprojecten, en [de instelling bepaalt het tempo](https://npuls.nl/veranderstrategie).
+
+Wat betekent dat voor een instelling en de gegevens die haar systemen intern uitwisselen? En voor de leveranciers van de software die het onderwijs ondersteunt? Drie studenten maken het concreet.
 
 Jochem volgt een reguliere opleiding (leerroute 1). Een school regelt voor hem vier dingen: wat hij leert, wanneer, dat hij erbij hoort, en wat hij behaalt. Dat doet elke instelling al, en het gaat redelijk goed.
 
