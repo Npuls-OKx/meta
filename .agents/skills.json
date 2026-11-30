@@ -47,6 +47,11 @@
       "adaptatie": "okx-presentatie (het OKx-specifieke deel); de huisstijl zelf is Npuls-breed en wordt ongewijzigd gebruikt"
     },
     {
+      "naam": "okx-interactiespecificatie",
+      "type": "okx-specifiek",
+      "doel": "De vorm van een interactiespecificatie: per kiesbare eenheid het contract tussen twee componenten, als document om te bekijken. Draagt de maten, de casus vooraf en de koprij per operatietabel."
+    },
+    {
       "naam": "okx-json-bericht-in-beeld",
       "type": "okx-specifiek",
       "doel": "Tekent de indeling van een JSON-bericht als plaat in de vorm van een JSON-viewer, met de typen uit RFC 8259 en JSON Schema; voor een payload van een leverancier of een instelling die naast het OKx-model wordt gelegd."
