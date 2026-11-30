@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe de onderwijscatalogus het leermanagementsysteem de specificatiestructuur levert waarmee dat de leeromgeving inricht, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F4-02 van de [voorbeelduitwerking](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md), en het [interactiepatroon onderwijscatalogus naar leermanagementsysteem](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-leermanagementsysteem.md) |
+| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F4-02 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md), en het [interactiepatroon onderwijscatalogus naar leermanagementsysteem](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-leermanagementsysteem.md) |
 | **Inhoud** | Zes operaties met hun statuscodes, zes berichten met hun schema, twee voorbeeldpayloads die valideren, en vier punten die een besluit vragen |
 | **Status** | Vastgelegd: de componentpagina's in Public dragen elke operatie hieronder, en de schema's staan daar op alfa. Twee payloads staan nog open, en die dragen dat per regel |
 
@@ -15,15 +15,15 @@ De lading: de opleidingsspecificatie-boom tot op leeronderdeel met de leeruitkom
 
 | Bronsysteem | Doelsysteem | Koppeling | Beeld | Status | Applicatiedienst |
 |---|---|---|---|---|---|
-| Onderwijscatalogus, bezitter van de specificaties ([U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap)) | Leer management systeem (LMS), bezitter van de inrichting van de leeromgeving en van de leermiddelkoppeling | OC-LMS, interactie L1 tot en met L6 van het [interactiepatroon onderwijscatalogus naar leermanagementsysteem](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-leermanagementsysteem.md) | F4-02, met de regels in [voorbeeld-lr1-regels.json](../../../model/informatiemodel/voorbeeld-lr1-regels.json) | Vastgelegd: hoofdplaat v1.7 draagt deze stroom als eigen lijn, en het interactiepatroon werkt haar uit als L1 tot en met L6 | De [onderwijscatalogus](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Applicatiecomponenten/onderwijscatalogus.md) ontsluit de specificatiestructuur en neemt `inrichtingsstatus` en `leermiddelkoppeling-beschikbaar` aan; het [leermanagementsysteem](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Applicatiecomponenten/leermanagementsysteem.md) neemt `specificatie-beschikbaar` aan en ontsluit `/leermiddelkoppelingen/{id}` |
+| Onderwijscatalogus, bezitter van de specificaties ([U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap)) | Leer management systeem (LMS), bezitter van de inrichting van de leeromgeving en van de leermiddelkoppeling | OC-LMS, interactie L1 tot en met L6 van het [interactiepatroon onderwijscatalogus naar leermanagementsysteem](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-leermanagementsysteem.md) | F4-02, met de regels in [leerroute-uitwerking-model-lr1.json](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json) | Vastgelegd: hoofdplaat v1.7 draagt deze stroom als eigen lijn, en het interactiepatroon werkt haar uit als L1 tot en met L6 | De [onderwijscatalogus](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Applicatiecomponenten/onderwijscatalogus.md) ontsluit de specificatiestructuur en neemt `inrichtingsstatus` en `leermiddelkoppeling-beschikbaar` aan; het [leermanagementsysteem](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Applicatiecomponenten/leermanagementsysteem.md) neemt `specificatie-beschikbaar` aan en ontsluit `/leermiddelkoppelingen/{id}` |
 
-![Beeld F4-02: de detailspecificaties van de onderwijscatalogus naar het leermanagementsysteem, ter inrichting van de leeromgeving](../../../model/informatiemodel/img/regels/f4-02-detailspecificaties-naar-het-lms.svg)
+![Beeld F4-02: de detailspecificaties van de onderwijscatalogus naar het leermanagementsysteem, ter inrichting van de leeromgeving](../../../model/informatiemodel/img/regels/f4-02-onderwijscatalogus-stuurt-de-detailspecificaties-naar-het-lms.svg)
 
 De leeromgeving krijgt de volledige opleidingsspecificatie-boom plus de formatieve resultaatstructuur, tot op leeronderdeelniveau. De leergelegenheid komt als reeks waarbinnen de leeromgeving de losse lessen zelf invult.
 
-Waar deze objecten ontstaan: [F1-05 tot en met F1-09](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) voor de specificatiestructuur en de toetsonderdelen, en [F2-04](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#f2-04---het-aanbod-gepland-opleiding-programma-eenheid-gelegenheid) voor de leergelegenheid.
+Waar deze objecten ontstaan: [F1-05 tot en met F1-09](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) voor de specificatiestructuur en de toetsonderdelen, en [F2-08](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f2-08---planner-plant-opleiding-programma-eenheid-en-gelegenheid) voor de leergelegenheid.
 
-De taak van deze interactie in het proces: de catalogus draagt de vastgestelde specificatie, en de leeromgeving staat erop ingericht voordat het onderwijs begint. Zij volgt op [fase 2](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-2-publiceren-en-planbaar-maken) en valt in [fase 4](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-4-detailleren-roosteren-en-inschrijven), waar beeld F4-02 haar tekent.
+De taak van deze interactie in het proces: de catalogus draagt de vastgestelde specificatie, en de leeromgeving staat erop ingericht voordat het onderwijs begint. Zij volgt op [fase 2](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-2-publiceren-en-planbaar-maken) en valt in [fase 4](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-4-detailleren-roosteren-en-inschrijven), waar beeld F4-02 haar tekent.
 
 | Applicatiecomponent | Functie in deze interactie |
 |---|---|
@@ -165,8 +165,8 @@ erDiagram
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
     "Summatieve resultaat structuur" ||--o{ "Examenonderdeel weging" : "bestaat uit"
     "Summatieve resultaat structuur" ||--o{ "Toetsonderdeel specificatie" : "bestaat uit"
-    "Cohort / periode" }o--o{ "Summatieve resultaat structuur" : "Groepeert Studenten op toepasbare"
-    "Keuzedeel" }o--o{ "Keuzedeelruimte" : "hangt samen met"
+    "Cohort" }o--o{ "Summatieve resultaat structuur" : "Groepeert Studenten op toepasbare"
+    "Keuzedeel" }o--o{ "Leeruitkomst" : "wordt vertaald naar"
     "Leeronderdeel specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Leeruitkomst" }o--o{ "Student keuze regelset" : "voorwaarde op"
     "Les specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
@@ -179,7 +179,6 @@ erDiagram
     "Organisatie-eenheid" }o--o{ "Opleiding specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Opleidingsprogramma specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Toetsonderdeel specificatie" : "Voert uit"
-    "Student keuze regelset" }o--o{ "Keuzedeel" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Keuzedeelruimte" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Leeronderdeel specificatie" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Les specificatie" : "hangt samen met"
@@ -189,7 +188,6 @@ erDiagram
     "Summatieve resultaat structuur" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Toetsonderdeel specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Opleiding specificatie" ||--o{ "Opleidingsprogramma specificatie" : "minimaal 1"
-    "Keuzedeel" ||--|| "Opleidingsprogramma specificatie" : "is een"
     "Keuzedeelruimte" ||--|| "Opleidingsprogramma specificatie" : "is een"
     "Opleiding specificatie" {
         enum curriculumType "0..1"
@@ -298,7 +296,7 @@ erDiagram
     "Student keuze regelset" {
         array ruleSets "0..n"
     }
-    "Cohort / periode" { }
+    "Cohort" { }
     "Organisatie-eenheid" { }
     "Les specificatie" { }
     "Examenonderdeel weging" { }

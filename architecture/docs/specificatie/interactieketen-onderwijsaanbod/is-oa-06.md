@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe de kernregistratie het aanmeldbare onderwijsaanbod aan de voorziening voor centraal aanmelden ontsluit, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F3-02 van de [voorbeelduitwerking](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md) |
+| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F3-02 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md) |
 | **Inhoud** | Vijf operaties met hun statuscodes, drie berichten met hun velden, acht aannames met de partij die erover beslist, tien punten voor de afstemming met AII, en drie voorbeeldpayloads die valideren |
 | **Status** | Voorstel, in twee soorten. De vorm van het koppelvlak staat hier uitgewerkt met de stand per regel; de inhoud die centraal aanmelden vraagt staat open in de afstemming met AII, [Public#112](https://github.com/Npuls-OKx/Public/issues/112), waarvoor [de lijst voor AII](#de-lijst-voor-aii) een regel per punt geeft |
 
@@ -17,13 +17,13 @@ De lading: het `Opleidingsprogramma aanbod` per startmoment, met het aanmeldvens
 |---|---|---|---|---|---|
 | `Kernregistratie systeem studenten (KRS)` | `Voorziening Centraal Aanmelden (CAMBO)`, de component die hoofdplaat v1.7 kent; beeld F3-02 noemt AII als opvolger | Voorstel: KRS-CAMBO. De beeldregel draagt nog geen koppeling-ID en v1.7 tekent in deze richting geen pijl | F3-02, met instantie `Regulier BOL 2026` | Voorstel, in de vorm en in de inhoud | Voorstel: ontsluiten van aanmeldbaar aanbod, op het koppelvlak van de kernregistratie. Het model belegt bij KRS `Inschrijvingen beheer` en bij het aanmeldsysteem `Opleiding aanmelding dienst`; W7 vraagt de dienst die aanbod ontsluit |
 
-![Beeld F3-02: hetzelfde aanmeldbare aanbod van de kernregistratie naar AII, de voorziening voor centraal aanmelden](../../../model/informatiemodel/img/regels/f3-02-aanmeldbaar-aanbod-van-de-kernregistratie-naar-aii.svg)
+![Beeld F3-02: hetzelfde aanmeldbare aanbod van de kernregistratie naar AII, de voorziening voor centraal aanmelden](../../../model/informatiemodel/img/regels/f3-02-kernregistratie-ontsluit-het-aanmeldbare-aanbod-naar-aii.svg)
 
 Links staat de kernregistratie die het aanbod bezit, rechts de voorziening die het toont. De lading is het `Opleidingsprogramma aanbod` `Regulier BOL 2026`, het startmoment waarop de aspirant-student zich aanmeldt.
 
-De objecten in deze stroom ontstaan in [fase 2](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-2-publiceren-en-planbaar-maken), waar het planningssysteem het aanbod per laag plant en de catalogus het publiceert.
+De objecten in deze stroom ontstaan in [fase 2](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-2-publiceren-en-planbaar-maken), waar het planningssysteem het aanbod per laag plant en de catalogus het publiceert.
 
-De taak van deze interactie in het proces: het aanbod staat gepland en aanmeldbaar in de kernregistratie, en het moet bij centraal aanmelden in de etalage staan voordat een aspirant-student daar zijn startmoment kiest. Zij staat aan het begin van [fase 3](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-3-instroom-intake-en-plaatsing), voor de stap waarin de `Aanmelding` ontstaat.
+De taak van deze interactie in het proces: het aanbod staat gepland en aanmeldbaar in de kernregistratie, en het moet bij centraal aanmelden in de etalage staan voordat een aspirant-student daar zijn startmoment kiest. Zij staat aan het begin van [fase 3](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-3-instroom-intake-en-plaatsing), voor de stap waarin de `Aanmelding` ontstaat.
 
 | Applicatiecomponent | Functie in deze interactie |
 |---|---|
@@ -41,7 +41,7 @@ De aannames waarop dit voorstel rust, met de partij die erover beslist:
 
 | Nr | Aanname | Grond | Beslist |
 |---|---|---|---|
-| A1 | Het aanbod gaat naar de component `Voorziening Centraal Aanmelden (CAMBO)`, waarvoor beeld F3-02 AII als opvolger noemt | [voorbeeld-lr1-regels.json](../../../model/informatiemodel/voorbeeld-lr1-regels.json), F3-02; hoofdplaat v1.7 | OKx en AII, [Public#112](https://github.com/Npuls-OKx/Public/issues/112) |
+| A1 | Het aanbod gaat naar de component `Voorziening Centraal Aanmelden (CAMBO)`, waarvoor beeld F3-02 AII als opvolger noemt | [leerroute-uitwerking-model-lr1.json](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json), F3-02; hoofdplaat v1.7 | OKx en AII, [Public#112](https://github.com/Npuls-OKx/Public/issues/112) |
 | A2 | De kernregistratie is het ontsluitingspunt van de instelling naar de sector. [U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap) belegt het aanbod bij planning en reikt tot de instellingsgrens | keuze van de sectorarchitect in de beeldregel F3-02 | kerngroep techniek |
 | A3 | Een startmoment is een eigen `Opleidingsprogramma aanbod`, met zijn startdatum in `period.start` (`periode.start`) | [education-offering.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/education-offering.json); het [conceptueel gegevensoverzicht van leerroute 1](../leerroute-uitwerking/doc/leerroute-uitwerking-lr1.md) noemt startmoment op het aanbod | OKx |
 | A4 | De `specificationReference` (`specificatieVerwijzing`) blijft op elke instantie staan, zodat de lijn naar de catalogus leesbaar blijft | [U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap), [U7](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u7-payload-plat-met-verwijzingen-en-de-sleutelconventie) | OKx |
@@ -143,10 +143,10 @@ erDiagram
     "Onderwijseenheid specificatie" ||--o{ "Leeronderdeel specificatie" : "bestaat uit"
     "Opleidingsprogramma aanbod" ||--o{ "Onderwijseenheid aanbod" : "bestaat uit"
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
-    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "hangt samen met"
-    "Les specificatie" }o--o{ "Lesgelegenheid" : "hangt samen met"
-    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "hangt samen met"
-    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "hangt samen met"
+    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "wordt aangeboden als"
+    "Les specificatie" }o--o{ "Lesgelegenheid" : "wordt aangeboden als"
+    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "wordt aangeboden als"
+    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "wordt aangeboden als"
     "Opleiding aanbod" ||--o{ "Opleidingsprogramma aanbod" : "Minimaal 1"
     "Opleidingsprogramma aanbod" {
         uuid offeringId FK "1"
@@ -161,7 +161,7 @@ erDiagram
     "Opleidingsprogramma specificatie" {
         object specificationReference "1"
     }
-    "Cohort / periode" {
+    "Cohort" {
         string cohort "0..1"
     }
     "Onderwijseenheid aanbod" { }
@@ -191,7 +191,7 @@ Een dun bericht met de aanleiding, in de vorm van [specification-status-changed.
 | `specificationReference` | specificatieVerwijzing | object | 1 | `Opleidingsprogramma specificatie` | vastgelegd | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-reference.json), zoals A4 vraagt |
 | `oldStatus` | oudeStatus | enum | 1 | `Opleidingsprogramma aanbod` | voorstel | sleutel uit specification-status-changed.json, met de statuswaarden van education-offering.json plus `aanmeldbaar` (W1) |
 | `newStatus` | nieuweStatus | enum | 1 | `Opleidingsprogramma aanbod` | voorstel | idem. Deze koppeling meldt op de overgang naar `aanmeldbaar` en naar `geannuleerd` |
-| `cohort` | cohort | string | 0..1 | `Cohort / periode` | vastgelegd | `cohort` in education-offering.json; de afnemer filtert zijn opvraag erop |
+| `cohort` | cohort | string | 0..1 | `Cohort` | vastgelegd | `cohort` in education-offering.json; de afnemer filtert zijn opvraag erop |
 | `eventId` | eventId | uuid | 0..1 | verwerkingsinformatie, geen objecttype | voorstel | [U5](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u5-bericht-versus-kanaal) vraagt een stabiel event-id voor herhaalbare verwerking (W8) |
 
 De melding waarmee `Regulier BOL 2026` van `gepland` naar `aanmeldbaar` gaat. Het melding-id blijft bij het kanaal, dus buiten de identificaties van casus.md:
@@ -236,20 +236,21 @@ erDiagram
     "Opleidingsprogramma aanbod" ||--o{ "Onderwijseenheid aanbod" : "bestaat uit"
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
     "Leergelegenheid" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
-    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "hangt samen met"
-    "Les specificatie" }o--o{ "Lesgelegenheid" : "hangt samen met"
+    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "wordt aangeboden als"
+    "Les specificatie" }o--o{ "Lesgelegenheid" : "wordt aangeboden als"
     "Lesgelegenheid" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
     "Onderwijseenheid aanbod" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
-    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "hangt samen met"
+    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "wordt aangeboden als"
     "Opleiding aanbod" }o--o{ "Onderwijslocatie" : "Wordt gegeven op"
     "Opleidingsprogramma aanbod" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
-    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "hangt samen met"
+    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "wordt aangeboden als"
     "Organisatie-eenheid" }o--o{ "Leeronderdeel specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Les specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Onderwijseenheid specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Opleidingsprogramma specificatie" : "Voert uit"
     "Opleiding aanbod" ||--o{ "Opleidingsprogramma aanbod" : "Minimaal 1"
     "Opleidingsaanbod van Instelling" ||--o{ "Opleiding aanbod" : "Minimaal 1"
+    "Plaatsingsgroep" ||--o{ "Planningsgroep" : "bestaat uit"
     "Opleiding aanbod" {
         uuid offeringInstances_id PK "1"
         enum offeringInstances_offeringType "1"
@@ -309,7 +310,7 @@ erDiagram
     "Opleidingsprogramma specificatie" {
         object offeringInstances_specificationReference "1"
     }
-    "Cohort / periode" {
+    "Cohort" {
         string offeringInstances_cohort "0..1"
     }
     "Kwalificatie dossier" {
@@ -375,6 +376,7 @@ erDiagram
     "Onderwijseenheid specificatie" { }
     "Kerntaak" { }
     "Lesgelegenheid" { }
+    "Planningsgroep" { }
     "Leeronderdeel specificatie" { }
     "Werkproces" { }
     "Les specificatie" { }
@@ -400,7 +402,7 @@ De respons draagt de twee bovenste aanbodlagen uit [education-offering.json](htt
 | `offeringInstances[].specificationReference` | specificatieVerwijzing | object | 1 | `Opleidingsprogramma specificatie` | vastgelegd | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-reference.json) |
 | `offeringInstances[].name` | naam | string | 1 | `Opleidingsprogramma aanbod` | vastgelegd | education-offering.json. De aspirant-student leest deze naam |
 | `offeringInstances[].status` | status | enum | 1 | `Opleidingsprogramma aanbod` | voorstel | idem, met de waarde `aanmeldbaar` erbij (W1). Deze snede draagt `aanmeldbaar` en `geannuleerd` |
-| `offeringInstances[].cohort` | cohort | string | 0..1 | `Cohort / periode` | vastgelegd | idem |
+| `offeringInstances[].cohort` | cohort | string | 0..1 | `Cohort` | vastgelegd | idem |
 | `offeringInstances[].period` | periode | object, `start` en `end` | 0..1 | `Opleidingsprogramma aanbod` | vastgelegd | [period.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/period.json); `start` draagt het startmoment (A3) |
 | `offeringInstances[].applicationWindow` | aanmeldvenster | object, `start` en `end` | 0..1 | `Opleidingsprogramma aanbod` | voorstel | vorm van period.json. W2 van [IS-OA-05](is-oa-05.md) stelt dezelfde sleutel voor; A7 legt haar op het startmoment (W10) |
 | `offeringInstances[].enrolmentDeadline` | uitersteInschrijfdatum | string, date | 0..1 | `Opleiding aanbod` | voorstel | het [conceptueel gegevensoverzicht van leerroute 1](../leerroute-uitwerking/doc/leerroute-uitwerking-lr1.md) legt de uiterste inschrijfdatum op de opleidingslaag, naast de opleidingsspecificatie (W3) |

@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe de curriculum ontwerptool het vastgestelde ontwerp van een opleiding aan de onderwijscatalogus levert, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F1-12 van de [voorbeelduitwerking](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md) |
+| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F1-12 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md) |
 | **Inhoud** | Acht operaties met hun statuscodes, acht toetsen met hun moment, acht berichten met hun velden, en twee voorbeeldpayloads die valideren |
 | **Status** | Het opvragen ligt vast in Public. Het innemen met bevindingen is voorstel, met per regel wat dat in Public toevoegt |
 
@@ -17,11 +17,11 @@ De lading: de leeruitkomsten, de specificatiestructuur tot leeronderdeel met de 
 |---|---|---|---|---|---|
 | Curriculum ontwerptool | Onderwijscatalogus | volgt, [S5](signaleringen.md) | F1-12 | Voorstel: hoofdplaat v1.7 laat het ontwerpen binnen de catalogus vallen, en een interactiepatroon voor deze lijn volgt | [onderwijsspecificatie-inname](https://github.com/Npuls-OKx/Public/blob/d0c20d99b110b29ccf6b0e50109f7d54ffd88d7a/Koppelvlakspecificaties/Applicatiediensten/onderwijsspecificatie-inname-aanbieder.md): de ontwerptool levert, de catalogus neemt in |
 
-![Beeld F1-12: de opleidingsspecificatie met haar programma's, eenheden, leeronderdelen, keuzedeelruimte en summatieve resultaatstructuur naar de onderwijscatalogus](../../../model/informatiemodel/img/regels/f1-12-de-opleiding-zoals-ontworpen-naar-de-catalogus.svg)
+![Beeld F1-12: de opleidingsspecificatie met haar programma's, eenheden, leeronderdelen, keuzedeelruimte en summatieve resultaatstructuur naar de onderwijscatalogus](../../../model/informatiemodel/img/regels/f1-12-curriculum-ontwerptool-publiceert-de-opleiding-naar-de-onderwijscatalogus.svg)
 
 Links staat wat de ontwerper bouwde, rechts de catalogus die het opneemt. Elk type verwijst naar een leeruitkomst, en die sleutel maakt de levering een geheel.
 
-De taak van deze interactie in het proces: de ontwerper heeft het grofmazige ontwerp af en de examencommissie heeft het examenplan vastgesteld, en dat geheel moet de catalogus in voordat er iets planbaar of aanmeldbaar van kan worden. Zij staat aan het eind van [fase 1](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) en voor [fase 2](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-2-publiceren-en-planbaar-maken).
+De taak van deze interactie in het proces: de ontwerper heeft het grofmazige ontwerp af en de examencommissie heeft het examenplan vastgesteld, en dat geheel moet de catalogus in voordat er iets planbaar of aanmeldbaar van kan worden. Zij staat aan het eind van [fase 1](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) en voor [fase 2](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-2-publiceren-en-planbaar-maken).
 
 | Applicatiecomponent | Functie in deze interactie |
 |---|---|
@@ -266,8 +266,8 @@ erDiagram
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
     "Summatieve resultaat structuur" ||--o{ "Examenonderdeel weging" : "bestaat uit"
     "Summatieve resultaat structuur" ||--o{ "Toetsonderdeel specificatie" : "bestaat uit"
-    "Cohort / periode" }o--o{ "Summatieve resultaat structuur" : "Groepeert Studenten op toepasbare"
-    "Keuzedeel" }o--o{ "Keuzedeelruimte" : "hangt samen met"
+    "Cohort" }o--o{ "Summatieve resultaat structuur" : "Groepeert Studenten op toepasbare"
+    "Keuzedeel" }o--o{ "Leeruitkomst" : "wordt vertaald naar"
     "Leeronderdeel specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Leeruitkomst" }o--o{ "Student keuze regelset" : "voorwaarde op"
     "Les specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
@@ -280,7 +280,6 @@ erDiagram
     "Organisatie-eenheid" }o--o{ "Opleiding specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Opleidingsprogramma specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Toetsonderdeel specificatie" : "Voert uit"
-    "Student keuze regelset" }o--o{ "Keuzedeel" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Keuzedeelruimte" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Leeronderdeel specificatie" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Les specificatie" : "hangt samen met"
@@ -290,7 +289,6 @@ erDiagram
     "Summatieve resultaat structuur" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Toetsonderdeel specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Opleiding specificatie" ||--o{ "Opleidingsprogramma specificatie" : "minimaal 1"
-    "Keuzedeel" ||--|| "Opleidingsprogramma specificatie" : "is een"
     "Keuzedeelruimte" ||--|| "Opleidingsprogramma specificatie" : "is een"
     "Opleiding specificatie" {
         enum curriculumType "0..1"
@@ -399,7 +397,7 @@ erDiagram
         array ruleSetReferences "0..n, verplicht"
         array ruleSets "0..n"
     }
-    "Cohort / periode" {
+    "Cohort" {
         string cohort "0..1, verplicht"
     }
     "Toetsonderdeel specificatie" { }
@@ -448,7 +446,7 @@ Volgt [education-specification.json](https://github.com/Npuls-OKx/Public/blob/de
 | `learningPathway` | `leerweg` | enum `BOL`, `BBL` | 0..1 | ja op een programma | `Opleidingsprogramma specificatie` | education-specification.json optioneel; F1-12 draagt BOL voltijd |
 | `targetGroup` | `doelgroep` | string, open lijst | 0..1 | ja op de doelgroeplaag | `Opleidingsprogramma specificatie` | education-specification.json optioneel; de casus draagt Regulier BOL 2026 |
 | `electiveUnitClass` | `keuzedeelKlasse` | string, open lijst | 0..1 | ja op een keuzedeelprogramma | `Keuzedeel` | education-specification.json optioneel; de regelset selecteert op deze klasse |
-| `cohort` | `cohort` | string | 0..1 | ja op de doelgroeplaag | `Cohort / periode` | education-specification.json optioneel; het informatiemodel laat `Cohort / periode` studenten groeperen op de toepasbare resultaatstructuur |
+| `cohort` | `cohort` | string | 0..1 | ja op de doelgroeplaag | `Cohort` | education-specification.json optioneel; het informatiemodel laat `Cohort` studenten groeperen op de toepasbare resultaatstructuur |
 | `startDate`, `validFrom`, `validUntil` | `startdatum`, `geldigVanaf`, `geldigTot` | date | 0..1 elk | ja op de doelgroeplaag | geldigheid per ontwerpkeuze 16 | education-specification.json optioneel; regels.md laat temporele geldigheid via deze velden lopen |
 | `timeDistribution` | `tijdsverdeling` | string, open lijst BOT, OOT, BPV | 0..1 | nee | `Leeronderdeel specificatie` | education-specification.json, optioneel |
 
@@ -471,8 +469,9 @@ erDiagram
     "Kwalificatie" ||--o{ "Kerntaak" : "bestaat uit"
     "Kwalificatie dossier" ||--o{ "Kwalificatie" : "bevat"
     "Kerntaak" }o--o{ "Leeruitkomst" : "Wordt vertaald naar"
+    "Keuzedeel" }o--o{ "Kwalificatie" : "is gekoppeld aan (n:m)"
+    "Keuzedeel" }o--o{ "Leeruitkomst" : "wordt vertaald naar"
     "Kwalificatie" }o--o{ "Leeruitkomst" : "Wordt vertaald naar"
-    "Kwalificatie dossier" }o--o{ "Leeruitkomst" : "Wordt vertaald naar"
     "Werkproces" }o--o{ "Leeruitkomst" : "Wordt vertaald naar"
     "Leeruitkomst" {
         uuid id PK "1, verplicht"
@@ -898,11 +897,11 @@ erDiagram
     "Onderwijseenheid specificatie" ||--o{ "Leeronderdeel specificatie" : "bestaat uit"
     "Opleidingsprogramma aanbod" ||--o{ "Onderwijseenheid aanbod" : "bestaat uit"
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
-    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "hangt samen met"
-    "Les specificatie" }o--o{ "Lesgelegenheid" : "hangt samen met"
-    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "hangt samen met"
-    "Opleiding specificatie" }o--o{ "Opleiding aanbod" : "hangt samen met"
-    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "hangt samen met"
+    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "wordt aangeboden als"
+    "Les specificatie" }o--o{ "Lesgelegenheid" : "wordt aangeboden als"
+    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "wordt aangeboden als"
+    "Opleiding specificatie" }o--o{ "Opleiding aanbod" : "wordt aangeboden als"
+    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "wordt aangeboden als"
     "Opleiding aanbod" ||--o{ "Opleidingsprogramma aanbod" : "Minimaal 1"
     "Opleiding specificatie" ||--o{ "Opleidingsprogramma specificatie" : "minimaal 1"
     "Opleiding specificatie" {
@@ -1012,7 +1011,7 @@ Deze regels horen niet in de koppelvlakspecificatie zelf. Elk van hen wordt een 
 | W7 | Type voor de `Formatieve resultaat structuur` als eigen wortel naast het examenplan | [result-structure.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/result-structure.json), enum `specificationType` | MINOR: additieve enumwaarde. Strikt validerende ontvangers krijgen de waarde vooraf |
 | W8 | Drager voor het generieke basisdeel in het `Summatief Afrondingscriterium`: Nederlands en rekenen, Engels, loopbaan en burgerschap | result-structure.json via `ruleSetReferences` op het examenplan, plus een resultaateenheid in de instantie | Geen schemawijziging, wel een uitwerking van de regels en de instantie |
 | W9 | Het getypeerde regelobject uit [student-choice-rule.json](schemas/student-choice-rule.json) overnemen in `rules`, met de Engelse sleutels uit [het bericht](#o3-post-onderwijsspecificaties-aanleveren), en het gelijktrekken met de vier Nederlandse regeltypen en de bereiken van [regelset-payload.md](../student-keuze/regelset-payload.md) | [rule-set.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/rule-set.json) | MINOR voor het getypeerde regelobject naast de vrije vorm, MAJOR bij dichtzetten en bij overname van `ruleSetId` als sleutelnaam |
-| W10 | Releaseaanduiding naast `version` voor de vorm 2026.1 uit de voorbeelduitwerking, die buiten het semver-patroon valt | [education-specification.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/education-specification.json), of semver in de [voorbeelduitwerking](../../../model/informatiemodel/voorbeeld-lr1-regels.json) | MINOR voor een additief veld, of geen schemawijziging bij semver in het voorbeeld |
+| W10 | Releaseaanduiding naast `version` voor de vorm 2026.1 uit de voorbeelduitwerking, die buiten het semver-patroon valt | [education-specification.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/education-specification.json), of semver in de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json) | MINOR voor een additief veld, of geen schemawijziging bij semver in het voorbeeld |
 | W11 | Objecttype voor de `resultaateenheidspecificatie`, de laag tussen examenplan en toetsonderdeel | [informatiemodel.md](../../../model/informatiemodel/informatiemodel.md) en [begrippenlijst.md](../begrippen/begrippenlijst.md) | Geen schemawijziging: informatiemodel en begrippenlijst |
 | W12 | Een stabiel `eventId` op O6 en O7, waarop de ontvanger een herhaald bericht herkent, zoals [U5](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u5-bericht-versus-kanaal) voor herhaalbare verwerking vraagt | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/processing-status.json) en [specification-status-changed.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-status-changed.json), gelijk aan W6 van IS-OA-05 en W8 van IS-OA-06 | Optioneel: MINOR. Verplicht: MAJOR |
 | W13 | De Engelse sleuteltaal van de payload vastleggen in de uitgangspunten, zodat [U7](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u7-payload-plat-met-verwijzingen-en-de-sleutelconventie) en de voorbeeldpayloads dezelfde sleutels dragen als de schema's | [uitgangspunten.md](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md), [voorbeeldpayloads.md](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/voorbeeldpayloads.md) | Geen schemawijziging: de schema's dragen de Engelse sleutels al, documentatie volgt |

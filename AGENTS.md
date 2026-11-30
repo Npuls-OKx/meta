@@ -4,7 +4,7 @@ Basisdocument voor AI-agents (Cursor, Claude Code, Codex en vergelijkbaar) die i
 
 ## Wat is deze repository
 
-OKx-meta is de **publieke kennisbank** van OKx (Npuls, pijler Leren Zonder Drempels): gedeelde kennis, afspraken en conceptuitwerkingen rond **gestandaardiseerde koppelvlakken voor onderwijslogistiek**. Dit is een documentatierepository, geen codebase. Scope start bij mbo (leerroutes 1-3 eerst), hoger onderwijs volgt. Volledige introductie: [README.md](README.md) en [project/projectoverzicht.md](project/projectoverzicht.md).
+OKx-meta is de **publieke kennisbank** van OKx (Npuls, pijler Leren Zonder Drempels): gedeelde kennis, afspraken en conceptuitwerkingen rond **gestandaardiseerde koppelvlakken voor onderwijslogistiek**. Dit is een documentatierepository, geen codebase. Scope start bij mbo (leerroutes 1-3 eerst), hoger onderwijs volgt. Volledige introductie: [README.md](README.md) en [project/](project/).
 
 ## Principes en werkafspraken
 
@@ -29,7 +29,7 @@ De werkafspraken zijn levend; wijzigen via PR.
 
 ## Harde regels
 
-1. **Raak nooit een `*.archimate`-bestand aan.** Nooit tekstueel mergen; zie [architecture/model/README.md](architecture/model/README.md) en ADR 0010. Vóór elke model-commit: `python3 tools/scripts/validate-archimate.py`.
+1. **Raak nooit een `*.archimate`-bestand aan.** Nooit tekstueel mergen; zie [architecture/model/README.md](architecture/model/README.md) en ADR 0010. Een lijn of een wijziging die nog geen besluit is gaat niet het model in maar komt als voorstel op de plaat; zie [okx-voorstel-op-de-hoofdplaat](.agents/skills/okx-voorstel-op-de-hoofdplaat/SKILL.md). Vóór elke model-commit: `python3 tools/scripts/validate-archimate.py`.
 2. **Installaties alleen in de dev-container**, nooit op de host ([.cursor/rules/dev-omgeving.mdc](.cursor/rules/dev-omgeving.mdc); een controlescript (hook) bewaakt dit).
 3. **1 issue = 1 branch = 1 PR**, feature-branches vanaf `dev`, alleen het OKx-team merget ([CONTRIBUTING.md](CONTRIBUTING.md)).
 4. **Een agent merget nooit zelfstandig, en op `Npuls-OKx/Public` merget een agent nooit.** Zie [Mergen](#mergen).
@@ -99,15 +99,47 @@ Dit vervangt de fork `Npuls-OKx/specification`, die op verzoek van de OEAPI-behe
 | Wat | Waar |
 |---|---|
 | Projectcontext, hoofdplaat informatiestromen | [project/](project/) |
+| Bronstukken, zoals het projectplan | [project/projectdocumentatie/](project/projectdocumentatie/) |
+| Sectorketen: wie maakt wat, van kader tot implementatie | [project/sectorketen-viewpoint.md](project/sectorketen-viewpoint.md) |
 | Requirementsboom (opdracht, epics, features, stories) | [Referentiemateriaal/requirementsboom in Npuls-OKx/Public](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/requirementsboom/README.md) |
 | Architectuurbesluiten (ADR's) | [Referentiemateriaal/adr in Npuls-OKx/Public](https://github.com/Npuls-OKx/Public/tree/dev/Referentiemateriaal/adr) |
 | ArchiMate-model (niet aanraken) | [architecture/model/](architecture/model/) |
+| Een JSON-bericht van buiten in beeld: payload, exportbestand, voorbeeldbericht | skill [okx-json-bericht-in-beeld](.agents/skills/okx-json-bericht-in-beeld/SKILL.md), via `tools/scripts/teken-json-structuur.py` |
+| Voorstellen op de hoofdplaat, voor een concept of een sparvraag | [architecture/model/informatiemodel/voorstellen/](architecture/model/informatiemodel/voorstellen/), skill [okx-voorstel-op-de-hoofdplaat](.agents/skills/okx-voorstel-op-de-hoofdplaat/SKILL.md) |
 | Meetingverslagen | [architecture/meetings/](architecture/meetings/) |
 | Specificaties (leerroute-uitwerking, persona's) | [architecture/docs/specificatie/](architecture/docs/specificatie/) |
 | Agent-artifacten (ontwerpen, plannen) | [architecture/agent-artifacts/](architecture/agent-artifacts/) |
+| Onderzoek van het team zelf | [architecture/docs/onderzoek/](architecture/docs/onderzoek/) |
 | MOKA-sjabloon en de uitwerking erop, gearchiveerd | [archief/MOKA/](archief/MOKA/) |
 | Presentaties (Slidev, Npuls huisstijl) | [presentaties/](presentaties/) |
 | Validatiescripts en testgevallen | [tools/scripts/](tools/scripts/), [tools/tests/](tools/tests/) |
+
+### Een plaat uitbrengen
+
+De viewnamen in het ArchiMate-model dragen **geen** versie. De versie hoort bij de export, want dat is wat [Npuls-OKx/Public](https://github.com/Npuls-OKx/Public/tree/dev/Koppelvlakspecificaties) aanhaalt: daar staat `hoofdplaat v1.7` in de tekst en `informatiestromen_hoofdplaat_v1_7.png` in bestandsnamen, en nergens een viewnaam. Zo neemt een versieophoging ook geen scriptwijziging mee.
+
+De brug tussen beide is [`bron/versiemanifest.json`](architecture/model/bron/versiemanifest.json): per plaat en per uitgebrachte versie het beeld, de modelstaat erachter en hoe hard die verwijzing is. Drie platen staan erin: de hoofdplaat, het informatiemodel en de mapping op OEAPI. De leeswijzer staat in de [README van de versiemappen](architecture/model/informatiestromen%20hoofdplaat%20OKx/README.md).
+
+| | |
+|---|---|
+| Uitbrengen | exporteren met `exporteer-archimate-platen.py`, de export committen, en dan vastleggen met `maak-versiemanifest-plaat.py --plaat <naam> --schrijf --versie <versie>`. In die volgorde, want het manifest vult de commit van de export pas wanneer die bestaat |
+| Terugvinden | `git checkout <model_commit> -- architecture/model/model.archimate`, met Archi gesloten; het commando [`modelversie`](.cursor/commands/modelversie.md) schrijft de stappen uit |
+| Herkomst | een plaat tot en met 1.7 komt uit een handmatige export uit de lokale Archi van de modelleur en is niet uit haar modelstaat te herbouwen; `reproduceerbaar: false` zegt dat. Vanaf 1.7.1 komt elke plaat uit het centraal gecommitte model |
+| Afgedwongen | `tools/tests/test_maak_versiemanifest_plaat.py` faalt bij een versie in een viewnaam, twee views met dezelfde naam, een versie die geen `MAJOR.MINOR.PATCH` is, een afgekorte commithash, een plaat die achterloopt op het model, een uitgebrachte plaat zonder regel in het manifest, of een export die niet bestaat. Het script weigert bovendien dezelfde versie opnieuw vast te leggen zodra de view is gewijzigd: een gewijzigde plaat krijgt een nieuw nummer |
+
+### Mapindeling
+
+Een map vertelt een nieuwkomer waar hij moet beginnen. Daarom draagt de hoofdmap van een documentmap alleen wat een mens leest, en staat de rest eronder:
+
+| Plek | Wat er staat |
+|---|---|
+| de hoofdmap | `README.md` als leeswijzer, en de documenten die een mens leest, ook wanneer een script ze schreef |
+| `bron/` | wat een mens bewerkt en wat een script leest: regeltabellen, schemas, selectiebestanden |
+| `gegenereerd/` | wat een script schrijft, beelden daaronder in `gegenereerd/img/`; hier bewerkt niemand iets met de hand |
+
+Drie keuzes die hierin vastliggen. Het gaat om de **lezer en niet om de maker**: een gegenereerd document dat gelezen wordt staat in de hoofdmap, een gegenereerd gegeven dat niemand opent niet. De naam `gegenereerd` is de **waarschuwing**: wie daar met de hand iets wijzigt, verliest het bij de volgende ronde, en dat is de fout die #411 beschrijft. En **scripts verhuizen niet mee**: zij blijven in [tools/scripts/](tools/scripts/) en [tools/tests/](tools/tests/), zoals #464 ze daar bracht. Een script dat bij een document hoort, wordt in dat document met zijn pad genoemd.
+
+De maat staat in [.cursor/rules/mapindeling.mdc](.cursor/rules/mapindeling.mdc) en wordt afgedwongen door `tools/tests/test_mapindeling.py`. Die test draagt een lijst uitzonderingen in twee soorten: blijvend, met de reden erbij, en wachtend op werk, met het issuenummer erbij. Een uitzondering die wacht op werk en inmiddels voldoet laat de test ook falen, zodat de lijst niet blijft staan nadat het werk gedaan is.
 
 De koppelingspecificaties per koppeling (OC-P&R, OC-SIS, OC-LMS) leven als interactiepatronen met datamodelschema's in [Npuls-OKx/Public](https://github.com/Npuls-OKx/Public/tree/dev/Koppelvlakspecificaties); de [keuze-requirements met regelset-payload](architecture/docs/specificatie/student-keuze/keuze-requirements.md) staan onder `architecture/docs/specificatie/student-keuze/`.
 
@@ -115,7 +147,7 @@ De koppelingspecificaties per koppeling (OC-P&R, OC-SIS, OC-LMS) leven als inter
 
 - **Skills** (canoniek [.agents/skills/](.agents/skills/); `.cursor/skills` en `.claude/skills` zijn symbolische links (symlinks)): het overzicht met doel en herkomst staat in het manifest [.agents/skills.json](.agents/skills.json). OKx-specifieke skills en extern gevendorde skills (via `npx skills`) staan gescheiden beschreven; externe skills nooit rechtstreeks bewerken, aanpassingen via een adaptatie-wrapper. Werkwijze: [.agents/README.md](.agents/README.md).
 - **Commands** (canoniek [.cursor/commands/](.cursor/commands/); `.claude/commands` is een symbolische link (symlink), zodat zowel Cursor als Claude Code ze vindt): herbruikbare opdrachten, o.a. `adr-opstellen`, `ontwerp-document`, `meeting-notulen-nl`, `release-notes`, `product-flow` en `presentatie`.
-- **Rules** ([.cursor/rules/](.cursor/rules/)): altijd geldend: `okx-governance`, `dev-omgeving`, `schrijfstijl`, `product-flow`, `vragen-nummeren`; gebonden aan bestandstype: `docs-style` (`**/*.md`), `architecture-artifacts` (`architecture/**/*.md`).
+- **Rules** ([.cursor/rules/](.cursor/rules/)): altijd geldend: `okx-governance`, `dev-omgeving`, `schrijfstijl`, `product-flow`, `vragen-nummeren`, `mapindeling`; gebonden aan bestandstype: `docs-style` (`**/*.md`), `architecture-artifacts` (`architecture/**/*.md`).
 - **Hooks** ([.cursor/hooks/](.cursor/hooks/)): installatie-guard richting de dev-container.
 
 ### Product-flow (samenvatting)
@@ -136,7 +168,7 @@ Een ultracode-sessie of een workflow is uitwerking en geen verkenning: stopmomen
 
 Een titel van een issue of pull request opent met het gebied, dan het onderdeel, dan het object dat verandert met de bewerking erbij: `Informatiemodel voorbeeld, fase 3: onderwijslocatie object met aanbodgedreven onderwijsmodel voorbeeldvariant toegevoegd`. Het gebied is een naam die in de repository terugkomt, geen scriptnaam; het derde deel noemt het object en wat ermee gebeurde, en niet het gevolg. Korter is beter; tachtig tekens is de richting en niet de grens.
 
-Elke PR-beschrijving opent met een samenvatting van hoogstens vijftien zinnen: het sluitwoord `Closes #123` als context, een genummerde lijst van wat er is opgeleverd met per regel een link naar het document of de plaat zelf, en of de product-flow is doorlopen. Heeft de oplevering structuur, dan hoort daar een visuele uitsplitsing bij (mermaid of ascii), volgens werkafspraak 3. Daaronder een genummerde **review-instructie** die zegt wat van dat werk een mens moet beoordelen, in welke volgorde, en welk bronmateriaal hij kan overslaan. Daaronder de acceptatiecriteria met hun testuitkomst, de openstaande vragen en gevonden fouten, en de issues die daaruit zijn aangemaakt. Een agent mag zelf een issue aanmaken voor wat hij vindt, uitsluitend in `Npuls-OKx/meta` en altijd met het label `gevondenDoorAI`. Een opmerking uit een reviewronde wordt daarentegen altijd twee issues: de interactie in het repository waar de reviewer meeleest, met de opmerking letterlijk erin en de inbrenger getagd, en de werkbrief in meta. Dat interactie-issue draagt vijf koppen (waarom dit issue, de opmerking, observaties, wat ik ermee doe, vervolg), is geschreven in de ik-vorm, en krijgt alleen een story wanneer de inbrenger een concrete wijziging vraagt met een rol die bestaat. Een leverancier spreekt voor zijn product en niet voor de sector: houd uit elkaar wat een product vandaag doet, wat een component moet kunnen, en wat OKx als grootst gemene deler vastlegt. Een applicatie is daarbij geen applicatiecomponent, en een implementatiefeit geen ontwerpargument. Daarna kan de pull request sluiten. Zo'n issue kent drie uitgangen: de inbrenger sluit hem omdat het antwoord volstaat, hij gaat met het label `agenda kerngroep techniek` naar een sessie, of OKx sluit hem met de reden erbij. Het antwoord komt altijd onder het issue te staan, ook als het al in de pull request stond, en het issue gaat op naam van de inbrenger. Een label per sessie komt er niet: dat label is stabiel en de datum staat in de comment. De vorm staat in [.agents/skills/okx-product-flow/SKILL.md](.agents/skills/okx-product-flow/SKILL.md). Een werkwijze-issue draagt wel een story en krijgt geen plek in de requirementsboom. Start via het command `product-flow`.
+Elke PR-beschrijving opent met een samenvatting van hoogstens vijftien zinnen: het sluitwoord `Closes #123` als context, een genummerde lijst van wat er is opgeleverd met per regel een link naar het document of de plaat zelf, en of de product-flow is doorlopen. Heeft de oplevering structuur, dan hoort daar een visuele uitsplitsing bij (mermaid of ascii), volgens werkafspraak 3. Daaronder een genummerde **review-instructie** die zegt wat van dat werk een mens moet beoordelen, in welke volgorde, en welk bronmateriaal hij kan overslaan. Daaronder de acceptatiecriteria met hun testuitkomst, de openstaande vragen en gevonden fouten, en de issues die daaruit zijn aangemaakt. Een agent mag zelf een issue aanmaken voor wat hij vindt, uitsluitend in `Npuls-OKx/meta` en altijd met het label `gevondenDoorAI`. Een opmerking uit een reviewronde wordt daarentegen altijd twee issues: de interactie in het repository waar de reviewer meeleest, met de opmerking letterlijk erin en de inbrenger getagd, en de werkbrief in meta. Dat interactie-issue draagt vijf koppen van een woord (aanleiding, inbreng, observaties, actiepunten, vervolg), is geschreven in de ik-vorm, en krijgt alleen een story wanneer de inbrenger een concrete wijziging vraagt met een rol die bestaat. Een leverancier spreekt voor zijn product en niet voor de sector: houd uit elkaar wat een product vandaag doet, wat een component moet kunnen, en wat OKx als grootst gemene deler vastlegt. Een applicatie is daarbij geen applicatiecomponent, en een implementatiefeit geen ontwerpargument. Daarna kan de pull request sluiten. Zo'n issue kent drie uitgangen: de inbrenger sluit hem omdat het antwoord volstaat, hij gaat met het label `agenda kerngroep techniek` naar een sessie, of OKx sluit hem met de reden erbij. Het antwoord komt altijd onder het issue te staan, ook als het al in de pull request stond, en het issue gaat op naam van de inbrenger. Een label per sessie komt er niet: dat label is stabiel en de datum staat in de comment. De vorm staat in [.agents/skills/okx-product-flow/SKILL.md](.agents/skills/okx-product-flow/SKILL.md). Een werkwijze-issue draagt wel een story en krijgt geen plek in de requirementsboom. Start via het command `product-flow`.
 
 ## Skills toevoegen of bijwerken
 

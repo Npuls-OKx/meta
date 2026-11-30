@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe het planningssysteem het geplande onderwijsaanbod in zijn lagen aan de onderwijscatalogus levert, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F2-07 van de [voorbeelduitwerking](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md), en het [interactiepatroon onderwijscatalogus naar planning en roostering](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md) |
+| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F2-09 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md), en het [interactiepatroon onderwijscatalogus naar planning en roostering](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md) |
 | **Inhoud** | Vier operaties met hun statuscodes, drie berichten met hun velden, en twee voorbeeldpayloads die valideren |
 | **Status** | Vastgelegd: de componentpagina's in Public dragen elke operatie hieronder, en de schema's achter [de berichten](#3-operaties-en-berichtspecificatie) staan daar op alfa. Wat deze eenheid erbij voorstelt draagt per regel de stand `voorstel`, met de werkbrief erbij |
 
@@ -15,15 +15,15 @@ De lading: het geplande onderwijsaanbod in de lagen opleiding, programma, eenhei
 
 | Bronsysteem | Doelsysteem | Koppeling | Beeld | Status | Applicatiedienst |
 |---|---|---|---|---|---|
-| Planningssysteem (bezitter van het onderwijsaanbod, [U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap)) | Onderwijscatalogus | OC-P&R, interactie I3, I5, I7 en I8 van het [interactiepatroon](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md) | F2-07, met de regels in [voorbeeld-lr1-regels.json](../../../model/informatiemodel/voorbeeld-lr1-regels.json) | Vastgelegd: de koppeling staat op de hoofdplaat, en het interactiepatroon in Public draagt deze vier interacties | Het [planningssysteem](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Applicatiecomponenten/planningssysteem.md) ontsluit `/onderwijsaanbod` en neemt het abonnement aan; de [onderwijscatalogus](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Applicatiecomponenten/onderwijscatalogus.md) neemt `verwerkingsstatus` aan |
+| Planningssysteem (bezitter van het onderwijsaanbod, [U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap)) | Onderwijscatalogus | OC-P&R, interactie I3, I5, I7 en I8 van het [interactiepatroon](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md) | F2-09, met de regels in [leerroute-uitwerking-model-lr1.json](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json) | Vastgelegd: de koppeling staat op de hoofdplaat, en het interactiepatroon in Public draagt deze vier interacties | Het [planningssysteem](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Applicatiecomponenten/planningssysteem.md) ontsluit `/onderwijsaanbod` en neemt het abonnement aan; de [onderwijscatalogus](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Applicatiecomponenten/onderwijscatalogus.md) neemt `verwerkingsstatus` aan |
 
-![Beeld F2-07: het geplande aanbod in de lagen opleiding, programma, eenheid en gelegenheid, elk verwijzend naar specificatie en verzoek, terug naar de onderwijscatalogus](../../../model/informatiemodel/img/regels/f2-07-het-geplande-aanbod-terug-naar-de-catalogus.svg)
+![Beeld F2-09: het geplande aanbod in de lagen opleiding, programma, eenheid en gelegenheid, elk verwijzend naar specificatie en verzoek, terug naar de onderwijscatalogus](../../../model/informatiemodel/img/regels/f2-09-planningssysteem-stuurt-het-geplande-aanbod-naar-de-onderwijscatalogus.svg)
 
 Elke aanbodlaag draagt twee verwijzingen: naar de specificatie waaruit zij volgt en naar het verzoek waarop zij antwoordt. Daarmee leest de catalogus terug waarom dit aanbod bestaat.
 
-De vier lagen ontstaan in [F2-04](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#f2-04---het-aanbod-gepland-opleiding-programma-eenheid-gelegenheid), waar de planner het aanbod plant.
+De vier lagen ontstaan in [F2-08](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f2-08---planner-plant-opleiding-programma-eenheid-en-gelegenheid), waar de planner het aanbod plant.
 
-De taak van deze interactie in het proces: de planner heeft het aanbod in zijn lagen gepland, en dat aanbod moet bij de catalogus staan voordat er iets aanmeldbaar van kan worden. Zij staat aan het eind van [fase 2](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-2-publiceren-en-planbaar-maken) en voor [fase 3](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-3-instroom-intake-en-plaatsing).
+De taak van deze interactie in het proces: de planner heeft het aanbod in zijn lagen gepland, en dat aanbod moet bij de catalogus staan voordat er iets aanmeldbaar van kan worden. Zij staat aan het eind van [fase 2](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-2-publiceren-en-planbaar-maken) en voor [fase 3](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-3-instroom-intake-en-plaatsing).
 
 | Applicatiecomponent | Functie in deze interactie |
 |---|---|
@@ -138,15 +138,15 @@ erDiagram
     "Opleidingsprogramma aanbod" ||--o{ "Onderwijseenheid aanbod" : "bestaat uit"
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
     "Leergelegenheid" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
-    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "hangt samen met"
-    "Les specificatie" }o--o{ "Lesgelegenheid" : "hangt samen met"
+    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "wordt aangeboden als"
+    "Les specificatie" }o--o{ "Lesgelegenheid" : "wordt aangeboden als"
     "Lesgelegenheid" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
     "Onderwijseenheid aanbod" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
-    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "hangt samen met"
+    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "wordt aangeboden als"
     "Opleiding aanbod" }o--o{ "Onderwijslocatie" : "Wordt gegeven op"
-    "Opleiding specificatie" }o--o{ "Opleiding aanbod" : "hangt samen met"
+    "Opleiding specificatie" }o--o{ "Opleiding aanbod" : "wordt aangeboden als"
     "Opleidingsprogramma aanbod" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
-    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "hangt samen met"
+    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "wordt aangeboden als"
     "Organisatie-eenheid" }o--o{ "Leeronderdeel specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Les specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Onderwijseenheid specificatie" : "Voert uit"
@@ -154,6 +154,7 @@ erDiagram
     "Organisatie-eenheid" }o--o{ "Opleidingsprogramma specificatie" : "Voert uit"
     "Opleiding aanbod" ||--o{ "Opleidingsprogramma aanbod" : "Minimaal 1"
     "Opleiding specificatie" ||--o{ "Opleidingsprogramma specificatie" : "minimaal 1"
+    "Plaatsingsgroep" ||--o{ "Planningsgroep" : "bestaat uit"
     "Opleiding aanbod" {
         enum offeringType "1, verplicht"
         array bottlenecks "0..n"
@@ -232,7 +233,7 @@ erDiagram
     "Leeronderdeel specificatie" {
         object specificationReference "1, verplicht"
     }
-    "Cohort / periode" {
+    "Cohort" {
         string cohort "0..1"
     }
     "Onderwijslocatie" {
@@ -247,6 +248,7 @@ erDiagram
     }
     "Lesgelegenheid" { }
     "Les specificatie" { }
+    "Planningsgroep" { }
 ```
 
 | Lijn | Betekenis |
@@ -270,7 +272,7 @@ Volgt [education-offering.json](https://github.com/Npuls-OKx/Public/blob/dev/Inf
 | `name` | `naam` | string | 1 | ja | de aanbodlaag zelf | vastgelegd |
 | `status` | `status` | enum: `inPlanning`, `gepland`, `nietRealiseerbaar`, `geannuleerd` | 1 | ja | de toestand van de aanbodlaag | vastgelegd |
 | `bottlenecks` | `knelpunten` | array van `code` plus `description` plus `involvedSpecificationIds` | 0..n | nee | de geschonden randvoorwaarde, codelijst in [regels.md](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/regels.md) | vastgelegd |
-| `cohort` | `cohort` | string | 0..1 | nee | `Cohort / periode` | vastgelegd |
+| `cohort` | `cohort` | string | 0..1 | nee | `Cohort` | vastgelegd |
 | `period` | `periode` | object: `start` plus `end`, datum | 0..1 | nee | de geldigheid van de aanbodlaag (ontwerpkeuze 16) | vastgelegd |
 | `minStudentCount`, `maxStudentCount` | `minAantalStudenten`, `maxAantalStudenten` | integer | 0..1 | nee | de capaciteit van de aanbodlaag | vastgelegd |
 | `locationId` | `locatieId` | uuid | 0..1 | nee | `Onderwijslocatie`, relatie `wordt gegeven op` | vastgelegd |
@@ -279,7 +281,7 @@ Volgt [education-offering.json](https://github.com/Npuls-OKx/Public/blob/dev/Inf
 
 Naast `offeringInstances` draagt de payload `locations` (`Onderwijslocatie` met `Onderwijslocatie type` in `locationType`) en `organisationUnits` (`Organisatie-eenheid`, met `Medewerker` als uuid in `professionalIds`).
 
-Het aanbod dat O1 teruggeeft staat in [`is-oa-04-gepland-onderwijsaanbod.json`](voorbeeldpayloads/is-oa-04-gepland-onderwijsaanbod.json). Apothekersassistent, crebo 23450, cohort 2026, met de instanties uit F2-07. De uuid's en de versies staan in [casus.md](casus.md) en volgen daar het [voorbeeld onderwijsaanbod](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/voorbeeldpayloads.md#voorbeeld-onderwijsaanbod) en de [voorbeeld onderwijsspecificatie](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/voorbeeldpayloads.md#voorbeeld-onderwijsspecificatie) in Public, zodat de keten van verzoek naar aanbod op dezelfde sleutel loopt en [IS-OA-05](is-oa-05.md) hetzelfde aanbod verder ontsluit. De keuzedeelspecificatie K0037 en de instelling dragen een uuid van deze snede, omdat dat voorbeeld hen nog niet kent.
+Het aanbod dat O1 teruggeeft staat in [`is-oa-04-gepland-onderwijsaanbod.json`](voorbeeldpayloads/is-oa-04-gepland-onderwijsaanbod.json). Apothekersassistent, crebo 23450, cohort 2026, met de instanties uit F2-09. De uuid's en de versies staan in [casus.md](casus.md) en volgen daar het [voorbeeld onderwijsaanbod](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/voorbeeldpayloads.md#voorbeeld-onderwijsaanbod) en de [voorbeeld onderwijsspecificatie](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/voorbeeldpayloads.md#voorbeeld-onderwijsspecificatie) in Public, zodat de keten van verzoek naar aanbod op dezelfde sleutel loopt en [IS-OA-05](is-oa-05.md) hetzelfde aanbod verder ontsluit. De keuzedeelspecificatie K0037 en de instelling dragen een uuid van deze snede, omdat dat voorbeeld hen nog niet kent.
 
 `Keuzedeel aanbod` staat als root, los van het opleidingsaanbod, met een eigen groep: een keuzedeel is herbruikbaar over opleidingen heen en de catalogus bereikt het via de regelset op de keuzedeelruimte ([regels.md](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/regels.md)). Loopt de planning vast, dan draagt de instantie `status` `nietRealiseerbaar` met `bottlenecks`, en blijft de rest van de payload gelijk.
 
@@ -341,11 +343,11 @@ erDiagram
     "Onderwijseenheid specificatie" ||--o{ "Leeronderdeel specificatie" : "bestaat uit"
     "Opleidingsprogramma aanbod" ||--o{ "Onderwijseenheid aanbod" : "bestaat uit"
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
-    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "hangt samen met"
-    "Les specificatie" }o--o{ "Lesgelegenheid" : "hangt samen met"
-    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "hangt samen met"
-    "Opleiding specificatie" }o--o{ "Opleiding aanbod" : "hangt samen met"
-    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "hangt samen met"
+    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "wordt aangeboden als"
+    "Les specificatie" }o--o{ "Lesgelegenheid" : "wordt aangeboden als"
+    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "wordt aangeboden als"
+    "Opleiding specificatie" }o--o{ "Opleiding aanbod" : "wordt aangeboden als"
+    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "wordt aangeboden als"
     "Opleiding aanbod" ||--o{ "Opleidingsprogramma aanbod" : "Minimaal 1"
     "Opleiding specificatie" ||--o{ "Opleidingsprogramma specificatie" : "minimaal 1"
     "Opleiding aanbod" {
@@ -452,7 +454,7 @@ Wat het beeld toont en de schema's nog vragen. De schema's dragen alfa ([U1](htt
 
 | Nr | Wat erbij moet | In welk schema | Versie-impact |
 |---|---|---|---|
-| W1 | Een verwijzing naar het `Verzoek tot Aanbod / Intekening op specificatie` per aanbodlaag, voorgestelde naam `offeringRequestId` (Nederlands `verzoekId`). F2-07 toont de relatie `Leidt tot` op elke laag; de payload draagt de specificatieverwijzing | `education-offering.json`, veld op `offeringInstances` | Optioneel toevoegen is additief (MINOR). Verplicht stellen breekt elke bestaande instantie (MAJOR) |
+| W1 | Een verwijzing naar het `Verzoek tot Aanbod / Intekening op specificatie` per aanbodlaag, voorgestelde naam `offeringRequestId` (Nederlands `verzoekId`). F2-09 toont de relatie `Leidt tot` op elke laag; de payload draagt de specificatieverwijzing | `education-offering.json`, veld op `offeringInstances` | Optioneel toevoegen is additief (MINOR). Verplicht stellen breekt elke bestaande instantie (MAJOR) |
 | W2 | De aanbodwaarde voor `Toetsgelegenheid`, met `Examengelegenheid` als specialisatie ervan | `education-offering.json`, enum `offeringType` | Additief (MINOR). Een consument die de enum streng valideert weigert de nieuwe waarde tot hij de nieuwe versie overneemt |
 | W3 | Een manier om een `Keuzedeel aanbod` als root te herkennen: een eigen waarde in `offeringType`, of een verwijzing naar de regelset waaruit het kiesbaar is. Het model maakt `Keuzedeel aanbod` een specialisatie van `Opleidingsprogramma aanbod`, de voorbeeldpayload in Public plaatst een keuzedeel onder een onderwijseenheid-aanbod | `education-offering.json`, enum `offeringType` of nieuw veld | Additief (MINOR), met een herziening van de voorbeeldpayload in Public |
 | W4 | De instellingslaag `Opleidingsaanbod van Instelling` als adresseerbare instantie. Vandaag reist de instelling mee als `organisationUnits` met `unitType` `instelling` | `education-offering.json`, enum `offeringType` | Additief (MINOR); de keuze kan ook zijn de laag bij de organisatie-eenheid te laten en dan vervalt de werkbrief |
@@ -466,9 +468,9 @@ Wat het beeld toont en de schema's nog vragen. De schema's dragen alfa ([U1](htt
 
 | Punt | Stand |
 |---|---|
-| Exacte geplande capaciteit vrijgeven is een toezegging en vraagt organisatorische volwassenheid, terwijl een aantal logistieke scenario's erop leunt | B10 bij F2-07, [issue 284](https://github.com/Npuls-OKx/meta/issues/284) |
+| Exacte geplande capaciteit vrijgeven is een toezegging en vraagt organisatorische volwassenheid, terwijl een aantal logistieke scenario's erop leunt | B10 bij F2-09, [issue 284](https://github.com/Npuls-OKx/meta/issues/284) |
 | Capaciteit op een bovenliggende laag verliest waarde naarmate de keuzes fijnmaziger worden | B10, raakt W6 |
 | Clustering van leeronderdelen tot een leergelegenheid is zelden een op een | B02 en B06, [issue 283](https://github.com/Npuls-OKx/meta/issues/283) |
-| `Opleiding aanbod` in het model naast `Opleidingaanbod` in de [voorbeelduitwerking](../../../model/informatiemodel/voorbeeld-lr1-regels.json) en in [README.md](README.md) | een schrijfwijze per objecttype |
+| `Opleiding aanbod` in het model naast `Opleidingaanbod` in de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json) en in [README.md](README.md) | een schrijfwijze per objecttype |
 | De voorbeelduitwerking geeft de opleidingsspecificatie versie 2026.1, de voorbeeldpayload in Public pint 0.1.0 | een versieaanduiding per specificatie; deze eenheid volgt de voorbeeldpayload in Public en pint 0.1.0, net als IS-OA-03 |
 | `Keuzedeel aanbod`, `Leergelegenheid`, `Onderwijseenheid aanbod` en `Opleidingsprogramma aanbod` missen een definitie in de [begrippenlijst](../begrippen/begrippenlijst.md) | een definitie per objecttype, gelegd naast MORA en het Kernmodel Onderwijsinformatie |

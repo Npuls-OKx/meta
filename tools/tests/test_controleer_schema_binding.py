@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 WORTEL = Path(__file__).resolve().parent.parent.parent
-BINDING = WORTEL / "architecture/model/informatiemodel/schema-binding.json"
+BINDING = WORTEL / "architecture/model/informatiemodel/bron/schema-binding.json"
 MODEL = WORTEL / "architecture/model/informatiemodel/informatiemodel.json"
 
 spec = importlib.util.spec_from_file_location(

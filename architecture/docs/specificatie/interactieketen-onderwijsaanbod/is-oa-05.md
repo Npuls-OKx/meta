@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe de onderwijscatalogus het aanmeldbare onderwijsaanbod aan de kernregistratie levert, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F3-01 van de [voorbeelduitwerking](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md), met de grond per regel in [voorbeeld-lr1-regels.json](../../../model/informatiemodel/voorbeeld-lr1-regels.json) |
+| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F3-01 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md), met de grond per regel in [leerroute-uitwerking-model-lr1.json](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json) |
 | **Inhoud** | Zes operaties met hun statuscodes, drie berichten met hun velden, tien eisen met hun toetsgeval, en vijf voorbeeldpayloads die valideren |
 | **Status** | De melding `inrichtingsstatus` ligt vast in Public. De aanmeldbare snede op een eigen resource is voorstel, met per regel wat dat in Public toevoegt |
 
@@ -17,13 +17,13 @@ De lading: het aanmeld- en inschrijfbare `Opleidingsprogramma aanbod`, instantie
 |---|---|---|---|---|---|
 | Onderwijscatalogus | Kernregistratie systeem studenten (KRS) | OC-KRS volgens de beeldregels, OC-SIS volgens hoofdplaat v1.7 ([S-A](#6-signaleringen)) | F3-01 | De pijl en de koppeling staan op v1.7. Het [interactiepatroon OC-SIS](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-studentinformatiesysteem.md) dekt specificatie en resultaatstructuur en draagt het meldpatroon `inrichtingsstatus`; het aanbod komt met deze eenheid erbij | [planbaar-onderwijsaanbod-aanbieder](https://github.com/Npuls-OKx/Public/blob/d0c20d99b110b29ccf6b0e50109f7d54ffd88d7a/Koppelvlakspecificaties/Applicatiediensten/planbaar-onderwijsaanbod-aanbieder.md) bij de catalogus, [planbaar-onderwijsaanbod-afnemer](https://github.com/Npuls-OKx/Public/blob/d0c20d99b110b29ccf6b0e50109f7d54ffd88d7a/Koppelvlakspecificaties/Applicatiediensten/planbaar-onderwijsaanbod-afnemer.md) bij de kernregistratie: de catalogus ontsluit, de kernregistratie neemt af. Werkbrief W9 belegt de dienst voor aanmeldbaar aanbod |
 
-![Beeld F3-01: het aanmeldbare opleidingsprogramma-aanbod van de onderwijscatalogus naar de kernregistratie](../../../model/informatiemodel/img/regels/f3-01-aanmeldbaar-aanbod-naar-de-kernregistratie.svg)
+![Beeld F3-01: het aanmeldbare opleidingsprogramma-aanbod van de onderwijscatalogus naar de kernregistratie](../../../model/informatiemodel/img/regels/f3-01-onderwijscatalogus-ontsluit-het-aanmeldbare-aanbod-naar-de-kernregistratie.svg)
 
 Het `Opleidingsprogramma aanbod` gaat mee met zijn `Opleiding aanbod` erboven, en de lagen eronder blijven bij hun bezitter. Die snede staat bij de catalogus op `/aanmeldbaar-aanbod`.
 
-De objecten ontstaan in [F2-04](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#f2-04---het-aanbod-gepland-opleiding-programma-eenheid-gelegenheid), waar de planner het aanbod in zijn lagen plant en [IS-OA-04](is-oa-04.md) het aan de catalogus terugmeldt.
+De objecten ontstaan in [F2-08](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f2-08---planner-plant-opleiding-programma-eenheid-en-gelegenheid), waar de planner het aanbod in zijn lagen plant en [IS-OA-04](is-oa-04.md) het aan de catalogus terugmeldt.
 
-De taak van deze interactie in het proces: de catalogus zet het geplande aanbod op aanmeldbaar, en de kernregistratie richt daarop de `Aanmelding` en de `Opleidingsprogramma aanbod verbintenis` in, voordat een aspirant-student zich aanmeldt. Zij opent [fase 3](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-3-instroom-intake-en-plaatsing), na de planning in [fase 2](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-2-publiceren-en-planbaar-maken).
+De taak van deze interactie in het proces: de catalogus zet het geplande aanbod op aanmeldbaar, en de kernregistratie richt daarop de `Aanmelding` en de `Opleidingsprogramma aanbod verbintenis` in, voordat een aspirant-student zich aanmeldt. Zij opent [fase 3](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-3-instroom-intake-en-plaatsing), na de planning in [fase 2](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-2-publiceren-en-planbaar-maken).
 
 | Applicatiecomponent | Functie in deze interactie |
 |---|---|
@@ -113,7 +113,7 @@ Het bericht ligt hier vast, het kanaal blijft een inrichtingskeuze van instellin
 
 Elk veld in een bericht slaat terug op een objecttype uit het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en de kolom Grond noemt het veld of het schema waaruit het bestaat. De kolom Veld draagt de Engelse sleutel die over de koppeling gaat, de kolom Nederlands de naam uit [mapping.md](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/mapping.md) en uit `DutchName` in het schema. Enumwaarden blijven Nederlands. Kardinaliteit `1` betekent verplicht. De sleuteltaal staat als [S-G](#6-signaleringen) open.
 
-De uuid's in de voorbeeldpayloads staan in [casus.md](casus.md) en volgen daar de [voorbeeldpayloads](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/voorbeeldpayloads.md) in Public, de naam en de aantallen komen uit beeld F3-01 en F2-07. Elke payload valideert tegen het schema dat erbij staat.
+De uuid's in de voorbeeldpayloads staan in [casus.md](casus.md) en volgen daar de [voorbeeldpayloads](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/voorbeeldpayloads.md) in Public, de naam en de aantallen komen uit beeld F3-01 en F2-09. Elke payload valideert tegen het schema dat erbij staat.
 
 #### aanmeldbaar-onderwijsaanbod-aanbieder, bij de onderwijscatalogus
 
@@ -156,10 +156,10 @@ erDiagram
     "Onderwijseenheid specificatie" ||--o{ "Leeronderdeel specificatie" : "bestaat uit"
     "Opleidingsprogramma aanbod" ||--o{ "Onderwijseenheid aanbod" : "bestaat uit"
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
-    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "hangt samen met"
-    "Les specificatie" }o--o{ "Lesgelegenheid" : "hangt samen met"
-    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "hangt samen met"
-    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "hangt samen met"
+    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "wordt aangeboden als"
+    "Les specificatie" }o--o{ "Lesgelegenheid" : "wordt aangeboden als"
+    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "wordt aangeboden als"
+    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "wordt aangeboden als"
     "Opleiding aanbod" ||--o{ "Opleidingsprogramma aanbod" : "Minimaal 1"
     "Opleidingsprogramma aanbod" {
         uuid offeringId FK "1"
@@ -174,7 +174,7 @@ erDiagram
     "Opleidingsprogramma specificatie" {
         object specificationReference "1"
     }
-    "Cohort / periode" {
+    "Cohort" {
         string cohort "0..1"
     }
     "Onderwijseenheid aanbod" { }
@@ -202,7 +202,7 @@ erDiagram
 | `oldStatus` | `oudeStatus` | enum | 1 | `Opleidingsprogramma aanbod` | de vorm van [specification-status-changed.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-status-changed.json), met de waarden van `status` uit education-offering.json |
 | `newStatus` | `nieuweStatus` | enum | 1 | `Opleidingsprogramma aanbod` | idem, hier op de waarde `aanmeldbaar`; een intrekking draagt `geannuleerd` |
 | `specificationReference` | `specificatieVerwijzing` | object | 1 | `Opleidingsprogramma specificatie` | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-reference.json) |
-| `cohort` | `cohort` | string | 0..1 | `Cohort / periode` | `cohort` uit education-offering.json, de parameter waarop O6 filtert |
+| `cohort` | `cohort` | string | 0..1 | `Cohort` | `cohort` uit education-offering.json, de parameter waarop O6 filtert |
 | `eventId` | `eventId` | uuid | 0..1 | kanaaleigenschap, geen objecttype | [U5](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u5-bericht-versus-kanaal) vraagt een stabiel meldings-id; W6 |
 
 De melding draagt de vorige versie zelf niet mee: de kernregistratie kent de versie waarop zij staat en geeft die aan O3 mee als `van`.
@@ -247,18 +247,18 @@ erDiagram
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
     "Leergelegenheid" }o--o{ "Aanmelding" : "Op basis van"
     "Leergelegenheid" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
-    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "hangt samen met"
-    "Les specificatie" }o--o{ "Lesgelegenheid" : "hangt samen met"
+    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "wordt aangeboden als"
+    "Les specificatie" }o--o{ "Lesgelegenheid" : "wordt aangeboden als"
     "Lesgelegenheid" }o--o{ "Aanmelding" : "Op basis van"
     "Lesgelegenheid" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
     "Onderwijseenheid aanbod" }o--o{ "Aanmelding" : "Op basis van"
     "Onderwijseenheid aanbod" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
-    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "hangt samen met"
+    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "wordt aangeboden als"
     "Opleiding aanbod" }o--o{ "Aanmelding" : "Op basis van"
     "Opleiding aanbod" }o--o{ "Onderwijslocatie" : "Wordt gegeven op"
     "Opleidingsprogramma aanbod" }o--o{ "Aanmelding" : "Op basis van"
     "Opleidingsprogramma aanbod" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
-    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "hangt samen met"
+    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "wordt aangeboden als"
     "Organisatie-eenheid" }o--o{ "Leeronderdeel specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Les specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Onderwijseenheid specificatie" : "Voert uit"
@@ -289,7 +289,7 @@ erDiagram
     "Opleidingsprogramma specificatie" {
         object specificationReference "1"
     }
-    "Cohort / periode" {
+    "Cohort" {
         string cohort "0..1"
         object period "0..1"
     }
@@ -344,8 +344,8 @@ erDiagram
 | `specificationReference` | `specificatieVerwijzing` | object | 1 | `Opleidingsprogramma specificatie` | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-reference.json) | vastgelegd |
 | `name` | `naam` | string | 1 | `Opleidingsprogramma aanbod` | education-offering.json | vastgelegd |
 | `status` | `status` | enum: `aanmeldbaar`, `geannuleerd` | 1 | `Opleidingsprogramma aanbod` | `status` uit education-offering.json; de waarde `aanmeldbaar` komt uit W2 | voorstel |
-| `cohort` | `cohort` | string | 0..1 | `Cohort / periode` | education-offering.json | vastgelegd |
-| `period` | `periode` | object, `start` en `end` | 0..1 | `Cohort / periode` | [period.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/period.json); `start` draagt het startmoment | vastgelegd |
+| `cohort` | `cohort` | string | 0..1 | `Cohort` | education-offering.json | vastgelegd |
+| `period` | `periode` | object, `start` en `end` | 0..1 | `Cohort` | [period.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/period.json); `start` draagt het startmoment | vastgelegd |
 | `applicationWindow` | `aanmeldvenster` | object, vorm van period.json | 0..1, bij status `aanmeldbaar` gevuld | `Aanmelding`, als eigenschap van het aanbod | het model verbindt `Aanmelding` met `Opleidingsprogramma aanbod` op basis van dat aanbod; het tijdvenster staat in het [conceptueel gegevensoverzicht van leerroute 1](../leerroute-uitwerking/doc/leerroute-uitwerking-lr1.md) | voorstel |
 | `enrolmentDeadline` | `uitersteInschrijfdatum` | string, date | 0..1 | `Opleiding aanbod` | hetzelfde conceptueel gegevensoverzicht legt de uiterste inschrijfdatum op de opleidingslaag, met 1 augustus als waarde | voorstel |
 | `minStudentCount` | `minAantalStudenten` | integer | 0..1 | `Opleidingsprogramma aanbod` | education-offering.json; de ondergrens waaronder het aanbod vervalt | vastgelegd |
@@ -436,10 +436,10 @@ erDiagram
     "Onderwijseenheid specificatie" ||--o{ "Leeronderdeel specificatie" : "bestaat uit"
     "Opleidingsprogramma aanbod" ||--o{ "Onderwijseenheid aanbod" : "bestaat uit"
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
-    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "hangt samen met"
-    "Les specificatie" }o--o{ "Lesgelegenheid" : "hangt samen met"
-    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "hangt samen met"
-    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "hangt samen met"
+    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "wordt aangeboden als"
+    "Les specificatie" }o--o{ "Lesgelegenheid" : "wordt aangeboden als"
+    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "wordt aangeboden als"
+    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "wordt aangeboden als"
     "Opleidingsprogramma aanbod" {
         object offeringReference "1"
     }

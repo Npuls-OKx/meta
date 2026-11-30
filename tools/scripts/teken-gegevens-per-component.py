@@ -16,7 +16,7 @@ Twee bestanden dragen de inhoud, en geen ervan is voor deze plaat gemaakt:
 | Bestand | Wat eruit komt |
 |---|---|
 | `stromen-onderwijsaanbod.json` van de interactieketen | welke interactiespecificatie welk beeld draagt, en tussen welke componenten zij loopt |
-| `voorbeeld-lr1-regels.json` van de voorbeelduitwerking | per beeld de regels `stroomt`, met het bronsysteem en het objecttype |
+| `leerroute-uitwerking-model-lr1.json` van de leerroute scenario uitwerking | per beeld de regels `stroomt`, met het bronsysteem en het objecttype |
 
 Een component bezit in deze plaat het objecttype waarvan hij in een regel `stroomt` het
 bronsysteem is. Dat is de waarneming uit de voorbeelduitwerking en geen toekenning door dit
@@ -37,8 +37,8 @@ import pathlib
 import sys
 
 WORTEL = pathlib.Path(__file__).resolve().parent.parent.parent
-STROMEN = "architecture/docs/specificatie/interactieketen-onderwijsaanbod/stromen-onderwijsaanbod.json"
-REGELS = "architecture/model/informatiemodel/voorbeeld-lr1-regels.json"
+STROMEN = "architecture/docs/specificatie/interactieketen-onderwijsaanbod/bron/stromen-onderwijsaanbod.json"
+REGELS = "architecture/model/informatiemodel/leerroute-uitwerking-model-lr1.json"
 UIT = "architecture/docs/specificatie/interactieketen-onderwijsaanbod/img/gegevens-per-component.svg"
 
 # De vormtaal van teken-voorbeeldregels.py: de applicatielaag blauw, de bedrijfslaag geel.
@@ -180,7 +180,7 @@ def teken(kolommen, namen, titel):
 
     delen.append(
         tekst(MARGE, hoog - 10,
-              "Afgeleid uit voorbeeld-lr1-regels.json: een component bezit het objecttype "
+              "Afgeleid uit leerroute-uitwerking-model-lr1.json: een component bezit het objecttype "
               "waarvan hij het bronsysteem is.", 11, MUTED)
     )
     delen.append("</svg>")

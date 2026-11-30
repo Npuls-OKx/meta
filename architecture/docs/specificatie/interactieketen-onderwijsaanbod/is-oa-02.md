@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe de curriculum ontwerptool de uitvoeringskenmerken van het ontwerp aan de onderwijscatalogus levert, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F1-13 van de [voorbeelduitwerking](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md) |
+| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F1-13 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md) |
 | **Inhoud** | Zes operaties met hun statuscodes, vijf berichten met hun velden, vier voorgestelde schema's, en twee voorbeeldpayloads die valideren |
 | **Status** | Voorstel. Elke operatie staat op voorstel, en elk schema dat deze eenheid toevoegt draagt een `$id` die op `/voorstel` eindigt; de dragende schema's in Public staan op alfa |
 
@@ -17,11 +17,11 @@ De lading: de onderwijsvorm, het gevraagde ruimtetype, de expertiseprofielen van
 |---|---|---|---|---|---|
 | Curriculum ontwerptool | Onderwijscatalogus | volgt, [S5](signaleringen.md). De [dienstpagina van de ontwerptool](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Applicatiecomponenten/curriculum-ontwerptool.md) laat de endpoints aan een volgend pakket, [ADR 0020](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/adr/0020-curriculumontwerp-onderwijscatalogus-happy-flow-synchronisatie-en-federatie-adopt-klonen.md) legt de richting vast | F1-13, van de conceptplaat Onderwijsontwerp | Voorstel: op hoofdplaat v1.7 valt het ontwerpen binnen de catalogus, en de objecttypen achter de lading komen van de conceptplaat ([S6](signaleringen.md)) | `Onderwijs beheer` van de onderwijscatalogus neemt de lading aan, gevoed door `Curriculum ontwerp` van de ontwerptool ([componenten.json](../../../model/informatiemodel/componenten.json)) |
 
-![Beeld F1-13: het onderwijs- en examenontwerp mee naar de catalogus](../../../model/informatiemodel/img/regels/f1-13-het-onderwijs-en-examenontwerp-mee-naar-de-catalogus-conceptplaat.svg)
+![Beeld F1-13: het onderwijs- en examenontwerp mee naar de catalogus](../../../model/informatiemodel/img/regels/f1-13-curriculum-ontwerptool-publiceert-het-onderwijsontwerp-naar-de-onderwijscatalogus.svg)
 
 De blokken hangen onder de typen van IS-OA-01 en vormen geen eigen resource. Elk blok komt van de conceptplaat Onderwijsontwerp, en elke regel in dit beeld draagt een aanname.
 
-De uitvoeringskenmerken ontstaan in [F1-06](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#f1-06---de-eenheidspecificatie-met-haar-onderwijsontwerp-vorm-ruimte-mensen-en-middelen) bij de eenheid en in [F1-10](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#f1-10---de-examenonderdeelspecificatie-met-haar-toetsvorm-instrumenten-materiaal-en-ruimte) bij de toets, beide binnen [fase 1](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen).
+De uitvoeringskenmerken ontstaan in [F1-06](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f1-06---onderwijsontwerper-geeft-de-eenheid-haar-onderwijsontwerp) bij de eenheid en in [F1-10](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f1-10---examencommissie-bepaalt-toetsvorm-en-instrumenten-per-examenonderdeel) bij de toets, beide binnen [fase 1](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen).
 
 De taak van deze interactie in het proces: de ontwerper heeft vorm, ruimte, mensen en middelen bij de eenheid en bij de toets vastgelegd, en dat geheel moet de catalogus in voordat planning het tegen de beschikbare ruimtes en mensen legt. Dezelfde waarden gaan in [F2-03 van IS-OA-03](is-oa-03.md#o2-get-onderwijsspecificatiesid-ophalen) door naar planning, en de knelpuntcodes `expertiseTekort` en `ruimteTekort` uit [bottleneck.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/bottleneck.json) rusten erop. Daarom landen zij hier als veld op de specificatie.
 
@@ -164,11 +164,11 @@ erDiagram
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
     "Summatieve resultaat structuur" ||--o{ "Examenonderdeel weging" : "bestaat uit"
     "Summatieve resultaat structuur" ||--o{ "Toetsonderdeel specificatie" : "bestaat uit"
-    "Cohort / periode" }o--o{ "Summatieve resultaat structuur" : "Groepeert Studenten op toepasbare"
+    "Cohort" }o--o{ "Summatieve resultaat structuur" : "Groepeert Studenten op toepasbare"
     "Examenonderdeel weging" }o--o{ "Examenonderdeelspecificatie" : "hangt samen met"
     "Examenonderdeelspecificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Expertise of functieprofiel" }o--o{ "Opleiding specificatie" : "Benodigd voor uitvoering van"
-    "Keuzedeel" }o--o{ "Keuzedeelruimte" : "hangt samen met"
+    "Keuzedeel" }o--o{ "Leeruitkomst" : "wordt vertaald naar"
     "Leeronderdeel specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Leeronderdeel specificatie" }o--o{ "Onderwijsvorm" : "beschrijft"
     "Leeruitkomst" }o--o{ "Student keuze regelset" : "voorwaarde op"
@@ -185,7 +185,6 @@ erDiagram
     "Organisatie-eenheid" }o--o{ "Opleiding specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Opleidingsprogramma specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Toetsonderdeel specificatie" : "Voert uit"
-    "Student keuze regelset" }o--o{ "Keuzedeel" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Keuzedeelruimte" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Leeronderdeel specificatie" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Les specificatie" : "hangt samen met"
@@ -196,7 +195,6 @@ erDiagram
     "Toetsonderdeel specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Opleiding specificatie" ||--o{ "Opleidingsprogramma specificatie" : "minimaal 1"
     "Examenonderdeelspecificatie" ||--|| "Toetsonderdeel specificatie" : "is van het soort"
-    "Keuzedeel" ||--|| "Opleidingsprogramma specificatie" : "is een"
     "Keuzedeelruimte" ||--|| "Opleidingsprogramma specificatie" : "is een"
     "Leeruitkomst" ||--|| "Competenties / Skills" : "is een"
     "Onderwijsvorm" {
@@ -323,7 +321,7 @@ erDiagram
     "Student keuze regelset" {
         array ruleSets "0..n"
     }
-    "Cohort / periode" { }
+    "Cohort" { }
     "Organisatie-eenheid" { }
     "Competenties / Skills" { }
     "Les specificatie" { }

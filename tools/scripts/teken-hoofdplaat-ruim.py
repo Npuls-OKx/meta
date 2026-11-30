@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """De hoofdplaat informatiestromen ruimer opgezet en netjes gerouteerd.
 
-Waarom dit script bestaat: hoofdplaat v1.7a vertelt een helder verhaal in twee procesgebieden,
+Waarom dit script bestaat: de hoofdplaat vertelt een helder verhaal in twee procesgebieden,
 links de onderwijsontwikkeling en rechts de onderwijsuitvoering, met de applicatiecomponenten
 die daarin met elkaar praten. Elke informatiestroom blijft binnen haar eigen gebied; daarom
 staat een component dat in beide processen meedoet er twee keer op. Dat verhaal blijft hier
@@ -30,6 +30,7 @@ van tools/scripts/teken-hoofdplaat-highlight.py, dat hetzelfde doet over een ras
 
 import argparse
 import collections
+import json
 import html
 import importlib.util
 import json
@@ -44,7 +45,7 @@ _spec.loader.exec_module(hoofdplaat)
 
 MODEL = pathlib.Path("architecture/model/model.archimate")
 STROMEN = pathlib.Path("architecture/model/informatiemodel/stromen.json")
-VIEW = "OKx hoofdplaat v1.7a"
+VIEW = "OKx hoofdplaat"
 XSI = "{http://www.w3.org/2001/XMLSchema-instance}type"
 
 INKT = "#1c1c1c"
@@ -54,7 +55,7 @@ ZONE = ("#faf5ee", "#f0f5fa")
 ZONE_RAND = ("#e4d8c6", "#d3e0ec")
 
 # Het ArchiMate-kleurenschema per laag: vulkleur, randkleur, tekstkleur, zoals Archi een view
-# tekent en zoals tools/scripts/teken-voorbeeldregels.py de platen in deze repository kleurt. Wie in de
+# tekent en zoals tools/scripts/teken-leerroute-uitwerking-model.py de platen in deze repository kleurt. Wie in de
 # view zelf een kleur meegeeft, houdt die; de rest krijgt de kleur van haar laag.
 ARCHIMATE = {
     "Strategy": ("#f5deaa", "#a89460", "#5a4a2a"),
@@ -218,6 +219,75 @@ def zet_koppeling_ids(stromen, knopen):
 
 
 # ---------------------------------------------------------------- ruimte ----
+
+VOORSTELKLEUR = "#d9531e"
+
+
+def wijzer_svg(x, y, breed, vakken, zones, doek, venster, view):
+    """Een kleine wijzer: de hele plaat in het klein, met het venster van de uitsnede erin.
+
+    Waarom: een uitsnede zonder wijzer laat een lezer raden waar hij kijkt. Twee vakken en een
+    lijn zien er op elke plek van de plaat hetzelfde uit, en juist de plek is wat een
+    architect nodig heeft om het beeld tegen zijn eigen landschap te houden.
+    """
+    bw, bh = doek
+    schaal = breed / bw
+    hoog = bh * schaal
+    kop = 17
+    delen = [f'<g><rect x="{x:.0f}" y="{y:.0f}" width="{breed:.0f}" height="{hoog + kop + 10:.0f}" '
+             f'rx="5" fill="#ffffff" fill-opacity="0.95" stroke="#b6c2cd" stroke-width="1"/>',
+             f'<text x="{x + 7:.0f}" y="{y + 12:.0f}" font-size="9" fill="#5b6b7b">'
+             f'{esc(view)}, uitsnede</text>']
+    for z in zones:
+        delen.append(f'<rect x="{x + z["ax"] * schaal:.1f}" y="{y + kop + z["ay"] * schaal:.1f}" '
+                     f'width="{z["w"] * schaal:.1f}" height="{z["h"] * schaal:.1f}" '
+                     f'fill="#f3efe9" stroke="#d8d2c8" stroke-width="0.5"/>')
+    for vk in vakken:
+        delen.append(f'<rect x="{x + vk["x"] * schaal:.1f}" y="{y + kop + vk["y"] * schaal:.1f}" '
+                     f'width="{max(vk["w"] * schaal, 1):.1f}" height="{max(vk["h"] * schaal, 1):.1f}" '
+                     f'fill="#c9d6de"/>')
+    vx, vy, vw, vh = venster
+    delen.append(f'<rect x="{x + vx * schaal:.1f}" y="{y + kop + vy * schaal:.1f}" '
+                 f'width="{vw * schaal:.1f}" height="{vh * schaal:.1f}" fill="{VOORSTELKLEUR}" '
+                 f'fill-opacity="0.14" stroke="{VOORSTELKLEUR}" stroke-width="1.4"/></g>')
+    return "".join(delen)
+
+
+def voorstel_stromen(pad, alles, vakken, per_zone):
+    """De stromen uit een voorstelbestand, als vakken op deze view.
+
+    Waarom hier en niet in het model: een voorstel is nog geen besluit. Het model wijzigen voor
+    iets wat ter discussie staat maakt van een vraag een feit. Dit bestand staat ernaast en de
+    lijn komt in dezelfde vormtaal als de rest op de plaat, onderbroken en in de accentkleur.
+    """
+    rauw = json.loads(pathlib.Path(pad).read_text(encoding="utf-8"))
+    if not norm(rauw.get("herkomst")):
+        sys.exit(f"{pad}: het voorstel draagt geen herkomst; zeg waar het vandaan komt")
+    uit = []
+    for s in rauw.get("stromen", []):
+        if not norm(s.get("label")):
+            sys.exit(f"{pad}: een stroom zonder label; zeg wat er over die lijn gaat")
+        plekken = {}
+        for kant in ("van", "naar"):
+            kandidaten = [k for k in alles if k["id"] in vakken and norm(k.get("naam")) == norm(s.get(kant))]
+            if not kandidaten:
+                sys.exit(f"{pad}: {s.get(kant)!r} staat niet op deze view")
+            plekken[kant] = kandidaten
+        zones = [z for z in ("links", "rechts")
+                 if any(per_zone.get(k["id"]) == z for k in plekken["van"])
+                 and any(per_zone.get(k["id"]) == z for k in plekken["naar"])]
+        if not zones:
+            sys.exit(f"{pad}: {s['van']!r} en {s['naar']!r} staan niet samen in een procesgebied; "
+                     f"een stroom blijft binnen haar gebied")
+        zone = s.get("zone") or zones[0]
+        bron = next(k for k in plekken["van"] if per_zone.get(k["id"]) == zone)
+        doel = next(k for k in plekken["naar"] if per_zone.get(k["id"]) == zone)
+        uit.append({"bron": bron["id"], "doel": doel["id"], "relatie": None,
+                    "label": f"{s['label']} (voorstel)", "voorstel": True})
+    if not uit:
+        sys.exit(f"{pad}: het voorstel draagt geen stromen")
+    return uit
+
 
 def is_groep(knoop):
     return knoop["soort"] == "Group"
@@ -453,19 +523,22 @@ def groep_svg(knoop, zone=None):
                f'fill="{STIL}">{esc(naam)}</text>' if naam else ""))
 
 
-def lijn_svg(punten, kleur, merk, stroom=True, dik=False):
+def lijn_svg(punten, kleur, merk, stroom=True, dik=False, streep=False):
     """De lijn van een stroom of een verband: een pad, met een witte onderlaag zodat zij overal leest.
 
     Met `dik` krijgt de lijn de dikte van een markering. Zo staat een uitgelichte stroom er in deze
-    ene tekenronde al in haar accentkleur, en komt er geen tweede pad overheen.
+    ene tekenronde al in haar accentkleur, en komt er geen tweede pad overheen. Met `streep` loopt zij
+    onderbroken: dezelfde routering en dezelfde pijlpunt, maar zichtbaar iets wat nog niet in het
+    model staat.
     """
     d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in punten)
     if stroom:
-        breed, onder = (MARKEER_DIK, 11) if dik else (2.6, 7)
+        breed, onder = (MARKEER_DIK, 11) if dik else (3.2 if streep else 2.6, 7)
+        stip = ' stroke-dasharray="11 7"' if streep else ""
         return (f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="{onder}" '
                 f'stroke-opacity="0.9" stroke-linejoin="round"/>'
-                f'<path d="{d}" fill="none" stroke="{kleur}" stroke-width="{breed}" stroke-linejoin="round" '
-                f'marker-end="url(#{merk})"/>')
+                f'<path d="{d}" fill="none" stroke="{kleur}" stroke-width="{breed}" '
+                f'stroke-linejoin="round"{stip} marker-end="url(#{merk})"/>')
     return (f'<path d="{d}" fill="none" stroke="#b6c2cd" stroke-width="1.4" stroke-dasharray="5 4" '
             f'stroke-linejoin="round"/>')
 
@@ -841,8 +914,8 @@ def markeer_svg(raakt, zonder, per_zone, routers, vakken, bezet, doek, mee=()):
 # -------------------------------------------------------------------- bouw --
 
 def bouw(ruimte_x=1.55, ruimte_y=1.85, tussen=70, marge=30, opschriften="namen", markeer=(),
-         markeer_naam=""):
-    top, knopen, verbindingen, relaties = lees(MODEL, VIEW)
+         markeer_naam="", voorstel=None, uitsnede=False, model=None):
+    top, knopen, verbindingen, relaties = lees(model or MODEL, VIEW)
     labels = labels_van_stromen()
 
     zones = [k for k in top if is_groep(k)]
@@ -893,6 +966,8 @@ def bouw(ruimte_x=1.55, ruimte_y=1.85, tussen=70, marge=30, opschriften="namen",
             stromen.append(dict(v, label=v["opschrift"] or labels.get(v["relatie"], "")))
         elif soort == "AssociationRelationship":
             verbanden.append(v)
+    voorgesteld = voorstel_stromen(voorstel, alles, vakken, per_zone) if voorstel else []
+    stromen += voorgesteld
     idents = zet_koppeling_ids(stromen, knopen) if opschriften == "ids" else []
 
     # per zone routeren: eerst de stromen, dan de verbanden, kort voor lang
@@ -946,6 +1021,9 @@ def bouw(ruimte_x=1.55, ruimte_y=1.85, tussen=70, marge=30, opschriften="namen",
             for been in benen:
                 been["markeer"], been["kleur"] = True, MARKEER
 
+    for s in voorgesteld:
+        s["kleur"] = VOORSTELKLEUR
+
     onderkant = hoogte + legenda_hoogte(len(legenda)) + (MARKEER_STROOK if markeer else 0)
     gebruikt = list(dict.fromkeys(s["kleur"] for s in stromen))
     merk = {kleur: f"pijl{i}" for i, kleur in enumerate(gebruikt)}
@@ -974,7 +1052,8 @@ def bouw(ruimte_x=1.55, ruimte_y=1.85, tussen=70, marge=30, opschriften="namen",
     # sluier heen; zo valt de markering op de lijn van de plaat zelf
     accentlijnen = []
     for s in stromen:
-        lijn = lijn_svg(s["punten"], s["kleur"], merk[s["kleur"]], dik=s.get("markeer", False))
+        lijn = lijn_svg(s["punten"], s["kleur"], merk[s["kleur"]], dik=s.get("markeer", False),
+                        streep=s.get("voorstel", False))
         (accentlijnen if s.get("markeer") else delen).append(lijn)
     for k in alles:
         if is_groep(k):
@@ -1010,6 +1089,25 @@ def bouw(ruimte_x=1.55, ruimte_y=1.85, tussen=70, marge=30, opschriften="namen",
         delen.append(markeer_legenda_svg(markeer_naam, marge, hoogte - marge / 2, breedte - 2 * marge))
     delen.append(legenda_svg(legenda, marge, hoogte - marge / 2, breedte - 2 * marge))
     delen.append("</svg>")
+    if uitsnede and voorgesteld:
+        # rond de vakken van het voorstel, met lucht voor de lijn en haar opschrift
+        hoeken = [vakken[s[kant]] for s in voorgesteld for kant in ("bron", "doel")]
+        punten = [p for s in voorgesteld for p in s["punten"]]
+        # ruimer in de breedte dan in de hoogte: een uitsnede zonder buren eromheen is geen plaat
+        lucht_x, lucht_y = 420, 120
+        x1 = min([vk["x"] for vk in hoeken] + [x for x, _ in punten]) - lucht_x
+        y1 = min([vk["y"] for vk in hoeken] + [y for _, y in punten]) - lucht_y
+        x2 = max([vk["x"] + vk["w"] for vk in hoeken] + [x for x, _ in punten]) + lucht_x
+        y2 = max([vk["y"] + vk["h"] for vk in hoeken] + [y for _, y in punten]) + lucht_y
+        x1, y1 = max(x1, 0), max(y1, 0)
+        x2, y2 = min(x2, breedte), min(y2, onderkant)
+        delen[0] = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x1:.0f} {y1:.0f} '
+                    f'{x2 - x1:.0f} {y2 - y1:.0f}" width="{x2 - x1:.0f}" height="{y2 - y1:.0f}" '
+                    f'font-family="Segoe UI, Arial, sans-serif">')
+        wijzerbreed = min(200, (x2 - x1) * 0.3)
+        delen.insert(-1, wijzer_svg(x2 - wijzerbreed - 14, y1 + 14, wijzerbreed,
+                                    list(vakken.values()), zones, (breedte, onderkant),
+                                    (x1, y1, x2 - x1, y2 - y1), VIEW))
     return ("".join(delen), stromen, verbanden,
             [k for k in alles if k["type"] == "ApplicationComponent"], legenda, ontbreekt,
             dict(gekleurd=len(raakt), gestippeld=len(zonder)))
@@ -1031,17 +1129,23 @@ def kruisingen(lijnen):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--uit", required=True)
+    # Zie tools/tests/test_model_onaangeraakt.py: met een eigen modelpad draait een
+    # testgeval op een kopie en komt het echte bestand er nooit aan te pas.
+    p.add_argument("--model", type=pathlib.Path, default=MODEL)
     p.add_argument("--ruimte-x", type=float, default=1.55)
     p.add_argument("--ruimte-y", type=float, default=1.85)
     p.add_argument("--opschriften", choices=("namen", "ids"), default="namen",
                    help="namen: de stroomnamen van de plaat; ids: het voorlopige koppeling-ID per stroom")
     p.add_argument("--markeer", type=pathlib.Path,
                    help="bestand met de stromen van een casus; markeert die op de plaat")
+    p.add_argument("--voorstel", help="json met voorgestelde stromen; zij komen onderbroken en in "
+                                      "de accentkleur op de plaat, zonder het model te wijzigen")
+    p.add_argument("--uitsnede", action="store_true", help="snijd uit rond het voorstel")
     args = p.parse_args()
     naam, markeringen = lees_markering(args.markeer) if args.markeer else ("", ())
     svg, stromen, verbanden, componenten, legenda, ontbreekt, gemarkeerd = bouw(
         args.ruimte_x, args.ruimte_y, opschriften=args.opschriften,
-        markeer=markeringen, markeer_naam=naam)
+        markeer=markeringen, markeer_naam=naam, voorstel=args.voorstel, uitsnede=args.uitsnede, model=args.model)
     pathlib.Path(args.uit).write_text(svg, encoding="utf-8")
     for x in ontbreekt:
         print(f"waarschuwing: {x}", file=sys.stderr)

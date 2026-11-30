@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe de onderwijscatalogus het planningssysteem de planbare specificatiestructuur van een opleiding met haar planbare waarden levert, als verzoek om daarvan onderwijsaanbod te maken, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F2-03 van de [voorbeelduitwerking](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md) |
+| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F2-03 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md) |
 | **Inhoud** | Zes operaties met hun statuscodes, vier functionele eisen met hun toetsgeval, vijf berichten met hun velden, en drie voorbeeldpayloads die valideren |
 | **Status** | Elke operatie ligt vast in het interactiepatroon OC-P&R. Wat deze eenheid erbij voorstelt draagt per regel de stand `voorstel`, met de werkbrief erbij |
 
@@ -15,13 +15,13 @@ De lading: het verzoek tot aanbod voor cohort 2026, met de opleiding, haar progr
 
 | Bronsysteem | Doelsysteem | Koppeling | Beeld | Status | Applicatiedienst |
 |---|---|---|---|---|---|
-| Onderwijscatalogus, bezitter van de onderwijsspecificaties ([U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap)) | Planningssysteem, bezitter van het onderwijsaanbod | OC-P&R, interactie I1, I2, I3, I7 en I8 van het [interactiepatroon onderwijscatalogus naar planning en roostering](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md) | F2-03, met de regels in [voorbeeld-lr1-regels.json](../../../model/informatiemodel/voorbeeld-lr1-regels.json) | Vastgelegd: het interactiepatroon OC-P&R draagt elke operatie hieronder, en de schema's achter [de berichten](#3-operaties-en-berichtspecificatie) staan in Public op alfa | `Onderwijsspecificatie uitwerking` op de onderwijscatalogus ontsluit de structuur, `(meer) jaar capaciteit planning` en `Periode planning` op het planningssysteem nemen haar aan (hoofdplaat v1.7) |
+| Onderwijscatalogus, bezitter van de onderwijsspecificaties ([U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap)) | Planningssysteem, bezitter van het onderwijsaanbod | OC-P&R, interactie I1, I2, I3, I7 en I8 van het [interactiepatroon onderwijscatalogus naar planning en roostering](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md) | F2-03, met de regels in [leerroute-uitwerking-model-lr1.json](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json) | Vastgelegd: het interactiepatroon OC-P&R draagt elke operatie hieronder, en de schema's achter [de berichten](#3-operaties-en-berichtspecificatie) staan in Public op alfa | `Onderwijsspecificatie uitwerking` op de onderwijscatalogus ontsluit de structuur, `(meer) jaar capaciteit planning` en `Periode planning` op het planningssysteem nemen haar aan (hoofdplaat v1.7) |
 
-![Beeld F2-03: het verzoek tot aanbod met de specificatiestructuur en de planbare waarden per eenheid, van de onderwijscatalogus naar het planningssysteem](../../../model/informatiemodel/img/regels/f2-03-verzoek-met-specificatiestructuur-en-planbare-waarden-naar-planning.svg)
+![Beeld F2-03: het verzoek tot aanbod met de specificatiestructuur en de planbare waarden per eenheid, van de onderwijscatalogus naar het planningssysteem](../../../model/informatiemodel/img/regels/f2-03-onderwijscatalogus-stuurt-het-verzoek-met-de-specificatie-naar-het-planningssysteem.svg)
 
 Het `Verzoek tot Aanbod` staat op de grens tussen specificatie en aanbod: links wat vastligt, rechts wat de planner ermee gaat doen. De planbare waarden hangen per eenheid, want haalbaarheid blijkt per eenheid.
 
-De specificatiestructuur in dit verzoek ontstaat in [fase 1](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) en komt via [IS-OA-01](is-oa-01.md) de catalogus binnen; het verzoek zelf valt in [fase 2](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-2-publiceren-en-planbaar-maken), bij beeld F2-02 en F2-03.
+De specificatiestructuur in dit verzoek ontstaat in [fase 1](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) en komt via [IS-OA-01](is-oa-01.md) de catalogus binnen; het verzoek zelf valt in [fase 2](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-2-publiceren-en-planbaar-maken), bij beeld F2-02 en F2-03.
 
 De taak van deze interactie in het proces: de specificatie is gepubliceerd en daarmee planbaar, en het planningssysteem heeft haar structuur en haar planbare waarden nodig voordat het er aanbod van kan maken.
 
@@ -144,7 +144,7 @@ erDiagram
         string name "0..1"
         string requestedAt "0..1"
     }
-    "Cohort / periode" {
+    "Cohort" {
         string cohort "1, verplicht"
     }
     "Onderwijseenheid specificatie" { }
@@ -179,7 +179,7 @@ Werkbrief W1 geeft de planopgave een eigen identiteit in [offering-request.json]
 | `requestId` | `verzoekId` | string, uuid | 1 | ja | `Verzoek tot Aanbod / Intekening op specificatie` | voorstel, W1 |
 | `specificationReference` | `specificatieVerwijzing` | specification-reference.json | 1 | ja | `Opleiding specificatie` of `Opleidingsprogramma specificatie`, de specificatie die planbaar is | schema vastgelegd, de plek erin voorstel, W1 |
 | `name` | `naam` | string | 0..1 | nee | `Verzoek tot Aanbod / Intekening op specificatie` | voorstel, W1 |
-| `cohort` | `cohort` | string | 1 | ja | `Cohort / periode`, het cohort waarvoor het aanbod wordt gevraagd | voorstel, W1 |
+| `cohort` | `cohort` | string | 1 | ja | `Cohort`, het cohort waarvoor het aanbod wordt gevraagd | voorstel, W1 |
 | `requestedAt` | `aanvraagmoment` | string, datum | 0..1 | nee | `Verzoek tot Aanbod / Intekening op specificatie` | voorstel, W1 |
 | `expectedIntake` | `verwachteInstroom` | integer | 0..1 | nee | idem, de instroom waartegen planning haar capaciteit zet | voorstel, W1 |
 
@@ -219,9 +219,9 @@ erDiagram
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
     "Summatieve resultaat structuur" ||--o{ "Examenonderdeel weging" : "bestaat uit"
     "Summatieve resultaat structuur" ||--o{ "Toetsonderdeel specificatie" : "bestaat uit"
-    "Cohort / periode" }o--o{ "Summatieve resultaat structuur" : "Groepeert Studenten op toepasbare"
+    "Cohort" }o--o{ "Summatieve resultaat structuur" : "Groepeert Studenten op toepasbare"
     "Examenplan" }o--o{ "Summatieve resultaat structuur" : "kent"
-    "Keuzedeel" }o--o{ "Keuzedeelruimte" : "hangt samen met"
+    "Keuzedeel" }o--o{ "Leeruitkomst" : "wordt vertaald naar"
     "Leeronderdeel specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Leeruitkomst" }o--o{ "Student keuze regelset" : "voorwaarde op"
     "Les specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
@@ -234,7 +234,6 @@ erDiagram
     "Organisatie-eenheid" }o--o{ "Opleiding specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Opleidingsprogramma specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Toetsonderdeel specificatie" : "Voert uit"
-    "Student keuze regelset" }o--o{ "Keuzedeel" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Keuzedeelruimte" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Leeronderdeel specificatie" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Les specificatie" : "hangt samen met"
@@ -244,7 +243,6 @@ erDiagram
     "Summatieve resultaat structuur" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Toetsonderdeel specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Opleiding specificatie" ||--o{ "Opleidingsprogramma specificatie" : "minimaal 1"
-    "Keuzedeel" ||--|| "Opleidingsprogramma specificatie" : "is een"
     "Keuzedeelruimte" ||--|| "Opleidingsprogramma specificatie" : "is een"
     "Student keuze regelset" {
         array ruleSets "0..n"
@@ -314,7 +312,7 @@ erDiagram
         number studyLoad.value "1..1"
         string version "1..1"
     }
-    "Cohort / periode" {
+    "Cohort" {
         string cohort "0..1"
     }
     "Leeronderdeel specificatie" {
@@ -406,7 +404,7 @@ Per element van `educationSpecifications`:
 | `learningPathway` | `leerweg` | enum: BOL, BBL | 0..1 | nee | idem | vastgelegd |
 | `targetGroup` | `doelgroep` | string, open lijst | 0..1 | nee | idem | vastgelegd |
 | `electiveUnitClass` | `keuzedeelKlasse` | string, open lijst | 0..1 | nee | `Keuzedeel` | vastgelegd |
-| `cohort` | `cohort` | string | 0..1 | nee | `Cohort / periode` | vastgelegd |
+| `cohort` | `cohort` | string | 0..1 | nee | `Cohort` | vastgelegd |
 | `startDate`, `validFrom`, `validUntil` | `startdatum`, `geldigVanaf`, `geldigTot` | string, datum | 0..1 | nee | het type dat `specificationType` aanwijst | vastgelegd |
 | `timeDistribution` | `tijdsverdeling` | string, open lijst: BOT, OOT, BPV | 0..1 | nee | `Leeronderdeel specificatie` | vastgelegd |
 | `organisation` | `organisatie` | [organisation-unit.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/organisation-unit.json) | 0..1 | nee | `Organisatie-eenheid` | vastgelegd |
@@ -570,15 +568,15 @@ erDiagram
     "Onderwijseenheid specificatie" ||--o{ "Leeronderdeel specificatie" : "bestaat uit"
     "Opleidingsprogramma aanbod" ||--o{ "Onderwijseenheid aanbod" : "bestaat uit"
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
-    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "hangt samen met"
+    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "wordt aangeboden als"
     "Leeronderdeel specificatie" }o--o{ "Verzoek tot Aanbod / Intekening op specificatie" : "Input voor"
-    "Les specificatie" }o--o{ "Lesgelegenheid" : "hangt samen met"
+    "Les specificatie" }o--o{ "Lesgelegenheid" : "wordt aangeboden als"
     "Les specificatie" }o--o{ "Verzoek tot Aanbod / Intekening op specificatie" : "Input voor"
-    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "hangt samen met"
+    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "wordt aangeboden als"
     "Onderwijseenheid specificatie" }o--o{ "Verzoek tot Aanbod / Intekening op specificatie" : "Input voor"
-    "Opleiding specificatie" }o--o{ "Opleiding aanbod" : "hangt samen met"
+    "Opleiding specificatie" }o--o{ "Opleiding aanbod" : "wordt aangeboden als"
     "Opleiding specificatie" }o--o{ "Verzoek tot Aanbod / Intekening op specificatie" : "Input voor"
-    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "hangt samen met"
+    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "wordt aangeboden als"
     "Opleidingsprogramma specificatie" }o--o{ "Verzoek tot Aanbod / Intekening op specificatie" : "Input voor"
     "Verzoek tot Aanbod / Intekening op specificatie" }o--o{ "Leergelegenheid" : "Leidt tot"
     "Verzoek tot Aanbod / Intekening op specificatie" }o--o{ "Lesgelegenheid" : "Leidt tot"
