@@ -23,7 +23,7 @@ De blokken hangen onder de typen van IS-OA-01 en vormen geen eigen resource. Elk
 
 De uitvoeringskenmerken ontstaan in [F1-06](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f1-06---onderwijsontwerper-geeft-de-eenheid-haar-onderwijsontwerp) bij de eenheid en in [F1-10](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f1-10---examencommissie-bepaalt-toetsvorm-en-instrumenten-per-examenonderdeel) bij de toets, beide binnen [fase 1](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen).
 
-De taak van deze interactie in het proces: de ontwerper heeft vorm, ruimte, mensen en middelen bij de eenheid en bij de toets vastgelegd, en dat geheel moet de catalogus in voordat planning het tegen de beschikbare ruimtes en mensen legt. Dezelfde waarden gaan in [F2-03 van IS-OA-03](is-oa-03.md#o2-get-onderwijsspecificatiesid-ophalen) door naar planning, en de knelpuntcodes `expertiseTekort` en `ruimteTekort` uit [bottleneck.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/bottleneck.json) rusten erop. Daarom landen zij hier als veld op de specificatie.
+De taak van deze interactie in het proces: de ontwerper heeft vorm, ruimte, mensen en middelen bij de eenheid en bij de toets vastgelegd, en dat geheel moet de catalogus in voordat planning het tegen de beschikbare ruimtes en mensen legt. Dezelfde waarden gaan in [F2-03 van IS-OA-03](is-oa-03.md#o2--get-onderwijsspecificatiesid--ophalen) door naar planning, en de knelpuntcodes `expertiseTekort` en `ruimteTekort` uit [bottleneck.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/bottleneck.json) rusten erop. Daarom landen zij hier als veld op de specificatie.
 
 | Applicatiecomponent | Functie in deze interactie |
 |---|---|
@@ -134,7 +134,7 @@ De melding draagt een verwijzing en geen structuur; de catalogus haalt daarna op
 | | |
 |---|---|
 | Query parameters | `versie` (optioneel, default de laatst vastgestelde) |
-| `200 OK` | `application/json`, de momentopname met de [ontwerpvelden op de onderwijsspecificatie](#o2-get-onderwijsspecificatiesid-ophalen), en de ruimtetypen, de expertiseprofielen en de leermiddelgroepen ernaast |
+| `200 OK` | `application/json`, de momentopname met de [ontwerpvelden op de onderwijsspecificatie](#o2--get-onderwijsspecificatiesid--ophalen), en de ruimtetypen, de expertiseprofielen en de leermiddelgroepen ernaast |
 | `400 Bad Request` | een onbekende versie |
 | `404 Not Found` | een onbekend `id` |
 | Neveneffect | geen: de opvraag laat het ontwerp in bewerking onaangeroerd |
@@ -520,7 +520,7 @@ De array `learningResourceGroups` staat naast `educationSpecifications` en draag
 | | |
 |---|---|
 | Query parameters | `versie` (optioneel, default de laatst vastgestelde) |
-| `200 OK` | `application/json`, de toetskant met de [ontwerpvelden op het toetsonderdeel](#o3-get-examenplanspecificatiesid-ophalen): toetsvorm, toetsduur, instrument, examenmateriaal en examinatorprofiel |
+| `200 OK` | `application/json`, de toetskant met de [ontwerpvelden op het toetsonderdeel](#o3--get-examenplanspecificatiesid--ophalen): toetsvorm, toetsduur, instrument, examenmateriaal en examinatorprofiel |
 | `400 Bad Request` | als O2 |
 | `404 Not Found` | als O2 |
 | Neveneffect | als O2 |
@@ -649,7 +649,7 @@ Per toetsonderdeelspecificatie in de array `educationSpecifications` van [result
 | `assessmentInstrumentId` | toetsinstrumentId | uuid | 0..1 | nee | `Toetsinstrument`, conceptplaat | voorstel, WB-06. F1-10 en F1-13 dragen "Beoordelingsformulier met rubric" |
 | `expertiseProfileIds` | expertiseprofielIds | array van uuid | 0..n | nee | `Expertise of functieprofiel` | voorstel, WB-04. F1-10 hangt "Examinator met baliepraktijk en toetsbekwaamheid" aan de toetsvormspecificatie |
 
-De arrays `roomTypes`, `expertiseProfiles` en `learningResourceGroups` komen in dezelfde vorm mee als op [O2](#o2-get-onderwijsspecificatiesid-ophalen). De voorbeeldpayload is het antwoord op O3 en valideert tegen result-structure.json en tegen education-design.json.
+De arrays `roomTypes`, `expertiseProfiles` en `learningResourceGroups` komen in dezelfde vorm mee als op [O2](#o2--get-onderwijsspecificatiesid--ophalen). De voorbeeldpayload is het antwoord op O3 en valideert tegen result-structure.json en tegen education-design.json.
 
 ##### O5 · `GET /onderwijsspecificaties/{id}/delta` · ophalen
 
@@ -663,7 +663,7 @@ De arrays `roomTypes`, `expertiseProfiles` en `learningResourceGroups` komen in 
 | Voorbeeld | `GET /onderwijsspecificaties/{id}/delta?van=0.2.0&naar=0.3.0` |
 
 
-De patch draagt de ontwerpvelden uit het bericht op [O2](#o2-get-onderwijsspecificatiesid-ophalen) en op [O3](#o3-get-examenplanspecificatiesid-ophalen); de volledige structuur komt over die twee operaties.
+De patch draagt de ontwerpvelden uit het bericht op [O2](#o2--get-onderwijsspecificatiesid--ophalen) en op [O3](#o3--get-examenplanspecificatiesid--ophalen); de volledige structuur komt over die twee operaties.
 
 **De versie van een ontwerp**
 
@@ -686,7 +686,7 @@ Deze dienst haalt het ontwerp op bij de aanbieder hierboven met O2, O3 en O5, en
 
 | | |
 |---|---|
-| Transport | HTTP POST naar de `callbackUrl` die de ontwerptool bij de catalogus registreerde, met [O8 van IS-OA-01](is-oa-01.md#o8-post-abonnementen-aanleveren) |
+| Transport | HTTP POST naar de `callbackUrl` die de ontwerptool bij de catalogus registreerde, met [O8 van IS-OA-01](is-oa-01.md#o8--post-abonnementen--aanleveren) |
 | Request body | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/processing-status.json): de status, met `specificationReference` op `gelukt` |
 | `200 OK` | geen response body |
 | `afgekeurd` | de geschonden regel met het veld en de waarde die de controle raakte |
@@ -694,7 +694,7 @@ Deze dienst haalt het ontwerp op bij de aanbieder hierboven met O2, O3 en O5, en
 | Idempotentie | op `eventId` ([ADR 0018](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/adr/0018-enterprise-messaging-patronen-voor-betrouwbare-koppelvlakken.md)) |
 
 
-De lading staat in Public en deze eenheid stelt er geen velden bij voor: [IS-OA-01](is-oa-01.md#o6-webhook-verwerkingsstatus-melden) beschrijft de verwerkingsstatus veld voor veld.
+De lading staat in Public en deze eenheid stelt er geen velden bij voor: [IS-OA-01](is-oa-01.md#o6--webhook-verwerkingsstatus--melden) beschrijft de verwerkingsstatus veld voor veld.
 
 **Validatie en foutafhandeling**
 

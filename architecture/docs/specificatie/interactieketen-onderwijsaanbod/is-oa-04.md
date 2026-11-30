@@ -107,7 +107,7 @@ Deze dienst ontsluit het geplande onderwijsaanbod in zijn lagen, per aanbod-id e
 | | |
 |---|---|
 | Query parameters | `status`, optioneel, filtert de onderliggende instanties |
-| `200 OK` | `application/json`, het aanbod met zijn onderliggende instanties ([het bericht](#o1-get-onderwijsaanbodid-ophalen)) |
+| `200 OK` | `application/json`, het aanbod met zijn onderliggende instanties ([het bericht](#o1--get-onderwijsaanbodid--ophalen)) |
 | `400 Bad Request` | een ongeldige filterwaarde |
 | `404 Not Found` | onbekend aanbod-id |
 | Idempotentie | alleen-lezen: herhalen levert hetzelfde resultaat |
@@ -296,7 +296,7 @@ Het aanbod dat O1 teruggeeft staat in [`is-oa-04-gepland-onderwijsaanbod.json`](
 | Bedoeld voor | herstel nadat een melding op O3 haar doel miste |
 | Interactie | I7 van het [interactiepatroon](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md), het aanbod op een specificatie opvragen |
 
-De response draagt hetzelfde bericht als O1: [het geplande onderwijsaanbod](#o1-get-onderwijsaanbodid-ophalen).
+De response draagt hetzelfde bericht als O1: [het geplande onderwijsaanbod](#o1--get-onderwijsaanbodid--ophalen).
 
 #### planbaar-onderwijsaanbod-afnemer, bij de onderwijscatalogus
 
@@ -315,7 +315,7 @@ Deze dienst meldt wat een planpoging opleverde. Zij verstuurt; de `callbackUrl` 
 | | |
 |---|---|
 | Transport | HTTP POST naar de `callbackUrl` die de afnemer met O4 registreerde |
-| Request body | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/processing-status.json) met de uitkomst van de planpoging ([het bericht](#o3-webhook-verwerkingsstatus-melden)) |
+| Request body | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/processing-status.json) met de uitkomst van de planpoging ([het bericht](#o3--webhook-verwerkingsstatus--melden)) |
 | `200 OK` | geen response body; de catalogus bevestigt de ontvangst en haalt het aanbod daarna op met O1 |
 | Bij uitblijven | retry met exponential backoff, daarna dead letter queue; herstel loopt via O2 |
 | Idempotentie | het [interactieoverzicht](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md#interactieoverzicht) eist haar op het status-id; een eigen melding-id staat op `voorstel` (W7) |
@@ -416,7 +416,7 @@ Deze dienst neemt de abonnementen aan op de meldingen die het planningssysteem z
 
 | | |
 |---|---|
-| Request body | [subscription.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/subscription.json): `callbackUrl` en de `events` waarop de afnemer zich abonneert ([het bericht](#o4-post-abonnementen-aanleveren)) |
+| Request body | [subscription.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/subscription.json): `callbackUrl` en de `events` waarop de afnemer zich abonneert ([het bericht](#o4--post-abonnementen--aanleveren)) |
 | `201 Created` | het abonnement met zijn `id` |
 | `400 Bad Request` | onbekend event of een onbruikbare `callbackUrl` |
 | Idempotentie | op `callbackUrl` plus event: een herhaalde registratie overschrijft de vorige |

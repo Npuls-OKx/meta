@@ -126,7 +126,7 @@ Deze dienst meldt dat een aanbodinstantie aanmeldbaar is en ontsluit daarna de a
 | | |
 |---|---|
 | Transport | HTTP POST naar de `callbackUrl` die de afnemer met O5 registreerde |
-| Request body | [offering-status-changed.json](schemas/offering-status-changed.json) ([het bericht](#o1-webhook-aanbod-aanmeldbaar-melden)) |
+| Request body | [offering-status-changed.json](schemas/offering-status-changed.json) ([het bericht](#o1--webhook-aanbod-aanmeldbaar--melden)) |
 | `200 OK` | geen response body; bevestigt de ontvangst, niet het oordeel |
 | Bij uitblijven | retry met exponential backoff, daarna dead letter queue |
 | Idempotentie | op `eventId`: een herhaalde delivery heeft geen extra effect (W6) |
@@ -212,7 +212,7 @@ De melding draagt de vorige versie zelf niet mee: de kernregistratie kent de ver
 | | |
 |---|---|
 | Query parameters | `versie` (optioneel, standaard de laatst gepubliceerde) |
-| `200 OK` | `application/json`, de aanmeldbare snede ([het bericht](#o2-get-aanmeldbaar-aanbodid-ophalen)) |
+| `200 OK` | `application/json`, de aanmeldbare snede ([het bericht](#o2--get-aanmeldbaar-aanbodid--ophalen)) |
 | `400 Bad Request` | geen response body; de client corrigeert de parameter en bepaalt de retry |
 | `404 Not Found` | een onbekend aanbod-id of een onbekende versie |
 | Voorbeeld | `GET /aanmeldbaar-aanbod/8c494250-b67a-4666-a762-6f9ec1e70aff?versie=0.1.0` |
@@ -374,7 +374,7 @@ De crebo 23450 en de kwalificatie 27141 staan in `source` op de opleidingslaag, 
 | Voorbehoud | `voorstel` (W7) |
 
 
-De respons draagt de wijziging op de snede die O2 levert: [de aanmeldbare snede](#o2-get-aanmeldbaar-aanbodid-ophalen). Voorbeeldpayload [`is-oa-05-delta-aanmeldvenster.json`](voorbeeldpayloads/is-oa-05-delta-aanmeldvenster.json), waarin het aanmeldvenster tussen versie `0.1.0` en `0.2.0` eerder sluit.
+De respons draagt de wijziging op de snede die O2 levert: [de aanmeldbare snede](#o2--get-aanmeldbaar-aanbodid--ophalen). Voorbeeldpayload [`is-oa-05-delta-aanmeldvenster.json`](voorbeeldpayloads/is-oa-05-delta-aanmeldvenster.json), waarin het aanmeldvenster tussen versie `0.1.0` en `0.2.0` eerder sluit.
 
 ##### O6 · `GET /aanmeldbaar-aanbod` · ophalen
 
@@ -387,7 +387,7 @@ De respons draagt de wijziging op de snede die O2 levert: [de aanmeldbare snede]
 | Voorbehoud | `voorstel` (W3) |
 
 
-De respons draagt per aanmeldbaar aanbod een referentie uit [offering-reference.json](schemas/offering-reference.json): `offeringId` (aanbodId) met `version` (versie), naar het model van de lijst die `GET /onderwijsspecificaties` teruggeeft. De snede per instantie volgt daarna op O2: [de aanmeldbare snede](#o2-get-aanmeldbaar-aanbodid-ophalen).
+De respons draagt per aanmeldbaar aanbod een referentie uit [offering-reference.json](schemas/offering-reference.json): `offeringId` (aanbodId) met `version` (versie), naar het model van de lijst die `GET /onderwijsspecificaties` teruggeeft. De snede per instantie volgt daarna op O2: [de aanmeldbare snede](#o2--get-aanmeldbaar-aanbodid--ophalen).
 
 #### aanmeldbaar-onderwijsaanbod-afnemer, bij de kernregistratie
 
@@ -406,7 +406,7 @@ Deze dienst meldt wat de kernregistratie met een aanmeldbaar aanbod deed. Zij ve
 | | |
 |---|---|
 | Transport | HTTP POST naar de `callbackUrl` van de afnemer; het afleveradres voor deze melding ligt bij instelling en leverancier ([S-E](#6-signaleringen)) |
-| Request body | [arrangement-status.json](schemas/arrangement-status.json) ([het bericht](#o4-webhook-inrichtingsstatus-melden)) |
+| Request body | [arrangement-status.json](schemas/arrangement-status.json) ([het bericht](#o4--webhook-inrichtingsstatus--melden)) |
 | `200 OK` | geen response body; bevestigt de ontvangst, niet het oordeel |
 | Bij uitblijven | retry met exponential backoff, daarna dead letter queue |
 | Idempotentie | op `eventId`: een herhaalde delivery heeft geen extra effect (W6) |
