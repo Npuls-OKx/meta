@@ -177,6 +177,15 @@ def enum_bevindingen(bestand):
     return uit
 
 
+def github_anker(kop):
+    """Het anker dat GitHub van een kop maakt: kleine letters, leestekens weg, elke spatie een streepje.
+
+    Letters met een accent blijven staan, en twee spaties rond een weggevallen teken worden twee
+    streepjes: "O6 · webhook `x` · melden" wordt o6--webhook-x--melden.
+    """
+    return re.sub(r"[^\w\- ]", "", kop.strip().lower()).replace(" ", "-")
+
+
 def anker_bevindingen(bestand):
     """Of elke interne verwijzing op een bestaande kop landt.
 
@@ -184,16 +193,13 @@ def anker_bevindingen(bestand):
     komt bovenaan de pagina uit. Deze toets loopt de verwijzingen binnen dit bestand na en die
     naar een ander markdown-bestand in dezelfde map.
     """
-    def slug(kop):
-        return re.sub(r"\s+", "-", re.sub(r"[^a-z0-9 -]", "", kop.lower()).strip())
-
     koppen = {}
     for ander in bestand.parent.glob("*.md"):
-        koppen[ander.name] = {slug(m.group(1)) for m in
+        koppen[ander.name] = {github_anker(m.group(1)) for m in
                               re.finditer(r"^#{1,6} (.+)$", ander.read_text(encoding="utf-8"), re.M)}
     uit = []
     tekst = bestand.read_text(encoding="utf-8")
-    for doel, anker in re.findall(r"\]\(([a-zA-Z0-9._/-]*)#([a-z0-9-]+)\)", tekst):
+    for doel, anker in re.findall(r"\]\(([a-zA-Z0-9._/-]*)#([\w-]+)\)", tekst):
         doc = doel or bestand.name
         if doc in koppen and anker not in koppen[doc]:
             uit.append(f"de verwijzing naar {doc}#{anker} landt op geen enkele kop")

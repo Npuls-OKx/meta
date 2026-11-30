@@ -247,3 +247,31 @@ class InDezeRepository(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AnkerZoalsGitHubHetMaakt(unittest.TestCase):
+    """Het anker van een kop volgt GitHub: een leesteken valt weg en elke spatie wordt een streepje.
+
+    Een kop als "O6 · webhook `x` · melden" krijgt op GitHub o6--webhook-x--melden. Een controle
+    die de spaties samenvoegt keurt een dode link goed en een werkende af (#593).
+    """
+
+    def test_given_een_kop_met_een_middenpunt_when_anker_then_twee_streepjes(self):
+        self.assertEqual(cv.github_anker("O6 · webhook `x` · melden"), "o6--webhook-x--melden")
+
+    def test_given_een_kop_met_een_accent_when_anker_then_blijft_de_letter(self):
+        self.assertEqual(cv.github_anker("Één opleiding"), "één-opleiding")
+
+    def test_given_een_link_met_een_streepje_when_de_kop_er_twee_maakt_then_een_bevinding(self):
+        with tempfile.TemporaryDirectory() as map_:
+            bestand = Path(map_) / "is-oa-01.md"
+            bestand.write_text("##### O6 · webhook `x` · melden\n\nZie [O6](#o6-webhook-x-melden).\n",
+                               encoding="utf-8")
+            self.assertIn("landt op geen enkele kop", waarover(cv.anker_bevindingen(bestand)))
+
+    def test_given_een_link_met_het_anker_van_github_when_toetsen_then_geen_bevinding(self):
+        with tempfile.TemporaryDirectory() as map_:
+            bestand = Path(map_) / "is-oa-01.md"
+            bestand.write_text("##### O6 · webhook `x` · melden\n\nZie [O6](#o6--webhook-x--melden).\n",
+                               encoding="utf-8")
+            self.assertEqual(cv.anker_bevindingen(bestand), [])
