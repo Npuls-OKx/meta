@@ -14,10 +14,6 @@
 Kern: 31 minuten, met de managementsamenvatting in deel 1. Alles: ongeveer drie uur.
 
 
-Wat hier staat is grotendeels **concept** en **voorstel**: een uitwerking om op te schieten. Niets is bekrachtigd door de sector, en release 0.0.1 van augustus 2026 kreeg geen review. Per stap hieronder zegt de statusregel waar dat deel op staat.
-
-![De producten van OKx op de statusladder, met het werk dat beweegt tussen status 1 en 4](img/visueel/status-nu.svg)
-
 Leestijd is de woordtelling gedeeld door honderdtwintig woorden per minuut, naar boven afgerond, het tempo waarop architectuurmateriaal leest dat een lezer moet kunnen navertellen. De kern telt de tekst van elk deel zonder de verdiepingen; de beelden en diagrammen tellen niet mee. Per stap staat de status van het materiaal met de lopende pull request erbij; de route schrijft geen statuswaarde over.
 
 ## Deel 1, context
@@ -308,7 +304,11 @@ Daarnaast loopt de proef met een OpenAPI-document per component in [meta PR 377]
 
 ### Status van de producten
 
-De product breakdown is een concept, en de producten erop worden aangescherpt. Wat er ligt, wat nu bepaald wordt en waar het naartoe gaat staat in [de status van het werk](context.md#status-van-het-werk). De laag die het langst openstaat is die van de instelling: wat een instelling doet, in welke volgorde, en welke informatie daarbij beweegt. Zolang dat beeld ontbreekt laat de set koppelingen zich niet afbakenen, en laat de vorm waarin zij uitkomt zich niet kiezen. Het vastzetten van de specificatie- en releasestructuur staat daarom stil tot dat beeld er is ([#424](https://github.com/Npuls-OKx/meta/issues/424)).
+![De producten van OKx op de statusladder, met het werk dat beweegt tussen status 1 en 4](img/visueel/status-nu.svg)
+
+Wat hier staat is grotendeels **concept** en **voorstel**: een uitwerking om op te schieten. Niets is bekrachtigd door de sector, en release 0.0.1 van augustus 2026 kreeg geen review. Per stap zegt de statusregel waar dat deel op staat.
+
+Er moest veel worden uitgezocht, en dat betaalt zich uit: de aanpak, de route naar de specificatie en de producten daaronder worden stabieler. Het team werkt nu aan een eerste release van elk product. Daarbij toetst OKx in twee richtingen. Van boven naar onder, zoals de product breakdown laat zien: van het leerroute scenario via het informatiemodel naar de interactieketens. En van onder naar boven: de interacties en interactieketens gaan al vroeg langs de bestaande koppelingen van leveranciers, zodat een verschil zichtbaar wordt terwijl het product nog beweegt. Wat er ligt en waar het naartoe gaat staat in [de status van het werk](context.md#status-van-het-werk).
 
 ### Verdieping: de koppelvlakspecificatie
 
