@@ -34,7 +34,7 @@ In [Npuls](https://npuls.nl/) werken alle mbo-scholen, hogescholen en universite
 
 OKx hoort bij de eerste belofte. Daarvoor beweegt het onderwijs naar een wendbaar georganiseerd systeem: naast het bestaande pad meer keuze, op eigen tempo, gepersonaliseerd en modulair. Npuls helpt instellingen die verschuiving te maken met pilots en adoptieprojecten, en [de instelling bepaalt het tempo](https://npuls.nl/veranderstrategie).
 
-Wat betekent dat voor een instelling en de gegevens die haar systemen intern uitwisselen? En voor de leveranciers van de software die het onderwijs ondersteunt? Drie studenten maken het concreet.
+Om dat te realiseren vraagt het iets van de gegevensuitwisseling van instellingen: intern, tussen hun eigen systemen, en extern, met andere instellingen en landelijke voorzieningen. Daar ligt de doelstelling van OKx. Volgens het [projectplan](projectdocumentatie/projectplan-okx.md#6-projectdoelstelling) levert het project een gemeenschappelijke taal en een set flexibele richtlijnen en functionele standaarden op, verankerd in een gestandaardiseerde architectuurmethode, ten behoeve van studentmobiliteit. Wat betekent dat voor een instelling, en voor de leveranciers van de software die het onderwijs ondersteunt? Drie studenten maken het concreet.
 
 Jochem volgt een reguliere opleiding (leerroute 1). Een school regelt voor hem vier dingen: wat hij leert, wanneer, dat hij erbij hoort, en wat hij behaalt. Dat doet elke instelling al, en het gaat redelijk goed.
 
