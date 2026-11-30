@@ -40,9 +40,13 @@ Jochem volgt een reguliere opleiding (leerroute 1). Een school regelt voor hem v
 
 ![Jochem, een opleiding: de stappen van instelling en student, met wat, wanneer, wie en behaald als specificatie, aanbod, verbintenis en resultaat](img/studentreis-jochem-20261113.png)
 
-Toch blijft er veel onzichtbaar. Elk team beschrijft zijn eigen opleiding, ook waar twee opleidingen grotendeels hetzelfde leren. In het voorbeeld hieronder delen twee technische opleidingen 70 procent van hun inhoud, en vindt de instelling die overlap met de hand, door te vergelijken, te overleggen en samen te plannen.
+Toch blijft er veel onzichtbaar. In het voorbeeld hieronder delen twee technische opleidingen 70 procent van hun inhoud.
 
 ![Het wat is voor 70 procent hetzelfde: twee opleidingen met overlappende inhoud, momenten en schaarse docenten en lokalen](img/wat-voor-70-procent-hetzelfde-20261113.png)
+
+Die overlap ziet niemand, want elk team beschrijft en verantwoordt zijn opleiding in een eigen vorm. Het systeem herkent niet dat het om dezelfde inhoud gaat. De instelling zoekt daarom per student met de hand uit of een resultaat van de ene opleiding past in de andere.
+
+![Elk team verantwoordt zijn eigen opleiding: twee opleidingen vertalen en ontwerpen hetzelfde kwalificatiekader elk in een eigen vorm, en het systeem ziet niet of een resultaat van de een past in de ander](img/elk-team-eigen-opleiding-20261113.png)
 
 Met meer keuze komen er vragen bij. Kyra combineert twee opleidingen binnen haar instelling (leerroute 4). Sinead volgt een module zonder opleiding (leerroute 7). Beide zijn voorbeelden van Npuls uit het hbo; de leerroutes gelden voor elke sector.
 
@@ -65,7 +69,7 @@ Daar zit de oplossing: een afspraak die op elke lijn dezelfde is. Beschrijven al
 
 ![Van een afspraak naar een ecosysteem: dezelfde beschrijving, systemen die elkaar begrijpen, en vraag en aanbod die meebewegen](img/van-een-afspraak-naar-een-ecosysteem-20261113.png)
 
-*De beelden van Jochem, de overlap en het ecosysteem komen uit het deck van de meekijksessie van 13 november 2026. De opleidingen, de aantallen en de 70 procent in het tweede beeld zijn een voorbeeld van de spreker en geen meting.*
+*De beelden van Jochem, de overlap, de twee teams en het ecosysteem komen uit het deck van de meekijksessie van 13 november 2026. De opleidingen, de aantallen en de 70 procent zijn een voorbeeld van de spreker en geen meting.*
 
 OKx legt die afspraak vast; de systemen blijven van de instelling en de leverancier. Zo'n afspraak draagt een voorwaarde, en levert waarde voor de student, de instelling en de leverancier tegelijk.
 
