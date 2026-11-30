@@ -116,7 +116,7 @@ Deze dienst ontsluit het aanmeldbare onderwijsaanbod per startmoment en meldt de
 | | |
 |---|---|
 | Transport | HTTP POST naar de `callbackUrl` die de afnemer met C5 registreerde |
-| Request body | [offering-status-changed.json](schemas/offering-status-changed.json) ([het bericht](#c1-webhook-aanmeldbaar-aanbod-beschikbaar-melden)) |
+| Request body | [offering-status-changed.json](schemas/offering-status-changed.json) ([het bericht](#c1--webhook-aanmeldbaar-aanbod-beschikbaar--melden)) |
 | `200 OK` | geen response body; bevestigt de ontvangst, niet het oordeel |
 | Bij uitblijven | retry met exponential backoff, daarna dead letter queue |
 | Idempotentie | op `offeringId` plus `newStatus`: een herhaalde delivery heeft geen extra effect |
@@ -203,7 +203,7 @@ Voorbeeldpayload: [`is-oa-06-statuswijziging-aanmeldbaar.json`](voorbeeldpayload
 | | |
 |---|---|
 | Query parameters | `cohort` (verplicht), `gewijzigdSinds` (optioneel, tijdstempel) |
-| `200 OK` | `application/json`, de aanmeldbare instanties ([het bericht](#c2-get-aanmeldbaar-aanbod-ophalen)) |
+| `200 OK` | `application/json`, de aanmeldbare instanties ([het bericht](#c2--get-aanmeldbaar-aanbod--ophalen)) |
 | `400 Bad Request` | een cohort dat de kernregistratie niet kent |
 | Idempotentie | alleen-lezen: herhalen geeft hetzelfde antwoord |
 | Voorbeeld | `GET /aanmeldbaar-aanbod?cohort=2026` |
@@ -445,13 +445,13 @@ Per regel het punt waarop de afstemming met AII een antwoord geeft, met het voor
 | | |
 |---|---|
 | Query parameters | `versie` (optioneel, standaard de laatste) |
-| `200 OK` | `application/json`, een enkele instantie ([het bericht](#c2-get-aanmeldbaar-aanbod-ophalen)) |
+| `200 OK` | `application/json`, een enkele instantie ([het bericht](#c2--get-aanmeldbaar-aanbod--ophalen)) |
 | `400 Bad Request` | onbekende versie |
 | `404 Not Found` | een onbekend aanbod-id |
 | Intrekking | een ingetrokken aanbod komt terug met status `geannuleerd`, ook na een gemist bericht |
 | Voorbehoud | Voorstel. Vorm van `GET /onderwijsaanbod/{id}` bij het planningssysteem, W4 |
 
-De response draagt hetzelfde bericht als C2, met een enkele instantie erin: [de aanmeldbare aanbodinstanties](#c2-get-aanmeldbaar-aanbod-ophalen).
+De response draagt hetzelfde bericht als C2, met een enkele instantie erin: [de aanmeldbare aanbodinstanties](#c2--get-aanmeldbaar-aanbod--ophalen).
 
 #### aanmeldbaar-onderwijsaanbod-afnemer, bij de voorziening voor centraal aanmelden
 
@@ -464,7 +464,7 @@ Deze dienst host de `callbackUrl` voor C1, roept C2 en C3 aan bij de aanbieder h
 | | |
 |---|---|
 | Transport | HTTP POST naar de `callbackUrl` die de kernregistratie met C5 registreerde. Op deze melding verstuurt centraal aanmelden en bouwt de kernregistratie het endpoint |
-| Request body | [offering-processing-status.json](schemas/offering-processing-status.json) ([het bericht](#c4-webhook-verwerkingsstatus-melden)) |
+| Request body | [offering-processing-status.json](schemas/offering-processing-status.json) ([het bericht](#c4--webhook-verwerkingsstatus--melden)) |
 | `200 OK` | geen response body; bevestigt de ontvangst, niet het oordeel |
 | Bij uitblijven | retry met exponential backoff, daarna dead letter queue |
 | Idempotentie | op `offeringReference` plus `status`: een herhaalde delivery heeft geen extra effect |

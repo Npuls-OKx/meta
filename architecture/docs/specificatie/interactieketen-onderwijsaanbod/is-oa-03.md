@@ -100,11 +100,11 @@ Deze dienst meldt dat een specificatie planbaar is en ontsluit haar structuur, a
 |---|---|
 | Interactie | I1 van het [interactiepatroon OC-P&R](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md): melden dat de specificatie planbaar is |
 | Transport | HTTP POST naar de `callbackUrl` die het planningssysteem met O6 registreerde |
-| Request body | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-reference.json) ([het bericht](#o1-webhook-specificatie-planbaar-melden)) |
+| Request body | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-reference.json) ([het bericht](#o1--webhook-specificatie-planbaar--melden)) |
 | `200 OK` | geen response body; bevestigt de ontvangst, niet het oordeel |
 | Bij uitblijven | retry met exponential backoff, daarna dead letter queue |
 | Idempotentie | op `specificationId` plus `version`: een tweede delivery wijst hetzelfde verzoek aan, waarop het planningssysteem haar herkent. W13 belegt een eigen `eventId` |
-| Voorbehoud | Met het [verzoek tot aanbod](#o1-webhook-specificatie-planbaar-melden) erbij op `voorstel` (W1) en het `eventId` op `voorstel` (W13) |
+| Voorbehoud | Met het [verzoek tot aanbod](#o1--webhook-specificatie-planbaar--melden) erbij op `voorstel` (W1) en het `eventId` op `voorstel` (W13) |
 
 
 **Bericht: het verzoek tot aanbod**
@@ -193,7 +193,7 @@ Voorbeeldpayload: [`is-oa-03-verzoek-tot-aanbod.json`](voorbeeldpayloads/is-oa-0
 |---|---|
 | Interactie | I2 van het [interactiepatroon OC-P&R](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md): de volledige structuur ophalen |
 | Query parameters | `versie` (optioneel, default de laatst gepubliceerde) |
-| `200 OK` | `application/json`, de volledige structuur ([het bericht](#o2-get-onderwijsspecificatiesid-ophalen)) |
+| `200 OK` | `application/json`, de volledige structuur ([het bericht](#o2--get-onderwijsspecificatiesid--ophalen)) |
 | `400 Bad Request` | onbekende versie; geen response body, de aanroeper bepaalt de retry |
 | `404 Not Found` | onbekend `id` |
 | Voorbehoud | Met het response body bij 400 en 404 op `voorstel` (W15) |
@@ -465,7 +465,7 @@ De sleutels binnen `rules` staan als voorstel, omdat rule-set.json daar een vrij
 | Voorbehoud | Met het response body bij 400 en 404 op `voorstel` (W15) |
 
 
-De response draagt de wijziging op dezelfde structuur als O2: [de onderwijsspecificatiestructuur](#o2-get-onderwijsspecificatiesid-ophalen).
+De response draagt de wijziging op dezelfde structuur als O2: [de onderwijsspecificatiestructuur](#o2--get-onderwijsspecificatiesid--ophalen).
 
 ##### O5 · `GET /onderwijsspecificaties` · ophalen
 
@@ -473,7 +473,7 @@ De response draagt de wijziging op dezelfde structuur als O2: [de onderwijsspeci
 |---|---|
 | Interactie | I7 van het [interactiepatroon OC-P&R](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md): herstellen na een gemiste melding |
 | Query parameters | `status` (optioneel, default `gepubliceerd`), `gewijzigdSinds` (optioneel, een tijdstempel), paginering (voorstel, W14) |
-| `200 OK` | `application/json`, de [lijst met verwijzingen](#o5-get-onderwijsspecificaties-ophalen) |
+| `200 OK` | `application/json`, de [lijst met verwijzingen](#o5--get-onderwijsspecificaties--ophalen) |
 | `400 Bad Request` | geen response body; de aanroeper corrigeert de parameter en bepaalt de retry |
 | Bedoeld voor | herstel na een gemiste melding, waarbij de reguliere stroom meldinggedreven blijft |
 | Voorbehoud | Met paginering op `voorstel` (W14) |
@@ -539,7 +539,7 @@ Deze dienst host de `callbackUrl` voor O1 en haalt daarna de structuur op met O2
 |---|---|
 | Interactie | I3 van het [interactiepatroon OC-P&R](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md): de ontvangst en de afkeur terugmelden |
 | Transport | HTTP POST naar de `callbackUrl` van de onderwijscatalogus, die het meldpatroon `verwerkingsstatus` draagt |
-| Request body | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/processing-status.json) met status `ontvangen`, `gestart` of `afgekeurd` ([het bericht](#o4-webhook-verwerkingsstatus-melden)) |
+| Request body | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/processing-status.json) met status `ontvangen`, `gestart` of `afgekeurd` ([het bericht](#o4--webhook-verwerkingsstatus--melden)) |
 | `200 OK` | geen response body; bevestigt de ontvangst, niet het oordeel |
 | Bij uitblijven | als O1: retry met exponential backoff, daarna dead letter queue |
 | Idempotentie | als O1 |
@@ -646,7 +646,7 @@ Deze dienst neemt de abonnementen aan op de meldingen die de catalogus zelf publ
 | | |
 |---|---|
 | Interactie | I8 van het [interactiepatroon OC-P&R](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md): het afleveradres vastleggen |
-| Request body | [subscription.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/subscription.json): de `callbackUrl` en de `events` waarop het planningssysteem zich abonneert ([het bericht](#o6-post-abonnementen-aanleveren)) |
+| Request body | [subscription.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/subscription.json): de `callbackUrl` en de `events` waarop het planningssysteem zich abonneert ([het bericht](#o6--post-abonnementen--aanleveren)) |
 | `201 Created` | het abonnement met zijn `id` |
 | `400 Bad Request` | onbekend event of een onbruikbare `callbackUrl`; de aanroeper bepaalt de retry |
 | Idempotentie | op `callbackUrl` plus event-type: een herhaalde registratie overschrijft de vorige |
@@ -690,7 +690,7 @@ Elke werkbrief belegt een veld of schema dat de beelden F2-01 en F2-03 vragen, e
 
 | Nr | Wat erbij moet | Waar | Versie-impact |
 |---|---|---|---|
-| W1 | Een eigen bericht voor het verzoek: een `requestId` (verzoekId), een `name` (naam), het aangevraagde cohort, het aanvraagmoment en de verwachte instroom. Het objecttype `Verzoek tot Aanbod / Intekening op specificatie` reist nu mee als de specificatie-referentie van bericht 1 | [offering-request.json](schemas/offering-request.json), het schema waarnaar O1 en [het bericht](#o1-webhook-specificatie-planbaar-melden) verwijzen, in Public opnemen naast specification-reference.json | Minor: een nieuw schema naast specification-reference.json, dat in I7 en processing-status.json ongewijzigd blijft |
+| W1 | Een eigen bericht voor het verzoek: een `requestId` (verzoekId), een `name` (naam), het aangevraagde cohort, het aanvraagmoment en de verwachte instroom. Het objecttype `Verzoek tot Aanbod / Intekening op specificatie` reist nu mee als de specificatie-referentie van bericht 1 | [offering-request.json](schemas/offering-request.json), het schema waarnaar O1 en [het bericht](#o1--webhook-specificatie-planbaar--melden) verwijzen, in Public opnemen naast specification-reference.json | Minor: een nieuw schema naast specification-reference.json, dat in I7 en processing-status.json ongewijzigd blijft |
 | W2 | De onderwijsvorm per leeronderdeel, in F2-03 "Simulatie in de leerapotheek, theorie ondersteunend". Het objecttype `Onderwijsvorm` staat in het informatiemodel | education-specification.json, veld `educationForm` (onderwijsvorm) op de leeronderdeelspecificatie, de sleutel die [education-design.json](schemas/education-design.json) draagt bij werkbrief WB-01 van [IS-OA-02](is-oa-02.md) | Minor: optioneel veld, bestaande implementaties blijven geldig |
 | W3 | Het gevraagde type leeromgeving, in F2-03 "Balie-simulatie in het skillslab". Het objecttype `Onderwijslocatie type` bestaat, en location.json noemt alleen de concrete locatie aan de aanbodkant | education-specification.json, veld `roomType` (onderwijslocatieType) op de leeronderdeelspecificatie, de naam die het informatiemodel bij `Onderwijslocatie type` annoteert | Minor: optioneel veld |
 | W4 | Het gevraagde docentprofiel, in F2-03 "Apothekersassistent-docent met baliepraktijk". Het objecttype `Expertise of functieprofiel` bestaat zonder schema | nieuw schema `expertise-profile.json`, plus veld `expertiseProfileIds` (expertiseprofielIds) in education-specification.json | Minor: een nieuw schema en een optioneel veld |

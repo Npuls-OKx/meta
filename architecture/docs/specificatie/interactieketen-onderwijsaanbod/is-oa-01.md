@@ -97,7 +97,7 @@ Deze dienst ontsluit de vastgestelde specificatiestructuur en meldt een statuswi
 | | |
 |---|---|
 | Query parameters | `status` (optioneel, default `gepubliceerd`), `gewijzigdSinds` (optioneel, RFC 3339), `leeruitkomstId` (voorstel, W3) |
-| `200 OK` | `application/json`, de [lijst met verwijzingen](#o1-get-onderwijsspecificaties-ophalen) |
+| `200 OK` | `application/json`, de [lijst met verwijzingen](#o1--get-onderwijsspecificaties--ophalen) |
 | `400 Bad Request` | geen response body; de client corrigeert de parameter en bepaalt de retry |
 | Voorbeeld | `GET /onderwijsspecificaties?status=gepubliceerd&gewijzigdSinds=2026-09-01T00:00:00Z` |
 
@@ -157,20 +157,20 @@ Een array zonder omhulling draagt geen plek voor een vervolgverwijzing of een to
 | | |
 |---|---|
 | Query parameters | `versie` (optioneel, default de laatst gepubliceerde) |
-| `200 OK` | `application/json`, de volledige structuur ([het bericht](#o3-post-onderwijsspecificaties-aanleveren)) |
+| `200 OK` | `application/json`, de volledige structuur ([het bericht](#o3--post-onderwijsspecificaties--aanleveren)) |
 | `400 Bad Request` | onbekende versie |
 | `404 Not Found` | onbekend `id` |
 | Delta | `GET /onderwijsspecificaties/{id}/delta` met `van` en `naar`, beide verplicht; response `application/json-patch+json` (RFC 6902) |
 
 
-De response draagt dezelfde structuur als de request body van O3: [de onderwijsspecificatiestructuur](#o3-post-onderwijsspecificaties-aanleveren).
+De response draagt dezelfde structuur als de request body van O3: [de onderwijsspecificatiestructuur](#o3--post-onderwijsspecificaties--aanleveren).
 
 ##### O7 · webhook `specificatie-status-gewijzigd` · melden
 
 | | |
 |---|---|
 | Transport | HTTP POST naar de `callbackUrl` die de afnemer met O8 registreerde |
-| Request body | [offering-status-changed.json](schemas/offering-status-changed.json) ([het bericht](#o7-webhook-specificatie-status-gewijzigd-melden)) |
+| Request body | [offering-status-changed.json](schemas/offering-status-changed.json) ([het bericht](#o7--webhook-specificatie-status-gewijzigd--melden)) |
 | `200 OK` | geen response body; bevestigt de ontvangst, niet het oordeel |
 | Bij uitblijven | retry met exponential backoff, daarna dead letter queue |
 | Idempotentie | op `eventId`: een herhaalde delivery heeft geen extra effect (W12) |
@@ -239,9 +239,9 @@ Deze dienst neemt een elders ontworpen specificatie aan, stelt haar vast en houd
 
 | | |
 |---|---|
-| Request body | `application/json`, de specificatiestructuur ([het bericht](#o3-post-onderwijsspecificaties-aanleveren)) |
+| Request body | `application/json`, de specificatiestructuur ([het bericht](#o3--post-onderwijsspecificaties--aanleveren)) |
 | `202 Accepted` | de levering met haar `leveringId`; het inhoudelijke oordeel volgt asynchroon op O6 |
-| `400 Bad Request` | [intake-rejection.json](schemas/intake-rejection.json) met de bevindingen, zodra de vorm of een verwijzing herstel vraagt ([het bericht](#o3-post-onderwijsspecificaties-aanleveren)) |
+| `400 Bad Request` | [intake-rejection.json](schemas/intake-rejection.json) met de bevindingen, zodra de vorm of een verwijzing herstel vraagt ([het bericht](#o3--post-onderwijsspecificaties--aanleveren)) |
 | `409 Conflict` | de catalogus draagt de wortel al op dezelfde versie |
 | Atomiciteit | de levering wordt in haar geheel aangenomen of afgewezen; bij afwijzing blijft de catalogus in de toestand van ervoor |
 
@@ -640,7 +640,7 @@ Voorbeeldpayload: [`is-oa-01-afkeuring-bij-de-poort.json`](voorbeeldpayloads/is-
 
 | | |
 |---|---|
-| Request body | `application/json`, de resultaatstructuur ([het bericht](#o4-post-examenplanspecificaties-aanleveren)) |
+| Request body | `application/json`, de resultaatstructuur ([het bericht](#o4--post-examenplanspecificaties--aanleveren)) |
 | `202 Accepted` | als O3 |
 | `400 Bad Request` | als O3. Een `appliesTo` naar een opleidingsprogrammaspecificatie buiten de catalogus geeft code `verwijzingOnbekend`: O3 gaat voor |
 | `409 Conflict` | als O3 |
@@ -832,7 +832,7 @@ De keuzedeelruimte in de summatieve resultaatstructuur loopt via `assesses` op d
 | `404 Not Found` | onbekend `leveringId`, of de bewaartermijn is verstreken (W17) |
 
 
-De response draagt hetzelfde bericht als O6: [de verwerkingsstatus](#o6-webhook-verwerkingsstatus-melden).
+De response draagt hetzelfde bericht als O6: [de verwerkingsstatus](#o6--webhook-verwerkingsstatus--melden).
 
 **Validatie en foutcodes**
 
@@ -870,7 +870,7 @@ Deze dienst meldt wat een verwerking opleverde. Zij verstuurt; de `callbackUrl` 
 | | |
 |---|---|
 | Transport | HTTP POST naar de `callbackUrl` die de afnemer met O8 registreerde |
-| Request body | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Datamodelschema's/processing-status.json); `afgekeurd` en `nietGelukt` dragen hun bevindingen ([het bericht](#o6-webhook-verwerkingsstatus-melden)), de sleutels erbij zijn voorstel (W14) |
+| Request body | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Datamodelschema's/processing-status.json); `afgekeurd` en `nietGelukt` dragen hun bevindingen ([het bericht](#o6--webhook-verwerkingsstatus--melden)), de sleutels erbij zijn voorstel (W14) |
 | `200 OK` | geen response body |
 | Bij uitblijven | retry met exponential backoff, daarna dead letter queue |
 | Idempotentie | op `eventId` (W12) |
@@ -1010,7 +1010,7 @@ Deze regels horen niet in de koppelvlakspecificatie zelf. Elk van hen wordt een 
 | W6 | Veld voor `Competenties / Skills` met `Vaardigheid`, `Kennis` en `Inzicht` eronder, elk met standaard en code | [learning-outcome.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/learning-outcome.json) | MINOR: optionele array, met een eigen schema voor het competentie-item |
 | W7 | Type voor de `Formatieve resultaat structuur` als eigen wortel naast het examenplan | [result-structure.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/result-structure.json), enum `specificationType` | MINOR: additieve enumwaarde. Strikt validerende ontvangers krijgen de waarde vooraf |
 | W8 | Drager voor het generieke basisdeel in het `Summatief Afrondingscriterium`: Nederlands en rekenen, Engels, loopbaan en burgerschap | result-structure.json via `ruleSetReferences` op het examenplan, plus een resultaateenheid in de instantie | Geen schemawijziging, wel een uitwerking van de regels en de instantie |
-| W9 | Het getypeerde regelobject uit [student-choice-rule.json](schemas/student-choice-rule.json) overnemen in `rules`, met de Engelse sleutels uit [het bericht](#o3-post-onderwijsspecificaties-aanleveren), en het gelijktrekken met de vier Nederlandse regeltypen en de bereiken van [regelset-payload.md](../student-keuze/regelset-payload.md) | [rule-set.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/rule-set.json) | MINOR voor het getypeerde regelobject naast de vrije vorm, MAJOR bij dichtzetten en bij overname van `ruleSetId` als sleutelnaam |
+| W9 | Het getypeerde regelobject uit [student-choice-rule.json](schemas/student-choice-rule.json) overnemen in `rules`, met de Engelse sleutels uit [het bericht](#o3--post-onderwijsspecificaties--aanleveren), en het gelijktrekken met de vier Nederlandse regeltypen en de bereiken van [regelset-payload.md](../student-keuze/regelset-payload.md) | [rule-set.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/rule-set.json) | MINOR voor het getypeerde regelobject naast de vrije vorm, MAJOR bij dichtzetten en bij overname van `ruleSetId` als sleutelnaam |
 | W10 | Releaseaanduiding naast `version` voor de vorm 2026.1 uit de voorbeelduitwerking, die buiten het semver-patroon valt | [education-specification.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/education-specification.json), of semver in de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json) | MINOR voor een additief veld, of geen schemawijziging bij semver in het voorbeeld |
 | W11 | Objecttype voor de `resultaateenheidspecificatie`, de laag tussen examenplan en toetsonderdeel | [informatiemodel.md](../../../model/informatiemodel/informatiemodel.md) en [begrippenlijst.md](../begrippen/begrippenlijst.md) | Geen schemawijziging: informatiemodel en begrippenlijst |
 | W12 | Een stabiel `eventId` op O6 en O7, waarop de ontvanger een herhaald bericht herkent, zoals [U5](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u5-bericht-versus-kanaal) voor herhaalbare verwerking vraagt | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/processing-status.json) en [specification-status-changed.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-status-changed.json), gelijk aan W6 van IS-OA-05 en W8 van IS-OA-06 | Optioneel: MINOR. Verplicht: MAJOR |

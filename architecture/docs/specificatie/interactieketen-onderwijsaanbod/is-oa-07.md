@@ -102,7 +102,7 @@ Deze dienst meldt dat een specificatie beschikbaar is, ontsluit de structuur en 
 | | |
 |---|---|
 | Transport | HTTP POST naar het afleveradres dat het leermanagementsysteem als ontvanger implementeert |
-| Request body | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-reference.json), het `specificationId` met zijn `version` ([het bericht](#o1-webhook-specificatie-beschikbaar-melden)) |
+| Request body | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-reference.json), het `specificationId` met zijn `version` ([het bericht](#o1--webhook-specificatie-beschikbaar--melden)) |
 | `200 OK` | geen response body; bevestigt de ontvangst, niet het oordeel |
 | Bij uitblijven | retry met exponential backoff, daarna dead letter queue |
 | Idempotentie | een tweede aflevering van dezelfde `specificationId` en `version` wijst hetzelfde bericht aan |
@@ -135,7 +135,7 @@ Voorbeeldpayload: [`is-oa-07-specificatieverwijzing.json`](voorbeeldpayloads/is-
 | | |
 |---|---|
 | Query parameters | `versie` (optioneel, zonder die parameter de laatst gepubliceerde) |
-| `200 OK` | `application/json`, de structuur tot leeronderdeel met de leeruitkomsten ([het bericht](#o2-get-onderwijsspecificatiesid-ophalen)) |
+| `200 OK` | `application/json`, de structuur tot leeronderdeel met de leeruitkomsten ([het bericht](#o2--get-onderwijsspecificatiesid--ophalen)) |
 | `400 Bad Request` | het response body staat nog open ([S21](signaleringen.md)) |
 | `404 Not Found` | onbekend `id`; het response body staat nog open ([S21](signaleringen.md)) |
 | Delta | `GET /onderwijsspecificaties/{id}/delta` met `van` en `naar`, beide verplicht; response `application/json-patch+json` (RFC 6902) |
@@ -145,9 +145,9 @@ Voorbeeldpayload: [`is-oa-07-specificatieverwijzing.json`](voorbeeldpayloads/is-
 
 **Bericht: de onderwijsspecificatiestructuur**
 
-Schema [`education-specification.json`](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/education-specification.json) · voorbeeldpayload bij [IS-OA-03](is-oa-03.md#o2-get-onderwijsspecificatiesid-ophalen)
+Schema [`education-specification.json`](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/education-specification.json) · voorbeeldpayload bij [IS-OA-03](is-oa-03.md#o2--get-onderwijsspecificatiesid--ophalen)
 
-Volgt [education-specification.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/education-specification.json), `vastgelegd`, met het gebruiksprofiel hieronder erop. De velden staan veld voor veld in [IS-OA-03](is-oa-03.md#o2-get-onderwijsspecificatiesid-ophalen), dat dezelfde structuur op dezelfde resource ontsluit.
+Volgt [education-specification.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/education-specification.json), `vastgelegd`, met het gebruiksprofiel hieronder erop. De velden staan veld voor veld in [IS-OA-03](is-oa-03.md#o2--get-onderwijsspecificatiesid--ophalen), dat dezelfde structuur op dezelfde resource ontsluit.
 
 ```mermaid
 sequenceDiagram
@@ -342,7 +342,7 @@ Volgt [education-specification-delta.json](https://github.com/Npuls-OKx/Public/b
 | | |
 |---|---|
 | Transport | HTTP POST naar het afleveradres dat het leermanagementsysteem als ontvanger implementeert |
-| Request body | [specification-status-changed.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-status-changed.json), de oude en de nieuwe versie ([het bericht](#o6-webhook-specificatie-status-gewijzigd-melden)) |
+| Request body | [specification-status-changed.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-status-changed.json), de oude en de nieuwe versie ([het bericht](#o6--webhook-specificatie-status-gewijzigd--melden)) |
 | `200 OK` | geen response body |
 | Bij uitblijven | als O1 |
 | Idempotentie | als O1 |
@@ -384,7 +384,7 @@ Deze dienst meldt wat het inrichten van de leeromgeving opleverde. Zij verstuurt
 | | |
 |---|---|
 | Transport | HTTP POST naar het afleveradres dat de onderwijscatalogus als ontvanger implementeert |
-| Request body | [arrangement-status.json](schemas/arrangement-status.json), de uitkomst van het inrichten ([het bericht](#o3-webhook-inrichtingsstatus-melden)) |
+| Request body | [arrangement-status.json](schemas/arrangement-status.json), de uitkomst van het inrichten ([het bericht](#o3--webhook-inrichtingsstatus--melden)) |
 | `200 OK` | geen response body |
 | Bij uitblijven | als O1 |
 | Idempotentie | als O1 |
@@ -446,14 +446,14 @@ Deze dienst meldt dat een leermiddelkoppeling beschikbaar is en ontsluit haar da
 | Voorbehoud | De payload staat op de componentpagina als nog uit te werken |
 
 
-De melding draagt een verwijzing en geen structuur; de leermiddelgroepen zelf komen op O5 ([het bericht](#o5-get-leermiddelkoppelingenid-ophalen)).
+De melding draagt een verwijzing en geen structuur; de leermiddelgroepen zelf komen op O5 ([het bericht](#o5--get-leermiddelkoppelingenid--ophalen)).
 
 ##### O5 · `GET /leermiddelkoppelingen/{id}` · ophalen
 
 | | |
 |---|---|
 | Query parameters | geen |
-| `200 OK` | `application/json`, de leermiddelgroepen per specificatie ([het bericht](#o5-get-leermiddelkoppelingenid-ophalen)) |
+| `200 OK` | `application/json`, de leermiddelgroepen per specificatie ([het bericht](#o5--get-leermiddelkoppelingenid--ophalen)) |
 | `400 Bad Request` | het response body staat nog open ([S21](signaleringen.md)) |
 | `404 Not Found` | onbekend `id`; het response body staat nog open ([S21](signaleringen.md)) |
 | Idempotentie | alleen-lezen: herhaald aanroepen levert hetzelfde resultaat |
