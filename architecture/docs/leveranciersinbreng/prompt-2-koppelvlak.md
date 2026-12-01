@@ -2,10 +2,10 @@
 
 Deze prompt vraagt de AI-agent van een leverancier met welke diensten zijn product gegevens uitwisselt, welke eisen het stelt en wat de leverancier belangrijk vindt. Lees eerst de [leeswijzer](README.md). Daar staat hoe je de prompt gebruikt en wat OKx de leverancier belooft.
 
-Kopieer het hele kader. Vul daarin `{leverancier}`, `{product}` en `{focus}` in.
+Kopieer het hele kader. Vul daarin `{product}` en `{focus}` in.
 
 ```text
-# Vraag van OKx aan de AI-agent van {leverancier}: koppelvlak
+# Vraag van OKx aan de AI-agent van een leverancier: koppelvlak
 
 ## Aanleiding
 
@@ -17,30 +17,30 @@ Wij beschrijven die uitwisseling als interactieketens. Een interactieketen is ee
 - het bericht, met een JSON-schema
 Daaronder liggen ons informatiemodel en onze begrippenlijst.
 
-OKx stelt {leverancier} drie losse vragen. Elke vraag staat op zichzelf:
+OKx stelt de leverancier drie losse vragen. Elke vraag staat op zichzelf:
 1. Product en ketens: hoe {product} meedoet in onze interactieketens.
-2. Koppelvlak: met welke diensten {product} gegevens uitwisselt, welke eisen het stelt en wat {leverancier} belangrijk vindt.
+2. Koppelvlak: met welke diensten {product} gegevens uitwisselt, welke eisen het stelt en wat de leverancier belangrijk vindt.
 3. Datamodel: hoe het datamodel van {product} zich verhoudt tot ons informatiemodel en onze JSON-schema's.
 
 Dit is vraag 2: koppelvlak. Met je antwoord zien we welke diensten en afspraken de praktijk al kent, en waar OEAPI past. OEAPI is de Open Education API, de standaard waar wij op bouwen. Beantwoord alleen deze vraag.
 
-De data van {leverancier} zien wij niet zelf in. Daarom vragen we het aan jou. Onze eigen specificaties zijn openbaar. Lees die dus ook, en leg {product} ernaast.
+De data van de leverancier zien wij niet zelf in. Daarom vragen we het aan jou. Onze eigen specificaties zijn openbaar. Lees die dus ook, en leg {product} ernaast.
 
 Focus: {focus}
 Kijk eerst naar alles wat met de focus te maken heeft. Beschrijf daarna de rest, als dat lukt.
 
 ## Onze belofte
 
-Je antwoord gaat eerst naar de mensen van {leverancier}. Zij lezen het na en beslissen wat ze aan ons sturen.
+Je antwoord gaat eerst naar de mensen van de leverancier. Zij lezen het na en beslissen wat ze aan ons sturen.
 
-- Wij publiceren nooit iets onder de naam van {leverancier}.
+- Wij publiceren nooit iets onder de naam van de leverancier.
 - Wat als openbaar is gemarkeerd, gebruiken we alleen samengevat en zonder naam. Waar het kan, voegen we het eerst samen met de antwoorden van andere leveranciers.
 - Wat als "alleen voor OKx" is gemarkeerd, blijft buiten onze openbare repositories. Het gaat niet naar andere leveranciers, ook niet via een werkgroep.
 
 ## Spelregels
 
-1. Lees alleen. Wijzig niets in de data of in de systemen van {leverancier}.
-2. Plaats niets in onze repositories. Open geen issue, pull request of comment. Je antwoord gaat alleen naar de mensen van {leverancier} die je deze vraag gaven.
+1. Lees alleen. Wijzig niets in de data of in de systemen van de leverancier.
+2. Plaats niets in onze repositories. Open geen issue, pull request of comment. Je antwoord gaat alleen naar de mensen van de leverancier die je deze vraag gaven.
 3. Houd de interne opbouw van {product} vertrouwelijk. Wij vragen wat {product} doet en welke gegevens het kent. Hoe het intern gebouwd is, vragen we niet. Noem dus niet:
    - interne namen van tabellen, modules, services of endpoints die niet al openbaar zijn
    - de interne opbouw van het product: services, databases, tussenlagen, infrastructuur of broncode
@@ -92,7 +92,7 @@ Kun je deze links niet openen, zeg dat dan meteen en stop. Wij sturen de bestand
 
 1. Lees de README van meta, de drie ketens en de uitgangspunten. Kijk bij de ketens vooral naar de tabel met interacties bovenaan.
 2. Zoek de open pull requests en branches over koppelvlakken, diensten, interactiepatronen of architectuurbesluiten. Lees wat ze veranderen.
-3. Maak een lijst van de soorten bronnen van {leverancier} die je kunt lezen, zoals een API-specificatie, integratiedocumentatie, exportbestanden of handleidingen. Zeg ook wat je niet kunt inzien.
+3. Maak een lijst van de soorten bronnen van de leverancier die je kunt lezen, zoals een API-specificatie, integratiedocumentatie, exportbestanden of handleidingen. Zeg ook wat je niet kunt inzien.
 4. Werk daarna de hoofdstukken af. Lees bij elk hoofdstuk de bestanden uit de leeslijst die erbij horen.
 
 ## Gevraagd antwoord
@@ -106,7 +106,7 @@ Valt je onderweg iets op, ook buiten de vragen of buiten het onderwerp van deze 
 ### 0. Over dit antwoord
 
 - Product en versie.
-- De soorten bronnen van {leverancier} die je las, en wat je niet kon inzien.
+- De soorten bronnen van de leverancier die je las, en wat je niet kon inzien.
 - De bestanden van OKx die je las, met de datum waarop je ze las.
 - De open pull requests en branches van OKx die je gebruikte, met hun nummer of naam.
 - De datum van je antwoord.
@@ -124,10 +124,10 @@ Beantwoord daarna:
 
 1. Welke versie van OEAPI gebruikt {product}, en voor welke interacties?
 2. Waar volgt {product} OEAPI zoals OKx het gebruikt? Waar wijkt het af, of breidt het OEAPI uit? Waarom?
-3. Hoe lang ondersteunt {leverancier} een versie van een interface? Hoe horen klanten dat er iets verandert?
+3. Hoe lang ondersteunt de leverancier een versie van een interface? Hoe horen klanten dat er iets verandert?
 4. Hoe snel antwoordt een dienst, wat doet een herhaalde aanroep, en wat gebeurt er als de dienst niet beschikbaar is?
 
-Heeft {leverancier} een openbare API-beschrijving, geef dan de link.
+Heeft de leverancier een openbare API-beschrijving, geef dan de link.
 
 ### 2. Eisen en beperkingen
 
@@ -146,8 +146,8 @@ Schrijf per regel één behoefte of beperking op.
 Beantwoord in een paar zinnen:
 
 1. Waar zit nu het meeste werk in het onderhoud van koppelingen? Noem geen bedragen en geen aantallen klanten.
-2. Wat levert een gedeelde afspraak {leverancier} op?
-3. Welke aandachtspunten ziet {leverancier} bij een gedeelde afspraak? Denk aan versies, het tempo van wijzigen, of afspraken die het product inperken.
+2. Wat levert een gedeelde afspraak de leverancier op?
+3. Welke aandachtspunten ziet de leverancier bij een gedeelde afspraak? Denk aan versies, het tempo van wijzigen, of afspraken die het product inperken.
 
 ### 4. Bijzonderheden
 
@@ -164,7 +164,7 @@ Noem alles wat opvalt en wat OKx moet weten. Doe dat ook als geen van de vragen 
 
 ### 5. Open vragen
 
-Nummer de vragen. Zet bij elke vraag voor wie hij is: voor de mensen van {leverancier}, of voor OKx.
+Nummer de vragen. Zet bij elke vraag voor wie hij is: voor de mensen van de leverancier, of voor OKx.
 
 ### 6. Overeenkomsten en verschillen
 

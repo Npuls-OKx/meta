@@ -28,8 +28,7 @@ Persoonsgegevens van studenten en medewerkers vragen we evenmin.
 
 1. Kies de prompt of prompts die je beantwoordt.
 2. Kopieer het hele kader uit het bestand.
-3. Vul drie velden in:
-   - `{leverancier}`: de naam van je organisatie
+3. Vul twee velden in:
    - `{product}`: de naam van het product
    - `{focus}`: de keten waar het antwoord vooral over gaat, bijvoorbeeld "de keten onderwijsaanbod". Die keten spreek je af met OKx. Laat je `{focus}` leeg, dan kijkt de agent naar alles.
 4. Laat de prompt draaien door een AI-agent in je eigen omgeving. Die agent moet bij de documentatie en het datamodel van het product kunnen.
