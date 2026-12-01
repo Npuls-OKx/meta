@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/rule-set-reference/voorstel",
+  "title": "Rule set references",
+  "DutchName": "Regelsetverwijzingen",
+  "$comment": "Voorstel van de interactieketen keuzedelen, IS-KD-01 (werkbrief W2). Het antwoord van GET /regelsets: per regelset de sleutel, de versie en de periode waarin die versie gold. Het element in $defs is de vorm die werkbrief W3 ook voor ruleSetReferences in education-specification/alfa voorstelt, zodat de versie bij de verwijzing staat.",
+  "type": "object",
+  "required": [
+    "ruleSetReferences"
+  ],
+  "properties": {
+    "ruleSetReferences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ruleSetReference"
+      },
+      "DutchName": "regelsetVerwijzingen"
+    }
+  },
+  "$defs": {
+    "ruleSetReference": {
+      "title": "Rule set reference",
+      "DutchName": "Regelsetverwijzing",
+      "type": "object",
+      "required": [
+        "ruleSetId",
+        "version"
+      ],
+      "properties": {
+        "ruleSetId": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "regelsetId"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "DutchName": "versie"
+        },
+        "validFrom": {
+          "type": "string",
+          "format": "date",
+          "DutchName": "geldigVanaf"
+        },
+        "validUntil": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "DutchName": "geldigTot"
+        }
+      }
+    }
+  }
+}

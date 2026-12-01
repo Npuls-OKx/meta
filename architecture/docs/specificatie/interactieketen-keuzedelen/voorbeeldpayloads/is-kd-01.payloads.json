@@ -1,0 +1,96 @@
+{
+  "naam": "Voorbeeldpayloads bij is-kd-01.md",
+  "bron": {
+    "wie_is_de_bron": "Elke payload gebruikt de vaste identificaties uit casus.md. Het veld schemas zegt tegen welke schema's zij valideert; controleer-interactiespec.py draait daarop.",
+    "waarom_los": "Een payload van honderden regels in het document duwt de berichtspecificatie uit beeld, en los is zij op te halen en te valideren zonder markdown eromheen. Relateert aan: #384"
+  },
+  "payloads": {
+    "is-kd-01-melding-specificatie-beschikbaar.json": {
+      "schemas": [
+        "specification-reference",
+        "notification-envelope"
+      ]
+    },
+    "is-kd-01-melding-specificatie-gewijzigd.json": {
+      "schemas": [
+        "specification-changed",
+        "notification-envelope"
+      ]
+    },
+    "is-kd-01-melding-specificatie-status-gewijzigd.json": {
+      "schemas": [
+        "specification-status-changed",
+        "notification-envelope"
+      ]
+    },
+    "is-kd-01-keuzedeelruimte.json": {
+      "schemas": [
+        "education-specification",
+        "elective-space-overlay"
+      ]
+    },
+    "is-kd-01-delta.json": {
+      "schemas": [
+        "education-specification-delta"
+      ]
+    },
+    "is-kd-01-specificatieverwijzing.json": {
+      "schemas": [
+        "specification-reference",
+        "specification-summary"
+      ]
+    },
+    "is-kd-01-regelsetverwijzingen.json": {
+      "schemas": [
+        "rule-set-reference"
+      ]
+    },
+    "is-kd-01-regelset.json": {
+      "schemas": [
+        "typed-rule-set"
+      ]
+    },
+    "is-kd-01-melding-regelset-gewijzigd.json": {
+      "schemas": [
+        "rule-set-changed",
+        "notification-envelope"
+      ]
+    },
+    "is-kd-01-verwerkingsuitkomst-gelukt.json": {
+      "schemas": [
+        "processing-status",
+        "choice-processing-outcome",
+        "notification-envelope"
+      ]
+    },
+    "is-kd-01-verwerkingsuitkomst-geen-passend-aanbod.json": {
+      "schemas": [
+        "processing-status",
+        "choice-processing-outcome",
+        "notification-envelope"
+      ]
+    },
+    "is-kd-01-verwerkingsuitkomst-niet-gelukt.json": {
+      "schemas": [
+        "processing-status",
+        "choice-processing-outcome",
+        "notification-envelope"
+      ]
+    },
+    "is-kd-01-abonnement.json": {
+      "schemas": [
+        "subscription"
+      ]
+    },
+    "is-kd-01-kiesbaarheidsuitkomst.json": {
+      "schemas": [
+        "eligibility-outcome"
+      ]
+    },
+    "is-kd-01-foutbericht.json": {
+      "schemas": [
+        "request-error"
+      ]
+    }
+  }
+}

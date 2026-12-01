@@ -1,0 +1,67 @@
+{
+  "offeringReferences": [
+    {
+      "offeringId": "daffa71f-d6dc-470e-9914-4477ea15075f",
+      "version": "0.1.0",
+      "specificationReference": {
+        "specificationId": "beaaaf4c-b267-41f7-9b8d-ac9a19a7dfe1",
+        "version": "0.1.0"
+      },
+      "status": "gepland",
+      "locationId": "59807057-a6f1-473b-9084-114644557a68",
+      "period": {
+        "start": "2028-02-07",
+        "end": "2028-04-14"
+      },
+      "groups": [
+        {
+          "id": "55169145-f993-4bfe-8b89-888807820d8d",
+          "name": "KD-K0037-28-P7",
+          "capacity": 24
+        }
+      ]
+    },
+    {
+      "offeringId": "2e8c6b95-0a4f-4de6-9c1b-7f0a5d3e1b62",
+      "version": "0.1.0",
+      "specificationReference": {
+        "specificationId": "afcf61eb-4dd4-4451-adec-2fb741ab2984",
+        "version": "0.1.0"
+      },
+      "status": "gepland",
+      "locationId": "59807057-a6f1-473b-9084-114644557a68",
+      "period": {
+        "start": "2028-02-07",
+        "end": "2028-04-14"
+      },
+      "groups": [
+        {
+          "id": "c3f71a28-9d64-4b17-8e05-2a6f4c9b7d31",
+          "name": "KD-K0262-28-P7",
+          "capacity": 30
+        }
+      ]
+    },
+    {
+      "offeringId": "9b1d4f73-6c28-4a90-bf15-3e7c8a2d5094",
+      "version": "0.1.0",
+      "specificationReference": {
+        "specificationId": "8a65a727-c407-45eb-ae7e-5c022d427a5f",
+        "version": "0.1.0"
+      },
+      "status": "gepland",
+      "locationId": "59807057-a6f1-473b-9084-114644557a68",
+      "period": {
+        "start": "2028-02-07",
+        "end": "2028-04-14"
+      },
+      "groups": [
+        {
+          "id": "7a0e5c81-4b39-42fd-9c76-1d8b3f6a2e54",
+          "name": "KD-K0023-28-P7",
+          "capacity": 28
+        }
+      ]
+    }
+  ]
+}

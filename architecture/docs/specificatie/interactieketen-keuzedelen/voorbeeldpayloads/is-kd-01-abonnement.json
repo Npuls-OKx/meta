@@ -1,0 +1,8 @@
+{
+  "id": "0d5f6a71-8c42-4e90-b3a7-1f5c8d2e6b04",
+  "callbackUrl": "https://sks.roc-lzd.example/okx/meldingen",
+  "events": [
+    "specificatie-gewijzigd",
+    "specificatie-status-gewijzigd"
+  ]
+}

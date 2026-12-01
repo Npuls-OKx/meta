@@ -1,0 +1,9 @@
+{
+  "eventType": "regelset-gewijzigd",
+  "eventId": "78920c58-697d-4749-ad27-0730eb1218a4",
+  "occurredAt": "2027-11-15T10:00:00+01:00",
+  "ruleSetId": "e4037953-17d6-40a4-9e59-92ec1f9c19a8",
+  "oldVersion": "0.1.0",
+  "newVersion": "0.2.0",
+  "changeClass": "additief"
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/eligibility-outcome/voorstel",
+  "title": "Eligibility outcome",
+  "DutchName": "Kiesbaarheidsuitkomst",
+  "$comment": "Voorstel van de interactieketen keuzedelen, IS-KD-01 (werkbrief W8). Het oordeel welke specificaties een student binnen een keuzecontext op een peilmoment mag kiezen, met per specificatie de reden bij een niet-kiesbare uitkomst en met de invoer waarop het oordeel rust (R6, R17). Het informatiemodel kent geen objecttype voor de uitkomst, het keuzemoment of de keuzecontext; dat staat als signalering. De operatie die dit bericht levert, GET /kiesbaarheid, staat eveneens als signalering.",
+  "type": "object",
+  "required": [
+    "studentId",
+    "choiceContextSpecificationId",
+    "choiceContextVersion",
+    "referenceMoment",
+    "evaluation"
+  ],
+  "properties": {
+    "studentId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "studentId"
+    },
+    "choiceContextSpecificationId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "keuzecontextSpecificatieId"
+    },
+    "choiceContextVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "DutchName": "keuzecontextVersie"
+    },
+    "referenceMoment": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "peilmoment"
+    },
+    "evaluation": {
+      "enum": [
+        "uitgevoerd",
+        "nietUitvoerbaar"
+      ],
+      "DutchName": "evaluatie"
+    },
+    "appliedRuleSets": {
+      "type": "array",
+      "items": {
+        "$ref": "https://okx.npuls.nl/schema/rule-set-reference/voorstel#/$defs/ruleSetReference"
+      },
+      "DutchName": "toegepasteRegelsets"
+    },
+    "resolvedScopes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resolvedScope"
+      },
+      "DutchName": "opgelosteBereiken"
+    },
+    "alreadyChosen": {
+      "type": "array",
+      "items": {
+        "$ref": "https://okx.npuls.nl/schema/specification-reference/alfa"
+      },
+      "DutchName": "reedsGekozen"
+    },
+    "remainingVolume": {
+      "$ref": "https://okx.npuls.nl/schema/volume/alfa",
+      "DutchName": "restopgave"
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/specificationOutcome"
+      },
+      "DutchName": "uitkomsten"
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reason"
+      },
+      "DutchName": "redenen"
+    }
+  },
+  "$defs": {
+    "resolvedScope": {
+      "DutchName": "Opgelost bereik",
+      "type": "object",
+      "required": [
+        "scopeId"
+      ],
+      "properties": {
+        "scopeId": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "bereikId"
+        },
+        "specificationReferences": {
+          "type": "array",
+          "items": {
+            "$ref": "https://okx.npuls.nl/schema/specification-reference/alfa"
+          },
+          "DutchName": "specificatieVerwijzingen"
+        }
+      }
+    },
+    "specificationOutcome": {
+      "DutchName": "Specificatie-uitkomst",
+      "type": "object",
+      "required": [
+        "specificationReference",
+        "eligible"
+      ],
+      "properties": {
+        "specificationReference": {
+          "$ref": "https://okx.npuls.nl/schema/specification-reference/alfa",
+          "DutchName": "specificatieVerwijzing"
+        },
+        "eligible": {
+          "type": "boolean",
+          "DutchName": "kiesbaar"
+        },
+        "offeringReferences": {
+          "type": "array",
+          "items": {
+            "$ref": "https://okx.npuls.nl/schema/offering-search-result/voorstel#/$defs/offeringSummary"
+          },
+          "DutchName": "aanbodVerwijzingen"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reason"
+          },
+          "DutchName": "redenen"
+        }
+      }
+    },
+    "reason": {
+      "DutchName": "Reden",
+      "type": "object",
+      "required": [
+        "code",
+        "description"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "vereisteLeeruitkomstOpen",
+            "buitenLocatieOfPeriode",
+            "keuzeomvangBereikt",
+            "keuzeomvangOnhaalbaar",
+            "geenPassendAanbod",
+            "specificatieNietMeerKiesbaar",
+            "behaaldStatusOnbekend",
+            "onbekendRegeltype",
+            "regelConflict",
+            "regelsetversieOnbeschikbaar"
+          ],
+          "DutchName": "code"
+        },
+        "description": {
+          "type": "string",
+          "DutchName": "omschrijving"
+        },
+        "involvedRuleIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "DutchName": "betrokkenRegelIds"
+        }
+      }
+    }
+  }
+}

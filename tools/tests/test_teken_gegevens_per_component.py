@@ -17,6 +17,11 @@ WORTEL = Path(__file__).resolve().parent.parent.parent
 STROMEN = WORTEL / "architecture/docs/specificatie/interactieketen-onderwijsaanbod/bron/stromen-onderwijsaanbod.json"
 REGELS = WORTEL / "architecture/model/informatiemodel/leerroute-uitwerking-model-lr1.json"
 
+# De ketens in deze repository, als lijst en niet als glob: een keten die nog in een oudere vorm
+# staat breekt de tests dan niet, en een keten die ontbreekt faalt met haar naam (#594).
+KETENS = ["interactieketen-onderwijsaanbod", "interactieketen-keuzedelen"]
+SPECMAP = WORTEL / "architecture/docs/specificatie"
+
 spec = importlib.util.spec_from_file_location(
     "teken_gegevens", WORTEL / "tools/scripts/teken-gegevens-per-component.py"
 )
@@ -140,6 +145,15 @@ class Exitcode(unittest.TestCase):
 
 
 class InDezeRepository(unittest.TestCase):
+
+    def test_given_elke_keten_when_lezen_then_bezit_een_component_iets_en_staat_de_plaat_er(self):
+        for keten in KETENS:
+            with self.subTest(keten=keten):
+                stromen = SPECMAP / keten / "bron" / f"stromen-{keten.removeprefix('interactieketen-')}.json"
+                self.assertTrue(stromen.is_file(), f"{stromen} ontbreekt")
+                kolommen, namen = tg.lees(stromen, REGELS)
+                self.assertTrue(any(groepen for _, groepen in kolommen), keten)
+                self.assertTrue((SPECMAP / keten / "img" / "gegevens-per-component.svg").is_file(), keten)
 
     def test_given_de_keten_van_deze_repository_when_lezen_then_bezit_elk_component_zijn_gegevens(self):
         kolommen, namen = tg.lees(STROMEN, REGELS)

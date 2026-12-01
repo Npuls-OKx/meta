@@ -19,6 +19,13 @@ from pathlib import Path
 WORTEL = Path(__file__).resolve().parent.parent.parent
 SPECIFICATIE = WORTEL / "architecture/docs/specificatie/interactieketen-onderwijsaanbod"
 
+# De ketens in deze repository, als lijst en niet als glob: een keten die nog in een oudere vorm
+# staat breekt de tests dan niet, en een keten die ontbreekt faalt met haar naam (#594).
+KETENS = ["interactieketen-onderwijsaanbod", "interactieketen-keuzedelen"]
+SPECMAP = WORTEL / "architecture/docs/specificatie"
+# Een keten die schema's van een andere keten hergebruikt, zoekt ook daar.
+HERGEBRUIK = {"interactieketen-keuzedelen": ["interactieketen-onderwijsaanbod"]}
+
 spec = importlib.util.spec_from_file_location(
     "controleer_interactiespec", WORTEL / "tools/scripts/controleer-interactiespec.py"
 )
@@ -236,6 +243,20 @@ class Herkenning(unittest.TestCase):
 
 
 class InDezeRepository(unittest.TestCase):
+
+    def test_given_elke_keten_when_checked_then_every_payload_validates(self):
+        public = WORTEL / ci.PUBLIC_STANDAARD
+        if not public.is_dir():
+            self.skipTest(f"{ci.PUBLIC_STANDAARD} ontbreekt; zet Npuls-OKx/Public ernaast")
+        for keten in KETENS:
+            with self.subTest(keten=keten):
+                map_ = SPECMAP / keten
+                self.assertTrue(map_.is_dir(), f"de keten {keten} ontbreekt")
+                mappen = [map_ / "schemas"] + [SPECMAP / k / "schemas" for k in HERGEBRUIK.get(keten, [])]
+                uitkomsten, gaten, bevindingen = ci.controleer(map_, mappen + [public])
+                self.assertEqual(bevindingen, [], keten)
+                self.assertEqual([p.plek for p in gaten], [], keten)
+                self.assertTrue(uitkomsten, f"{keten} draagt geen enkele voorbeeldpayload")
     """De controle op de interactiespecificatie onderwijsaanbod zelf."""
 
     def test_given_the_specification_in_this_repository_when_checked_then_no_findings(self):

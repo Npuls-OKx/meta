@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/choice-processing-outcome/voorstel",
+  "title": "Choice processing outcome",
+  "DutchName": "Verwerkingsuitkomst keuzemoment",
+  "$comment": "Voorstel van de interactieketen keuzedelen, IS-KD-01 (werkbrief W9). Een overlay op processing-status/alfa voor de melding waarmee het studentkeuzesysteem de catalogus zegt wat het inrichten van een keuzemoment opleverde: wat er is ingericht, welke regelsetversie het toepaste, en de reden bij een uitkomst die aandacht vraagt. processing-status/alfa draagt status, programmeOfferingId en specificationReference, en blijft onaangeroerd.",
+  "type": "object",
+  "properties": {
+    "createdReference": {
+      "type": "object",
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "DutchName": "type",
+          "$comment": "open lijst; in deze keten keuzemoment"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "id"
+        }
+      },
+      "DutchName": "gemaakteVerwijzing"
+    },
+    "ruleSetReference": {
+      "$ref": "https://okx.npuls.nl/schema/rule-set-reference/voorstel#/$defs/ruleSetReference",
+      "DutchName": "regelsetVerwijzing"
+    },
+    "reason": {
+      "$ref": "https://okx.npuls.nl/schema/eligibility-outcome/voorstel#/$defs/reason",
+      "DutchName": "reden"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "offeringInstances": [
+    {
+      "id": "daffa71f-d6dc-470e-9914-4477ea15075f",
+      "offeringType": "opleidingsprogramma-aanbod",
+      "version": "0.1.0",
+      "parentOfferingId": null,
+      "specificationReference": {
+        "specificationId": "beaaaf4c-b267-41f7-9b8d-ac9a19a7dfe1",
+        "version": "0.1.0"
+      },
+      "name": "K0037 Farmaceutische Patientenzorg, periode 7",
+      "status": "gepland",
+      "cohort": "2026",
+      "period": {
+        "start": "2028-02-07",
+        "end": "2028-04-14"
+      },
+      "locationId": "59807057-a6f1-473b-9084-114644557a68",
+      "minStudentCount": 12,
+      "maxStudentCount": 24,
+      "groups": [
+        {
+          "id": "55169145-f993-4bfe-8b89-888807820d8d",
+          "name": "KD-K0037-28-P7",
+          "capacity": 24
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "59807057-a6f1-473b-9084-114644557a68",
+      "locationType": "vestiging",
+      "name": "Hoofdlocatie Utrecht",
+      "partOfLocationId": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "offeringId": "9b1d4f73-6c28-4a90-bf15-3e7c8a2d5094",
+  "version": "0.1.0",
+  "offeringType": "opleidingsprogramma-aanbod",
+  "specificationReference": {
+    "specificationId": "8a65a727-c407-45eb-ae7e-5c022d427a5f",
+    "version": "0.1.0"
+  },
+  "oldStatus": "gepland",
+  "newStatus": "geannuleerd",
+  "cohort": "2026",
+  "eventId": "78920c58-697d-4749-ad27-0730eb1218a4"
+}

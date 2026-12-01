@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "parametersSluitenUit",
+    "description": "De parameters versie en geldigOp sluiten elkaar uit.",
+    "involvedParameters": [
+      "versie",
+      "geldigOp"
+    ]
+  }
+}

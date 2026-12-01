@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/notification-envelope/voorstel",
+  "title": "Notification envelope",
+  "DutchName": "Meldingsomhulling",
+  "$comment": "Voorstel van de interactieketen keuzedelen, IS-KD-01 (werkbrief W10). De velden die elke melding op een afleveradres draagt naast haar lichaam: de soort, zodat een ontvanger de soorten op een adres uit elkaar houdt, een eigen id voor herhaalbare verwerking (U5) en het moment van ontstaan. Een overlay op het lichaam van de melding, zoals specification-changed/alfa of rule-set-changed/voorstel.",
+  "type": "object",
+  "required": [
+    "eventType"
+  ],
+  "properties": {
+    "eventType": {
+      "type": "string",
+      "DutchName": "soort",
+      "$comment": "de waarden van events in subscription/alfa, met de soorten die deze keten voorstelt"
+    },
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "eventId"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "tijdstip"
+    }
+  }
+}

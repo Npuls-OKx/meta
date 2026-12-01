@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/offering-search-result/voorstel",
+  "title": "Offering search result",
+  "DutchName": "Zoekresultaat aanbod",
+  "$comment": "Voorstel van de interactieketen keuzedelen, IS-KD-02 (werkbrief W1). Het antwoord van GET /onderwijsaanbod bij de onderwijscatalogus met criteria: per aanbod de verwijzing met de kenmerken waarop de zoekvraag filtert. offering-reference/voorstel van de keten onderwijsaanbod draagt alleen sleutel en versie en sluit verdere sleutels uit; deze vorm draagt er status, locatie, periode en groepen bij. Of beide een schema worden staat als signalering.",
+  "type": "object",
+  "required": [
+    "offeringReferences"
+  ],
+  "properties": {
+    "offeringReferences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/offeringSummary"
+      },
+      "DutchName": "aanbodVerwijzingen"
+    }
+  },
+  "$defs": {
+    "offeringSummary": {
+      "title": "Offering summary",
+      "DutchName": "Aanbodverwijzing met kenmerken",
+      "type": "object",
+      "required": [
+        "offeringId",
+        "version",
+        "status"
+      ],
+      "properties": {
+        "offeringId": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "aanbodId"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "DutchName": "versie"
+        },
+        "specificationReference": {
+          "$ref": "https://okx.npuls.nl/schema/specification-reference/alfa",
+          "DutchName": "specificatieVerwijzing",
+          "$comment": "in de zoekvraag verplicht in het gebruik, in de kiesbaarheidsuitkomst weggelaten omdat de uitkomst eromheen de specificatie al draagt"
+        },
+        "status": {
+          "enum": [
+            "inPlanning",
+            "gepland",
+            "nietRealiseerbaar",
+            "geannuleerd"
+          ],
+          "DutchName": "status",
+          "$comment": "de waarden van status in education-offering/alfa"
+        },
+        "locationId": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "locatieId"
+        },
+        "period": {
+          "$ref": "https://okx.npuls.nl/schema/period/alfa",
+          "DutchName": "periode"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "https://okx.npuls.nl/schema/group/alfa"
+          },
+          "DutchName": "groepen"
+        }
+      }
+    }
+  }
+}

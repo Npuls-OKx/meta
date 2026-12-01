@@ -1,0 +1,8 @@
+{
+  "eventType": "specificatie-status-gewijzigd",
+  "eventId": "78920c58-697d-4749-ad27-0730eb1218a4",
+  "occurredAt": "2027-11-20T10:00:00+01:00",
+  "objectId": "8a65a727-c407-45eb-ae7e-5c022d427a5f",
+  "oldStatus": "gepubliceerd",
+  "newStatus": "gedeactiveerd"
+}

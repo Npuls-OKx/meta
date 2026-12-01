@@ -1,0 +1,77 @@
+{
+  "naam": "Interactieketen keuzedelen: de informatiestromen van fase 6",
+  "plaat": "OKx hoofdplaat v1.7<concept>",
+  "toelichting": "De informatiestromen van fase 6 van leerroute 1, met persona Jochem binnen een instelling: van het kiesbaar maken van een keuzedeel tot de lesgroep in de leeromgeving. Per stroom staat erbij wat er overheen gaat, uit welk beeld van de voorbeelduitwerking zij komt, en of hoofdplaat v1.7 de lijn al kent; een lijn die zij niet kent wordt gestippeld getekend. Beeld F6-03 tekent het planningssysteem als bron van het kiesbare aanbod; in deze keten voert planning het aanbod terug aan de onderwijscatalogus (de stroom IS-OA-04, contract in de keten onderwijsaanbod), en ontsluit de catalogus het daarna als IS-KD-02. Die afwijking staat als signalering voor de regeltabel. De componentnamen zijn die van de view, zodat de tekenaar ze terugvindt.",
+  "stromen": [
+    {
+      "van": "Planningssysteem",
+      "naar": "Onderwijscatalogus",
+      "label": "IS-OA-04",
+      "op_de_plaat": true,
+      "stroom": "id-020f091db6ea4763aad7527a98afaf99",
+      "plaatlabel": "Bevestiging creatie opleidingprogramma aanbod",
+      "wat": [
+        "het geplande keuzedeelaanbod K0037 in periode 7, met eenheid-aanbod en leergelegenheden",
+        "de terugvoer waarna de catalogus de bron is van het kiesbare aanbod"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-01; interactieketen onderwijsaanbod, IS-OA-04",
+      "aanduiding": "IS-OA-04",
+      "beeld": "",
+      "status": "gespecificeerd in de keten onderwijsaanbod",
+      "naam": "Gepland aanbod naar de catalogus",
+      "naam_kort": "terugvoer gepland aanbod"
+    },
+    {
+      "van": "Onderwijscatalogus",
+      "naar": "Student Keuze Systeem (SKS)",
+      "label": "IS-KD-01",
+      "op_de_plaat": true,
+      "stroom": "id-5f2568d7b99a49eaa863f539ae362f4d",
+      "plaatlabel": "Onderwijsprogramma aanbod",
+      "wat": [
+        "de keuzedeelruimte met haar keuzedelen, studielast en kiesbaarheidsklasse",
+        "de regelset in de getypeerde vorm"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-02",
+      "aanduiding": "IS-KD-01",
+      "beeld": "F6-02",
+      "status": "zonder koppelingspecificatie, voorstel",
+      "naam": "Specificatie en keuzeregels naar het studentkeuzesysteem",
+      "naam_kort": "specificatie en keuzeregels"
+    },
+    {
+      "van": "Onderwijscatalogus",
+      "naar": "Student Keuze Systeem (SKS)",
+      "label": "IS-KD-02",
+      "op_de_plaat": true,
+      "stroom": "id-5f2568d7b99a49eaa863f539ae362f4d",
+      "plaatlabel": "Onderwijsprogramma aanbod",
+      "wat": [
+        "het kiesbare keuzedeelaanbod met periode, locatie en groepen"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-03",
+      "aanduiding": "IS-KD-02",
+      "beeld": "F6-03",
+      "status": "zonder koppelingspecificatie, voorstel",
+      "naam": "Kiesbaar keuzedeelaanbod naar het studentkeuzesysteem",
+      "naam_kort": "kiesbaar keuzedeelaanbod"
+    },
+    {
+      "van": "Student Keuze Systeem (SKS)",
+      "naar": "Onderwijscatalogus",
+      "label": "IS-KD-01",
+      "op_de_plaat": false,
+      "stroom": "",
+      "plaatlabel": "",
+      "wat": [
+        "de verwerkingsuitkomst van het keuzemoment, met de toegepaste regelsetversie"
+      ],
+      "bron": "PR 364, operatie 11",
+      "aanduiding": "IS-KD-01",
+      "beeld": "",
+      "status": "voorstel",
+      "naam": "Specificatie en keuzeregels naar het studentkeuzesysteem",
+      "naam_kort": "specificatie en keuzeregels"
+    }
+  ]
+}

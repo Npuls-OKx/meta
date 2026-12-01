@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/request-error/voorstel",
+  "title": "Request error",
+  "DutchName": "Foutbericht",
+  "$comment": "Voorstel van de interactieketen keuzedelen, IS-KD-01 (werkbrief W11). Het lichaam bij een HTTP-foutcode op een opvraag, met een code uit een vaste lijst, een omschrijving en de parameters die het betreft. Vult werkbrief W15 van IS-OA-03 in, naar het model van bottleneck/alfa.",
+  "type": "object",
+  "required": [
+    "error"
+  ],
+  "properties": {
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "description"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "parameterOntbreekt",
+            "parameterNietTeLezen",
+            "parametersSluitenUit",
+            "onbekendeSleutel",
+            "onbekendeVersie",
+            "geenToegang"
+          ],
+          "DutchName": "code"
+        },
+        "description": {
+          "type": "string",
+          "DutchName": "omschrijving"
+        },
+        "involvedParameters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "DutchName": "betrokkenParameters"
+        }
+      },
+      "DutchName": "fout"
+    }
+  }
+}
