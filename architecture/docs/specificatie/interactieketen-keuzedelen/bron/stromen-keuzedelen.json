@@ -72,6 +72,92 @@
       "status": "voorstel",
       "naam": "Specificatie en keuzeregels naar het studentkeuzesysteem",
       "naam_kort": "specificatie en keuzeregels"
+    },
+    {
+      "van": "Student Keuze Systeem (SKS)",
+      "naar": "Planningssysteem",
+      "label": "IS-KD-03",
+      "op_de_plaat": true,
+      "stroom": "id-726d0826868b4be1afc4145fbd9ad49c",
+      "plaatlabel": "",
+      "wat": [
+        "de verbintenissen op het keuzedeelaanbod in de toestand aangemeld",
+        "terug de capaciteitsgroep waarin de planner indeelde"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-05",
+      "aanduiding": "IS-KD-03",
+      "beeld": "F6-05",
+      "status": "voorstel, contract in IS-SI-02 en IS-OA-04",
+      "naam": "Keuzes naar planning",
+      "naam_kort": "keuzes naar planning"
+    },
+    {
+      "van": "Planningssysteem",
+      "naar": "Onderwijscatalogus",
+      "label": "IS-KD-04",
+      "op_de_plaat": true,
+      "stroom": "id-020f091db6ea4763aad7527a98afaf99",
+      "plaatlabel": "Bevestiging creatie opleidingprogramma aanbod",
+      "wat": [
+        "het keuzedeelaanbod na de indeling, met de capaciteitsgroep"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-07",
+      "aanduiding": "IS-KD-04",
+      "beeld": "F6-07",
+      "status": "gespecificeerd, contract in IS-OA-04",
+      "naam": "Bijgewerkt keuzedeelaanbod naar de catalogus",
+      "naam_kort": "bijgewerkt keuzedeelaanbod"
+    },
+    {
+      "van": "Student Keuze Systeem (SKS)",
+      "naar": "Kernregistratie systeem studenten (KRS)",
+      "label": "IS-KD-05",
+      "op_de_plaat": true,
+      "stroom": "id-642ea2bf4fcd4d58968ba4f952a7e990",
+      "plaatlabel": "Student Opleidingsprogramma verbintenis (type: keuzedeel/credential)",
+      "wat": [
+        "de keuze voor K0037 als aanmelding op het keuzedeelaanbod"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-08",
+      "aanduiding": "IS-KD-05",
+      "beeld": "F6-08",
+      "status": "voorstel, contract in IS-SI-01",
+      "naam": "Keuzes naar de kernregistratie en inschrijving terug",
+      "naam_kort": "keuze en inschrijving"
+    },
+    {
+      "van": "Kernregistratie systeem studenten (KRS)",
+      "naar": "Student Keuze Systeem (SKS)",
+      "label": "IS-KD-05",
+      "op_de_plaat": true,
+      "stroom": "id-865f297e8c1f4371aa143aa225fe4b7f",
+      "plaatlabel": "Student, opleidingprogramma verbintenis, relevante groepen",
+      "wat": [
+        "de verbintenis op het keuzedeel in de toestand ingeschreven"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-11",
+      "aanduiding": "IS-KD-05",
+      "beeld": "F6-11",
+      "status": "voorstel, contract in IS-SI-02",
+      "naam": "Keuzes naar de kernregistratie en inschrijving terug",
+      "naam_kort": "keuze en inschrijving"
+    },
+    {
+      "van": "Kernregistratie systeem studenten (KRS)",
+      "naar": "Student volg systeem (SVS)",
+      "label": "IS-KD-06",
+      "op_de_plaat": false,
+      "stroom": "",
+      "plaatlabel": "",
+      "wat": [
+        "de verbintenissen op het keuzedeel na de inschrijving"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-10",
+      "aanduiding": "IS-KD-06",
+      "beeld": "F6-10",
+      "status": "voorstel, contract in IS-SI-02",
+      "naam": "Verbintenissen naar het studentvolgsysteem",
+      "naam_kort": "verbintenissen naar het volgsysteem"
     }
   ]
 }

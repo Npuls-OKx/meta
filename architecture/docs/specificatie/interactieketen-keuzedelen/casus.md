@@ -13,7 +13,7 @@ De kolom Bron zegt waar de identificatie vandaan komt.
 
 ## De versie per object
 
-Elk object draagt versie `0.1.0`, de pin die de voorbeeldpayloads in Public en de keten onderwijsaanbod aanhouden. Twee objecten krijgen in deze keten een tweede versie, omdat de casus een wijziging tijdens een open keuzemoment laat zien: de regelset gaat van `0.1.0` naar `0.2.0` en de keuzedeelruimte die naar haar wijst eveneens.
+Elk object draagt versie `0.1.0`, de pin die de voorbeeldpayloads in Public en de keten onderwijsaanbod aanhouden. Twee soorten objecten krijgen in deze keten een tweede versie. De regelset en de keuzedeelruimte gaan van `0.1.0` naar `0.2.0`, omdat de casus een wijziging tijdens een open keuzemoment laat zien. Het keuzedeelaanbod met zijn eenheid en leergelegenheden gaat naar `0.2.0` na de indeling in F6-06, die IS-KD-04 terugmeldt.
 
 ## De opleiding en de keuzedeelruimte
 

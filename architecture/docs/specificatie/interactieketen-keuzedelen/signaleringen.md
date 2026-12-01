@@ -33,6 +33,11 @@ Elke rij zegt wat er is aangetroffen en welk besluit dat vraagt; de interactiesp
 | S25 | Hoe een regelset het maatwerkpad op een goede onderbouwing uitdrukt, en wie die onderbouwing beoordeelt, is niet belegd | IS-KD-01 | Inbrengen bij de kerngroep techniek, als kandidaat-regeltype |
 | S26 | Ontwerpeis 0015 vraagt dat keuzemoment en roostering op dezelfde voorwaarde-regel rusten; het planningssysteem claimt daarvoor keuzeregelset-afnemer | IS-KD-01 | Inbrengen bij de kerngroep techniek |
 | S27 | Het leveranciersbelang staat in de leerroute-uitwerking; in het kaderscenario in Public komt het woord leverancier niet voor. Fase 6 is in meta en in Public anders geformuleerd | alle | Gelijktrekken in de volgende ronde van het kaderscenario |
+| S28 | Wie de verbintenis op het keuzedeel bezit tussen de keuze en de inschrijving. Beeld F6-04 laat haar bij het studentkeuzesysteem ontstaan, F6-09 schrijft in bij de kernregistratie. Deze keten laat het studentkeuzesysteem `/verbintenissen` bouwen tot de inschrijving, en de kernregistratie daarna | IS-KD-03, IS-KD-05 | De bezitter per toestand, en of twee bezitters van dezelfde resource wenselijk zijn |
+| S29 | De keuze reist naar planning als verbintenis die het studentkeuzesysteem ontsluit (IS-KD-03), en naar de kernregistratie als aanmelding (IS-KD-05). Beide volgen het plan; een keuze is in het model een `Aanmelding` met verbintenissen erop | IS-KD-03, IS-KD-05 | Een vorm voor de keuze, voor beide afnemers |
+| S30 | `application.json` eist een persoon met geboortedatum. Bij een keuze kent de kernregistratie de student al, en een geboortedatum hoort niet in een keuze | IS-KD-05 | `studentId` als alternatief voor `person`, W2 van IS-KD-05 |
+| S31 | Het aantal ingedeelden in een groep, 18 van 24, heeft geen veld, en `status` kent geen waarde voor fijnmazig gepland | IS-KD-04 | W1 en W2 van IS-KD-04 |
+| S32 | IS-KD-03, -05 en -06 voeren contracten uit van de keten student-instroom, die nog in [PR 387](https://github.com/Npuls-OKx/meta/pull/387) staat. De links staan vastgepind op commit `aeed361` | IS-KD-03, IS-KD-05, IS-KD-06 | De links naar `dev` omzetten na de merge van PR 387 |
 
 ## Kandidaat-regeltypen
 

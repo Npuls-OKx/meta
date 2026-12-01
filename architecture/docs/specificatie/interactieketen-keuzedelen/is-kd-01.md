@@ -658,7 +658,7 @@ Per operatie wat een nieuwe regelsetversie betekent: O2 draagt de verwijzing die
 
 ![De dienst keuzeregelset-afnemer bij het studentkeuzesysteem](img/dienst-student-keuze-systeem-sks-keuzeregelset-afnemer.svg)
 
-Deze dienst roept O5 en O6 aan, host de `callbackUrl` voor O7, en behandelt een regel met een onbekend type als een regelset die niet te evalueren is. Het planningssysteem claimt dezelfde dienst in [IS-KD-03](README.md#7-de-interactiespecificaties), zodat keuzemoment en planning op dezelfde regel rusten.
+Deze dienst roept O5 en O6 aan, host de `callbackUrl` voor O7, en behandelt een regel met een onbekend type als een regelset die niet te evalueren is. Het planningssysteem claimt dezelfde dienst in [IS-KD-04](is-kd-04.md#keuzeregelset-afnemer-bij-het-planningssysteem), zodat keuzemoment en planning op dezelfde regel rusten.
 
 #### verwerkingsuitkomst-aanbieder, bij het studentkeuzesysteem
 

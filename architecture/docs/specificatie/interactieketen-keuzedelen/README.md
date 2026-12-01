@@ -6,8 +6,8 @@
 | **Doelgroep** | De informatiemanager en architect van een instelling die uitvraagt, en de software-architect en implementatiespecialist van een leverancier die bouwt |
 | **Dient als input voor** | Een eis in een aanbesteding, een bouwopdracht aan een leverancier, en de koppelvlakspecificaties in [Npuls-OKx/Public](https://github.com/Npuls-OKx/Public/tree/dev/Koppelvlakspecificaties) |
 | **Kaderstelling** | [Leerroute scenario van leerroute 1](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/kaderscenario's/leerroute-1-regulier.md#fase-6--organiseren-van-keuzemomenten) met [persona Jochem](../leerroute-uitwerking/doc/persona_jochem.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), fase 6 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-6-organiseren-van-keuzemomenten), en de [keuze-requirements](../student-keuze/keuze-requirements.md) |
-| **Inhoud** | Twee interactiespecificaties tussen drie applicatiecomponenten, elk met haar operaties, berichten en een voorbeeldpayload die valideert, plus de terugvoer van planning naar de catalogus |
-| **Status** | Tussenoplevering T1 van drie. IS-KD-01 is deels vastgelegd, IS-KD-02 is voorstel. IS-KD-03 tot en met IS-KD-09 komen in T2 en T3 |
+| **Inhoud** | Zes interactiespecificaties tussen zes applicatiecomponenten, elk met haar operaties, berichten en een voorbeeldpayload die valideert, plus de terugvoer van planning naar de catalogus |
+| **Status** | Tussenoplevering T2 van drie. IS-KD-01 is deels vastgelegd en IS-KD-04 vastgelegd via IS-OA-04; de overige zijn voorstel. IS-KD-03, -05 en -06 voeren contracten uit de keten student-instroom uit ([PR 387](https://github.com/Npuls-OKx/meta/pull/387)). IS-KD-07 tot en met IS-KD-09 komen in T3 |
 
 ## Leeswijzer
 
@@ -30,13 +30,17 @@ Elk objecttype en elke instantie hier komt uit het [informatiemodel OKx](../../.
 
 ![De informatiestromen van deze keten, uitgelicht op de informatiestromen-hoofdplaat v1.7](img/hoofdplaat-keuzedelen.svg)
 
-De componenten die meedoen zijn omlijnd en bij elke stroom staat wat er overheen gaat. De terugmelding van het studentkeuzesysteem aan de catalogus staat gestippeld: zij krijgt haar lijn op een volgende plaatversie.
+De componenten die meedoen zijn omlijnd en bij elke stroom staat wat er overheen gaat. Gestippeld staat wat de plaat nog niet kent: de terugmelding aan de catalogus en de lijn naar het studentvolgsysteem.
 
 | Nr | Naam | Van | Naar | Wat erover gaat | Stand |
 |---|---|---|---|---|---|
 | IS-OA-04 | Gepland aanbod naar de catalogus | Planningssysteem | Onderwijscatalogus | Het geplande keuzedeelaanbod in zijn lagen, de terugvoer waarna de catalogus de bron is | Vastgelegd in de [keten onderwijsaanbod](../interactieketen-onderwijsaanbod/is-oa-04.md); deze keten voegt er de keuzedeelpayload aan toe |
 | IS-KD-01 | Specificatie en keuzeregels naar het studentkeuzesysteem | Onderwijscatalogus | Student Keuze Systeem (SKS) | De keuzedeelruimte met haar keuzedelen, de regelset in de getypeerde vorm, en terug de verwerkingsuitkomst van het keuzemoment | Deels vastgelegd: de specificatie en haar meldingen; de regelset en de verwerkingsuitkomst voorstel |
 | IS-KD-02 | Kiesbaar keuzedeelaanbod naar het studentkeuzesysteem | Onderwijscatalogus | Student Keuze Systeem (SKS) | Het geplande keuzedeelaanbod met periode, locatie en groepen, doorzoekbaar | Voorstel: de zoekvraag bij de catalogus ([ADR 0007](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/adr/0007-student-keuze-criteria-als-query-parameters-onderwijs-aanbod.md)) |
+| IS-KD-03 | Keuzes naar planning | Student Keuze Systeem (SKS) | Planningssysteem | De verbintenissen op het keuzedeelaanbod in de toestand `aangemeld`, en terug de capaciteitsgroep | Voorstel, op het contract van IS-SI-02 en IS-OA-04 |
+| IS-KD-04 | Bijgewerkt keuzedeelaanbod naar de catalogus | Planningssysteem | Onderwijscatalogus | Het keuzedeelaanbod na de indeling, en de regelset naar planning | Vastgelegd via IS-OA-04; de regelset voorstel via IS-KD-01 |
+| IS-KD-05 | Keuzes naar de kernregistratie en inschrijving terug | Student Keuze Systeem (SKS) | Kernregistratie systeem studenten (KRS) | De keuze als aanmelding, en terug de verbintenis in de toestand `ingeschreven` | Voorstel, op het contract van IS-SI-01 en IS-SI-02 |
+| IS-KD-06 | Verbintenissen naar het studentvolgsysteem | Kernregistratie systeem studenten (KRS) | Student volg systeem (SVS) | De verbintenissen op het keuzedeel na de inschrijving | Voorstel, op het contract van IS-SI-02; de lijn staat nog niet op de plaat |
 
 Een instelling wijst hier aan welke interactiespecificatie zij uitvraagt; de aanduiding blijft staan ook als de naam verandert.
 
@@ -44,17 +48,49 @@ Een instelling wijst hier aan welke interactiespecificatie zij uitvraagt; de aan
 
 ![Beeld F6-02: de keuzedeelspecificatie K0037 met haar eenheid en leeronderdelen, K0262, en de student keuze regelset met twee blokken, van de onderwijscatalogus naar het studentkeuzesysteem](../../../model/informatiemodel/img/regels/f6-02-onderwijscatalogus-ontsluit-specificatie-en-keuzeregels-naar-het-studentkeuzesysteem.svg)
 
-De regelset reist als eigen object naast de specificaties: het studentkeuzesysteem leidt de kiesbare lijst zelf af. Dezelfde regel leest het planningssysteem.
+De regelset reist als eigen object mee: het studentkeuzesysteem leidt de kiesbare lijst zelf af, en het planningssysteem leest dezelfde regel.
 
-Ontstaan in [F1-08](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f1-08---onderwijsontwerper-geeft-keuzedelen-en-minor-een-eigen-specificatie), waar de onderwijsontwerper de keuzedelen een eigen specificatie geeft.
+Ontstaan in [F1-08](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f1-08---onderwijsontwerper-geeft-keuzedelen-en-minor-een-eigen-specificatie).
 
 ### IS-KD-02 Kiesbaar keuzedeelaanbod naar het studentkeuzesysteem
 
 ![Beeld F6-03: het keuzedeelaanbod K0037 in periode 7 met het onderwijseenheid-aanbod D1-K1 tot 24 plaatsen, naar het studentkeuzesysteem](../../../model/informatiemodel/img/regels/f6-03-planningssysteem-ontsluit-het-geplande-aanbod-naar-het-studentkeuzesysteem.svg)
 
-Het beeld tekent het planningssysteem als bron; in deze keten voert planning het aanbod eerst met IS-OA-04 aan de catalogus terug. Vanaf daar is de catalogus de bron, en dat verschil staat als signalering voor de regeltabel.
+Het beeld tekent planning als bron; in deze keten voert planning het aanbod eerst met IS-OA-04 aan de catalogus terug, die daarna de bron is. Dat verschil is signalering S1.
 
-Ontstaan in [F6-01](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-01---planner-maakt-het-keuzedeelaanbod-per-laag), waar de planner het keuzedeelaanbod per laag maakt.
+Ontstaan in [F6-01](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-01---planner-maakt-het-keuzedeelaanbod-per-laag).
+
+### IS-KD-03 Keuzes naar planning
+
+![Beeld F6-05: Jochems verbintenissen op K0037 en op D1-K1, van het studentkeuzesysteem naar het planningssysteem](../../../model/informatiemodel/img/regels/f6-05-studentkeuzesysteem-stuurt-jochems-verbintenissen-op-k0037-naar-het-planningssysteem.svg)
+
+De keuze reist als verbintenis in de toestand `aangemeld`; de planner deelt de keuzes daarna in de capaciteitsgroep in.
+
+Ontstaan in [F6-04](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-04---jochem-en-medestudenten-kiezen-keuzedeel-k0037).
+
+### IS-KD-04 Bijgewerkt keuzedeelaanbod naar de catalogus
+
+![Beeld F6-07: het keuzedeelaanbod K0037 met een groep tot 24 en 18 ingedeeld, van het planningssysteem naar de onderwijscatalogus](../../../model/informatiemodel/img/regels/f6-07-planningssysteem-stuurt-het-bijgewerkte-keuzedeelaanbod-naar-de-onderwijscatalogus.svg)
+
+Hetzelfde contract als de terugvoer, nu met het aanbod na de indeling. De planner deelt in volgens de regelset van IS-KD-01.
+
+Ontstaan in [F6-06](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-06---planner-deelt-de-keuzes-in-de-capaciteitsgroep-van-k0037-in).
+
+### IS-KD-05 Keuzes naar de kernregistratie en inschrijving terug
+
+![Beeld F6-08: Jochems verbintenissen op K0037, aangemeld, van het studentkeuzesysteem naar de kernregistratie](../../../model/informatiemodel/img/regels/f6-08-studentkeuzesysteem-stuurt-jochems-verbintenissen-op-k0037-naar-de-kernregistratie.svg)
+
+De keuze gaat als aanmelding naar de kernregistratie; beeld F6-11 meldt de inschrijving terug op dezelfde lijn.
+
+Ontstaan in [F6-09](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-09---studentadministratie-schrijft-jochem-in-op-het-keuzedeel).
+
+### IS-KD-06 Verbintenissen naar het studentvolgsysteem
+
+![Beeld F6-10: Jochems verbintenissen op K0037 en D1-K1, ingeschreven, van de kernregistratie naar het studentvolgsysteem](../../../model/informatiemodel/img/regels/f6-10-kernregistratie-stuurt-de-verbintenissen-op-k0037-naar-het-studentvolgsysteem.svg)
+
+Het studentvolgsysteem volgt Jochem vanaf de inschrijving; de lijn staat nog niet op de plaat.
+
+Ontstaan in [F6-09](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-09---studentadministratie-schrijft-jochem-in-op-het-keuzedeel).
 
 ## 2. Wat deze keten oplevert
 
@@ -88,19 +124,36 @@ Een dienst zegt wat er over een koppeling moet kunnen, en elk component kan hem 
 | Component | Dienst | Endpoints en meldingen | Eenheid | Stand |
 |---|---|---|---|---|
 | Onderwijscatalogus | onderwijsspecificatiestructuur-aanbieder | `GET /onderwijsspecificaties` met `/{id}` en `/{id}/delta`, en de meldingen `specificatie-beschikbaar`, `specificatie-gewijzigd` en `specificatie-status-gewijzigd` | IS-KD-01 | Vastgelegd; `specificatie-beschikbaar` en de selectieparameters voorstel |
-| Onderwijscatalogus | keuzeregelset-aanbieder | `GET /regelsets` met `/{id}`, en de melding `regelset-gewijzigd` | IS-KD-01 | Voorstel: twee paden en een melding erbij |
-| Onderwijscatalogus | verwerkingsuitkomst-afnemer | de melding `verwerkingsuitkomst` van het studentkeuzesysteem | IS-KD-01 | Voorstel op deze koppeling |
-| Onderwijscatalogus | afleverabonnement-aanbieder | `POST /abonnementen`, voor de meldingen van de catalogus | IS-KD-01, IS-KD-02 | Vastgelegd; de soorten `regelset-gewijzigd` en `aanbod-gewijzigd` voorstel |
-| Onderwijscatalogus | afleverabonnement-afnemer | `POST /abonnementen` bij het studentkeuzesysteem | IS-KD-01 | Voorstel |
+| Onderwijscatalogus | keuzeregelset-aanbieder | `GET /regelsets` met `/{id}`, en de melding `regelset-gewijzigd` | IS-KD-01, IS-KD-04 | Voorstel: twee paden en een melding erbij |
+| Onderwijscatalogus | verwerkingsuitkomst-afnemer | de melding `verwerkingsuitkomst` van het studentkeuzesysteem, en `verwerkingsstatus` van planning | IS-KD-01, IS-KD-04 | Voorstel bij het studentkeuzesysteem, vastgelegd bij planning |
+| Onderwijscatalogus | afleverabonnement-aanbieder | `POST /abonnementen`, voor de meldingen van de catalogus | IS-KD-01, IS-KD-02, IS-KD-04 | Vastgelegd; de soorten `regelset-gewijzigd` en `aanbod-gewijzigd` voorstel |
+| Onderwijscatalogus | afleverabonnement-afnemer | `POST /abonnementen` bij het studentkeuzesysteem en bij planning | IS-KD-01, IS-KD-04 | Voorstel bij het studentkeuzesysteem |
+| Onderwijscatalogus | planbaar-onderwijsaanbod-afnemer | `GET /onderwijsaanbod` met `/{id}` bij planning | IS-KD-04 | Vastgelegd, contract in IS-OA-04 |
 | Onderwijscatalogus | onderwijsaanbod-zoekvraag-aanbieder | `GET /onderwijsaanbod` met criteria en `/{id}`, en de melding `aanbod-gewijzigd` | IS-KD-02 | Voorstel: paden bij de catalogus naast die van planning |
 | Student Keuze Systeem (SKS) | onderwijsspecificatiestructuur-afnemer | de drie meldingen over een specificatie, en de opvragen bij de catalogus | IS-KD-01 | Vastgelegd als dienst; de claim bij het studentkeuzesysteem voorstel |
 | Student Keuze Systeem (SKS) | keuzeregelset-afnemer | de melding `regelset-gewijzigd`, en `GET /regelsets/{id}` bij de catalogus | IS-KD-01 | Voorstel |
 | Student Keuze Systeem (SKS) | verwerkingsuitkomst-aanbieder | de melding `verwerkingsuitkomst` naar de catalogus | IS-KD-01 | Voorstel |
-| Student Keuze Systeem (SKS) | afleverabonnement-aanbieder | `POST /abonnementen`, voor de verwerkingsuitkomst | IS-KD-01 | Voorstel |
-| Student Keuze Systeem (SKS) | afleverabonnement-afnemer | `POST /abonnementen` bij de catalogus | IS-KD-01, IS-KD-02 | Vastgelegd als pad |
+| Student Keuze Systeem (SKS) | verwerkingsuitkomst-afnemer | `verwerkingsstatus` van planning, `aanmelding-verwerkt` van de kernregistratie | IS-KD-03, IS-KD-05 | Voorstel |
+| Student Keuze Systeem (SKS) | verbintenistoestand-aanbieder | `GET /verbintenissen` en de melding `verbintenistoestand-gewijzigd`, als bezitter tot de inschrijving | IS-KD-03 | Voorstel, contract in IS-SI-02 |
+| Student Keuze Systeem (SKS) | verbintenistoestand-afnemer | de melding en `GET /verbintenissen` bij de kernregistratie | IS-KD-05 | Voorstel, contract in IS-SI-02 |
+| Student Keuze Systeem (SKS) | aanmelding-inname-afnemer | `POST /aanmeldingen` bij de kernregistratie | IS-KD-05 | Voorstel, contract in IS-SI-01 |
+| Student Keuze Systeem (SKS) | afleverabonnement-aanbieder | `POST /abonnementen`, voor de verwerkingsuitkomst en de verbintenistoestand | IS-KD-01, IS-KD-03 | Voorstel |
+| Student Keuze Systeem (SKS) | afleverabonnement-afnemer | `POST /abonnementen` bij de catalogus, planning en de kernregistratie | IS-KD-01, IS-KD-02, IS-KD-03, IS-KD-05 | Vastgelegd als pad |
 | Student Keuze Systeem (SKS) | onderwijsaanbod-zoekvraag-afnemer | de melding `aanbod-gewijzigd`, en `GET /onderwijsaanbod` bij de catalogus | IS-KD-02 | Voorstel |
+| Planningssysteem | verbintenistoestand-afnemer | de melding en `GET /verbintenissen` bij het studentkeuzesysteem | IS-KD-03 | Voorstel |
+| Planningssysteem | verwerkingsuitkomst-aanbieder | de melding `verwerkingsstatus` | IS-KD-03, IS-KD-04 | Vastgelegd, contract in IS-OA-04 |
+| Planningssysteem | planbaar-onderwijsaanbod-aanbieder | `/onderwijsaanbod` met `/{id}` | IS-KD-04 | Vastgelegd, contract in IS-OA-04 |
+| Planningssysteem | keuzeregelset-afnemer | de melding `regelset-gewijzigd`, en `GET /regelsets/{id}` bij de catalogus | IS-KD-04 | Voorstel |
+| Planningssysteem | afleverabonnement-aanbieder | `POST /abonnementen` | IS-KD-03, IS-KD-04 | Vastgelegd |
+| Planningssysteem | afleverabonnement-afnemer | `POST /abonnementen` bij het studentkeuzesysteem en de catalogus | IS-KD-03, IS-KD-04 | Voorstel |
+| Kernregistratie systeem studenten (KRS) | aanmelding-inname-aanbieder | `POST /aanmeldingen`, `GET /aanmeldingen/{id}` | IS-KD-05 | Voorstel, contract in IS-SI-01 |
+| Kernregistratie systeem studenten (KRS) | verwerkingsuitkomst-aanbieder | de melding `aanmelding-verwerkt` | IS-KD-05 | Voorstel, contract in IS-SI-01 |
+| Kernregistratie systeem studenten (KRS) | verbintenistoestand-aanbieder | `GET /verbintenissen`, de melding `verbintenistoestand-gewijzigd` | IS-KD-05, IS-KD-06 | Voorstel, contract in IS-SI-02 |
+| Kernregistratie systeem studenten (KRS) | afleverabonnement-aanbieder | `POST /abonnementen` | IS-KD-05, IS-KD-06 | Voorstel |
+| Student volg systeem (SVS) | verbintenistoestand-afnemer | de melding en `GET /verbintenissen` bij de kernregistratie | IS-KD-06 | Voorstel |
+| Student volg systeem (SVS) | afleverabonnement-afnemer | `POST /abonnementen` bij de kernregistratie | IS-KD-06 | Voorstel |
 
-De dienstnamen komen uit de [dienstenlijst](https://github.com/Npuls-OKx/Public/blob/d0c20d99b110b29ccf6b0e50109f7d54ffd88d7a/Koppelvlakspecificaties/Applicatiediensten/README.md) op commit d0c20d99. De dienst van de terugvoer, planbaar-onderwijsaanbod, staat in de [keten onderwijsaanbod](../interactieketen-onderwijsaanbod/README.md#4-koppelvlakdiensten) en wordt daar een keer gebouwd.
+De dienstnamen komen uit de [dienstenlijst](https://github.com/Npuls-OKx/Public/blob/d0c20d99b110b29ccf6b0e50109f7d54ffd88d7a/Koppelvlakspecificaties/Applicatiediensten/README.md) op commit d0c20d99. Een dienst die al een contract heeft in de [keten onderwijsaanbod](../interactieketen-onderwijsaanbod/README.md#4-koppelvlakdiensten) of de keten student-instroom, wordt daar een keer gebouwd; deze keten claimt hem en linkt per operatie. `/verbintenissen` bouwt een leverancier per bezitter: het studentkeuzesysteem tot de inschrijving, de kernregistratie daarna.
 
 ## 5. Afspraken die elke dienst nakomt
 
@@ -124,6 +177,8 @@ sequenceDiagram
     participant PL as Planningssysteem
     participant OC as Onderwijscatalogus
     participant SKS as Studentkeuzesysteem
+    participant KRS as Kernregistratie
+    participant SVS as Studentvolgsysteem
 
     rect rgba(168, 85, 247, 0.14)
         Note over PL,OC: IS-OA-04 Gepland aanbod naar de catalogus
@@ -148,6 +203,27 @@ sequenceDiagram
         Note over OC,SKS: IS-KD-01 Verwerkingsuitkomst
         SKS-)OC: verwerkingsuitkomst* gelukt, keuzemoment
     end
+    rect rgba(245, 158, 11, 0.14)
+        Note over SKS,PL: IS-KD-03 Keuzes naar planning
+        SKS-)PL: verbintenistoestand-gewijzigd* aangemeld
+        PL->>SKS: GET /verbintenissen*
+        PL-)SKS: verwerkingsstatus gelukt, capaciteitsgroep
+    end
+    rect rgba(168, 85, 247, 0.14)
+        Note over PL,OC: IS-KD-04 Bijgewerkt keuzedeelaanbod
+        PL-)OC: verwerkingsstatus gelukt
+        OC->>PL: GET /onderwijsaanbod/{id}
+    end
+    rect rgba(239, 68, 68, 0.14)
+        Note over SKS,KRS: IS-KD-05 Keuze en inschrijving
+        SKS->>KRS: POST /aanmeldingen*
+        KRS-)SKS: verbintenistoestand-gewijzigd* ingeschreven
+    end
+    rect rgba(20, 184, 166, 0.14)
+        Note over KRS,SVS: IS-KD-06 Verbintenissen naar het volgsysteem
+        KRS-)SVS: verbintenistoestand-gewijzigd* ingeschreven
+        SVS->>KRS: GET /verbintenissen*
+    end
 ```
 
 Elk gekleurd kader is een interactiespecificatie, met haar aanduiding erboven. Een `*` markeert wat op die koppeling nog een voorstel is; elk paar legt eerst zijn afleveradres vast met `POST /abonnementen`.
@@ -158,7 +234,11 @@ Elk gekleurd kader is een interactiespecificatie, met haar aanduiding erboven. E
 |---|---|---|---|
 | IS-KD-01 | [Specificatie en keuzeregels naar het studentkeuzesysteem](is-kd-01.md) | De catalogus meldt de keuzedeelruimte, het studentkeuzesysteem haalt structuur en regelset op, richt het keuzemoment in en meldt de uitkomst terug; met de kiesbaarheidsuitkomst als evaluatie | 9 |
 | IS-KD-02 | [Kiesbaar keuzedeelaanbod naar het studentkeuzesysteem](is-kd-02.md) | Het studentkeuzesysteem zoekt het geplande aanbod op specificatie, locatie en periode, na de terugvoer van planning naar de catalogus | 4 |
+| IS-KD-03 | [Keuzes naar planning](is-kd-03.md) | Het studentkeuzesysteem meldt de verbintenissen, de planner haalt ze op en meldt de capaciteitsgroep terug | 4, met links |
+| IS-KD-04 | [Bijgewerkt keuzedeelaanbod naar de catalogus](is-kd-04.md) | De planner leest de regelset, deelt in, en meldt het bijgewerkte aanbod aan de catalogus | 7, met links |
+| IS-KD-05 | [Keuzes naar de kernregistratie en inschrijving terug](is-kd-05.md) | Het studentkeuzesysteem levert de keuze als aanmelding aan, de kernregistratie meldt de inschrijving terug | 6, met links |
+| IS-KD-06 | [Verbintenissen naar het studentvolgsysteem](is-kd-06.md) | De kernregistratie meldt de verbintenissen na de inschrijving aan het studentvolgsysteem | 3, met links |
 
 Elke interactiespecificatie draagt hetzelfde: het contract per koppelvlakdienst, de volgorde als sequentiediagram, de berichten veld voor veld met hun ERD, en een voorbeeldpayload die valideert.
 
-De voorbeeldpayloads gebruiken de vaste identificaties uit [casus.md](casus.md). De controle `python3 tools/scripts/controleer-interactiespec.py` haalt elke payload langs haar schema, met de schemamap van de keten onderwijsaanbod erbij via `--schemas`, omdat IS-KD-02 een schema daaruit hergebruikt.
+De voorbeeldpayloads gebruiken de vaste identificaties uit [casus.md](casus.md). De controle `python3 tools/scripts/controleer-interactiespec.py` haalt elke payload langs haar schema, met de schemamappen van de ketens onderwijsaanbod en student-instroom erbij via `--schemas`, omdat deze keten schema's daaruit hergebruikt.
