@@ -864,7 +864,7 @@ In het voorbeeld heeft Jochem K0262 gekozen en vraagt hij wat er verder kiesbaar
 
 **Evaluatie in vijf stappen**
 
-Een ondergrens wordt geevalueerd op het moment dat de student kiest: de vooruitblik. Daarmee krijgt Jochem het signaal voordat hij een keuze maakt die de ruimte niet meer vult. Dat is een voorstel ter bekrachtiging; de strikte lezing laat K0023 kiesbaar met een openblijvende restopgave.
+Een ondergrens wordt geëvalueerd op het moment dat de student kiest: de vooruitblik. Daarmee krijgt Jochem het signaal voordat hij een keuze maakt die de ruimte niet meer vult. Dat is een voorstel ter bekrachtiging; de strikte lezing laat K0023 kiesbaar met een openblijvende restopgave.
 
 | Stap | Wat het studentkeuzesysteem doet |
 |---|---|
