@@ -2,7 +2,7 @@
 
 OKx beschrijft de uitwisseling tussen systemen als interactieketens. Een interactieketen is een reeks interacties die samen één stuk van het onderwijsproces afmaken. Elke interactie bouwen we op uit vaste bouwstenen: applicatiecomponenten, koppelvlakdiensten, operaties en berichten met een JSON-schema. Daaronder liggen het informatiemodel en de begrippenlijst.
 
-Wij mogen de data van een leverancier niet zelf inzien, ook niet met onze eigen agents. Daarom sturen we prompts naar de AI-agent van de leverancier. Die agent leest hun data en documentatie. Onze repositories [meta](https://github.com/Npuls-OKx/meta) en [Public](https://github.com/Npuls-OKx/Public) zijn openbaar. De agent leest dus ook onze specificaties, met de open branches en pull requests. Zo legt hij hun product naast onze nieuwste stand.
+De data van een leverancier zien wij niet zelf in, ook niet met onze eigen agents. Daarom sturen we prompts naar de AI-agent van de leverancier. Die agent leest de data en documentatie van de leverancier. Onze repositories [meta](https://github.com/Npuls-OKx/meta) en [Public](https://github.com/Npuls-OKx/Public) zijn openbaar. De agent leest dus ook onze specificaties, met de open branches en pull requests. Zo legt hij het product naast onze nieuwste stand.
 
 ## Prompts
 
@@ -16,9 +16,9 @@ Er zijn drie prompts, elk over één onderwerp. Elke prompt staat op zichzelf en
 
 Stuur alleen de prompts die je nu nodig hebt.
 
-## Gevoeligheid
+## Vertrouwelijkheid
 
-Een leverancier is vooral bang dat zijn architectuur bij een concurrent terechtkomt: hoe zijn product intern is opgebouwd en hoe hij zijn koppelingen maakt. Onze repositories zijn openbaar, en concurrenten lezen mee. Daarom vragen de prompts om wat het product doet en welke gegevens het nodig heeft, in OKx-woorden. Hoe het product intern gebouwd is, vragen we niet. Dat hebben we ook niet nodig om een keten te ontwerpen.
+Onze repositories zijn openbaar. De interne opbouw van een product en de manier waarop een leverancier zijn koppelingen maakt, zijn bedrijfsgevoelig. Daarom vragen de prompts wat het product doet en welke gegevens het nodig heeft, in OKx-woorden. Naar de interne opbouw vragen we niet. Die is ook niet nodig om een keten te ontwerpen.
 
 Persoonsgegevens van studenten en medewerkers vragen we evenmin.
 
@@ -31,10 +31,10 @@ Persoonsgegevens van studenten en medewerkers vragen we evenmin.
 5. Kan hun agent niet bij GitHub, stuur dan de bestanden uit de leeslijst in de prompt mee als bijlage.
 6. Vraag de leverancier het antwoord na te lezen voordat het terugkomt. De leverancier beslist wat openbaar mag.
 7. Zet het antwoord nooit in een repository, ook niet tijdelijk. Bewaar het op een afgeschermde plek buiten GitHub die alleen het OKx-team kan openen.
-8. Deel wat als "alleen voor OKx" is gemarkeerd met niemand buiten het OKx-team. Ook niet in een werkgroep, want in de technische werkgroep zitten ook leveranciers.
+8. Wat als "alleen voor OKx" is gemarkeerd, blijft binnen het OKx-team. Dat geldt ook voor werkgroepen, want daarin zitten ook andere leveranciers.
 9. Verwerk het antwoord per hoofdstuk, zoals in de tabel hieronder. In de repository komt alleen een samenvatting zonder de naam van de leverancier, gemaakt uit de delen die als openbaar zijn gemarkeerd. Voeg zo mogelijk eerst de antwoorden van meer leveranciers samen. Dan is een bevinding niet naar één leverancier te herleiden.
 
-De belofte onder "Onze belofte" in elke prompt is een toezegging van OKx aan de leverancier. Houd je eraan, ook als het werk daardoor trager gaat.
+Elke prompt bevat onder "Onze belofte" een toezegging van OKx aan de leverancier. Die toezegging gaat altijd voor, ook als het werk daardoor langer duurt.
 
 ## Verwerking
 

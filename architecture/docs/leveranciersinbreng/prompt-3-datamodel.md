@@ -24,7 +24,7 @@ OKx stelt {leverancier} drie losse vragen. Elke vraag staat op zichzelf:
 
 Dit is vraag 3: datamodel. Met je antwoord toetsen we ons informatiemodel en onze schema's aan de praktijk. Beantwoord alleen deze vraag.
 
-Wij mogen de data van {leverancier} niet zelf inzien. Daarom vragen we het aan jou. Onze eigen specificaties zijn openbaar. Lees die dus ook, en leg {product} ernaast.
+De data van {leverancier} zien wij niet zelf in. Daarom vragen we het aan jou. Onze eigen specificaties zijn openbaar. Lees die dus ook, en leg {product} ernaast.
 
 Focus: {focus}
 Kijk eerst naar alles wat met de focus te maken heeft. Beschrijf daarna de rest, als dat lukt.
@@ -41,7 +41,7 @@ Je antwoord gaat eerst naar de mensen van {leverancier}. Zij lezen het na en bes
 
 1. Lees alleen. Wijzig niets in de data of in de systemen van {leverancier}.
 2. Plaats niets in onze repositories. Open geen issue, pull request of comment. Je antwoord gaat alleen naar de mensen van {leverancier} die je deze vraag gaven.
-3. Bescherm de architectuur van {leverancier}. Wij willen weten wat {product} doet en welke gegevens het kent. Hoe het intern gebouwd is, willen we niet weten. Noem dus niet:
+3. Houd de interne opbouw van {product} vertrouwelijk. Wij vragen wat {product} doet en welke gegevens het kent. Hoe het intern gebouwd is, vragen we niet. Noem dus niet:
    - interne namen van tabellen, modules, services of endpoints die niet al openbaar zijn
    - de interne opbouw van het product: services, databases, tussenlagen, infrastructuur of broncode
    - technische details van de beveiliging, zoals sleutels, adressen of instellingen
@@ -51,7 +51,7 @@ Je antwoord gaat eerst naar de mensen van {leverancier}. Zij lezen het na en bes
 5. Wil je een voorbeeld geven, verzin dan de waarden. Zet er [verzonnen voorbeeld] boven.
 6. Noem bij elke bewering de soort bron: databaseschema, datamodel, API-documentatie, handleiding of exportbestand. Bij OKx noem je het bestand, of het nummer van de pull request. Zet erachter of je het zag (gezien) of dat je het afleidt (afgeleid).
 7. Gok niet. Weet je iets niet, schrijf dan "onbekend". Zet de vraag onder Open vragen.
-8. Schrijf een OKx-begrip precies zoals het in onze begrippenlijst staat. Past een OKx-begrip niet goed, zeg dat dan. Juist die verschillen helpen ons het meest.
+8. Schrijf een OKx-begrip precies zoals het in onze begrippenlijst staat. Past een OKx-begrip niet goed, zeg dat dan, en zeg waarin het verschilt.
 9. Beschrijf wat {product} standaard doet. Maatwerk voor één klant beschrijf je apart, zonder te zeggen voor wie.
 10. Zet onder elke hoofdstukkop "Delen: openbaar" of "Delen: alleen voor OKx". Is één regel gevoeliger dan de rest, zet dan [alleen voor OKx] achter die regel. Twijfel je, kies dan "alleen voor OKx".
 
