@@ -1,0 +1,13 @@
+{
+  "id": "91c7831c-8509-4c0e-8489-de6d48bd36ef",
+  "level": "leergelegenheid",
+  "parentAssociationId": "94929546-836e-4447-8e63-7270206c5855",
+  "state": "geroosterd",
+  "stateChangedAt": "2028-01-12T15:00:00+01:00",
+  "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+  "offeringId": "6d7a7201-eea3-4655-a3a7-dc8807b95a74",
+  "placementGroupIds": [
+    "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748"
+  ],
+  "temporary": false
+}

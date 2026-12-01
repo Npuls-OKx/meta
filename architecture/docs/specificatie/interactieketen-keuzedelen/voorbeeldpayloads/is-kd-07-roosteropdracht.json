@@ -1,0 +1,39 @@
+{
+  "requestId": "5d3f7a2e-9c41-4b8a-a6e0-1f2b3c4d5e60",
+  "requestedAt": "2027-12-01T10:00:00+01:00",
+  "period": {
+    "start": "2028-02-07",
+    "end": "2028-04-14"
+  },
+  "learningOpportunities": [
+    {
+      "id": "6d7a7201-eea3-4655-a3a7-dc8807b95a74",
+      "name": "Het medicatieoverzicht opstellen, periode 7",
+      "unitOfferingId": "bcc133dd-8e0b-4745-8324-68e0e852d514",
+      "roomType": "leerapotheek",
+      "sessionCount": 10,
+      "sessionDuration": 180,
+      "groupIds": [
+        "55169145-f993-4bfe-8b89-888807820d8d"
+      ]
+    },
+    {
+      "id": "952e6680-42fc-490b-97ca-a2364d246117",
+      "name": "Zorg aan specifieke doelgroepen, periode 7",
+      "unitOfferingId": "bcc133dd-8e0b-4745-8324-68e0e852d514",
+      "roomType": "leerapotheek",
+      "sessionCount": 10,
+      "sessionDuration": 180,
+      "groupIds": [
+        "55169145-f993-4bfe-8b89-888807820d8d"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "55169145-f993-4bfe-8b89-888807820d8d",
+      "name": "KD-K0037-28-P7",
+      "capacity": 24
+    }
+  ]
+}

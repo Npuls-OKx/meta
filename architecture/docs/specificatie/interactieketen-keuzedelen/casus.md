@@ -113,6 +113,8 @@ Beeld F6-06 noemt de capaciteitsgroep K0037-P7-1; de payload houdt de naam die I
 | Jochem op Het medicatieoverzicht opstellen | `Leergelegenheid verbintenis` | `91c7831c-8509-4c0e-8489-de6d48bd36ef` | | Deze keten |
 | Les 1, donderdag 13:00 tot 16:00, week 1 van periode 7 | `Lesgelegenheid` | `9f68eae2-dc43-4ae6-817f-a468fea168b1` | | Deze keten |
 | De docent op die les | `Medewerker` | `4a2d7f63-1b95-4e80-9c37-5d81a6f29e04` | personeelsnummer 4711 | Student-instroom |
+| Het lokaal van die les | `Onderwijslocatie` | `cfe4ae31-d8d1-40f8-9d62-eda917fefbd3` | Praktijklokaal farmacie 2.14, de leerapotheek | Onderwijsaanbod |
+| De roosteropdracht voor periode 7 | `Verzoek tot Aanbod / Intekening op specificatie` | `5d3f7a2e-9c41-4b8a-a6e0-1f2b3c4d5e60` | aangevraagd op 1 december 2027, lokaaltype `leerapotheek` | Deze keten |
 
 De medestudenten Sanne, Mohammed, Lotte en veertien anderen staan in beeld F6-04 en dragen in de payloads geen eigen uuid: de payloads tonen Jochem, en de lesgroep telt er achttien.
 

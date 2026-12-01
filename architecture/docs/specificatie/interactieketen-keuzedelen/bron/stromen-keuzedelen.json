@@ -158,6 +158,75 @@
       "status": "voorstel, contract in IS-SI-02",
       "naam": "Verbintenissen naar het studentvolgsysteem",
       "naam_kort": "verbintenissen naar het volgsysteem"
+    },
+    {
+      "van": "Planningssysteem",
+      "naar": "Roostersysteem",
+      "label": "IS-KD-07",
+      "op_de_plaat": true,
+      "stroom": "id-08467fe302794db6b935ff685e83efe0",
+      "plaatlabel": "Verzoek tot roosteren leergelegenheid",
+      "wat": [
+        "de leergelegenheden van K0037 met de capaciteitsgroep",
+        "terug de lessen met de lesgroep"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-12",
+      "aanduiding": "IS-KD-07",
+      "beeld": "F6-12",
+      "status": "voorstel, contract in IS-SI-04",
+      "naam": "Leergelegenheden naar het roostersysteem",
+      "naam_kort": "leergelegenheden naar het rooster"
+    },
+    {
+      "van": "Roostersysteem",
+      "naar": "Student Keuze Systeem (SKS)",
+      "label": "IS-KD-08",
+      "op_de_plaat": true,
+      "stroom": "id-7aaf2959ba45489296a1c1d89dae786c",
+      "plaatlabel": "",
+      "wat": [
+        "het rooster van K0037"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-14",
+      "aanduiding": "IS-KD-08",
+      "beeld": "F6-14",
+      "status": "voorstel, contract in IS-SI-05",
+      "naam": "Rooster en lesgroep naar het studentkeuzesysteem",
+      "naam_kort": "rooster en lesgroep"
+    },
+    {
+      "van": "Roostersysteem",
+      "naar": "Student Keuze Systeem (SKS)",
+      "label": "IS-KD-08",
+      "op_de_plaat": true,
+      "stroom": "id-7a7e0a17557f487a86fd347ad8569f24",
+      "plaatlabel": "",
+      "wat": [
+        "de geroosterde verbintenis met de lesgroep"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-15",
+      "aanduiding": "IS-KD-08",
+      "beeld": "F6-15",
+      "status": "voorstel, contract in IS-SI-05",
+      "naam": "Rooster en lesgroep naar het studentkeuzesysteem",
+      "naam_kort": "rooster en lesgroep"
+    },
+    {
+      "van": "Student Keuze Systeem (SKS)",
+      "naar": "Leer management systeem (LMS)",
+      "label": "IS-KD-09",
+      "op_de_plaat": true,
+      "stroom": "id-926ba88e5d2d41788005699e8eedf6bb",
+      "plaatlabel": "Opleidingsprogramma-, onderwijseenheid verbintenis, planningsgroep",
+      "wat": [
+        "de verbintenissen op eenheid en leergelegenheid, en de lesgroep"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-16",
+      "aanduiding": "IS-KD-09",
+      "beeld": "F6-16",
+      "status": "voorstel, contract in IS-SI-06",
+      "naam": "Verbintenis en lesgroep naar het leermanagementsysteem",
+      "naam_kort": "verbintenis en lesgroep"
     }
   ]
 }

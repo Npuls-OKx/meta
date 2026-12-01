@@ -37,7 +37,10 @@ Elke rij zegt wat er is aangetroffen en welk besluit dat vraagt; de interactiesp
 | S29 | De keuze reist naar planning als verbintenis die het studentkeuzesysteem ontsluit (IS-KD-03), en naar de kernregistratie als aanmelding (IS-KD-05). Beide volgen het plan; een keuze is in het model een `Aanmelding` met verbintenissen erop | IS-KD-03, IS-KD-05 | Een vorm voor de keuze, voor beide afnemers |
 | S30 | `application.json` eist een persoon met geboortedatum. Bij een keuze kent de kernregistratie de student al, en een geboortedatum hoort niet in een keuze | IS-KD-05 | `studentId` als alternatief voor `person`, W2 van IS-KD-05 |
 | S31 | Het aantal ingedeelden in een groep, 18 van 24, heeft geen veld, en `status` kent geen waarde voor fijnmazig gepland | IS-KD-04 | W1 en W2 van IS-KD-04 |
-| S32 | IS-KD-03, -05 en -06 voeren contracten uit van de keten student-instroom, die nog in [PR 387](https://github.com/Npuls-OKx/meta/pull/387) staat. De links staan vastgepind op commit `aeed361` | IS-KD-03, IS-KD-05, IS-KD-06 | De links naar `dev` omzetten na de merge van PR 387 |
+| S32 | IS-KD-03 en IS-KD-05 tot en met IS-KD-09 voeren contracten uit van de keten student-instroom, die nog in [PR 387](https://github.com/Npuls-OKx/meta/pull/387) staat. De links staan vastgepind op commit `aeed361` | IS-KD-03, IS-KD-05 tot en met IS-KD-09 | De links naar `dev` omzetten na de merge van PR 387 |
+| S33 | De roosteropdracht noemt haar groepen plaatsingsgroepen, het keuzedeel levert een planningsgroep aan, en de les draagt een lesgroep in hetzelfde veld `groupId`. De relatie van `Planningsgroep` naar `Lesgroep` staat als vraag bij F6-13 | IS-KD-07, IS-KD-08, IS-KD-09 | Een groepssoort per veld, en de relatie tussen de drie groepen in het model |
+| S34 | Wie de verbintenis aan de leeromgeving levert: beeld F6-16 laat het studentkeuzesysteem leveren, IS-SI-06 de kernregistratie. Deze keten volgt het beeld, op hetzelfde contract | IS-KD-09 | Een bezitter, of beide met de reden erbij |
+| S35 | In de variant capaciteitsgestuurd kiest de student een plek in een groep (F6-C02). De aanmelding van IS-SI-01 draagt geen groep | variant capaciteitsgestuurd | Een groep op de aanmelding, zodra de variant een stroom krijgt |
 
 ## Kandidaat-regeltypen
 
