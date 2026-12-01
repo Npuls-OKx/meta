@@ -8,7 +8,7 @@ De kolom Bron zegt waar de identificatie vandaan komt.
 |---|---|
 | Onderwijsaanbod | De [casus van de keten onderwijsaanbod](../interactieketen-onderwijsaanbod/casus.md) draagt dit object al; uuid en versie staan hier onveranderd |
 | Student-instroom | De casus van de keten student-instroom ([PR 387](https://github.com/Npuls-OKx/meta/pull/387), op commit [`aeed361`](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/casus.md)) draagt dit object al |
-| PR 364 | De uitwerking [keuzedelen kiesbaar maken](https://github.com/Npuls-OKx/meta/blob/363-koppelvlak-keuzedeel-kiesbaar/architecture/docs/specificatie/koppelvlak-keuzedeel-kiesbaar/README.md) gaf het object deze uuid; zij blijft staan |
+| Eerdere uitwerking | De [eerdere uitwerking keuzedelen kiesbaar maken](https://github.com/Npuls-OKx/meta/blob/fb15800/architecture/docs/specificatie/koppelvlak-keuzedeel-kiesbaar/README.md) gaf het object deze uuid; zij blijft staan |
 | Deze keten | Het object krijgt hier zijn eerste uuid |
 
 ## De versie per object
@@ -24,16 +24,16 @@ Elk object draagt versie `0.1.0`, de pin die de voorbeeldpayloads in Public en d
 | Keuzedeelruimte, 720 SBU | `Keuzedeelruimte` | `fb5be5ae-faa0-4b4b-8085-474fce9aae08` | `0.1.0`, na de wijziging `0.2.0` | Keuzedeelruimte | Onderwijsaanbod |
 | Regelset op de keuzedeelruimte | `Student keuze regelset` | `e4037953-17d6-40a4-9e59-92ec1f9c19a8` | `0.1.0`, na de wijziging `0.2.0` | Kiesbare keuzedelen voor Apothekersassistent | Onderwijsaanbod |
 
-PR 364 gaf de keuzedeelruimte `c1664aa8` en de regelset `bd7902da` op versie `1.0.0`. Deze keten neemt de uuid en de versie van de keten onderwijsaanbod over, zodat dezelfde ruimte door beide ketens dezelfde sleutel draagt.
+De eerdere uitwerking gaf de keuzedeelruimte `c1664aa8` en de regelset `bd7902da` op versie `1.0.0`. Deze keten neemt de uuid en de versie van de keten onderwijsaanbod over, zodat dezelfde ruimte door beide ketens dezelfde sleutel draagt.
 
 ## De drie keuzedelen
 
 | Code | Objecttype | Identificatie | Versie | Naam in de payload | SBU | Aard op het keuzedeelblad | Kiesbaarheidsklasse | Bron |
 |---|---|---|---|---|---|---|---|---|
 | [K0037](../../kwalificatiedossier/K0037-farmaceutische-patientenzorg.md) | `Keuzedeel specificatie` | `beaaaf4c-b267-41f7-9b8d-ac9a19a7dfe1` | `0.1.0` | K0037 Farmaceutische Patientenzorg | 480 | Verdiepend | `beroepsspecifiek-verdiepend` | Onderwijsaanbod |
-| [K0262](../../kwalificatiedossier/K0262-arbo-kwaliteitszorg-en-hulpverlening-niveau-3.md) | `Keuzedeel specificatie` | `afcf61eb-4dd4-4451-adec-2fb741ab2984` | `0.1.0` | K0262 ARBO, kwaliteitszorg en hulpverlening geschikt voor niveau 3 | 240 | Generiek | `algemeen-verbredend` | PR 364 |
-| [K0023](../../kwalificatiedossier/K0023-digitale-vaardigheden-gevorderd.md) | `Keuzedeel specificatie` | `8a65a727-c407-45eb-ae7e-5c022d427a5f` | `0.1.0` | K0023 Digitale vaardigheden gevorderd | 240 | Generiek, met certificaat | `algemeen-verbredend` | PR 364 |
-| Tweede lid van het opgesomde bereik | `Keuzedeel specificatie` | `7dfef831-5552-459b-b00e-a59541d0eb03` | `0.1.0` | zonder naam, uitvraag | 480 | uitvraag | `beroepsspecifiek-verdiepend` | PR 364 |
+| [K0262](../../kwalificatiedossier/K0262-arbo-kwaliteitszorg-en-hulpverlening-niveau-3.md) | `Keuzedeel specificatie` | `afcf61eb-4dd4-4451-adec-2fb741ab2984` | `0.1.0` | K0262 ARBO, kwaliteitszorg en hulpverlening geschikt voor niveau 3 | 240 | Generiek | `algemeen-verbredend` | Eerdere uitwerking |
+| [K0023](../../kwalificatiedossier/K0023-digitale-vaardigheden-gevorderd.md) | `Keuzedeel specificatie` | `8a65a727-c407-45eb-ae7e-5c022d427a5f` | `0.1.0` | K0023 Digitale vaardigheden gevorderd | 240 | Generiek, met certificaat | `algemeen-verbredend` | Eerdere uitwerking |
+| Tweede lid van het opgesomde bereik | `Keuzedeel specificatie` | `7dfef831-5552-459b-b00e-a59541d0eb03` | `0.1.0` | zonder naam, uitvraag | 480 | uitvraag | `beroepsspecifiek-verdiepend` | Eerdere uitwerking |
 
 Met 480, 240 en 240 SBU ontstaan twee geldige vullingen van de ruimte en een die tekortschiet.
 
@@ -59,7 +59,7 @@ De structuur die beeld F6-01 toont en F6-02 naar het studentkeuzesysteem brengt.
 
 ### De regelset in sleutels
 
-De regelset volgt besluit B5 van de opdrachtgever: twee benoemde bereiken en zeven regels, op de keuzedelen hierboven. De sleutels komen uit PR 364.
+De regelset volgt besluit B5: twee benoemde bereiken en zeven regels, op de keuzedelen hierboven. De sleutels komen uit de eerdere uitwerking.
 
 | Onderdeel | Identificatie | Wat het zegt |
 |---|---|---|
@@ -83,29 +83,30 @@ De lagen die beeld F6-01 plant, die het planningssysteem met [IS-OA-04](../inter
 | Eenheid-aanbod, tot 24 plaatsen | `Onderwijseenheid aanbod` | `bcc133dd-8e0b-4745-8324-68e0e852d514` | `0.1.0` | D1-K1, periode 7, locatie Utrecht | Deze keten |
 | Leergelegenheid, lokaaltype leerapotheek | `Leergelegenheid` | `6d7a7201-eea3-4655-a3a7-dc8807b95a74` | `0.1.0` | Het medicatieoverzicht opstellen, periode 7 | Deze keten |
 | Leergelegenheid, lokaaltype leerapotheek | `Leergelegenheid` | `952e6680-42fc-490b-97ca-a2364d246117` | `0.1.0` | Zorg aan specifieke doelgroepen, periode 7 | Deze keten |
-| Keuzedeelaanbod K0262 | `Keuzedeel aanbod` | `2e8c6b95-0a4f-4de6-9c1b-7f0a5d3e1b62` | `0.1.0` | K0262 ARBO, kwaliteitszorg en hulpverlening, periode 7 | PR 364 |
-| Keuzedeelaanbod K0023 | `Keuzedeel aanbod` | `9b1d4f73-6c28-4a90-bf15-3e7c8a2d5094` | `0.1.0` | K0023 Digitale vaardigheden gevorderd, periode 7 | PR 364 |
+| Keuzedeelaanbod K0262 | `Keuzedeel aanbod` | `2e8c6b95-0a4f-4de6-9c1b-7f0a5d3e1b62` | `0.1.0` | K0262 ARBO, kwaliteitszorg en hulpverlening, periode 7 | Eerdere uitwerking |
+| Keuzedeelaanbod K0023 | `Keuzedeel aanbod` | `9b1d4f73-6c28-4a90-bf15-3e7c8a2d5094` | `0.1.0` | K0023 Digitale vaardigheden gevorderd, periode 7 | Eerdere uitwerking |
 
 ### De groepen en de locaties
 
 | Wat het is | Objecttype | Identificatie | Naam in de payload | Bron |
 |---|---|---|---|---|
 | Capaciteitsgroep bij K0037, tot 24, na de keuze 18 ingedeeld | `Planningsgroep` | `55169145-f993-4bfe-8b89-888807820d8d` | KD-K0037-28-P7 | Onderwijsaanbod |
-| Groep bij K0262, capaciteit 30 | `Planningsgroep` | `c3f71a28-9d64-4b17-8e05-2a6f4c9b7d31` | KD-K0262-28-P7 | PR 364 |
-| Groep bij K0023, capaciteit 28 | `Planningsgroep` | `7a0e5c81-4b39-42fd-9c76-1d8b3f6a2e54` | KD-K0023-28-P7 | PR 364 |
+| Groep bij K0262, capaciteit 30 | `Planningsgroep` | `c3f71a28-9d64-4b17-8e05-2a6f4c9b7d31` | KD-K0262-28-P7 | Eerdere uitwerking |
+| Groep bij K0023, capaciteit 28 | `Planningsgroep` | `7a0e5c81-4b39-42fd-9c76-1d8b3f6a2e54` | KD-K0023-28-P7 | Eerdere uitwerking |
 | De plaatsingsgroep van Jochem | `Plaatsingsgroep` | `a3d9e6c5-2f18-4970-8b43-6d1c5e92a748` | APO26-1A | Student-instroom |
 | De lesgroep op K0037 | `Lesgroep` | `72c85a81-c42c-4e75-b79d-19b1768dc25d` | K0037-P7-A, 18 studenten uit drie plaatsingsgroepen | Deze keten |
 | Vestiging van Jochem | `Onderwijslocatie` | `59807057-a6f1-473b-9084-114644557a68` | Hoofdlocatie Utrecht | Onderwijsaanbod |
 | Vestiging uit regel 7 | `Onderwijslocatie` | `1b1ff964-2d82-4405-8bad-9f537ddd3150` | Locatie Amersfoort, naam als uitvraag | Deze keten |
 
-Beeld F6-06 noemt de capaciteitsgroep K0037-P7-1; de payload houdt de naam die IS-OA-04 haar gaf. PR 364 gebruikte `59807057` voor de locatie uit regel 7 en `4221d212` voor de vestiging van Jochem. Omdat `59807057` in de keten onderwijsaanbod de hoofdlocatie Utrecht is, draagt Jochem die locatie, en krijgt regel 7 een eigen vestiging.
+Beeld F6-06 noemt de capaciteitsgroep K0037-P7-1; de payload houdt de naam die IS-OA-04 haar gaf. De eerdere uitwerking gebruikte `59807057` voor de locatie uit regel 7 en `4221d212` voor de vestiging van Jochem. Omdat `59807057` in de keten onderwijsaanbod de hoofdlocatie Utrecht is, draagt Jochem die locatie, en krijgt regel 7 een eigen vestiging.
 
 ## De keuze en de verbintenissen
 
 | Wat het is | Objecttype | Identificatie | Toestand | Bron |
 |---|---|---|---|---|
+| Jochem als persoon, de `personIdentifier` in een verbintenis en de `identifier` in een aanmelding | `Persoon` | `b1f0c7d2-5a84-4e3b-9f61-2c7d8e45a013` | | Student-instroom |
 | Jochem als student | `Student` | `c4a2e918-7b36-4d50-8e29-1f6b3a97d824` | | Student-instroom |
-| Het keuzemoment bij het studentkeuzesysteem | geen objecttype, signalering | `8145f9f4-f6d1-473b-90c5-77e258e94b26` | | PR 364 |
+| Het keuzemoment bij het studentkeuzesysteem | geen objecttype, signalering | `8145f9f4-f6d1-473b-90c5-77e258e94b26` | | Eerdere uitwerking |
 | De keuze voor K0037 | `Aanmelding` | `c3ab5ab3-1bcc-4f3d-986f-6cbab9d9179a` | | Deze keten |
 | Jochem op K0037, periode 7 | `Keuzedeel aanbod verbintenis` | `2175f89c-8564-400a-bff3-8bf641ff2c94` | `aangemeld`, na F6-09 `ingeschreven` | Deze keten |
 | Jochem op D1-K1, periode 7 | `Onderwijseenheid aanbod verbintenis` | `94929546-836e-4447-8e63-7270206c5855` | `aangemeld`, na F6-09 `ingeschreven` | Deze keten |
@@ -123,18 +124,18 @@ De medestudenten Sanne, Mohammed, Lotte en veertien anderen staan in beeld F6-04
 | Wat het is | Rol in het contract | Identificatie | Bron |
 |---|---|---|---|
 | Peilmoment van de kiesbaarheid | `referenceMoment` in de kiesbaarheidsuitkomst | `2027-11-01T09:00:00+01:00` | Deze keten |
-| Abonnement van het studentkeuzesysteem bij de catalogus | `id` in het abonnement | `0d5f6a71-8c42-4e90-b3a7-1f5c8d2e6b04` | PR 364 |
+| Abonnement van het studentkeuzesysteem bij de catalogus | `id` in het abonnement | `0d5f6a71-8c42-4e90-b3a7-1f5c8d2e6b04` | Eerdere uitwerking |
 | Abonnement van de catalogus bij het studentkeuzesysteem | `id` in het abonnement | `246ee1e3-f287-481b-ada2-cce068c4668a` | Deze keten |
 | Melding op deze keten | `eventId` | `78920c58-697d-4749-ad27-0730eb1218a4` | Deze keten |
-| Regel die het studentkeuzesysteem niet kent, in het voorbeeld van `onbekendRegeltype` | `involvedRuleIds` | `c0a21d58-4f1e-4a2c-9f16-2f9f5c6d7b80` | PR 364 |
+| Regel die het studentkeuzesysteem niet kent, in het voorbeeld van `onbekendRegeltype` | `involvedRuleIds` | `c0a21d58-4f1e-4a2c-9f16-2f9f5c6d7b80` | Eerdere uitwerking |
 
-Het peilmoment ligt een kwartaal voor periode 7, zodat het keuzemoment voor de planning valt. PR 364 rekende met `2026-11-02` en een periode in 2027; deze keten volgt de periode die IS-OA-04 aan het keuzedeelaanbod gaf.
+Het peilmoment ligt een kwartaal voor periode 7, zodat het keuzemoment voor de planning valt. De eerdere uitwerking rekende met `2026-11-02` en een periode in 2027; deze keten volgt de periode die IS-OA-04 aan het keuzedeelaanbod gaf.
 
 ## Wat deze casus openlaat
 
 | Punt | Stand |
 |---|---|
 | Welk keuzedeel, welke leeruitkomst en welke vestiging achter `7dfef831`, `f46bc824` en `1b1ff964` zitten | Uitvraag aan instellingen, [signaleringen.md](signaleringen.md) |
-| Het aantal plaatsen per keuzedeelaanbod buiten K0037 | De capaciteit 30 en 28 komt uit PR 364 en is illustratief |
+| Het aantal plaatsen per keuzedeelaanbod buiten K0037 | De capaciteit 30 en 28 komt uit de eerdere uitwerking en is illustratief |
 | Het volledige assortiment per opleiding | Uitvraag; de casus draagt drie keuzedelen en het tweede lid |
 | De landelijke aard Verdiepend of Generiek | Het keuzedeelblad draagt haar, de payload de instellingseigen klasse; de brug is een signalering |

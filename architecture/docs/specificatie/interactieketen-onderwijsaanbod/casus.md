@@ -192,4 +192,4 @@ Werkbrief W14 en W17 van IS-OA-01 beleggen de twee sleutels en het begrip leveri
 | [begrippenlijst](../begrippen/begrippenlijst.md) | De definitie per objecttype |
 | [leerroute-uitwerking-model-lr1.json](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json) | De instanties per beeld, F1-01 tot en met F3-02 |
 | [kwalificatiedossier Apothekersassistent](../../kwalificatiedossier/Apothekersassistent-2.md) | Crebo, kwalificatie, niveau, domein en geldigheid |
-| [casus Jochem kiest een keuzedeel](https://github.com/Npuls-OKx/meta/blob/363-koppelvlak-keuzedeel-kiesbaar/architecture/docs/specificatie/koppelvlak-keuzedeel-kiesbaar/casus.md) | De keuzedeelruimte, de keuzedelen en hun studielast |
+| [casus Jochem kiest een keuzedeel](https://github.com/Npuls-OKx/meta/blob/fb15800/architecture/docs/specificatie/koppelvlak-keuzedeel-kiesbaar/casus.md) | De keuzedeelruimte, de keuzedelen en hun studielast |

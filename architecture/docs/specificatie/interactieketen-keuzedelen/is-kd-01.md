@@ -9,7 +9,7 @@
 | **Inhoud** | Negen operaties met hun statuscodes, twaalf berichten met hun velden, de kiesbaarheidsuitkomst als evaluatie, en zeventien voorbeeldpayloads die valideren |
 | **Status** | Deels vastgelegd: de opvraag van de specificatie, haar delta en haar lijst, de drie meldingen over een specificatie en het abonnement staan op de componentpagina van de [onderwijscatalogus](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Applicatiecomponenten/onderwijscatalogus.md). De regelset als eigen resource, de verwerkingsuitkomst van het keuzemoment en de kiesbaarheidsuitkomst zijn voorstel |
 
-De lading: de keuzedeelruimte van 720 SBU met haar keuzedelen als keuzeopties, elk met studielast en kiesbaarheidsklasse, en de regelset in de getypeerde vorm uit besluit B2 van de opdrachtgever. De uuid's, de versies en de namen komen uit [casus.md](casus.md); de keuzedeelruimte en de regelset dragen dezelfde sleutel als in de [keten onderwijsaanbod](../interactieketen-onderwijsaanbod/README.md), waar [IS-OA-01](../interactieketen-onderwijsaanbod/is-oa-01.md) ze aan de catalogus levert.
+De lading: de keuzedeelruimte van 720 SBU met haar keuzedelen als keuzeopties, elk met studielast en kiesbaarheidsklasse, en de regelset in de getypeerde vorm uit besluit B2. De uuid's, de versies en de namen komen uit [casus.md](casus.md); de keuzedeelruimte en de regelset dragen dezelfde sleutel als in de [keten onderwijsaanbod](../interactieketen-onderwijsaanbod/README.md), waar [IS-OA-01](../interactieketen-onderwijsaanbod/is-oa-01.md) ze aan de catalogus levert.
 
 ## 1. Interactie
 
@@ -91,7 +91,7 @@ Een `*` markeert een pad of melding die voorstel is.
 
 Een operatie is een pad met een methode erop, of een melding. Zij draagt een nummer dat terugkomt in het sequentiediagram hierboven. `OC` is de onderwijscatalogus, `SKS` het studentkeuzesysteem.
 
-Een leverancier claimt een dienst, geen operatietabel. Hier staat per dienst wat die claim kost: welke operaties erbij horen, met hun parameters, hun request body en hun responses.
+Een leverancier claimt een dienst. Hier staat per dienst wat die claim kost: welke operaties erbij horen, met hun parameters, hun request body en hun responses.
 
 | Patroon | Wie levert het gegeven | Wie bouwt het endpoint | Wie roept aan |
 |---|---|---|---|
@@ -441,7 +441,7 @@ Volgt [education-specification.json](https://github.com/Npuls-OKx/Public/blob/de
 | `manifest[].presortedFor` | `manifest[].voorgesorteerdVoor` | object: `learningRoute` plus `targetGroup` | 0..1 | nee | de voorsortering op de relatie (ontwerpeis 0013) | voorstel (W4) |
 | `codes` | `codes` | array van `codeType` plus `code` | 0..n | nee | de landelijke keuzedeelcode, zoals K0037 | voorstel (W5) |
 
-De keuzedelen staan als wortel in dezelfde payload, met `parentSpecificationId` op `null`: een keuzedeel is herbruikbaar over opleidingen heen en hangt daarom niet onder een opleiding. Onder K0037 staan de eenheid D1-K1 en haar twee leeronderdelen, zoals beeld F6-02 ze toont. De regelset zelf reist niet in dit bericht mee; het studentkeuzesysteem haalt haar op met O6.
+De keuzedelen staan als wortel in dezelfde payload, met `parentSpecificationId` op `null`: een keuzedeel is herbruikbaar over opleidingen heen en hangt daarom niet onder een opleiding. Onder K0037 staan de eenheid D1-K1 en haar twee leeronderdelen, zoals beeld F6-02 ze toont. Het studentkeuzesysteem haalt de regelset op met O6.
 
 | Situatie | Code | Antwoord |
 |---|---|---|
@@ -652,7 +652,14 @@ erDiagram
 | `additief` | Een regel of een bereik komt erbij, zonder een bestaande uitkomst te verschuiven | Het lopende keuzemoment houdt de gepinde versie, een nieuw keuzemoment volgt de nieuwe |
 | `brekend` | Een regel verandert van betekenis, of een bereik verliest een lid | Het studentkeuzesysteem meldt O8 met `nietGelukt` en beide versies, en de instelling beslist over heropenen |
 
-Per operatie wat een nieuwe regelsetversie betekent: O2 draagt de verwijzing die bij de gepinde specificatieversie hoort, O5 draagt beide versies met hun geldigheid, O6 levert met `versie` de gepinde en met `geldigOp` de toen geldende, en de kiesbaarheidsuitkomst legt in `appliedRuleSets` vast welke versie zij toepaste.
+| Operatie | Wat een nieuwe regelsetversie ermee doet |
+|---|---|
+| O2 | De gepinde specificatieversie draagt de verwijzing die bij het keuzemoment hoort |
+| O3 | De delta laat zien dat de verwijzing naar een andere versie wijst |
+| O5 | De lijst draagt beide versies met hun geldigheid |
+| O6 | `versie` levert de gepinde versie, `geldigOp` de versie die toen gold |
+| O8 | Bij `brekend` meldt het studentkeuzesysteem `nietGelukt` met beide versies |
+| Hoofdstuk 4 | `appliedRuleSets` legt vast welke versie de uitkomst toepaste |
 
 #### keuzeregelset-afnemer, bij het studentkeuzesysteem
 
@@ -788,14 +795,19 @@ Schema [eligibility-outcome.json](schemas/eligibility-outcome.json) · voorbeeld
 <!-- erd -->
 ```mermaid
 erDiagram
+    "Keuzedeel aanbod" }o--o{ "Keuzedeel aanbod verbintenis" : "hangt samen met"
     "Keuzedeel specificatie" }o--o{ "Keuzedeel aanbod" : "wordt aangeboden als"
     "Keuzedeel specificatie" }o--o{ "Keuzedeelruimte" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Keuzedeel specificatie" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Keuzedeelruimte" : "hangt samen met"
+    "Student keuze regelset" }o--o{ "Minor ruimte" : "hangt samen met"
     "Student" {
         uuid studentId FK "1, verplicht"
     }
     "Keuzedeelruimte" {
+        uuid choiceContextSpecificationId FK "1, verplicht"
+    }
+    "Minor ruimte" {
         uuid choiceContextSpecificationId FK "1, verplicht"
     }
     "Student keuze regelset" {
@@ -804,6 +816,9 @@ erDiagram
     "Keuzedeel specificatie" {
         array alreadyChosen "0..n"
         object outcomes_specificationReference "1, verplicht"
+    }
+    "Keuzedeel aanbod verbintenis" {
+        array alreadyChosen "0..n"
     }
     "Keuzedeel aanbod" {
         array outcomes_offeringReferences "0..n"
@@ -821,12 +836,12 @@ erDiagram
 | Veld | Nederlandse naam | Type | Kardinaliteit | Verplicht | Objecttype | Status |
 |---|---|---|---|---|---|---|
 | `studentId` | `studentId` | uuid | 1 | ja | `Student`; het sleuteltype raakt ADR 0009 | voorstel (W8) |
-| `choiceContextSpecificationId`, `choiceContextVersion` | `keuzecontextSpecificatieId`, `keuzecontextVersie` | uuid, semver | 1 | ja | `Keuzedeelruimte`, de keuzecontext | voorstel (W8) |
+| `choiceContextSpecificationId`, `choiceContextVersion` | `keuzecontextSpecificatieId`, `keuzecontextVersie` | uuid, semver | 1 | ja | `Keuzedeelruimte`, of `Minor ruimte` (S21) | voorstel (W8) |
 | `referenceMoment` | `peilmoment` | date-time | 1 | ja | het moment waarop regelset, specificaties en aanbod gelezen zijn | voorstel (W8) |
 | `evaluation` | `evaluatie` | enum: `uitgevoerd`, `nietUitvoerbaar` | 1 | ja | de evaluatie zelf | voorstel (W8) |
 | `appliedRuleSets` | `toegepasteRegelsets` | array van `ruleSetId` plus `version` | 0..n | nee | `Student keuze regelset` (R17) | voorstel (W8) |
 | `resolvedScopes` | `opgelosteBereiken` | array van `scopeId` plus `specificationReferences` | 0..n | nee | de leden per bereik op het peilmoment (R6) | voorstel (W8) |
-| `alreadyChosen` | `reedsGekozen` | array van specificatieverwijzingen | 0..n | nee | `Keuzedeel specificatie` | voorstel (W8) |
+| `alreadyChosen` | `reedsGekozen` | array van specificatieverwijzingen | 0..n | nee | `Keuzedeel specificatie` waarop de student al een `Keuzedeel aanbod verbintenis` heeft | voorstel (W8) |
 | `remainingVolume` | `restopgave` | object: `value` plus `unit` | 0..1 | nee | de omvang die nog gekozen moet worden | voorstel (W8) |
 | `outcomes[].specificationReference`, `outcomes[].eligible` | `uitkomsten[].specificatieVerwijzing`, `uitkomsten[].kiesbaar` | object, boolean | 1 | ja | `Keuzedeel specificatie`, met het oordeel | voorstel (W8) |
 | `outcomes[].offeringReferences` | `uitkomsten[].aanbodVerwijzingen` | array, de vorm van IS-KD-02 | 0..n | nee | `Keuzedeel aanbod` | voorstel (W8) |
@@ -849,13 +864,13 @@ In het voorbeeld heeft Jochem K0262 gekozen en vraagt hij wat er verder kiesbaar
 
 **Evaluatie in vijf stappen**
 
-Een ondergrens wordt getoetst op het moment dat de student kiest, en niet pas bij het sluiten van de ruimte: de vooruitblik. Daarmee krijgt Jochem het signaal voordat hij een keuze maakt die de ruimte niet meer vult. Dat is een voorstel ter bekrachtiging; de strikte lezing laat K0023 kiesbaar met een openblijvende restopgave.
+Een ondergrens wordt geevalueerd op het moment dat de student kiest: de vooruitblik. Daarmee krijgt Jochem het signaal voordat hij een keuze maakt die de ruimte niet meer vult. Dat is een voorstel ter bekrachtiging; de strikte lezing laat K0023 kiesbaar met een openblijvende restopgave.
 
 | Stap | Wat het studentkeuzesysteem doet |
 |---|---|
 | 1 | De bereiken oplossen op het peilmoment: de leden met status `gepubliceerd`, vastgelegd in `resolvedScopes` |
-| 2 | Per lid de regels toetsen die niet over omvang gaan: `kiesbaarheid`, `deelnamevoorwaarde` en `beschikbaarheid`. Een lid dat afvalt draagt zijn reden en blijft verder buiten beschouwing |
-| 3 | De gemaakte keuzes optellen bij de kandidaat en elke bovengrens toetsen; een overschrijding geeft `keuzeomvangBereikt` |
+| 2 | Per lid de regels evalueren die niet over omvang gaan: `kiesbaarheid`, `deelnamevoorwaarde` en `beschikbaarheid`. Een lid dat afvalt draagt zijn reden en blijft verder buiten beschouwing |
+| 3 | De gemaakte keuzes optellen bij de kandidaat en elke bovengrens evalueren; een overschrijding geeft `keuzeomvangBereikt` |
 | 4 | Per ondergrens nagaan of er uit de overige leden een aanvulling bestaat die samen met de kandidaat elke ondergrens haalt zonder een bovengrens te overschrijden. Zo niet, dan geeft de kandidaat `keuzeomvangOnhaalbaar`, met de regels die de grenzen stellen in `involvedRuleIds` |
 | 5 | Een lid zonder studielast vult geen ondergrens in omvang en blijft buiten stap 4 |
 
@@ -883,7 +898,7 @@ Een ondergrens wordt getoetst op het moment dat de student kiest, en niet pas bi
 
 ## 5. Werkbrieven: de issueset die hieruit volgt
 
-Deze regels horen niet in de koppelvlakspecificatie zelf. Elk van hen wordt een issue in Npuls-OKx/Public of in meta, en blijft hier staan tot dat issue er is. Het nummer tussen haakjes is de werkbrief in PR 364.
+Deze regels horen niet in de koppelvlakspecificatie zelf. Elk van hen wordt een issue in Npuls-OKx/Public of in meta, en blijft hier staan tot dat issue er is. Het nummer tussen haakjes is de werkbrief in de eerdere uitwerking (PR 364).
 
 | Nr | Wat erbij moet | In welk schema of document | Versie-impact |
 |---|---|---|---|

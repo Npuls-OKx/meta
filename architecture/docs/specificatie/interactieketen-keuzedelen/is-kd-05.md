@@ -117,7 +117,7 @@ erDiagram
 | `externalId`, `submittedAt` | `externeId`, `ingediendOp` | string, date-time | 1 | ja | `Aanmelding`, met de sleutel bij het studentkeuzesysteem | voorstel |
 | `person` | `persoon` | object: `identifier`, `givenName`, `familyName`, `dateOfBirth` | 1 | ja | `Student`, als persoon | voorstel; zie W2 |
 | `offeringId`, `offeringVersion` | `aanbodId`, `aanbodVersie` | uuid, semver | 1 | ja | `Keuzedeel aanbod` | voorstel |
-| `state` | `toestand` | enum, hier `aangemeld` | 0..1 | nee | de toestand van de aanmelding | voorstel |
+| `state` | `toestand` | enum, hier `aangemeld` | 0..1 | nee | de toestand van de verbintenis die op de aanmelding volgt | voorstel |
 
 #### aanmelding-inname-afnemer, bij het studentkeuzesysteem
 

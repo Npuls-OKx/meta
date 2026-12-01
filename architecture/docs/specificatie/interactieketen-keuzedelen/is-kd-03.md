@@ -68,7 +68,7 @@ Een `*` markeert een pad of melding die op deze koppeling voorstel is.
 
 ## 3. Operaties en berichtspecificatie
 
-Elke operatie hier voert een contract uit dat al in een andere keten staat; deze keten voegt geen operatie aan die diensten toe. Het studentkeuzesysteem bouwt `/verbintenissen` als bezitter van de verbintenis tot de inschrijving, met dezelfde parameters en statuscodes als de kernregistratie in IS-SI-02: een leverancier bouwt de resource per bezitter. Per operatie staat de link naar het contract, en daaronder wat het keuzedeel aan het bericht toevoegt. De foutafhandeling staat in [IS-KD-01](is-kd-01.md#3-operaties-en-berichtspecificatie), de objecttypen in het [informatiemodel](../../../model/informatiemodel/informatiemodel.md).
+Elke operatie hier voert een contract uit dat al in een andere keten staat, en een developer bouwt het een keer. Het studentkeuzesysteem bouwt `/verbintenissen` als bezitter van de verbintenis tot de inschrijving, met dezelfde parameters en statuscodes als de kernregistratie in IS-SI-02: een leverancier bouwt de resource per bezitter. Per operatie staat de link naar het contract, en daaronder wat het keuzedeel aan het bericht toevoegt. De foutafhandeling staat in [IS-KD-01](is-kd-01.md#3-operaties-en-berichtspecificatie), de objecttypen in het [informatiemodel](../../../model/informatiemodel/informatiemodel.md).
 
 #### verbintenistoestand-aanbieder, bij het studentkeuzesysteem
 

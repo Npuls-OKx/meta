@@ -127,7 +127,7 @@ Ontstaan in [F6-13](../../../model/informatiemodel/leerroute-uitwerking-model-lr
 | F6-C02, Jochem kiest een plek in de vastgestelde groep | `Aanmelding` op D1-K1 in groep KD-A | IS-KD-05 O1, met de groep in de aanmelding: zie S35 |
 | F6-C03, de planner wijst Jochem toe binnen de capaciteit | `Inschrijving`, plek 19 van 24 | IS-KD-05 O6 meldt de inschrijving terug |
 
-Status concept: de beelden dragen geen stroom, dus deze variant krijgt geen eigen contract. F6-06 en F6-09 vervallen of schuiven hierheen ([de variant](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#variant-capaciteitsgestuurd)).
+Status concept: de beelden zijn nog zonder stroom, en een eigen contract volgt bij een stroom. F6-06 en F6-09 vervallen of schuiven hierheen ([de variant](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#variant-capaciteitsgestuurd)).
 
 ![Beeld F6-C01: de planner toetst de capaciteitsplanning van K0037 aan de animo](../../../model/informatiemodel/img/regels/f6-c01-planner-toetst-de-capaciteitsplanning-aan-de-animo.svg)
 
@@ -145,7 +145,7 @@ De toewijzing is de inschrijving.
 
 | Partij | Waarvoor deze keten dient |
 |---|---|
-| **De sector** | Een regel voor de keuze die elk systeem op dezelfde manier leest. De catalogus levert de regel en niet de uitkomst, zodat het studentkeuzesysteem de lijst afleidt en de planner dezelfde regel gebruikt |
+| **De sector** | Een regel voor de keuze die elk systeem op dezelfde manier leest. De catalogus levert de regel, het studentkeuzesysteem leidt de lijst af, en de planner gebruikt dezelfde regel |
 | **De instelling** | De beheerder legt de keuzedeelruimte en haar regels een keer vast, de planner plant het keuzedeelaanbod met periode, locatie en capaciteit, en elke schakel leest terug welke regelsetversie gold. Een lege kiesbare set komt als signaal terug voordat de keuzedeelruimte leeg blijft |
 | **De student** | Jochem ziet wat hij binnen zijn keuzedeelruimte van 720 SBU mag kiezen, waar en wanneer het draait, en bij een afgewezen keuzedeel de reden |
 | **De leverancier** | Weet wat hij bouwt voordat hij offreert: per interactiespecificatie de endpoints, de volgorde en de berichten, met per regel of die vastligt of een voorstel is |
@@ -160,7 +160,7 @@ De toewijzing is de inschrijving.
 
 ![Per applicatiecomponent de objecttypen die daar ontstaan, gegroepeerd naar de interactiespecificatie die ze ontsluit](img/gegevens-per-component.svg)
 
-Een component bezit het objecttype waarvan hij in de voorbeelduitwerking het bronsysteem is, en dat is de enige bron ervan ([U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap)). Het keuzedeelaanbod staat bij het planningssysteem; de catalogus ontsluit het nadat zij het innam.
+Een component bezit het objecttype waarvan hij in de voorbeelduitwerking het bronsysteem is, en dat is de enige bron ervan ([U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap)). Planning bezit het keuzedeelaanbod tot de terugvoer en de catalogus daarna (S1), en wie alleen doorgeeft staat er ook (S36).
 
 De plaat komt uit [leerroute-uitwerking-model-lr1.json](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json) en [bron/stromen-keuzedelen.json](bron/stromen-keuzedelen.json), getekend met `python3 tools/scripts/teken-gegevens-per-component.py`. De objecttypen van de keten staan in de [uitsnede van het informatiemodel](img/uitsnede-keuzedelen.svg).
 
@@ -223,7 +223,7 @@ De dienstnamen komen uit de [dienstenlijst](https://github.com/Npuls-OKx/Public/
 | Volledige structuur en delta | Wie een structuurresource bezit, ontsluit haar in beide vormen | [U11](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u11-toekomstvaste-endpoints-volledige-structuur-en-delta) | Nagekomen op `/onderwijsspecificaties/{id}`; de regelset versioneert als geheel en draagt geen delta |
 | Een vorige versie opvraagbaar | Elk `{id}`-endpoint neemt `versie` aan; een eerder afgegeven verwijzing blijft geldig | de componentpagina's | Nagekomen, met `geldigOp` erbij op de regelset (R17) |
 | Idempotentie | Een GET levert bij herhaling hetzelfde; een melding is idempotent op `eventId`, een abonnement op `callbackUrl` plus soort | de componentpagina's, [ADR 0018](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/adr/0018-enterprise-messaging-patronen-voor-betrouwbare-koppelvlakken.md) | Nagekomen; `eventId` staat als voorstel in de meldingsomhulling |
-| Dunne melding, daarna ophalen | Een melding draagt een verwijzing en geen structuur | [U4](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u4-notify-then-pull) | Nagekomen in IS-KD-01 en IS-KD-02 |
+| Dunne melding, daarna ophalen | Een melding draagt een verwijzing; de afnemer haalt de inhoud op | [U4](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u4-notify-then-pull) | Nagekomen in IS-KD-01 en IS-KD-02 |
 | Autorisatie | OAuth 2.0 client credentials, machine naar machine, met een token-endpoint per bezitter | [auth-standaard](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/auth-standaard.md) | Nagekomen; de claim voor een opvraag met een studentsleutel staat als signalering |
 | Het foutbericht | Een opvraag die de aanbieder niet kan uitvoeren, antwoordt met een code uit een vaste lijst | [IS-KD-01](is-kd-01.md#3-operaties-en-berichtspecificatie) | Voorstel; een afwijzend oordeel blijft een 200 |
 | Scope | Eerst binnen een instelling | [ADR 0008](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/adr/0008-scope-planning-eerst-intra-instelling.md) | Nagekomen; een keuzedeel bij een andere instelling volgt met de federatie |

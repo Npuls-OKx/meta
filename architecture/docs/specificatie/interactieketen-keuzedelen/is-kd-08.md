@@ -19,7 +19,7 @@ De lading: het rooster van K0037 met les 1 op donderdagmiddag, en de verbintenis
 
 ![Beeld F6-14: de geroosterde leergelegenheid Het medicatieoverzicht opstellen, donderdagmiddag in de leerapotheek met docent 4711, naar het studentkeuzesysteem](../../../model/informatiemodel/img/regels/f6-14-roostersysteem-ontsluit-de-geroosterde-leergelegenheid-naar-het-studentkeuzesysteem.svg)
 
-Het studentkeuzesysteem toont Jochem wanneer en waar zijn keuzedeel draait. Het rooster komt van het roostersysteem, niet van de catalogus.
+Het studentkeuzesysteem toont Jochem wanneer en waar zijn keuzedeel draait. Het rooster komt van het roostersysteem.
 
 ![Beeld F6-15: Jochems verbintenis op D1-K1 en op de leergelegenheid, met de lesgroep K0037-P7-A, naar het studentkeuzesysteem](../../../model/informatiemodel/img/regels/f6-15-roostersysteem-stuurt-jochems-verbintenis-en-lesgroep-naar-het-studentkeuzesysteem.svg)
 
@@ -218,7 +218,7 @@ erDiagram
 |---|---|---|---|---|---|---|
 | `id`, `level` | `id`, `niveau` | uuid, enum, hier `leergelegenheid` | 1 | ja | `Leergelegenheid verbintenis` | voorstel |
 | `parentAssociationId` | `bovenliggendVerbintenisId` | uuid | 0..1 | nee | `Onderwijseenheid aanbod verbintenis` | voorstel |
-| `state`, `stateChangedAt` | `toestand`, `toestandGewijzigdOp` | enum, hier `geroosterd`, date-time | 1 | ja | de toestand van de verbintenis | voorstel |
+| `state`, `stateChangedAt` | `toestand`, `toestandGewijzigdOp` | enum, hier `geroosterd`, date-time | 1 | ja | de toestand van de verbintenis; een afgeleide stand, zie S37 | voorstel |
 | `studentId`, `offeringId` | `studentId`, `aanbodId` | uuid | 1 | ja | `Student`, `Leergelegenheid` | voorstel |
 | `placementGroupIds` | `plaatsingsgroepIds` | array van uuid | 0..n | nee | `Plaatsingsgroep` | voorstel; de lesgroep heeft geen veld, zie W1 |
 | `temporary` | `voorlopig` | boolean | 0..1 | nee | de verbintenis | voorstel |

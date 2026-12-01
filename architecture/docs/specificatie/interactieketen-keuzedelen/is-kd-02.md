@@ -94,7 +94,7 @@ Het pad `/onderwijsaanbod` bestaat ook bij het planningssysteem, in IS-OA-04. Da
 | O2 · `GET /onderwijsaanbod` | De catalogus haalt het aanbod op de keuzedeelspecificatie alsnog op na een gemiste melding | [IS-OA-04, O2](../interactieketen-onderwijsaanbod/is-oa-04.md#o2--get-onderwijsaanbod--ophalen) |
 | O4 · `POST /abonnementen` | De catalogus legt haar afleveradres bij het planningssysteem vast | [IS-OA-04, O4](../interactieketen-onderwijsaanbod/is-oa-04.md#o4--post-abonnementen--aanleveren) |
 
-Deze keten voegt geen operatie toe aan die dienst, en daarom claimt zij hem hier niet: een developer bouwt de terugvoer een keer, tegen het contract in IS-OA-04. Wat het keuzedeel aan dat bericht toevoegt, staat hieronder met de payload.
+Deze keten hergebruikt de operaties van die dienst: een developer bouwt de terugvoer een keer, tegen het contract in IS-OA-04. Wat het keuzedeel aan dat bericht toevoegt, staat hieronder met de payload.
 
 **Bericht: het geplande keuzedeelaanbod**
 
@@ -499,7 +499,7 @@ Deze dienst registreert de `callbackUrl` van het studentkeuzesysteem bij de cata
 
 ## 4. Werkbrieven: de issueset die hieruit volgt
 
-Deze regels horen niet in de koppelvlakspecificatie zelf. Elk van hen wordt een issue in Npuls-OKx/Public of in meta, en blijft hier staan tot dat issue er is. Het nummer tussen haakjes is de werkbrief in PR 364.
+Deze regels horen niet in de koppelvlakspecificatie zelf. Elk van hen wordt een issue in Npuls-OKx/Public of in meta, en blijft hier staan tot dat issue er is. Het nummer tussen haakjes is de werkbrief in de eerdere uitwerking (PR 364).
 
 | Nr | Wat erbij moet | In welk schema of document | Versie-impact |
 |---|---|---|---|
