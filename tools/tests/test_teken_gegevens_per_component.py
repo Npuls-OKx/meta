@@ -14,8 +14,8 @@ import unittest
 from pathlib import Path
 
 WORTEL = Path(__file__).resolve().parent.parent.parent
-STROMEN = WORTEL / "architecture/docs/specificatie/interactieketen-onderwijsaanbod/stromen-onderwijsaanbod.json"
-REGELS = WORTEL / "architecture/model/informatiemodel/voorbeeld-lr1-regels.json"
+STROMEN = WORTEL / "architecture/docs/specificatie/interactieketen-onderwijsaanbod/bron/stromen-onderwijsaanbod.json"
+REGELS = WORTEL / "architecture/model/informatiemodel/leerroute-uitwerking-model-lr1.json"
 
 spec = importlib.util.spec_from_file_location(
     "teken_gegevens", WORTEL / "tools/scripts/teken-gegevens-per-component.py"
@@ -110,7 +110,7 @@ class DePlaat(unittest.TestCase):
         """Een plaat die niet zegt waar zij vandaan komt, leest als een bewering."""
         paden = maak([stroom("IS-OA-01", "Ontwerptool", "Catalogus", "F1-12")],
                      [regel("F1-12", "Ontwerptool", "Catalogus", "Leeruitkomst")])
-        self.assertIn("voorbeeld-lr1-regels.json", tg.teken(*tg.lees(*paden), "Een titel"))
+        self.assertIn("leerroute-uitwerking-model-lr1.json", tg.teken(*tg.lees(*paden), "Een titel"))
 
 
 class Exitcode(unittest.TestCase):

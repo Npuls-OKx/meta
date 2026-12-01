@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen welke informatie tussen welke systemen gaat wanneer een instelling onderwijsaanbod ontwerpt en ontsluit, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De informatiemanager en architect van een instelling die uitvraagt, en de software-architect en implementatiespecialist van een leverancier die bouwt |
 | **Dient als input voor** | Een eis in een aanbesteding, een bouwopdracht aan een leverancier, en de koppelvlakspecificaties in [Npuls-OKx/Public](https://github.com/Npuls-OKx/Public/tree/dev/Koppelvlakspecificaties) |
-| **Kaderstelling** | [Kaderscenario leerroute 1](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/kaderscenario's/leerroute-1-regulier.md) met [persona Jochem](../leerroute-uitwerking/doc/persona_jochem.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en de [voorbeelduitwerking](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md) die per stap toont wat er ontstaat |
+| **Kaderstelling** | [Leerroute scenario van leerroute 1](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/kaderscenario's/leerroute-1-regulier.md) met [persona Jochem](../leerroute-uitwerking/doc/persona_jochem.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md) die per stap toont wat er ontstaat |
 | **Inhoud** | Zeven interactiespecificaties tussen zes applicatiecomponenten, elk met haar operaties, berichten en een voorbeeldpayload die valideert |
 | **Status** | IS-OA-03, IS-OA-04 en IS-OA-07 liggen vast in Public. IS-OA-02 en IS-OA-06 zijn voorstel. IS-OA-01 en IS-OA-05 zijn deels vastgelegd, met de wijziging per regel erbij |
 
@@ -23,7 +23,7 @@
 | [schemas/](schemas/README.md) | De twintig schema's van deze keten, met hun stand |
 | [signaleringen.md](signaleringen.md) | Achtentwintig punten die een besluit vragen |
 
-Elk objecttype en elke instantie hier komt uit het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md) en de [voorbeelduitwerking van leerroute 1](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md). Dit document herhaalt die niet, het verwijst erheen waar een stroom valt.
+Elk objecttype en elke instantie hier komt uit het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md) en de [voorbeelduitwerking van leerroute 1](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md). Dit document herhaalt die niet, het verwijst erheen waar een stroom valt.
 
 ## 1. De informatiestromen
 
@@ -45,59 +45,59 @@ Een instelling wijst hier aan welke interactiespecificatie zij uitvraagt; de aan
 
 ### IS-OA-01 Ontwerp naar de catalogus
 
-![Beeld F1-12: de opleidingsspecificatie met haar programma's, eenheden, leeronderdelen, keuzedeelruimte en summatieve resultaatstructuur, alles verwijzend naar leeruitkomsten, naar de onderwijscatalogus](../../../model/informatiemodel/img/regels/f1-12-de-opleiding-zoals-ontworpen-naar-de-catalogus.svg)
+![Beeld F1-12: de opleidingsspecificatie met haar programma's, eenheden, leeronderdelen, keuzedeelruimte en summatieve resultaatstructuur, alles verwijzend naar leeruitkomsten, naar de onderwijscatalogus](../../../model/informatiemodel/img/regels/f1-12-curriculum-ontwerptool-publiceert-de-opleiding-naar-de-onderwijscatalogus.svg)
 
 Links staat wat de ontwerper bouwde, rechts de catalogus die het opneemt. De pijlen naar de leeruitkomsten lopen door de hele structuur: die sleutel maakt het een geheel in plaats van losse documenten.
 
-Ontstaan in [F1-02 tot en met F1-11](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen), van het ontleden van het dossier tot het vaststellen van het examenplan.
+Ontstaan in [F1-02 tot en met F1-11](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen), van het ontleden van het dossier tot het vaststellen van het examenplan.
 
 ### IS-OA-02 Onderwijsontwerp naar de catalogus
 
-![Beeld F1-13: vorm, leeromgeving, docent- en examinatorprofiel, studiebelasting en toetsvorm als verdieping op de specificatiestructuur, van de conceptplaat Onderwijsontwerp](../../../model/informatiemodel/img/regels/f1-13-het-onderwijs-en-examenontwerp-mee-naar-de-catalogus-conceptplaat.svg)
+![Beeld F1-13: vorm, leeromgeving, docent- en examinatorprofiel, studiebelasting en toetsvorm als verdieping op de specificatiestructuur, van de conceptplaat Onderwijsontwerp](../../../model/informatiemodel/img/regels/f1-13-curriculum-ontwerptool-publiceert-het-onderwijsontwerp-naar-de-onderwijscatalogus.svg)
 
 De blokken hangen onder de typen van IS-OA-01 en vormen geen eigen resource. Elk blok komt van de conceptplaat Onderwijsontwerp, en elke regel in dit beeld draagt een aanname.
 
-Ontstaan in [F1-06](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#f1-06---de-eenheidspecificatie-met-haar-onderwijsontwerp-vorm-ruimte-mensen-en-middelen) en [F1-10](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#f1-10---de-examenonderdeelspecificatie-met-haar-toetsvorm-instrumenten-materiaal-en-ruimte).
+Ontstaan in [F1-06](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f1-06---onderwijsontwerper-geeft-de-eenheid-haar-onderwijsontwerp) en [F1-10](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f1-10---examencommissie-bepaalt-toetsvorm-en-instrumenten-per-examenonderdeel).
 
 ### IS-OA-03 Verzoek om aanbod naar planning
 
-![Beeld F2-03: het verzoek tot aanbod met de specificatiestructuur en de planbare waarden per eenheid, van de onderwijscatalogus naar het planningssysteem](../../../model/informatiemodel/img/regels/f2-03-verzoek-met-specificatiestructuur-en-planbare-waarden-naar-planning.svg)
+![Beeld F2-03: het verzoek tot aanbod met de specificatiestructuur en de planbare waarden per eenheid, van de onderwijscatalogus naar het planningssysteem](../../../model/informatiemodel/img/regels/f2-03-onderwijscatalogus-stuurt-het-verzoek-met-de-specificatie-naar-het-planningssysteem.svg)
 
 Het `Verzoek tot Aanbod` staat op de grens tussen specificatie en aanbod: links wat vastligt, rechts wat de planner ermee gaat doen. De planbare waarden hangen per eenheid, want haalbaarheid blijkt per eenheid.
 
-Ontstaan in [F1-05 tot en met F1-10](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) en [F2-01 en F2-02](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-2-publiceren-en-planbaar-maken).
+Ontstaan in [F1-05 tot en met F1-10](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) en [F2-01 en F2-02](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-2-publiceren-en-planbaar-maken).
 
 ### IS-OA-04 Gepland aanbod naar de catalogus
 
-![Beeld F2-07: het geplande aanbod in de lagen opleiding, programma, eenheid en gelegenheid, elk verwijzend naar specificatie en verzoek, terug naar de onderwijscatalogus](../../../model/informatiemodel/img/regels/f2-07-het-geplande-aanbod-terug-naar-de-catalogus.svg)
+![Beeld F2-09: het geplande aanbod in de lagen opleiding, programma, eenheid en gelegenheid, elk verwijzend naar specificatie en verzoek, terug naar de onderwijscatalogus](../../../model/informatiemodel/img/regels/f2-09-planningssysteem-stuurt-het-geplande-aanbod-naar-de-onderwijscatalogus.svg)
 
 Elke aanbodlaag draagt twee verwijzingen: naar de specificatie waaruit zij volgt en naar het verzoek waarop zij antwoordt. Daarmee leest elke schakel terug waarom dit aanbod bestaat.
 
-Ontstaan in [F2-04](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#f2-04---het-aanbod-gepland-opleiding-programma-eenheid-gelegenheid), waar de planner het aanbod in zijn vier lagen plant.
+Ontstaan in [F2-08](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f2-08---planner-plant-opleiding-programma-eenheid-en-gelegenheid), waar de planner het aanbod in zijn vier lagen plant.
 
 ### IS-OA-05 Aanmeldbaar aanbod naar de kernregistratie
 
-![Beeld F3-01: het aanmeldbare opleidingsprogramma-aanbod van de onderwijscatalogus naar de kernregistratie](../../../model/informatiemodel/img/regels/f3-01-aanmeldbaar-aanbod-naar-de-kernregistratie.svg)
+![Beeld F3-01: het aanmeldbare opleidingsprogramma-aanbod van de onderwijscatalogus naar de kernregistratie](../../../model/informatiemodel/img/regels/f3-01-onderwijscatalogus-ontsluit-het-aanmeldbare-aanbod-naar-de-kernregistratie.svg)
 
 Alleen het `Opleidingsprogramma aanbod` gaat mee, met zijn `Opleiding aanbod` erboven, en niet de lagen eronder. Die snede staat bij de catalogus op een eigen resource, los van het aanbod bij het planningssysteem.
 
-Ontstaan in [F2-04](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#f2-04---het-aanbod-gepland-opleiding-programma-eenheid-gelegenheid), dezelfde planning die IS-OA-04 terugleverde.
+Ontstaan in [F2-08](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f2-08---planner-plant-opleiding-programma-eenheid-en-gelegenheid), dezelfde planning die IS-OA-04 terugleverde.
 
 ### IS-OA-06 Aanmeldbaar aanbod naar centraal aanmelden
 
-![Beeld F3-02: hetzelfde aanmeldbare aanbod van de kernregistratie naar AII, de voorziening voor centraal aanmelden](../../../model/informatiemodel/img/regels/f3-02-aanmeldbaar-aanbod-van-de-kernregistratie-naar-aii.svg)
+![Beeld F3-02: hetzelfde aanmeldbare aanbod van de kernregistratie naar AII, de voorziening voor centraal aanmelden](../../../model/informatiemodel/img/regels/f3-02-kernregistratie-ontsluit-het-aanmeldbare-aanbod-naar-aii.svg)
 
 De vorm is die van IS-OA-05, met de kernregistratie nu als bezitter. Welke velden AII vraagt staat open: [Public#112](https://github.com/Npuls-OKx/Public/issues/112) draagt die vraag als V1 tot en met V10.
 
-Ontstaan in [F2-04](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#f2-04---het-aanbod-gepland-opleiding-programma-eenheid-gelegenheid), via IS-OA-05 een schakel eerder.
+Ontstaan in [F2-08](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f2-08---planner-plant-opleiding-programma-eenheid-en-gelegenheid), via IS-OA-05 een schakel eerder.
 
 ### IS-OA-07 Specificaties naar het leermanagementsysteem
 
-![Beeld F4-02: de detailspecificaties van de onderwijscatalogus naar het leermanagementsysteem, ter inrichting van de leeromgeving](../../../model/informatiemodel/img/regels/f4-02-detailspecificaties-naar-het-lms.svg)
+![Beeld F4-02: de detailspecificaties van de onderwijscatalogus naar het leermanagementsysteem, ter inrichting van de leeromgeving](../../../model/informatiemodel/img/regels/f4-02-onderwijscatalogus-stuurt-de-detailspecificaties-naar-het-lms.svg)
 
 De leeromgeving krijgt de volledige specificatieboom plus de formatieve resultaatstructuur, en richt zich in tot op leeronderdeelniveau. Daaronder vult zij haar eigen lesniveau in, waar de catalogus buiten staat.
 
-Ontstaan in [F1-05 tot en met F1-09](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) en [F2-04](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#f2-04---het-aanbod-gepland-opleiding-programma-eenheid-gelegenheid).
+Ontstaan in [F1-05 tot en met F1-09](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) en [F2-08](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f2-08---planner-plant-opleiding-programma-eenheid-en-gelegenheid).
 
 ## 2. Wat deze keten oplevert
 
@@ -122,7 +122,7 @@ De catalogus publiceert een keer, en een groep systemen neemt af: planning, het 
 
 Een component bezit hier het objecttype waarvan hij in de voorbeelduitwerking het bronsysteem is, en dat is de enige bron ervan ([U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap)). Over een koppeling gaat daarom een verwijzing, met de inhoud op opvraag.
 
-De plaat komt uit [voorbeeld-lr1-regels.json](../../../model/informatiemodel/voorbeeld-lr1-regels.json), getekend met `python3 tools/scripts/teken-gegevens-per-component.py`. Verschuift een objecttype daar naar een ander systeem, dan verschuift het hier mee.
+De plaat komt uit [leerroute-uitwerking-model-lr1.json](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json), getekend met `python3 tools/scripts/teken-gegevens-per-component.py`. Verschuift een objecttype daar naar een ander systeem, dan verschuift het hier mee.
 
 ## 4. Koppelvlakdiensten
 

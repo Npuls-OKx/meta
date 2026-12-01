@@ -3,7 +3,7 @@
   "$id": "https://okx.npuls.nl/schema/scheduling-request/voorstel",
   "title": "Scheduling request",
   "DutchName": "Roosteropdracht",
-  "$comment": "Voorstel. Het label voorstel in de $id houdt dit schema apart van de alfa-schema's die Npuls-OKx/Public draagt; werkbrief W3 van IS-SI-04 laat het daar landen. Het planningssysteem levert dit bericht aan bij het roostersysteem: de leergelegenheden van een periode met de kenmerken die roosteren nodig heeft, en de plaatsingsgroepen waaraan zij hangen. Beeld F4-07 van voorbeeld-lr1-regels.json draagt de instantie. Het objecttype is Verzoek tot Aanbod / Intekening op specificatie, op zijn been Leidt tot Lesgelegenheid; werkbrief W7 weegt of de planopgave van IS-OA-03 en deze roosteropdracht hetzelfde objecttype dragen. Verwijzingen naar andere schema's gaan via hun $id.",
+  "$comment": "Voorstel. Het label voorstel in de $id houdt dit schema apart van de alfa-schema's die Npuls-OKx/Public draagt; werkbrief W3 van IS-SI-04 laat het daar landen. Het planningssysteem levert dit bericht aan bij het roostersysteem: de leergelegenheden van een periode met de kenmerken die roosteren nodig heeft, en de plaatsingsgroepen waaraan zij hangen. Beeld F4-07 van leerroute-uitwerking-model-lr1.json draagt de instantie. Het objecttype is Verzoek tot Aanbod / Intekening op specificatie, op zijn been Leidt tot Lesgelegenheid; werkbrief W7 weegt of de planopgave van IS-OA-03 en deze roosteropdracht hetzelfde objecttype dragen. Verwijzingen naar andere schema's gaan via hun $id.",
   "type": "object",
   "required": ["requestId", "requestedAt", "period", "learningOpportunities", "groups"],
   "properties": {

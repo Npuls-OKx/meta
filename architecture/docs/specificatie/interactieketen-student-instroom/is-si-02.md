@@ -15,14 +15,14 @@ De lading: Jochem als student, zijn verbintenissen op de opleiding, het opleidin
 
 | Bronsysteem | Doelsysteem | Koppeling | Beeld | Status |
 |---|---|---|---|---|
-| `Kernregistratie systeem studenten (KRS)` | `Student Keuze Systeem (SKS)` | Geen koppelingspecificatie in Public; hoofdplaat v1.7 draagt de junctie `Student, opleidingprogramma verbintenis, relevante groepen`, met [IS-SI-06](is-si-06.md) op het andere been | F3-07, F3-08 | Voorstel |
+| `Kernregistratie systeem studenten (KRS)` | `Student Keuze Systeem (SKS)` | Geen koppelingspecificatie in Public; hoofdplaat v1.7 draagt de junctie `Student, opleidingprogramma verbintenis, relevante groepen`, met [IS-SI-06](is-si-06.md) op het andere been | F3-08 | Voorstel |
 
 | Applicatiecomponent | Functie in deze interactie |
 |---|---|
 | Kernregistratie systeem studenten (KRS) | Bezit de verbintenis en de plaatsingsgroep, ontsluit beide per aanbod, en meldt elke toestandsovergang |
 | Student Keuze Systeem (SKS) | Haalt de verbintenis en de groep op, legt zijn afleveradres vast, en houdt dat beeld bij op de melding |
 
-Beeld F3-07 legt de aanmelding om in een inschrijving en zet de verbintenissen op `ingeschreven`. Dat gebeurt binnen de kernregistratie en is geen koppeling: het intakesysteem valt buiten deze keten, en deze eenheid begint bij wat de kernregistratie daarna ontsluit (beeld F3-08).
+De aanmelding wordt binnen de kernregistratie een inschrijving, en de verbintenissen gaan naar `ingeschreven`. Dat is geen koppeling (zie [S3](signaleringen.md) voor beeld F3-07): het intakesysteem valt buiten deze keten, en deze eenheid begint bij wat de kernregistratie daarna ontsluit (beeld F3-08).
 
 ## 2. Interactiespecificatie
 
@@ -158,6 +158,7 @@ erDiagram
     "Plaatsingsgroep" }o--o{ "Opleiding aanbod verbintenis" : "hangt samen met"
     "Plaatsingsgroep" }o--o{ "Opleidingsprogramma aanbod verbintenis" : "hangt samen met"
     "Opleiding aanbod verbintenis" ||--o{ "Opleidingsprogramma aanbod verbintenis" : "bestaat uit minimaal 1"
+    "Plaatsingsgroep" ||--o{ "Planningsgroep" : "bestaat uit"
     "Student" ||--|| "Persoon" : "is een"
     "Opleidingsprogramma aanbod" {
         string programmeOfferingId FK "1"
@@ -190,6 +191,7 @@ erDiagram
     "Leergelegenheid verbintenis" { }
     "Lesgelegenheid verbintenis" { }
     "Onderwijseenheid aanbod" { }
+    "Planningsgroep" { }
     "Leergelegenheid" { }
     "Lesgelegenheid" { }
 ```

@@ -44,23 +44,23 @@ Wat voor, naast en na deze keten valt, staat in [signaleringen.md](signaleringen
 
 ### IS-SI-01 De aanmelding de instelling in
 
-![Beeld F3-04: Jochem als persoon, zijn aanmelding, en de verbintenissen die daaruit ontstaan op de opleiding en op het opleidingsprogramma](../../../model/informatiemodel/img/regels/f3-04-de-aanmelding-van-de-voorziening-naar-het-intakesysteem.svg)
+![Beeld F3-07: Jochem als persoon en als student, zijn inschrijving, en de verbintenissen op de opleiding en op het opleidingsprogramma](../../../model/informatiemodel/img/regels/f3-07-cambo-stuurt-inschrijving-en-verbintenissen-naar-de-kernregistratie.svg)
 
 Links de voorziening die de aanmelding aanlevert, rechts de instelling die haar aanneemt. De twee verbintenissen staan in de toestand `aangemeld`; wat de instelling ermee doet komt terug op de melding.
 
-Het beeld noemt het intakesysteem als ontvanger. Deze keten legt de aanmelding bij de kernregistratie, want het intakesysteem valt buiten scope.
+Beeld F3-07 laat de voorziening de inschrijving aanleveren; deze keten laat haar in de kernregistratie ontstaan ([S3](signaleringen.md)).
 
 ### IS-SI-02 De verbintenis naar het studentkeuzesysteem
 
-![Beeld F3-08: de student met zijn verbintenissen op opleiding, programma en eenheid, zijn plaatsingsgroep en de leeruitkomsten die hij al behaalde](../../../model/informatiemodel/img/regels/f3-08-student-verbintenis-groep-en-behaalde-leeruitkomsten-naar-het-studentkeuzesysteem.svg)
+![Beeld F3-08: de student met zijn verbintenissen op opleiding, programma en eenheid, zijn plaatsingsgroep en de leeruitkomsten die hij al behaalde](../../../model/informatiemodel/img/regels/f3-08-kernregistratie-stuurt-student-verbintenis-en-groep-naar-het-studentkeuzesysteem.svg)
 
 De kernregistratie levert wat zij over de student weet. Het studentkeuzesysteem kan die verbintenis pas plaatsen als het het aanbod kent; die inrichting hoort bij de keuzedeelketen.
 
-Voorafgegaan door [F3-07](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md), waar de inschrijving en de verbintenissen bij de kernregistratie ontstaan.
+Voorafgegaan door IS-SI-01, beeld [F3-07](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f3-07---cambo-stuurt-inschrijving-en-verbintenissen-naar-de-kernregistratie).
 
 ### IS-SI-03 Plaatsingsgroepen naar planning
 
-![Beeld F4-06: de plaatsingsgroepen met de studenten erin, zodat planning de aantallen kent](../../../model/informatiemodel/img/regels/f4-06-plaatsingsgroepen-naar-planning.svg)
+![Beeld F4-06: de plaatsingsgroepen met de studenten erin, zodat planning de aantallen kent](../../../model/informatiemodel/img/regels/f4-06-kernregistratie-stuurt-de-plaatsingsgroepen-naar-het-planningssysteem.svg)
 
 Planning heeft de aantallen nodig voordat zij leergelegenheden kan beleggen. De groep is de eenheid, niet de student.
 
@@ -68,7 +68,7 @@ De plaatsingsgroep ontstaat bij de intake, die buiten deze keten valt.
 
 ### IS-SI-04 Roosteren van de leergelegenheden
 
-![Beeld F4-07: de te roosteren leergelegenheden met hun groepen en hun omvang](../../../model/informatiemodel/img/regels/f4-07-te-roosteren-leergelegenheden-naar-het-roostersysteem.svg)
+![Beeld F4-07: de te roosteren leergelegenheden met hun groepen en hun omvang](../../../model/informatiemodel/img/regels/f4-07-planningssysteem-stuurt-de-te-roosteren-leergelegenheden-naar-het-roostersysteem.svg)
 
 Planning geeft door wat geroosterd moet worden; het roostersysteem bepaalt wanneer en waar. Beeld F4-08 laat zien wat daaruit komt: lesgelegenheid, lokaal en docent.
 
@@ -76,7 +76,7 @@ De leergelegenheid komt uit het geplande aanbod van de keten [onderwijsaanbod on
 
 ### IS-SI-05 Het rooster naar het studentkeuzesysteem
 
-![Beeld F4-09: Jochems verbintenissen op de geroosterde gelegenheden, met lokaal en docent erbij](../../../model/informatiemodel/img/regels/f4-09-jochems-verbintenissen-op-de-geroosterde-gelegenheden.svg)
+![Beeld F4-09: Jochems verbintenissen op de geroosterde gelegenheden, met lokaal en docent erbij](../../../model/informatiemodel/img/regels/f4-09-slb-er-en-planner-verbinden-jochem-aan-de-geroosterde-gelegenheden.svg)
 
 De verbintenis op een gelegenheid ontstaat pas als die gelegenheid een plaats en een tijd heeft. Het beeld laat haar in de kernregistratie landen; deze keten legt haar in het studentkeuzesysteem ([S1](signaleringen.md)).
 
@@ -84,9 +84,9 @@ Volgt op F4-08, waar het roosteren zelf gebeurt.
 
 ### IS-SI-06 De verbintenis naar de leeromgeving
 
-![Beeld F4-10: de student met zijn verbintenissen en zijn groep naar het leermanagementsysteem](../../../model/informatiemodel/img/regels/f4-10-student-verbintenissen-en-groep-naar-het-lms.svg)
+![Beeld F4-10: de student met zijn verbintenissen en zijn groep naar het leermanagementsysteem](../../../model/informatiemodel/img/regels/f4-10-roostersysteem-stuurt-student-verbintenissen-en-groep-naar-het-lms.svg)
 
-Dezelfde lading als IS-SI-02, langs het andere been van dezelfde junctie. De leeromgeving richt hiermee de deelnemers op haar onderdelen in.
+Dezelfde lading als IS-SI-02, langs het andere been van dezelfde junctie; de leeromgeving richt hiermee de deelnemers in. Beeld F4-10 tekent het roostersysteem als bron, deze keten de kernregistratie ([S4](signaleringen.md)).
 
 De specificatie waarop die onderdelen staan, komt uit IS-OA-07 van de keten onderwijsaanbod.
 

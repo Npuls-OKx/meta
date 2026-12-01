@@ -51,7 +51,7 @@ import sys
 WORTEL = pathlib.Path(__file__).resolve().parent.parent.parent
 MAP = "architecture/docs/specificatie/interactieketen-onderwijsaanbod"
 MODEL = "architecture/model/informatiemodel/informatiemodel.json"
-BINDING = "architecture/model/informatiemodel/schema-binding.json"
+BINDING = "architecture/model/informatiemodel/bron/schema-binding.json"
 UIT = "img/erd"
 
 BUS, BUS_L, BUS_T = "#ffffb5", "#a8a85a", "#5a5a2a"

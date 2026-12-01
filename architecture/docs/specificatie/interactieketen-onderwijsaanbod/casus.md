@@ -97,7 +97,7 @@ Het examenplan geldt met `appliesTo` voor de doelgroeplaag `Regulier BOL 2026`. 
 
 ## Het verzoek tot aanbod
 
-De planopgave waarmee [IS-OA-03](is-oa-03.md) het planningssysteem om aanbod vraagt, in beeld F2-02 en F2-03 van [voorbeeld-lr1-regels.json](../../../model/informatiemodel/voorbeeld-lr1-regels.json). Het verzoek draagt geen eigen versie: het wijst met `specificationReference` naar de specificatie en haar versie uit de tabel hierboven, en werkbrief W1 van IS-OA-03 geeft het een eigen identificatie in [offering-request.json](schemas/offering-request.json).
+De planopgave waarmee [IS-OA-03](is-oa-03.md) het planningssysteem om aanbod vraagt, in beeld F2-02 en F2-03 van [leerroute-uitwerking-model-lr1.json](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json). Het verzoek draagt geen eigen versie: het wijst met `specificationReference` naar de specificatie en haar versie uit de tabel hierboven, en werkbrief W1 van IS-OA-03 geeft het een eigen identificatie in [offering-request.json](schemas/offering-request.json).
 
 | Wat het is | Objecttype | Identificatie | Naam in de payload | Bron |
 |---|---|---|---|---|
@@ -190,6 +190,6 @@ Werkbrief W14 en W17 van IS-OA-01 beleggen de twee sleutels en het begrip leveri
 | [voorbeeldpayloads.md in Public](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/voorbeeldpayloads.md) | De uuid's en de versiepin voor dezelfde casus |
 | [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md) | De objecttypen en hun relaties |
 | [begrippenlijst](../begrippen/begrippenlijst.md) | De definitie per objecttype |
-| [voorbeeld-lr1-regels.json](../../../model/informatiemodel/voorbeeld-lr1-regels.json) | De instanties per beeld, F1-01 tot en met F3-02 |
+| [leerroute-uitwerking-model-lr1.json](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json) | De instanties per beeld, F1-01 tot en met F3-02 |
 | [kwalificatiedossier Apothekersassistent](../../kwalificatiedossier/Apothekersassistent-2.md) | Crebo, kwalificatie, niveau, domein en geldigheid |
-| [casus Jochem kiest een keuzedeel](../koppelvlak-keuzedeel-kiesbaar/casus.md) | De keuzedeelruimte, de keuzedelen en hun studielast |
+| [casus Jochem kiest een keuzedeel](https://github.com/Npuls-OKx/meta/blob/363-koppelvlak-keuzedeel-kiesbaar/architecture/docs/specificatie/koppelvlak-keuzedeel-kiesbaar/casus.md) | De keuzedeelruimte, de keuzedelen en hun studielast |

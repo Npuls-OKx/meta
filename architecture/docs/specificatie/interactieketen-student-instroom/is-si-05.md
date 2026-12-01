@@ -130,6 +130,7 @@ erDiagram
     "Lesgelegenheid" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
     "Onderwijseenheid aanbod" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
     "Opleidingsprogramma aanbod" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
+    "Plaatsingsgroep" ||--o{ "Planningsgroep" : "bestaat uit"
     "Opleidingsprogramma aanbod" {
         uuid programmeOfferingId FK "1"
         string programmeOfferingVersion "0..1"
@@ -164,6 +165,7 @@ erDiagram
         uuid staff_id PK "1"
         string staff_personnelNumber "0..1"
     }
+    "Planningsgroep" { }
 ```
 
 | Lijn | Betekenis |
@@ -302,6 +304,7 @@ erDiagram
     "Plaatsingsgroep" }o--o{ "Lesgelegenheid verbintenis" : "hangt samen met"
     "Plaatsingsgroep" }o--o{ "Onderwijseenheid aanbod verbintenis" : "hangt samen met"
     "Plaatsingsgroep" }o--o{ "Opleidingsprogramma aanbod verbintenis" : "hangt samen met"
+    "Plaatsingsgroep" ||--o{ "Planningsgroep" : "bestaat uit"
     "Opleidingsprogramma aanbod verbintenis" {
         uuid id PK "1"
         enum level "1"
@@ -328,6 +331,7 @@ erDiagram
         boolean temporary "0..1"
     }
     "Onderwijseenheid aanbod verbintenis" { }
+    "Planningsgroep" { }
 ```
 
 | Lijn | Betekenis |

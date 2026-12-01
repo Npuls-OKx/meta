@@ -54,7 +54,7 @@ import pathlib
 import sys
 
 WORTEL = pathlib.Path(__file__).resolve().parent.parent.parent
-BINDING = "architecture/model/informatiemodel/schema-binding.json"
+BINDING = "architecture/model/informatiemodel/bron/schema-binding.json"
 MODEL = "architecture/model/informatiemodel/informatiemodel.json"
 SCHEMAMAPPEN = [
     "../Public/Informatie-en-gegevensmodellen/schemas",

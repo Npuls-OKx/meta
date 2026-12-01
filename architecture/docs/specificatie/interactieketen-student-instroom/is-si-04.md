@@ -98,9 +98,9 @@ De kolom Veld draagt de Engelse sleutel die over de koppeling gaat, de kolom Ned
 | `requestId` | verzoekId | uuid | 1 | `Verzoek tot Aanbod / Intekening op specificatie` | voorstel, dezelfde sleutel als het verzoek tot aanbod van IS-OA-03 (W7) |
 | `requestedAt` | aanvraagmoment | datum-tijd (RFC 3339) | 1 | `Verzoek tot Aanbod / Intekening op specificatie` | voorstel |
 | `status` | toestand | enum | 0..1 | `Verzoek tot Aanbod / Intekening op specificatie` | toegekend door het roostersysteem, `aangenomen` bij aanname |
-| `period` | periode | object | 1 | `Cohort / periode` | de vorm van [period.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/period.json) |
-| `period.start` | start | datum | 1 | `Cohort / periode` | F4-08: alleen periode 1 wordt geroosterd |
-| `period.end` | eind | datum | 1 | `Cohort / periode` | idem |
+| `period` | periode | object | 1 | `Cohort` | de vorm van [period.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/period.json) |
+| `period.start` | start | datum | 1 | `Cohort` | F4-08: alleen periode 1 wordt geroosterd |
+| `period.end` | eind | datum | 1 | `Cohort` | idem |
 | `learningOpportunities` | leergelegenheden | array | 1..n | `Leergelegenheid` | voorstel |
 | `learningOpportunities[].id` | leergelegenheidId | uuid | 1 | `Leergelegenheid` | [casus.md](casus.md), komt uit de keten onderwijsaanbod |
 | `learningOpportunities[].name` | naam | string | 1 | `Leergelegenheid` | F4-07: Baliegesprekken 101, periode 1 |
@@ -127,12 +127,13 @@ erDiagram
     "Verzoek tot Aanbod / Intekening op specificatie" }o--o{ "Leergelegenheid" : "Leidt tot"
     "Verzoek tot Aanbod / Intekening op specificatie" }o--o{ "Lesgelegenheid" : "Leidt tot"
     "Verzoek tot Aanbod / Intekening op specificatie" }o--o{ "Onderwijseenheid aanbod" : "Leidt tot"
+    "Plaatsingsgroep" ||--o{ "Planningsgroep" : "bestaat uit"
     "Verzoek tot Aanbod / Intekening op specificatie" {
         string requestId FK "1"
         string requestedAt "1"
         string status "0..1"
     }
-    "Cohort / periode" {
+    "Cohort" {
         string period "1"
         string period_start "1"
         string period_end "1"
@@ -162,6 +163,7 @@ erDiagram
     }
     "Lesgelegenheid" { }
     "Competenties / Skills" { }
+    "Planningsgroep" { }
     "Inzicht" { }
     "Kennis" { }
     "Vaardigheid" { }
@@ -252,6 +254,7 @@ erDiagram
     "Lesgelegenheid" }o--o{ "Onderwijslocatie" : "wordt gegeven op"
     "Verzoek tot Aanbod / Intekening op specificatie" }o--o{ "Leergelegenheid" : "Leidt tot"
     "Verzoek tot Aanbod / Intekening op specificatie" }o--o{ "Lesgelegenheid" : "Leidt tot"
+    "Plaatsingsgroep" ||--o{ "Planningsgroep" : "bestaat uit"
     "Verzoek tot Aanbod / Intekening op specificatie" {
         string requestId FK "1"
         string status "1"
@@ -283,6 +286,7 @@ erDiagram
         string staff_id PK "1"
         string staff_personnelNumber "0..1"
     }
+    "Planningsgroep" { }
 ```
 
 | Lijn | Betekenis |

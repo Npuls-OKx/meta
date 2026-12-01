@@ -33,6 +33,6 @@ De vaste identificaties van deze keten. Elke voorbeeldpayload gebruikt ze, zodat
 | De verbintenis op de lesgelegenheid | `Lesgelegenheid verbintenis` | `7e94a26d-8c13-4f57-b021-3d75e8c4196a` | Jochem op les 1; gaat mee naar het studentkeuzesysteem in IS-SI-05 |
 | De tweede plaatsingsgroep op diezelfde leergelegenheid | `Plaatsingsgroep` | `ca26d662-48fc-463d-b9d1-b1957ec3d102` | APO26-1B, de tweede van de twee groepen van 24 uit F4-07 |
 | De roosteropdracht | `Verzoek tot Aanbod / Intekening op specificatie` | `da0a666e-04d4-4da4-811b-c22064cf28a1` | Roosteropdracht periode 1 cohort 2026, aangevraagd op 15 juni 2026 (F4-07) |
-| De periode waarvoor wordt geroosterd | `Cohort / periode` | `2026-09-01` tot `2026-11-06` | Periode 1 van cohort 2026; period.json draagt geen eigen identificatie |
+| De periode waarvoor wordt geroosterd | `Cohort` | `2026-09-01` tot `2026-11-06` | Periode 1 van cohort 2026; period.json draagt geen eigen identificatie |
 
 De toestand van een verbintenis loopt van `aangemeld` via `ingeschreven` naar wat de uitvoering ervan maakt. Welke waarden die reeks kent, staat in het schema dat haar draagt; deze keten stelt die reeks voor.

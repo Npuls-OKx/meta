@@ -242,11 +242,11 @@ De reactie in de pull request zelf blijft kort: wat de opmerking was, dat zij is
 ### De vorm van een interactie-issue
 
 ```text
-## Waarom dit issue     een zin: welk besluit dit moet opleveren
-## De opmerking         letterlijk, met naam, datum en permalink
-## Observaties          bullets; waarneming gescheiden van duiding
-## Wat ik ermee doe     kort, zonder toezegging
-## Vervolg              een regel met de werkbrief, daarna een vraag
+## Aanleiding      een zin: welk besluit dit moet opleveren
+## Inbreng         letterlijk, met naam, datum en permalink
+## Observaties     bullets; waarneming gescheiden van duiding
+## Actiepunten     bullets; een punt per regel, zonder toezegging
+## Vervolg         een regel met de werkbrief, daarna een vraag
 ```
 
 | Regel | Waarom |
@@ -256,6 +256,18 @@ De reactie in de pull request zelf blijft kort: wat de opmerking was, dat zij is
 | **Story alleen bij een concrete wijziging** | Vraagt de inbrenger iets te veranderen, dan hoort er een story. Beschrijft hij hoe zijn product werkt, dan is `Waarom dit issue` genoeg |
 | **Nooit een rol verzinnen** | Een story met "als examenbureaumedewerker" verzint een gebruiker om de zin kloppend te krijgen. Gebruik de persona's uit de leerroute-uitwerking of laat de story weg |
 | **Een vraag tot slot, geen bevestiging** | "Dekt dit je opmerking" levert een ja op. Een inhoudelijke vraag levert informatie op |
+| **Elke kop is een label van een woord** | `Aanleiding`, `Inbreng`, `Observaties`, `Actiepunten`, `Vervolg`. Geen kop die vertelt wat er komt (`Waarom dit issue`, `Wat er is ingebracht`) en geen kop die vertelt wat de schrijver doet (`Wat ik ermee doe`) |
+| **Een punt is een regel** | Onder `Observaties` en `Actiepunten` staan bullets van hoogstens twee regels. Loopt een punt uit tot een alinea, dan is het een eigen issue of hoort het in de werkbrief |
+
+### De vorm van een comment onder een issue
+
+Een comment volgt dezelfde regels als het issue zelf, met drie verschillen.
+
+| | |
+|---|---|
+| De openingskop | Een label met het gebied en het gremium erin: `Observaties werkgroep techniek Leeruitkomsten`. Nooit een verhalende zin |
+| De omvang | Een comment draagt hoogstens drie koppen. Wie meer nodig heeft, schrijft een eigen issue |
+| Het slot | `Actiepunten` als bullets, daarna hoogstens een vraag. Geen alinea die vertelt hoe het verdergaat |
 
 ### Een opmerking wegen voor je haar opschrijft
 
@@ -335,18 +347,20 @@ Kort, in de PR-beschrijving. GitHub is de bron; geen extra bestanden.
 - Restpunten: <open vragen voor de reviewer>.
 ```
 
-## Welke templates welke vorm dragen
+## De vorm van een issue
 
-De issue-templates in `.github/ISSUE_TEMPLATE/` volgen deze keten:
+`.github/ISSUE_TEMPLATE/okx-issue.md` is de enige vorm; daarnaast staat een blanco issue open.
+Zeven koppen, elk een label van een woord, en elke kop die niet van toepassing is vervalt.
 
-| Template | Vorm | Waarom |
-|---|---|---|
-| `feature-uitwerking.md` | zwaar: story, criteria, testgevallen | Werk met een deliverable |
-| `okx-specificatie-wijziging.md` | zwaar: story, criteria | Een wijziging met impact op model, ADR of specificatie |
-| `correctie-documentatie.md` | licht: wat er mis is en wat er daarna klopt | Een typefout of een dode verwijzing vraagt geen gespreksronde |
-| `meeting-follow-up.md` | intake | Legt actiepunten vast; elk actiepunt dat werk wordt krijgt zijn eigen issue met story en criteria |
-| `adr-voorstel.md` | besluit | Beschrijft een keuze, geen werk |
-| `vraag-verduidelijking.md` | vraag | Beschrijft een vraag, geen werk |
+| Kop | Wanneer hij vervalt |
+|---|---|
+| `Aanleiding` | nooit |
+| `Inbreng` | wanneer het issue uit eigen werk komt en niet van een gremium, een reviewronde of een leverancier |
+| `Observaties` | nooit |
+| `Story` | bij de lichte vorm: een correctie zonder keuze in de oplossingsrichting, hoogstens een enkel bestand |
+| `Acceptatiecriteria` | nooit; bij de lichte vorm volstaat een regel |
+| `Testgevallen` | bij de lichte vorm |
+| `Vragen` | wanneer er geen zijn |
 
 ## Kaders
 

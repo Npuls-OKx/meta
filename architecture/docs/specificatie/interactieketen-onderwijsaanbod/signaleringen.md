@@ -4,7 +4,7 @@ Achtentwintig signaleringen vragen een besluit voordat een eenheid vastligt. Elk
 
 | Nr | Signalering | Besluit |
 |---|---|---|
-| S1 | De beeldregels citeren het kaderscenario in Public, de stories staan in [leerroute-uitwerking-lr1.md](../leerroute-uitwerking/doc/leerroute-uitwerking-lr1.md) | welk bestand normatief is |
+| S1 | De beeldregels citeren het leerroute scenario in Public, de stories staan in [leerroute-uitwerking-lr1.md](../leerroute-uitwerking/doc/leerroute-uitwerking-lr1.md) | welk bestand normatief is |
 | S2 | IS-OA-05 heet OC-KRS in de beeldregels en OC-SIS op v1.7; het [interactiepatroon](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-studentinformatiesysteem.md) vat KRS en studentvolgsysteem samen, en hetzelfde pijl-id draagt de stroom naar CAMBO | een naam en een pijl per koppeling |
 | S3 | IS-OA-06 loopt via de kernregistratie naar AII op gezag van de sectorarchitect, v1.7 ontsluit rechtstreeks aan CAMBO | richting, component en naam |
 | S5 | De stroomregels van IS-OA-01 en IS-OA-02 dragen geen koppeling-ID: op v1.7 valt het ontwerpen binnen de catalogus | een eigen lijn op de plaat |
@@ -47,4 +47,4 @@ Verder open:
 | Het aanmeldvenster en de uiterste inschrijfdatum staan nog niet in [casus.md](casus.md), terwijl IS-OA-05 en IS-OA-06 dezelfde waarden dragen | een regel daar houdt beide eenheden gelijk |
 | [offering-open-for-application.json](schemas/offering-open-for-application.json) sluit zijn objecten om de snede uit te drukken | of het profiel open gaat voor latere velden |
 | Elke verdieping nummert haar operaties en haar werkbrieven zelf: O1, I1, C1, W1 en WB-01 beginnen elk een reeks | een nummering over de stromen |
-| `Competenties / skills` naast `Competenties / Skills`, `Schaartste van mensen` (F2-05), `Opleiding aanbod` naast `Opleidingaanbod` | blokkeren een kruiscontrole op naam |
+| `Competenties / skills` naast `Competenties / Skills`, `Schaartste van mensen` (conceptplaat), `Opleiding aanbod` naast `Opleidingaanbod` | blokkeren een kruiscontrole op naam |

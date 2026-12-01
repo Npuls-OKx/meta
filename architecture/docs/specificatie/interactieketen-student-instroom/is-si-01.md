@@ -15,7 +15,7 @@ De lading: Jochem als persoon, zijn aanmelding, en de verbintenissen die daaruit
 
 | Bronsysteem | Doelsysteem | Koppeling | Beeld | Status |
 |---|---|---|---|---|
-| `Voorziening Centraal Aanmelden (CAMBO)` | `Kernregistratie systeem studenten (KRS)` | Geen koppelingspecificatie in Public; hoofdplaat v1.7 draagt de stroom `Persoon(Student) Opleidingprogramma verbintenis` | F3-04 | Voorstel |
+| `Voorziening Centraal Aanmelden (CAMBO)` | `Kernregistratie systeem studenten (KRS)` | Geen koppelingspecificatie in Public; hoofdplaat v1.7 draagt de stroom `Persoon(Student) Opleidingprogramma verbintenis` | F3-07 | Voorstel |
 
 | Applicatiecomponent | Functie in deze interactie |
 |---|---|

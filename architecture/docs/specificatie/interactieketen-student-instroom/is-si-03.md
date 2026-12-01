@@ -123,30 +123,32 @@ erDiagram
     "Plaatsingsgroep" }o--o{ "Lesgelegenheid verbintenis" : "hangt samen met"
     "Plaatsingsgroep" }o--o{ "Onderwijseenheid aanbod verbintenis" : "hangt samen met"
     "Plaatsingsgroep" }o--o{ "Opleidingsprogramma aanbod verbintenis" : "hangt samen met"
+    "Plaatsingsgroep" ||--o{ "Planningsgroep" : "bestaat uit"
     "Student" ||--|| "Persoon" : "is een"
     "Plaatsingsgroep" {
-        array placementGroups "1"
-        uuid id PK "1"
+        string placementGroups "1"
+        string id PK "1"
         string name "1"
-        integer memberCount "0..1"
-        datum members_placedOn "0..1"
+        string memberCount "0..1"
+        string members_placedOn "0..1"
     }
     "Opleidingsprogramma aanbod" {
-        uuid offeringId FK "1"
+        string offeringId FK "1"
         string offeringVersion "1"
     }
     "Student" {
-        array members "1"
-        uuid members_studentId FK "1"
+        string members "1"
+        string members_studentId FK "1"
     }
     "Persoon" {
-        array members "1"
-        uuid members_studentId FK "1"
-        datum members_placedOn "0..1"
+        string members "1"
+        string members_studentId FK "1"
+        string members_placedOn "0..1"
     }
     "Opleidingsprogramma aanbod verbintenis" {
-        uuid members_associationId FK "0..1"
+        string members_associationId FK "0..1"
     }
+    "Planningsgroep" { }
     "Onderwijseenheid aanbod" { }
     "Onderwijseenheid aanbod verbintenis" { }
     "Leergelegenheid" { }
@@ -204,23 +206,26 @@ Een dun bericht met de aanleiding, in de vorm van [specification-status-changed.
 ```mermaid
 erDiagram
     "Persoon" }o--o{ "Plaatsingsgroep" : "Worden gegroepeerd via"
+    "Plaatsingsgroep" ||--o{ "Planningsgroep" : "bestaat uit"
     "Student" ||--|| "Persoon" : "is een"
     "Plaatsingsgroep" {
-        uuid placementGroupId FK "1"
-        enum change "1"
-        datum changedAt "1"
-        integer memberCount "0..1"
+        string placementGroupId FK "1"
+        string change "1"
+        string changedAt "1"
+        string memberCount "0..1"
     }
     "Student" {
-        uuid studentId FK "0..1"
+        string studentId FK "0..1"
     }
     "Persoon" {
-        uuid studentId FK "0..1"
+        string studentId FK "0..1"
     }
+    "Planningsgroep" { }
 ```
 
 | Lijn | Betekenis |
 |---|---|
+| `\|\|--o{` | het eerste bestaat uit nul of meer van het tweede |
 | `\|\|--\|\|` | het tweede is een soort van het eerste |
 | `}o--o{` | de twee hangen samen, met het opschrift erbij |
 | `PK` en `FK` | de sleutel van het object, en een verwijzing naar een ander object |

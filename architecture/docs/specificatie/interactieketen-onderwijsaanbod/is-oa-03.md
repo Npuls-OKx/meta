@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe de onderwijscatalogus het planningssysteem de planbare specificatiestructuur van een opleiding met haar planbare waarden levert, als verzoek om daarvan onderwijsaanbod te maken, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F2-03 van de [voorbeelduitwerking](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md) |
+| **Kaderstelling** | De [interactieketenspecificatie](README.md) waarin deze specificatie valt, het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), en beeld F2-03 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md) |
 | **Inhoud** | Zes operaties met hun statuscodes, vier functionele eisen met hun toetsgeval, vijf berichten met hun velden, en drie voorbeeldpayloads die valideren |
 | **Status** | Elke operatie ligt vast in het interactiepatroon OC-P&R. Wat deze eenheid erbij voorstelt draagt per regel de stand `voorstel`, met de werkbrief erbij |
 
@@ -15,13 +15,13 @@ De lading: het verzoek tot aanbod voor cohort 2026, met de opleiding, haar progr
 
 | Bronsysteem | Doelsysteem | Koppeling | Beeld | Status | Applicatiedienst |
 |---|---|---|---|---|---|
-| Onderwijscatalogus, bezitter van de onderwijsspecificaties ([U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap)) | Planningssysteem, bezitter van het onderwijsaanbod | OC-P&R, interactie I1, I2, I3, I7 en I8 van het [interactiepatroon onderwijscatalogus naar planning en roostering](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md) | F2-03, met de regels in [voorbeeld-lr1-regels.json](../../../model/informatiemodel/voorbeeld-lr1-regels.json) | Vastgelegd: het interactiepatroon OC-P&R draagt elke operatie hieronder, en de schema's achter [de berichten](#3-operaties-en-berichtspecificatie) staan in Public op alfa | `Onderwijsspecificatie uitwerking` op de onderwijscatalogus ontsluit de structuur, `(meer) jaar capaciteit planning` en `Periode planning` op het planningssysteem nemen haar aan (hoofdplaat v1.7) |
+| Onderwijscatalogus, bezitter van de onderwijsspecificaties ([U3](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap)) | Planningssysteem, bezitter van het onderwijsaanbod | OC-P&R, interactie I1, I2, I3, I7 en I8 van het [interactiepatroon onderwijscatalogus naar planning en roostering](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md) | F2-03, met de regels in [leerroute-uitwerking-model-lr1.json](../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json) | Vastgelegd: het interactiepatroon OC-P&R draagt elke operatie hieronder, en de schema's achter [de berichten](#3-operaties-en-berichtspecificatie) staan in Public op alfa | `Onderwijsspecificatie uitwerking` op de onderwijscatalogus ontsluit de structuur, `(meer) jaar capaciteit planning` en `Periode planning` op het planningssysteem nemen haar aan (hoofdplaat v1.7) |
 
-![Beeld F2-03: het verzoek tot aanbod met de specificatiestructuur en de planbare waarden per eenheid, van de onderwijscatalogus naar het planningssysteem](../../../model/informatiemodel/img/regels/f2-03-verzoek-met-specificatiestructuur-en-planbare-waarden-naar-planning.svg)
+![Beeld F2-03: het verzoek tot aanbod met de specificatiestructuur en de planbare waarden per eenheid, van de onderwijscatalogus naar het planningssysteem](../../../model/informatiemodel/img/regels/f2-03-onderwijscatalogus-stuurt-het-verzoek-met-de-specificatie-naar-het-planningssysteem.svg)
 
 Het `Verzoek tot Aanbod` staat op de grens tussen specificatie en aanbod: links wat vastligt, rechts wat de planner ermee gaat doen. De planbare waarden hangen per eenheid, want haalbaarheid blijkt per eenheid.
 
-De specificatiestructuur in dit verzoek ontstaat in [fase 1](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) en komt via [IS-OA-01](is-oa-01.md) de catalogus binnen; het verzoek zelf valt in [fase 2](../../../model/informatiemodel/voorbeeld-leerroute-1-jochem.md#fase-2-publiceren-en-planbaar-maken), bij beeld F2-02 en F2-03.
+De specificatiestructuur in dit verzoek ontstaat in [fase 1](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-1-kwalificatiekader-analyseren-en-grofmazig-ontwerpen) en komt via [IS-OA-01](is-oa-01.md) de catalogus binnen; het verzoek zelf valt in [fase 2](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#fase-2-publiceren-en-planbaar-maken), bij beeld F2-02 en F2-03.
 
 De taak van deze interactie in het proces: de specificatie is gepubliceerd en daarmee planbaar, en het planningssysteem heeft haar structuur en haar planbare waarden nodig voordat het er aanbod van kan maken.
 
@@ -100,11 +100,11 @@ Deze dienst meldt dat een specificatie planbaar is en ontsluit haar structuur, a
 |---|---|
 | Interactie | I1 van het [interactiepatroon OC-P&R](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md): melden dat de specificatie planbaar is |
 | Transport | HTTP POST naar de `callbackUrl` die het planningssysteem met O6 registreerde |
-| Request body | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-reference.json) ([het bericht](#o1-webhook-specificatie-planbaar-melden)) |
+| Request body | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/specification-reference.json) ([het bericht](#o1--webhook-specificatie-planbaar--melden)) |
 | `200 OK` | geen response body; bevestigt de ontvangst, niet het oordeel |
 | Bij uitblijven | retry met exponential backoff, daarna dead letter queue |
 | Idempotentie | op `specificationId` plus `version`: een tweede delivery wijst hetzelfde verzoek aan, waarop het planningssysteem haar herkent. W13 belegt een eigen `eventId` |
-| Voorbehoud | Met het [verzoek tot aanbod](#o1-webhook-specificatie-planbaar-melden) erbij op `voorstel` (W1) en het `eventId` op `voorstel` (W13) |
+| Voorbehoud | Met het [verzoek tot aanbod](#o1--webhook-specificatie-planbaar--melden) erbij op `voorstel` (W1) en het `eventId` op `voorstel` (W13) |
 
 
 **Bericht: het verzoek tot aanbod**
@@ -144,7 +144,7 @@ erDiagram
         string name "0..1"
         string requestedAt "0..1"
     }
-    "Cohort / periode" {
+    "Cohort" {
         string cohort "1, verplicht"
     }
     "Onderwijseenheid specificatie" { }
@@ -179,7 +179,7 @@ Werkbrief W1 geeft de planopgave een eigen identiteit in [offering-request.json]
 | `requestId` | `verzoekId` | string, uuid | 1 | ja | `Verzoek tot Aanbod / Intekening op specificatie` | voorstel, W1 |
 | `specificationReference` | `specificatieVerwijzing` | specification-reference.json | 1 | ja | `Opleiding specificatie` of `Opleidingsprogramma specificatie`, de specificatie die planbaar is | schema vastgelegd, de plek erin voorstel, W1 |
 | `name` | `naam` | string | 0..1 | nee | `Verzoek tot Aanbod / Intekening op specificatie` | voorstel, W1 |
-| `cohort` | `cohort` | string | 1 | ja | `Cohort / periode`, het cohort waarvoor het aanbod wordt gevraagd | voorstel, W1 |
+| `cohort` | `cohort` | string | 1 | ja | `Cohort`, het cohort waarvoor het aanbod wordt gevraagd | voorstel, W1 |
 | `requestedAt` | `aanvraagmoment` | string, datum | 0..1 | nee | `Verzoek tot Aanbod / Intekening op specificatie` | voorstel, W1 |
 | `expectedIntake` | `verwachteInstroom` | integer | 0..1 | nee | idem, de instroom waartegen planning haar capaciteit zet | voorstel, W1 |
 
@@ -193,7 +193,7 @@ Voorbeeldpayload: [`is-oa-03-verzoek-tot-aanbod.json`](voorbeeldpayloads/is-oa-0
 |---|---|
 | Interactie | I2 van het [interactiepatroon OC-P&R](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md): de volledige structuur ophalen |
 | Query parameters | `versie` (optioneel, default de laatst gepubliceerde) |
-| `200 OK` | `application/json`, de volledige structuur ([het bericht](#o2-get-onderwijsspecificatiesid-ophalen)) |
+| `200 OK` | `application/json`, de volledige structuur ([het bericht](#o2--get-onderwijsspecificatiesid--ophalen)) |
 | `400 Bad Request` | onbekende versie; geen response body, de aanroeper bepaalt de retry |
 | `404 Not Found` | onbekend `id` |
 | Voorbehoud | Met het response body bij 400 en 404 op `voorstel` (W15) |
@@ -219,9 +219,9 @@ erDiagram
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
     "Summatieve resultaat structuur" ||--o{ "Examenonderdeel weging" : "bestaat uit"
     "Summatieve resultaat structuur" ||--o{ "Toetsonderdeel specificatie" : "bestaat uit"
-    "Cohort / periode" }o--o{ "Summatieve resultaat structuur" : "Groepeert Studenten op toepasbare"
+    "Cohort" }o--o{ "Summatieve resultaat structuur" : "Groepeert Studenten op toepasbare"
     "Examenplan" }o--o{ "Summatieve resultaat structuur" : "kent"
-    "Keuzedeel" }o--o{ "Keuzedeelruimte" : "hangt samen met"
+    "Keuzedeel" }o--o{ "Leeruitkomst" : "wordt vertaald naar"
     "Leeronderdeel specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Leeruitkomst" }o--o{ "Student keuze regelset" : "voorwaarde op"
     "Les specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
@@ -234,7 +234,6 @@ erDiagram
     "Organisatie-eenheid" }o--o{ "Opleiding specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Opleidingsprogramma specificatie" : "Voert uit"
     "Organisatie-eenheid" }o--o{ "Toetsonderdeel specificatie" : "Voert uit"
-    "Student keuze regelset" }o--o{ "Keuzedeel" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Keuzedeelruimte" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Leeronderdeel specificatie" : "hangt samen met"
     "Student keuze regelset" }o--o{ "Les specificatie" : "hangt samen met"
@@ -244,7 +243,6 @@ erDiagram
     "Summatieve resultaat structuur" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Toetsonderdeel specificatie" }o--o{ "Leeruitkomst" : "hangt samen met"
     "Opleiding specificatie" ||--o{ "Opleidingsprogramma specificatie" : "minimaal 1"
-    "Keuzedeel" ||--|| "Opleidingsprogramma specificatie" : "is een"
     "Keuzedeelruimte" ||--|| "Opleidingsprogramma specificatie" : "is een"
     "Student keuze regelset" {
         array ruleSets "0..n"
@@ -314,7 +312,7 @@ erDiagram
         number studyLoad.value "1..1"
         string version "1..1"
     }
-    "Cohort / periode" {
+    "Cohort" {
         string cohort "0..1"
     }
     "Leeronderdeel specificatie" {
@@ -406,7 +404,7 @@ Per element van `educationSpecifications`:
 | `learningPathway` | `leerweg` | enum: BOL, BBL | 0..1 | nee | idem | vastgelegd |
 | `targetGroup` | `doelgroep` | string, open lijst | 0..1 | nee | idem | vastgelegd |
 | `electiveUnitClass` | `keuzedeelKlasse` | string, open lijst | 0..1 | nee | `Keuzedeel` | vastgelegd |
-| `cohort` | `cohort` | string | 0..1 | nee | `Cohort / periode` | vastgelegd |
+| `cohort` | `cohort` | string | 0..1 | nee | `Cohort` | vastgelegd |
 | `startDate`, `validFrom`, `validUntil` | `startdatum`, `geldigVanaf`, `geldigTot` | string, datum | 0..1 | nee | het type dat `specificationType` aanwijst | vastgelegd |
 | `timeDistribution` | `tijdsverdeling` | string, open lijst: BOT, OOT, BPV | 0..1 | nee | `Leeronderdeel specificatie` | vastgelegd |
 | `organisation` | `organisatie` | [organisation-unit.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/organisation-unit.json) | 0..1 | nee | `Organisatie-eenheid` | vastgelegd |
@@ -467,7 +465,7 @@ De sleutels binnen `rules` staan als voorstel, omdat rule-set.json daar een vrij
 | Voorbehoud | Met het response body bij 400 en 404 op `voorstel` (W15) |
 
 
-De response draagt de wijziging op dezelfde structuur als O2: [de onderwijsspecificatiestructuur](#o2-get-onderwijsspecificatiesid-ophalen).
+De response draagt de wijziging op dezelfde structuur als O2: [de onderwijsspecificatiestructuur](#o2--get-onderwijsspecificatiesid--ophalen).
 
 ##### O5 · `GET /onderwijsspecificaties` · ophalen
 
@@ -475,7 +473,7 @@ De response draagt de wijziging op dezelfde structuur als O2: [de onderwijsspeci
 |---|---|
 | Interactie | I7 van het [interactiepatroon OC-P&R](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md): herstellen na een gemiste melding |
 | Query parameters | `status` (optioneel, default `gepubliceerd`), `gewijzigdSinds` (optioneel, een tijdstempel), paginering (voorstel, W14) |
-| `200 OK` | `application/json`, de [lijst met verwijzingen](#o5-get-onderwijsspecificaties-ophalen) |
+| `200 OK` | `application/json`, de [lijst met verwijzingen](#o5--get-onderwijsspecificaties--ophalen) |
 | `400 Bad Request` | geen response body; de aanroeper corrigeert de parameter en bepaalt de retry |
 | Bedoeld voor | herstel na een gemiste melding, waarbij de reguliere stroom meldinggedreven blijft |
 | Voorbehoud | Met paginering op `voorstel` (W14) |
@@ -541,7 +539,7 @@ Deze dienst host de `callbackUrl` voor O1 en haalt daarna de structuur op met O2
 |---|---|
 | Interactie | I3 van het [interactiepatroon OC-P&R](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md): de ontvangst en de afkeur terugmelden |
 | Transport | HTTP POST naar de `callbackUrl` van de onderwijscatalogus, die het meldpatroon `verwerkingsstatus` draagt |
-| Request body | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/processing-status.json) met status `ontvangen`, `gestart` of `afgekeurd` ([het bericht](#o4-webhook-verwerkingsstatus-melden)) |
+| Request body | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/processing-status.json) met status `ontvangen`, `gestart` of `afgekeurd` ([het bericht](#o4--webhook-verwerkingsstatus--melden)) |
 | `200 OK` | geen response body; bevestigt de ontvangst, niet het oordeel |
 | Bij uitblijven | als O1: retry met exponential backoff, daarna dead letter queue |
 | Idempotentie | als O1 |
@@ -570,15 +568,15 @@ erDiagram
     "Onderwijseenheid specificatie" ||--o{ "Leeronderdeel specificatie" : "bestaat uit"
     "Opleidingsprogramma aanbod" ||--o{ "Onderwijseenheid aanbod" : "bestaat uit"
     "Opleidingsprogramma specificatie" ||--o{ "Onderwijseenheid specificatie" : "bestaat uit"
-    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "hangt samen met"
+    "Leeronderdeel specificatie" }o--o{ "Leergelegenheid" : "wordt aangeboden als"
     "Leeronderdeel specificatie" }o--o{ "Verzoek tot Aanbod / Intekening op specificatie" : "Input voor"
-    "Les specificatie" }o--o{ "Lesgelegenheid" : "hangt samen met"
+    "Les specificatie" }o--o{ "Lesgelegenheid" : "wordt aangeboden als"
     "Les specificatie" }o--o{ "Verzoek tot Aanbod / Intekening op specificatie" : "Input voor"
-    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "hangt samen met"
+    "Onderwijseenheid specificatie" }o--o{ "Onderwijseenheid aanbod" : "wordt aangeboden als"
     "Onderwijseenheid specificatie" }o--o{ "Verzoek tot Aanbod / Intekening op specificatie" : "Input voor"
-    "Opleiding specificatie" }o--o{ "Opleiding aanbod" : "hangt samen met"
+    "Opleiding specificatie" }o--o{ "Opleiding aanbod" : "wordt aangeboden als"
     "Opleiding specificatie" }o--o{ "Verzoek tot Aanbod / Intekening op specificatie" : "Input voor"
-    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "hangt samen met"
+    "Opleidingsprogramma specificatie" }o--o{ "Opleidingsprogramma aanbod" : "wordt aangeboden als"
     "Opleidingsprogramma specificatie" }o--o{ "Verzoek tot Aanbod / Intekening op specificatie" : "Input voor"
     "Verzoek tot Aanbod / Intekening op specificatie" }o--o{ "Leergelegenheid" : "Leidt tot"
     "Verzoek tot Aanbod / Intekening op specificatie" }o--o{ "Lesgelegenheid" : "Leidt tot"
@@ -648,7 +646,7 @@ Deze dienst neemt de abonnementen aan op de meldingen die de catalogus zelf publ
 | | |
 |---|---|
 | Interactie | I8 van het [interactiepatroon OC-P&R](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Interactiepatronen/onderwijscatalogus-planning-en-roostering.md): het afleveradres vastleggen |
-| Request body | [subscription.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/subscription.json): de `callbackUrl` en de `events` waarop het planningssysteem zich abonneert ([het bericht](#o6-post-abonnementen-aanleveren)) |
+| Request body | [subscription.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/subscription.json): de `callbackUrl` en de `events` waarop het planningssysteem zich abonneert ([het bericht](#o6--post-abonnementen--aanleveren)) |
 | `201 Created` | het abonnement met zijn `id` |
 | `400 Bad Request` | onbekend event of een onbruikbare `callbackUrl`; de aanroeper bepaalt de retry |
 | Idempotentie | op `callbackUrl` plus event-type: een herhaalde registratie overschrijft de vorige |
@@ -692,7 +690,7 @@ Elke werkbrief belegt een veld of schema dat de beelden F2-01 en F2-03 vragen, e
 
 | Nr | Wat erbij moet | Waar | Versie-impact |
 |---|---|---|---|
-| W1 | Een eigen bericht voor het verzoek: een `requestId` (verzoekId), een `name` (naam), het aangevraagde cohort, het aanvraagmoment en de verwachte instroom. Het objecttype `Verzoek tot Aanbod / Intekening op specificatie` reist nu mee als de specificatie-referentie van bericht 1 | [offering-request.json](schemas/offering-request.json), het schema waarnaar O1 en [het bericht](#o1-webhook-specificatie-planbaar-melden) verwijzen, in Public opnemen naast specification-reference.json | Minor: een nieuw schema naast specification-reference.json, dat in I7 en processing-status.json ongewijzigd blijft |
+| W1 | Een eigen bericht voor het verzoek: een `requestId` (verzoekId), een `name` (naam), het aangevraagde cohort, het aanvraagmoment en de verwachte instroom. Het objecttype `Verzoek tot Aanbod / Intekening op specificatie` reist nu mee als de specificatie-referentie van bericht 1 | [offering-request.json](schemas/offering-request.json), het schema waarnaar O1 en [het bericht](#o1--webhook-specificatie-planbaar--melden) verwijzen, in Public opnemen naast specification-reference.json | Minor: een nieuw schema naast specification-reference.json, dat in I7 en processing-status.json ongewijzigd blijft |
 | W2 | De onderwijsvorm per leeronderdeel, in F2-03 "Simulatie in de leerapotheek, theorie ondersteunend". Het objecttype `Onderwijsvorm` staat in het informatiemodel | education-specification.json, veld `educationForm` (onderwijsvorm) op de leeronderdeelspecificatie, de sleutel die [education-design.json](schemas/education-design.json) draagt bij werkbrief WB-01 van [IS-OA-02](is-oa-02.md) | Minor: optioneel veld, bestaande implementaties blijven geldig |
 | W3 | Het gevraagde type leeromgeving, in F2-03 "Balie-simulatie in het skillslab". Het objecttype `Onderwijslocatie type` bestaat, en location.json noemt alleen de concrete locatie aan de aanbodkant | education-specification.json, veld `roomType` (onderwijslocatieType) op de leeronderdeelspecificatie, de naam die het informatiemodel bij `Onderwijslocatie type` annoteert | Minor: optioneel veld |
 | W4 | Het gevraagde docentprofiel, in F2-03 "Apothekersassistent-docent met baliepraktijk". Het objecttype `Expertise of functieprofiel` bestaat zonder schema | nieuw schema `expertise-profile.json`, plus veld `expertiseProfileIds` (expertiseprofielIds) in education-specification.json | Minor: een nieuw schema en een optioneel veld |
