@@ -14,7 +14,7 @@ Er zijn drie prompts, elk over één onderwerp. Elke prompt staat op zichzelf en
 | [2. Koppelvlak](prompt-2-koppelvlak.md) | diensten en operaties, OEAPI, eisen en belangen | integratiespecialist of architect |
 | [3. Datamodel](prompt-3-datamodel.md) | begrippen, objecttypen, velden, waardelijsten en niveaus | data-architect |
 
-Stuur alleen de prompts die je nu nodig hebt.
+Je hoeft niet alle prompts te beantwoorden. OKx geeft aan welke nu het meest helpen.
 
 ## Vertrouwelijkheid
 
@@ -24,15 +24,24 @@ Persoonsgegevens van studenten en medewerkers vragen we evenmin.
 
 ## Gebruik
 
-1. Kies de prompt of prompts die je nodig hebt.
+### Bij de leverancier
+
+1. Kies de prompt of prompts die je beantwoordt.
 2. Kopieer het hele kader uit het bestand.
-3. Vul drie velden in: `{leverancier}`, `{product}` en `{focus}`. Bij `{focus}` noem je de keten waar we nu het meest aan hebben, bijvoorbeeld "de keten onderwijsaanbod". Laat je `{focus}` leeg, dan kijkt de agent naar alles.
-4. Stuur de prompt naar de contactpersoon bij de leverancier. Die laat hem draaien door hun eigen agent.
-5. Kan hun agent niet bij GitHub, stuur dan de bestanden uit de leeslijst in de prompt mee als bijlage.
-6. Vraag de leverancier het antwoord na te lezen voordat het terugkomt. De leverancier beslist wat openbaar mag.
-7. Zet het antwoord nooit in een repository, ook niet tijdelijk. Bewaar het op een afgeschermde plek buiten GitHub die alleen het OKx-team kan openen.
-8. Wat als "alleen voor OKx" is gemarkeerd, blijft binnen het OKx-team. Dat geldt ook voor werkgroepen, want daarin zitten ook andere leveranciers.
-9. Verwerk het antwoord per hoofdstuk, zoals in de tabel hieronder. In de repository komt alleen een samenvatting zonder de naam van de leverancier, gemaakt uit de delen die als openbaar zijn gemarkeerd. Voeg zo mogelijk eerst de antwoorden van meer leveranciers samen. Dan is een bevinding niet naar één leverancier te herleiden.
+3. Vul drie velden in:
+   - `{leverancier}`: de naam van je organisatie
+   - `{product}`: de naam van het product
+   - `{focus}`: de keten waar het antwoord vooral over gaat, bijvoorbeeld "de keten onderwijsaanbod". Die keten spreek je af met OKx. Laat je `{focus}` leeg, dan kijkt de agent naar alles.
+4. Laat de prompt draaien door een AI-agent in je eigen omgeving. Die agent moet bij de documentatie en het datamodel van het product kunnen.
+5. Kan de agent niet bij GitHub, vraag je contactpersoon bij OKx dan om de bestanden uit de leeslijst.
+6. Lees het antwoord na. Pas de markeringen "openbaar" en "alleen voor OKx" aan waar dat nodig is. Je beslist zelf wat je deelt.
+7. Stuur het antwoord naar je contactpersoon bij OKx. Zet het niet op GitHub.
+
+### Bij OKx
+
+1. Zet het antwoord nooit in een repository, ook niet tijdelijk. Bewaar het op een afgeschermde plek buiten GitHub die alleen het OKx-team kan openen.
+2. Wat als "alleen voor OKx" is gemarkeerd, blijft binnen het OKx-team. Dat geldt ook voor werkgroepen, want daarin zitten ook andere leveranciers.
+3. Verwerk het antwoord per hoofdstuk, zoals in de tabel onder Verwerking. In de repository komt alleen een samenvatting zonder de naam van de leverancier, gemaakt uit de delen die als openbaar zijn gemarkeerd. Voeg zo mogelijk eerst de antwoorden van meer leveranciers samen. Dan is een bevinding niet naar één leverancier te herleiden.
 
 Elke prompt bevat onder "Onze belofte" een toezegging van OKx aan de leverancier. Die toezegging gaat altijd voor, ook als het werk daardoor langer duurt.
 

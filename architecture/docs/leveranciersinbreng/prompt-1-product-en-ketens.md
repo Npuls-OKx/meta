@@ -2,7 +2,7 @@
 
 Deze prompt vraagt de AI-agent van een leverancier hoe zijn product meedoet in de interactieketens van OKx. Lees eerst de [leeswijzer](README.md). Daar staat hoe je de prompt gebruikt en wat OKx de leverancier belooft.
 
-Vul `{leverancier}`, `{product}` en `{focus}` in. Kopieer daarna het hele kader.
+Kopieer het hele kader. Vul daarin `{leverancier}`, `{product}` en `{focus}` in.
 
 ```text
 # Vraag van OKx aan de AI-agent van {leverancier}: product en ketens
