@@ -27,14 +27,11 @@ Persoonsgegevens van studenten en medewerkers vragen we evenmin.
 ### Bij de leverancier
 
 1. Kies de prompt of prompts die je beantwoordt.
-2. Kopieer het hele kader uit het bestand.
-3. Vul twee velden in:
-   - `{product}`: de naam van het product
-   - `{focus}`: de keten waar het antwoord vooral over gaat, bijvoorbeeld "de keten onderwijsaanbod". Die keten spreek je af met OKx. Laat je `{focus}` leeg, dan kijkt de agent naar alles.
-4. Laat de prompt draaien door een AI-agent in je eigen omgeving. Die agent moet bij de documentatie en het datamodel van het product kunnen.
-5. Kan de agent niet bij GitHub, vraag je contactpersoon bij OKx dan om de bestanden uit de leeslijst.
-6. Lees het antwoord na. Pas de markeringen "openbaar" en "alleen voor OKx" aan waar dat nodig is. Je beslist zelf wat je deelt.
-7. Stuur het antwoord naar je contactpersoon bij OKx. Zet het niet op GitHub.
+2. Kopieer het hele kader uit het bestand. Je hoeft niets in te vullen.
+3. Laat de prompt draaien door een AI-agent in je eigen omgeving. Die agent moet bij de documentatie en het datamodel van het product kunnen.
+4. Kan de agent niet bij GitHub, vraag je contactpersoon bij OKx dan om de bestanden uit de leeslijst.
+5. Lees het antwoord na. Pas de markeringen "openbaar" en "alleen voor OKx" aan waar dat nodig is. Je beslist zelf wat je deelt.
+6. Stuur het antwoord naar je contactpersoon bij OKx. Zet het niet op GitHub.
 
 ### Bij OKx
 

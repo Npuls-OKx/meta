@@ -2,7 +2,7 @@
 
 Deze prompt vraagt de AI-agent van een leverancier met welke diensten zijn product gegevens uitwisselt, welke eisen het stelt en wat de leverancier belangrijk vindt. Lees eerst de [leeswijzer](README.md). Daar staat hoe je de prompt gebruikt en wat OKx de leverancier belooft.
 
-Kopieer het hele kader. Vul daarin `{product}` en `{focus}` in.
+Kopieer het hele kader en geef het ongewijzigd aan je AI-agent.
 
 ```text
 # Vraag van OKx aan de AI-agent van een leverancier: koppelvlak
@@ -18,16 +18,15 @@ Wij beschrijven die uitwisseling als interactieketens. Een interactieketen is ee
 Daaronder liggen ons informatiemodel en onze begrippenlijst.
 
 OKx stelt de leverancier drie losse vragen. Elke vraag staat op zichzelf:
-1. Product en ketens: hoe {product} meedoet in onze interactieketens.
-2. Koppelvlak: met welke diensten {product} gegevens uitwisselt, welke eisen het stelt en wat de leverancier belangrijk vindt.
-3. Datamodel: hoe het datamodel van {product} zich verhoudt tot ons informatiemodel en onze JSON-schema's.
+1. Product en ketens: hoe het product meedoet in onze interactieketens.
+2. Koppelvlak: met welke diensten het product gegevens uitwisselt, welke eisen het stelt en wat de leverancier belangrijk vindt.
+3. Datamodel: hoe het datamodel van het product zich verhoudt tot ons informatiemodel en onze JSON-schema's.
 
 Dit is vraag 2: koppelvlak. Met je antwoord zien we welke diensten en afspraken de praktijk al kent, en waar OEAPI past. OEAPI is de Open Education API, de standaard waar wij op bouwen. Beantwoord alleen deze vraag.
 
-De data van de leverancier zien wij niet zelf in. Daarom vragen we het aan jou. Onze eigen specificaties zijn openbaar. Lees die dus ook, en leg {product} ernaast.
+De data van de leverancier zien wij niet zelf in. Daarom vragen we het aan jou. Onze eigen specificaties zijn openbaar. Lees die dus ook, en leg het product ernaast.
 
-Focus: {focus}
-Kijk eerst naar alles wat met de focus te maken heeft. Beschrijf daarna de rest, als dat lukt.
+Over welk product het gaat, blijkt uit je context en je bronnen. Gaan die over meer producten, noem dan bij elke bevinding het product.
 
 ## Onze belofte
 
@@ -41,7 +40,7 @@ Je antwoord gaat eerst naar de mensen van de leverancier. Zij lezen het na en be
 
 1. Lees alleen. Wijzig niets in de data of in de systemen van de leverancier.
 2. Plaats niets in onze repositories. Open geen issue, pull request of comment. Je antwoord gaat alleen naar de mensen van de leverancier die je deze vraag gaven.
-3. Houd de interne opbouw van {product} vertrouwelijk. Wij vragen wat {product} doet en welke gegevens het kent. Hoe het intern gebouwd is, vragen we niet. Noem dus niet:
+3. Houd de interne opbouw van het product vertrouwelijk. Wij vragen wat het product doet en welke gegevens het kent. Hoe het intern gebouwd is, vragen we niet. Noem dus niet:
    - interne namen van tabellen, modules, services of endpoints die niet al openbaar zijn
    - de interne opbouw van het product: services, databases, tussenlagen, infrastructuur of broncode
    - technische details van de beveiliging, zoals sleutels, adressen of instellingen
@@ -52,7 +51,7 @@ Je antwoord gaat eerst naar de mensen van de leverancier. Zij lezen het na en be
 6. Noem bij elke bewering de soort bron: databaseschema, datamodel, API-documentatie, handleiding of exportbestand. Bij OKx noem je het bestand, of het nummer van de pull request. Zet erachter of je het zag (gezien) of dat je het afleidt (afgeleid).
 7. Gok niet. Weet je iets niet, schrijf dan "onbekend". Zet de vraag onder Open vragen.
 8. Schrijf een OKx-begrip precies zoals het in onze begrippenlijst staat. Past een OKx-begrip niet goed, zeg dat dan, en zeg waarin het verschilt.
-9. Beschrijf wat {product} standaard doet. Maatwerk voor één klant beschrijf je apart, zonder te zeggen voor wie.
+9. Beschrijf wat het product standaard doet. Maatwerk voor één klant beschrijf je apart, zonder te zeggen voor wie.
 10. Zet onder elke hoofdstukkop "Delen: openbaar" of "Delen: alleen voor OKx". Is één regel gevoeliger dan de rest, zet dan [alleen voor OKx] achter die regel. Twijfel je, kies dan "alleen voor OKx".
 
 ## Leeslijst
@@ -66,7 +65,7 @@ In beide repositories staat op de branch dev de laatste stand. Meta is nieuwer d
 Lees ook de open pull requests en branches. Daar staat werk dat nog niet op dev staat:
 - meta: https://github.com/Npuls-OKx/meta/pulls en https://github.com/Npuls-OKx/meta/branches
 - Public: https://github.com/Npuls-OKx/Public/pulls en https://github.com/Npuls-OKx/Public/branches
-Gebruik dat werk als context. Leg {product} eerst naast wat op dev staat. Wijkt een open pull request daarvan af, of vult het iets aan? Noem dat dan apart, met het nummer van de pull request.
+Gebruik dat werk als context. Leg het product eerst naast wat op dev staat. Wijkt een open pull request daarvan af, of vult het iets aan? Noem dat dan apart, met het nummer van de pull request.
 
 Je hoeft niet alles te lezen. Begin met de bestanden hieronder. Lees per hoofdstuk wat erbij staat.
 
@@ -99,13 +98,13 @@ Kun je deze links niet openen, zeg dat dan meteen en stop. Wij sturen de bestand
 
 Schrijf in het Nederlands, in Markdown. Gebruik precies de koppen hieronder, in deze volgorde. Heeft een hoofdstuk geen inhoud, laat de kop dan staan en schrijf eronder "onbekend" of "niet van toepassing". Schrijf korte zinnen, met één gedachte per zin.
 
-Vergelijk {product} steeds in twee richtingen met OKx. Noem wat overeenkomt, en noem wat verschilt. Een overeenkomst helpt ons net zo veel als een verschil. Die laat zien welke delen van onze specificatie al bij de praktijk passen.
+Vergelijk het product steeds in twee richtingen met OKx. Noem wat overeenkomt, en noem wat verschilt. Een overeenkomst helpt ons net zo veel als een verschil. Die laat zien welke delen van onze specificatie al bij de praktijk passen.
 
 Valt je onderweg iets op, ook buiten de vragen of buiten het onderwerp van deze vraag? Schrijf het dan op onder Bijzonderheden. Liever een bijzonderheid te veel dan een te weinig.
 
 ### 0. Over dit antwoord
 
-- Product en versie.
+- Het product of de producten die je bekeek, met de versie.
 - De soorten bronnen van de leverancier die je las, en wat je niet kon inzien.
 - De bestanden van OKx die je las, met de datum waarop je ze las.
 - De open pull requests en branches van OKx die je gebruikte, met hun nummer of naam.
@@ -115,15 +114,15 @@ Valt je onderweg iets op, ook buiten de vragen of buiten het onderwerp van deze 
 
 Is een interface openbaar gedocumenteerd, dan mag je de echte namen gebruiken. Is hij dat niet, beschrijf hem dan in OKx-woorden en laat de interne namen weg.
 
-Beschrijf de diensten en operaties waarmee {product} gegevens uitwisselt met andere systemen. Koppel elke dienst aan de interactie uit onze ketens die erop lijkt. Het nummer staat in de tabel bovenaan de keten, zoals IS-OA-03. Lijkt er geen op, schrijf dan "nieuw" en omschrijf de uitwisseling kort.
+Beschrijf de diensten en operaties waarmee het product gegevens uitwisselt met andere systemen. Koppel elke dienst aan de interactie uit onze ketens die erop lijkt. Het nummer staat in de tabel bovenaan de keten, zoals IS-OA-03. Lijkt er geen op, schrijf dan "nieuw" en omschrijf de uitwisseling kort.
 
 | Interactie in onze keten (nummer of "nieuw") | Past bij onze interactie (gelijk, deels, nieuw) | Dienst of operatie, met naam of omschrijving | Wat ze doet | Invoer | Uitvoer | Patroon (vraag en antwoord, melding waarna de ander ophaalt, of bestand) | Soort authenticatie (bijvoorbeeld OAuth 2.0) | Versie | Bron |
 |---|---|---|---|---|---|---|---|---|---|
 
 Beantwoord daarna:
 
-1. Welke versie van OEAPI gebruikt {product}, en voor welke interacties?
-2. Waar volgt {product} OEAPI zoals OKx het gebruikt? Waar wijkt het af, of breidt het OEAPI uit? Waarom?
+1. Welke versie van OEAPI gebruikt het product, en voor welke interacties?
+2. Waar volgt het product OEAPI zoals OKx het gebruikt? Waar wijkt het af, of breidt het OEAPI uit? Waarom?
 3. Hoe lang ondersteunt de leverancier een versie van een interface? Hoe horen klanten dat er iets verandert?
 4. Hoe snel antwoordt een dienst, wat doet een herhaalde aanroep, en wat gebeurt er als de dienst niet beschikbaar is?
 
@@ -136,9 +135,9 @@ Schrijf per regel één behoefte of beperking op.
 | Soort (functioneel, technisch, beperking, klantwens) | Wat | Bij welke interactie | Waarom | Past bij of botst met een OKx-besluit of uitgangspunt? Noem welk | Bron |
 |---|---|---|---|---|---|
 
-- Functioneel: wat {product} van een ander systeem nodig heeft om te werken. Schrijf: "{product} heeft ... nodig van ..., om ...".
+- Functioneel: wat het product van een ander systeem nodig heeft om te werken. Schrijf: "Het product heeft ... nodig van ..., om ...".
 - Technisch: randvoorwaarden zoals volumes, tijdvensters, limieten en beveiliging.
-- Beperking: wat {product} niet kan, of bewust niet doet.
+- Beperking: wat het product niet kan, of bewust niet doet.
 - Klantwens: wat klanten vaak vragen en nu met maatwerk krijgen.
 
 ### 3. Belangen
@@ -152,8 +151,8 @@ Beantwoord in een paar zinnen:
 ### 4. Bijzonderheden
 
 Noem alles wat opvalt en wat OKx moet weten. Doe dat ook als geen van de vragen erover gaat. Denk aan:
-- iets wat {product} anders doet dan je zou verwachten
-- een stap die bij {product} met de hand gaat, of buiten elk systeem om
+- iets wat het product anders doet dan je zou verwachten
+- een stap die bij het product met de hand gaat, of buiten elk systeem om
 - een gegeven dat op twee plekken ontstaat, of dat bij klanten een andere betekenis krijgt
 - een uitzondering of maatwerk dat bij veel klanten terugkomt
 - een risico voor de uitwisseling, zoals gegevensverlies, dubbel werk of een afhankelijkheid

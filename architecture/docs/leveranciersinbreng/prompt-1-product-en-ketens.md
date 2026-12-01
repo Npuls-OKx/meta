@@ -2,7 +2,7 @@
 
 Deze prompt vraagt de AI-agent van een leverancier hoe zijn product meedoet in de interactieketens van OKx. Lees eerst de [leeswijzer](README.md). Daar staat hoe je de prompt gebruikt en wat OKx de leverancier belooft.
 
-Kopieer het hele kader. Vul daarin `{product}` en `{focus}` in.
+Kopieer het hele kader en geef het ongewijzigd aan je AI-agent.
 
 ```text
 # Vraag van OKx aan de AI-agent van een leverancier: product en ketens
@@ -18,16 +18,15 @@ Wij beschrijven die uitwisseling als interactieketens. Een interactieketen is ee
 Daaronder liggen ons informatiemodel en onze begrippenlijst.
 
 OKx stelt de leverancier drie losse vragen. Elke vraag staat op zichzelf:
-1. Product en ketens: hoe {product} meedoet in onze interactieketens.
-2. Koppelvlak: met welke diensten {product} gegevens uitwisselt, welke eisen het stelt en wat de leverancier belangrijk vindt.
-3. Datamodel: hoe het datamodel van {product} zich verhoudt tot ons informatiemodel en onze JSON-schema's.
+1. Product en ketens: hoe het product meedoet in onze interactieketens.
+2. Koppelvlak: met welke diensten het product gegevens uitwisselt, welke eisen het stelt en wat de leverancier belangrijk vindt.
+3. Datamodel: hoe het datamodel van het product zich verhoudt tot ons informatiemodel en onze JSON-schema's.
 
 Dit is vraag 1: product en ketens. Met je antwoord geven we onze ketens beter vorm. Beantwoord alleen deze vraag.
 
-De data van de leverancier zien wij niet zelf in. Daarom vragen we het aan jou. Onze eigen specificaties zijn openbaar. Lees die dus ook, en leg {product} ernaast.
+De data van de leverancier zien wij niet zelf in. Daarom vragen we het aan jou. Onze eigen specificaties zijn openbaar. Lees die dus ook, en leg het product ernaast.
 
-Focus: {focus}
-Kijk eerst naar alles wat met de focus te maken heeft. Beschrijf daarna de rest, als dat lukt.
+Over welk product het gaat, blijkt uit je context en je bronnen. Gaan die over meer producten, noem dan bij elke bevinding het product.
 
 ## Onze belofte
 
@@ -41,7 +40,7 @@ Je antwoord gaat eerst naar de mensen van de leverancier. Zij lezen het na en be
 
 1. Lees alleen. Wijzig niets in de data of in de systemen van de leverancier.
 2. Plaats niets in onze repositories. Open geen issue, pull request of comment. Je antwoord gaat alleen naar de mensen van de leverancier die je deze vraag gaven.
-3. Houd de interne opbouw van {product} vertrouwelijk. Wij vragen wat {product} doet en welke gegevens het kent. Hoe het intern gebouwd is, vragen we niet. Noem dus niet:
+3. Houd de interne opbouw van het product vertrouwelijk. Wij vragen wat het product doet en welke gegevens het kent. Hoe het intern gebouwd is, vragen we niet. Noem dus niet:
    - interne namen van tabellen, modules, services of endpoints die niet al openbaar zijn
    - de interne opbouw van het product: services, databases, tussenlagen, infrastructuur of broncode
    - technische details van de beveiliging, zoals sleutels, adressen of instellingen
@@ -52,7 +51,7 @@ Je antwoord gaat eerst naar de mensen van de leverancier. Zij lezen het na en be
 6. Noem bij elke bewering de soort bron: databaseschema, datamodel, API-documentatie, handleiding of exportbestand. Bij OKx noem je het bestand, of het nummer van de pull request. Zet erachter of je het zag (gezien) of dat je het afleidt (afgeleid).
 7. Gok niet. Weet je iets niet, schrijf dan "onbekend". Zet de vraag onder Open vragen.
 8. Schrijf een OKx-begrip precies zoals het in onze begrippenlijst staat. Past een OKx-begrip niet goed, zeg dat dan, en zeg waarin het verschilt.
-9. Beschrijf wat {product} standaard doet. Maatwerk voor één klant beschrijf je apart, zonder te zeggen voor wie.
+9. Beschrijf wat het product standaard doet. Maatwerk voor één klant beschrijf je apart, zonder te zeggen voor wie.
 10. Zet onder elke hoofdstukkop "Delen: openbaar" of "Delen: alleen voor OKx". Is één regel gevoeliger dan de rest, zet dan [alleen voor OKx] achter die regel. Twijfel je, kies dan "alleen voor OKx".
 
 ## Leeslijst
@@ -66,7 +65,7 @@ In beide repositories staat op de branch dev de laatste stand. Meta is nieuwer d
 Lees ook de open pull requests en branches. Daar staat werk dat nog niet op dev staat:
 - meta: https://github.com/Npuls-OKx/meta/pulls en https://github.com/Npuls-OKx/meta/branches
 - Public: https://github.com/Npuls-OKx/Public/pulls en https://github.com/Npuls-OKx/Public/branches
-Gebruik dat werk als context. Leg {product} eerst naast wat op dev staat. Wijkt een open pull request daarvan af, of vult het iets aan? Noem dat dan apart, met het nummer van de pull request.
+Gebruik dat werk als context. Leg het product eerst naast wat op dev staat. Wijkt een open pull request daarvan af, of vult het iets aan? Noem dat dan apart, met het nummer van de pull request.
 
 Je hoeft niet alles te lezen. Begin met de bestanden hieronder. Lees per hoofdstuk wat erbij staat.
 
@@ -96,13 +95,13 @@ Kun je deze links niet openen, zeg dat dan meteen en stop. Wij sturen de bestand
 
 Schrijf in het Nederlands, in Markdown. Gebruik precies de koppen hieronder, in deze volgorde. Heeft een hoofdstuk geen inhoud, laat de kop dan staan en schrijf eronder "onbekend" of "niet van toepassing". Schrijf korte zinnen, met één gedachte per zin.
 
-Vergelijk {product} steeds in twee richtingen met OKx. Noem wat overeenkomt, en noem wat verschilt. Een overeenkomst helpt ons net zo veel als een verschil. Die laat zien welke delen van onze specificatie al bij de praktijk passen.
+Vergelijk het product steeds in twee richtingen met OKx. Noem wat overeenkomt, en noem wat verschilt. Een overeenkomst helpt ons net zo veel als een verschil. Die laat zien welke delen van onze specificatie al bij de praktijk passen.
 
 Valt je onderweg iets op, ook buiten de vragen of buiten het onderwerp van deze vraag? Schrijf het dan op onder Bijzonderheden. Liever een bijzonderheid te veel dan een te weinig.
 
 ### 0. Over dit antwoord
 
-- Product en versie.
+- Het product of de producten die je bekeek, met de versie.
 - De soorten bronnen van de leverancier die je las, en wat je niet kon inzien.
 - De bestanden van OKx die je las, met de datum waarop je ze las.
 - De open pull requests en branches van OKx die je gebruikte, met hun nummer of naam.
@@ -110,20 +109,20 @@ Valt je onderweg iets op, ook buiten de vragen of buiten het onderwerp van deze 
 
 ### 1. Het product in het landschap
 
-Beschrijf in drie tot vijf zinnen wat {product} doet en voor wie.
+Beschrijf in drie tot vijf zinnen wat het product doet en voor wie.
 
-Een product valt vaak niet samen met één OKx-applicatiecomponent. Leg {product} daarom naast onze componenten.
+Een product valt vaak niet samen met één OKx-applicatiecomponent. Leg het product daarom naast onze componenten.
 
-| OKx-applicatiecomponent | Dekt {product} dit? (helemaal, deels, niet) | Welke functie | In welke OKx-ketens speelt dit | Bron |
+| OKx-applicatiecomponent | Dekt het product dit? (helemaal, deels, niet) | Welke functie | In welke OKx-ketens speelt dit | Bron |
 |---|---|---|---|---|
 
 ### 2. De interactieketens
 
-Maak voor elke OKx-keten waarin {product} een rol speelt een eigen paragraaf: 2.1 Onderwijsaanbod, 2.2 Student-instroom, 2.3 Bijsturen. Zet de stromen die in geen van de drie passen in 2.4 Overige stromen.
+Maak voor elke OKx-keten waarin het product een rol speelt een eigen paragraaf: 2.1 Onderwijsaanbod, 2.2 Student-instroom, 2.3 Bijsturen. Zet de stromen die in geen van de drie passen in 2.4 Overige stromen.
 
 Beschrijf per keten:
 
-**a. De rol van {product}.** Biedt {product} diensten aan, neemt het ze af, of allebei? Bij welke interacties uit onze keten doet het mee?
+**a. De rol van het product.** Biedt het product diensten aan, neemt het ze af, of allebei? Bij welke interacties uit onze keten doet het mee?
 
 **b. De interacties zoals ze nu lopen.** Beschrijf elke uitwisseling met deze velden, in de volgorde van het proces:
 
@@ -149,9 +148,9 @@ Beschrijf per keten:
 **c. De keten als plaatje.** Teken de interacties als Mermaid-diagram van het type sequenceDiagram. Gebruik als deelnemers de namen van de OKx-componenten, niet de namen van producten.
 
 **d. Overeenkomsten en verschillen met onze keten.**
-- Welke interacties uit onze keten komen bij {product} op dezelfde manier voor? Zeg per interactie wat gelijk is: de aanbieder en de afnemer, de aanleiding, het bericht of het patroon.
-- Welke interacties uit onze keten komen bij {product} niet voor?
-- Welke uitwisselingen heeft {product} die onze keten mist?
+- Welke interacties uit onze keten komen bij het product op dezelfde manier voor? Zeg per interactie wat gelijk is: de aanbieder en de afnemer, de aanleiding, het bericht of het patroon.
+- Welke interacties uit onze keten komen bij het product niet voor?
+- Welke uitwisselingen heeft het product die onze keten mist?
 - Waar is de volgorde anders, of start de keten op een ander moment?
 - Waar wacht de keten, splitst hij of komt hij terug?
 
@@ -167,8 +166,8 @@ Zeg aan het eind van het hoofdstuk welke koppelingen de leverancier per klant op
 ### 3. Bijzonderheden
 
 Noem alles wat opvalt en wat OKx moet weten. Doe dat ook als geen van de vragen erover gaat. Denk aan:
-- iets wat {product} anders doet dan je zou verwachten
-- een stap die bij {product} met de hand gaat, of buiten elk systeem om
+- iets wat het product anders doet dan je zou verwachten
+- een stap die bij het product met de hand gaat, of buiten elk systeem om
 - een gegeven dat op twee plekken ontstaat, of dat bij klanten een andere betekenis krijgt
 - een uitzondering of maatwerk dat bij veel klanten terugkomt
 - een risico voor de uitwisseling, zoals gegevensverlies, dubbel werk of een afhankelijkheid
