@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/elective-space-overlay/voorstel",
+  "title": "Elective space overlay",
+  "DutchName": "Keuzedeelruimte met keuzeopties",
+  "$comment": "Voorstel van de interactieketen keuzedelen, IS-KD-01 (werkbrief W4 en W5). Een overlay op education-specification/alfa: het voegt de landelijke code van een specificatie toe en de voorsortering op het manifest-item, en laat de overige velden onaangeroerd. Een payload valideert tegen het dragende schema en tegen deze overlay. De relatiewaarde keuzeoptie kan een overlay niet toevoegen, omdat manifest-item/alfa de relatie als gesloten lijst draagt; de payload volgt daarom de vastgelegde waarde referentie, en werkbrief W4 vraagt de waarde erbij.",
+  "type": "object",
+  "properties": {
+    "educationSpecifications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/specification"
+      },
+      "DutchName": "onderwijsspecificaties"
+    }
+  },
+  "$defs": {
+    "specification": {
+      "DutchName": "Specificatie met code en keuzeopties",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "id"
+        },
+        "codes": {
+          "type": "array",
+          "items": {
+            "$ref": "https://okx.npuls.nl/schema/code/alfa"
+          },
+          "DutchName": "codes",
+          "$comment": "de crebocode of de landelijke keuzedeelcode, naar het model van location/alfa (werkbrief W5)"
+        },
+        "manifest": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/manifestItem"
+          },
+          "DutchName": "manifest"
+        }
+      }
+    },
+    "manifestItem": {
+      "DutchName": "Manifest-item met voorsortering",
+      "type": "object",
+      "properties": {
+        "specificationId": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "specificatieId"
+        },
+        "presortedFor": {
+          "type": "object",
+          "properties": {
+            "learningRoute": {
+              "type": "string",
+              "DutchName": "leerroute",
+              "$comment": "open lijst; de Npuls-leerroute en niet de leerweg, die learningPathway draagt"
+            },
+            "targetGroup": {
+              "type": "string",
+              "DutchName": "doelgroep"
+            }
+          },
+          "DutchName": "voorgesorteerdVoor",
+          "$comment": "de voorsortering als eigenschap van de relatie tussen keuzecontext en keuzeoptie (ontwerpeis 0013)"
+        }
+      }
+    }
+  }
+}

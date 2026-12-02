@@ -1,0 +1,9 @@
+{
+  "eventType": "specificatie-gewijzigd",
+  "eventId": "78920c58-697d-4749-ad27-0730eb1218a4",
+  "occurredAt": "2027-11-15T10:00:00+01:00",
+  "objectId": "fb5be5ae-faa0-4b4b-8085-474fce9aae08",
+  "oldVersion": "0.1.0",
+  "newVersion": "0.2.0",
+  "changeClass": "niet-brekend"
+}

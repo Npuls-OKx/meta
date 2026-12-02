@@ -1,0 +1,14 @@
+{
+  "id": "72c85a81-c42c-4e75-b79d-19b1768dc25d",
+  "name": "K0037-P7-A",
+  "offeringId": "6d7a7201-eea3-4655-a3a7-dc8807b95a74",
+  "offeringVersion": "0.2.0",
+  "memberCount": 18,
+  "members": [
+    {
+      "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+      "associationId": "91c7831c-8509-4c0e-8489-de6d48bd36ef",
+      "placedOn": "2028-01-12"
+    }
+  ]
+}

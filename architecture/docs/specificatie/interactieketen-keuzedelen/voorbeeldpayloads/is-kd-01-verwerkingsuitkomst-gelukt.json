@@ -1,0 +1,18 @@
+{
+  "eventType": "verwerkingsuitkomst",
+  "eventId": "78920c58-697d-4749-ad27-0730eb1218a4",
+  "specificationReference": {
+    "specificationId": "fb5be5ae-faa0-4b4b-8085-474fce9aae08",
+    "version": "0.1.0"
+  },
+  "ruleSetReference": {
+    "ruleSetId": "e4037953-17d6-40a4-9e59-92ec1f9c19a8",
+    "version": "0.1.0"
+  },
+  "status": "gelukt",
+  "occurredAt": "2027-10-01T09:30:00+02:00",
+  "createdReference": {
+    "type": "keuzemoment",
+    "id": "8145f9f4-f6d1-473b-90c5-77e258e94b26"
+  }
+}

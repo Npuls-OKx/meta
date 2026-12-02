@@ -170,6 +170,33 @@ class Exitcode(unittest.TestCase):
                                      "--model", str(MODEL)]), 2)
 
 
+class DeSchemamappen(unittest.TestCase):
+    """Elke interactieketen draagt een eigen map schemas/, en de controle zoekt in elk ervan.
+
+    De binding is een bestand voor alle ketens, dus een schema dat alleen in de keten keuzedelen
+    staat hoort net zo goed gevonden te worden als een in de keten onderwijsaanbod (#594).
+    """
+
+    def test_given_de_ketens_when_lezen_then_zoekt_de_controle_in_elke_keten(self):
+        for keten in cb.KETENS:
+            self.assertIn(f"architecture/docs/specificatie/{keten}/schemas", cb.SCHEMAMAPPEN, keten)
+        self.assertIn("interactieketen-keuzedelen", cb.KETENS)
+        self.assertIn("interactieketen-onderwijsaanbod", cb.KETENS)
+
+    def test_given_public_when_lezen_then_gaat_public_voor(self):
+        """Een vastgelegd schema in Public wint van een voorstel met dezelfde naam."""
+        self.assertTrue(cb.SCHEMAMAPPEN[0].startswith("../Public/"))
+
+    def test_given_een_schema_alleen_in_een_extra_map_when_draaien_met_schemas_then_exitcode_nul(self):
+        map_ = Exitcode().schrijf(binding(schemas={"alleen-hier.json": {
+            "soort": "vervoer", "reden": "richt het kanaal in"}}))
+        extra = Path(tempfile.mkdtemp())
+        (extra / "alleen-hier.json").write_text("{}", encoding="utf-8")
+        argv = ["--binding", str(map_ / "binding.json"), "--model", str(map_ / "model.json")]
+        self.assertEqual(Exitcode().draai(argv), 1)
+        self.assertEqual(Exitcode().draai(argv + ["--schemas", str(extra)]), 0)
+
+
 class InDezeRepository(unittest.TestCase):
 
     def test_given_de_binding_in_deze_repository_when_toetsen_then_sluit_zij_aan(self):
@@ -178,8 +205,10 @@ class InDezeRepository(unittest.TestCase):
         binding_ = json.loads(BINDING.read_text(encoding="utf-8"))
         objecttypen = {o["naam"] for o in json.loads(MODEL.read_text(encoding="utf-8"))["objecttypen"]}
         mappen = [WORTEL / m for m in cb.SCHEMAMAPPEN]
-        if not all(m.is_dir() for m in mappen):
+        if not mappen[0].is_dir():
             self.skipTest("Npuls-OKx/Public staat niet naast deze repository")
+        # Een keten die ontbreekt is een fout en geen reden om over te slaan.
+        self.assertEqual([str(m) for m in mappen[1:] if not m.is_dir()], [])
         schemas = cb.schemabestanden(mappen)
         self.assertEqual([str(b) for b in cb.controleer(binding_, objecttypen, schemas)], [])
 

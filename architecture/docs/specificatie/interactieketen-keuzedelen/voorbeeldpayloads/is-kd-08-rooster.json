@@ -1,0 +1,44 @@
+{
+  "programmeOfferingId": "daffa71f-d6dc-470e-9914-4477ea15075f",
+  "programmeOfferingVersion": "0.2.0",
+  "period": {
+    "start": "2028-02-07",
+    "end": "2028-04-14"
+  },
+  "determinedAt": "2028-01-12T15:00:00+01:00",
+  "learningOpportunities": [
+    {
+      "id": "6d7a7201-eea3-4655-a3a7-dc8807b95a74",
+      "courseOfferingId": "bcc133dd-8e0b-4745-8324-68e0e852d514",
+      "name": "Het medicatieoverzicht opstellen, periode 7",
+      "status": "geroosterd"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "9f68eae2-dc43-4ae6-817f-a468fea168b1",
+      "learningOpportunityId": "6d7a7201-eea3-4655-a3a7-dc8807b95a74",
+      "groupId": "72c85a81-c42c-4e75-b79d-19b1768dc25d",
+      "start": "2028-02-10T13:00:00+01:00",
+      "end": "2028-02-10T16:00:00+01:00",
+      "locationId": "cfe4ae31-d8d1-40f8-9d62-eda917fefbd3",
+      "staffIds": [
+        "4a2d7f63-1b95-4e80-9c37-5d81a6f29e04"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "cfe4ae31-d8d1-40f8-9d62-eda917fefbd3",
+      "locationType": "ruimte",
+      "name": "Praktijklokaal farmacie 2.14",
+      "floor": "2"
+    }
+  ],
+  "staff": [
+    {
+      "id": "4a2d7f63-1b95-4e80-9c37-5d81a6f29e04",
+      "personnelNumber": "4711"
+    }
+  ]
+}

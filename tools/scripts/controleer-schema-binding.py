@@ -7,7 +7,12 @@ veldrij in een interactiespecificatie met de hand gelegd. Van de 276 rijen droeg
 proza en 17 een naam die het model niet kent. Zolang die binding niet ergens vastligt, blijft
 elke afgeleide plaat zo volledig als de tabel eronder. Relateert aan: Npuls-OKx/meta#385.
 
-    python3 tools/scripts/controleer-schema-binding.py [--binding PAD] [--kort]
+    python3 tools/scripts/controleer-schema-binding.py [--binding PAD] [--schemas MAP ...] [--kort]
+
+De schema's staan in Npuls-OKx/Public en in de map `schemas/` van elke interactieketen. Public
+gaat voor: een vastgelegd schema wint van een voorstel met dezelfde naam. Een keten komt in de
+lijst `KETENS`, en `--schemas` voegt een map toe voor een keten die nog op een andere branch
+staat (#594).
 
 Wat het bestand draagt
 ----------------------
@@ -56,9 +61,12 @@ import sys
 WORTEL = pathlib.Path(__file__).resolve().parent.parent.parent
 BINDING = "architecture/model/informatiemodel/bron/schema-binding.json"
 MODEL = "architecture/model/informatiemodel/informatiemodel.json"
-SCHEMAMAPPEN = [
-    "../Public/Informatie-en-gegevensmodellen/schemas",
-    "architecture/docs/specificatie/interactieketen-onderwijsaanbod/schemas",
+KETENS = [
+    "interactieketen-onderwijsaanbod",
+    "interactieketen-keuzedelen",
+]
+SCHEMAMAPPEN = ["../Public/Informatie-en-gegevensmodellen/schemas"] + [
+    f"architecture/docs/specificatie/{keten}/schemas" for keten in KETENS
 ]
 SOORTEN = ("begrip", "waardeobject", "vervoer")
 VELDEN = ("naam", "datatype", "kardinaliteit", "bron")
@@ -164,6 +172,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--binding", default=None, help="het bindingsbestand")
     parser.add_argument("--model", default=None, help="het informatiemodel")
+    parser.add_argument("--schemas", action="append", default=[],
+                        help="extra map met schema's, naast Public en de ketens")
     parser.add_argument("--kort", action="store_true", help="alleen de tellingen en de bevindingen")
     args = parser.parse_args(argv)
 
@@ -180,7 +190,7 @@ def main(argv=None):
         return 2
 
     objecttypen = {o["naam"] for o in json.loads(model_pad.read_text(encoding="utf-8"))["objecttypen"]}
-    schemas = schemabestanden([WORTEL / m for m in SCHEMAMAPPEN])
+    schemas = schemabestanden([WORTEL / m for m in SCHEMAMAPPEN] + [pathlib.Path(m) for m in args.schemas])
     bevindingen = controleer(binding, objecttypen, schemas)
 
     t = tellingen(binding)

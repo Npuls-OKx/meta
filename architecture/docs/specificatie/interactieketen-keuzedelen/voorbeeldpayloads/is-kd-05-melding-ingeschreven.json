@@ -1,0 +1,10 @@
+{
+  "eventId": "78920c58-697d-4749-ad27-0730eb1218a4",
+  "associationId": "2175f89c-8564-400a-bff3-8bf641ff2c94",
+  "associationType": "opleidingsprogramma-aanbod-verbintenis",
+  "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+  "programmeOfferingId": "daffa71f-d6dc-470e-9914-4477ea15075f",
+  "oldState": "aangemeld",
+  "newState": "ingeschreven",
+  "occurredAt": "2027-11-20T14:00:00+01:00"
+}

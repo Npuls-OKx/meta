@@ -1,0 +1,13 @@
+{
+  "specificationId": "8a65a727-c407-45eb-ae7e-5c022d427a5f",
+  "version": "0.1.0",
+  "name": "K0023 Digitale vaardigheden gevorderd",
+  "specificationType": "opleidingsprogrammaspecificatie",
+  "programmeType": "keuzedeelprogramma",
+  "electiveUnitClass": "algemeen-verbredend",
+  "status": "gepubliceerd",
+  "studyLoad": {
+    "value": 240,
+    "unit": "SBU"
+  }
+}

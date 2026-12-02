@@ -1,0 +1,25 @@
+{
+  "naam": "Voorbeeldpayloads bij is-kd-03.md",
+  "bron": {
+    "wie_is_de_bron": "Elke payload gebruikt de vaste identificaties uit casus.md. Het veld schemas zegt tegen welke schema's zij valideert; controleer-interactiespec.py draait daarop.",
+    "waarom_los": "Een payload van honderden regels in het document duwt de berichtspecificatie uit beeld, en los is zij op te halen en te valideren zonder markdown eromheen. Relateert aan: #384"
+  },
+  "payloads": {
+    "is-kd-03-melding-verbintenis-aangemeld.json": {
+      "schemas": [
+        "offering-association-changed"
+      ]
+    },
+    "is-kd-03-verbintenissen-aangemeld.json": {
+      "schemas": [
+        "offering-association"
+      ]
+    },
+    "is-kd-03-verwerkingsuitkomst-ingedeeld.json": {
+      "schemas": [
+        "processing-status",
+        "choice-processing-outcome"
+      ]
+    }
+  }
+}

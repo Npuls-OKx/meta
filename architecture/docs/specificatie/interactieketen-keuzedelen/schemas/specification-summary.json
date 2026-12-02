@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/specification-summary/voorstel",
+  "title": "Specification summary",
+  "DutchName": "Specificatieverwijzing met kenmerken",
+  "$comment": "Voorstel van de interactieketen keuzedelen, IS-KD-01 (werkbrief W6). Een overlay op specification-reference/alfa voor het antwoord van GET /onderwijsspecificaties: naast sleutel en versie de velden waarop een selectie-bereik matcht en waarmee een keuzeomvang rekent, zodat de afnemer een bereik oplost zonder elke specificatie op te halen.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "DutchName": "naam"
+    },
+    "specificationType": {
+      "type": "string",
+      "DutchName": "specificatieType",
+      "$comment": "de waarden van specificationType in education-specification/alfa"
+    },
+    "programmeType": {
+      "type": "string",
+      "DutchName": "programmatype"
+    },
+    "electiveUnitClass": {
+      "type": "string",
+      "DutchName": "keuzedeelKlasse"
+    },
+    "status": {
+      "type": "string",
+      "DutchName": "status"
+    },
+    "studyLoad": {
+      "$ref": "https://okx.npuls.nl/schema/volume/alfa",
+      "DutchName": "studielast"
+    }
+  }
+}

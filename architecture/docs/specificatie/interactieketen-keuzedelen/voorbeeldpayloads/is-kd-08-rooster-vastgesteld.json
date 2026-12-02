@@ -1,0 +1,10 @@
+{
+  "eventId": "78920c58-697d-4749-ad27-0730eb1218a4",
+  "eventType": "rooster-vastgesteld",
+  "occurredAt": "2028-01-12T15:00:00+01:00",
+  "programmeOfferingId": "daffa71f-d6dc-470e-9914-4477ea15075f",
+  "period": {
+    "start": "2028-02-07",
+    "end": "2028-04-14"
+  }
+}

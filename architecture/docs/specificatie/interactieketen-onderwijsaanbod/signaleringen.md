@@ -1,6 +1,6 @@
 # Signaleringen en openstaande punten
 
-Achtentwintig signaleringen vragen een besluit voordat een eenheid vastligt. Elke rij zegt wat er is aangetroffen en welk besluit dat vraagt; de eenheid waar zij valt staat in de [interactiespecificatie](README.md).
+Negenentwintig signaleringen vragen een besluit voordat een eenheid vastligt. Elke rij zegt wat er is aangetroffen en welk besluit dat vraagt; de eenheid waar zij valt staat in de [interactiespecificatie](README.md).
 
 | Nr | Signalering | Besluit |
 |---|---|---|
@@ -31,6 +31,7 @@ Achtentwintig signaleringen vragen een besluit voordat een eenheid vastligt. Elk
 | S26 | De dienst [onderwijsspecificatie-inname](https://github.com/Npuls-OKx/Public/blob/d0c20d99b110b29ccf6b0e50109f7d54ffd88d7a/Koppelvlakspecificaties/Applicatiediensten/onderwijsspecificatie-inname-aanbieder.md) heet naar de handeling, de dertien andere diensten naar het gegeven dat beweegt. Zij is bovendien de enige inkomende dienst, waardoor de aanbieder hier ontvangt in plaats van levert; de dienstenlijst zegt dat zelf. Wie het endpoint implementeert verschilt per patroon: bij ophalen de aanbieder, bij melden de afnemer, bij aanleveren de aanbieder terwijl het gegeven de andere kant op gaat | een naamregel voor een inkomende dienst, en of `onderwijsspecificatielevering` haar beter dekt, met `/leveringen/{leveringId}` als de resource die de catalogus bezit |
 | S27 | De diensten `aanmeldbaar-onderwijsaanbod-aanbieder` en `-afnemer` staan niet in de dienstenlijst; IS-OA-05 en IS-OA-06 claimen ze wel, en werkbrief W9 belegt ze. De twaalf andere diensten van deze keten staan er wel | of dit paar erbij komt, of dat het aanmeldbare aanbod onder `planbaar-onderwijsaanbod` valt |
 | S28 | De resource `/examenplanspecificaties` draagt [result-structure.json](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/Datamodelschema's/result-structure.json), dus een resultaatstructuur. De [begrippenlijst](../begrippen/begrippenlijst.md) rekent `Resultaatstructuur` tot de zeven families en zet `Examenplan` daarbuiten; het informatiemodel kent beide als eigen objecttype, waarbij het examenplan een summatieve resultaatstructuur kent | of de resource `/resultaatstructuren` gaat heten, en wat er dan met het examenplan als eigen objecttype gebeurt |
+| S29 | Twee vormen voor de regelset: [student-choice-rule.json](schemas/student-choice-rule.json) hier, met de regeltypen `kiesbaar`, `minimaleStudielast` en `resultaatEis`, en de getypeerde vorm van besluit B2 in [typed-rule-set.json](../interactieketen-keuzedelen/schemas/typed-rule-set.json) van de [keten keuzedelen](../interactieketen-keuzedelen/README.md), met bereiken en de regeltypen `kiesbaarheid`, `deelnamevoorwaarde`, `keuzeomvang` en `beschikbaarheid` (#594) | deze keten trekt gelijk naar de getypeerde vorm in een kleine iteratie; tot dan staat het verschil als signalering in beide ketens |
 
 S4, waar de dienst voor aanmeldbaar aanbod hoort, is beslecht: de catalogus krijgt de eigen resource `/aanmeldbaar-aanbod`, en `/onderwijsaanbod` blijft bij het planningssysteem.
 

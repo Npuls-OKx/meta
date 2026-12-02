@@ -15,6 +15,11 @@ from pathlib import Path
 WORTEL = Path(__file__).resolve().parent.parent.parent
 SPECIFICATIE = WORTEL / "architecture/docs/specificatie/interactieketen-onderwijsaanbod"
 
+# De ketens in deze repository, als lijst en niet als glob: een keten die nog in een oudere vorm
+# staat breekt de tests dan niet, en een keten die ontbreekt faalt met haar naam (#594).
+KETENS = ["interactieketen-onderwijsaanbod", "interactieketen-keuzedelen"]
+SPECMAP = WORTEL / "architecture/docs/specificatie"
+
 spec = importlib.util.spec_from_file_location(
     "controleer_vorm", WORTEL / "tools/scripts/controleer-interactiespec-vorm.py"
 )
@@ -232,6 +237,14 @@ class DeEnumToets(unittest.TestCase):
 
 
 class InDezeRepository(unittest.TestCase):
+
+    def test_given_elke_keten_when_toetsen_then_elke_maat_gehaald(self):
+        for keten in KETENS:
+            with self.subTest(keten=keten):
+                map_ = SPECMAP / keten
+                self.assertTrue(map_.is_dir(), f"de keten {keten} ontbreekt")
+                bevindingen = [str(b) for v in cv.controleer(map_) for b in v["bevindingen"]]
+                self.assertEqual(bevindingen, [], keten)
 
     def test_given_de_interactiespecificatie_in_deze_repository_when_toetsen_then_elke_maat_gehaald(self):
         verslagen = cv.controleer(SPECIFICATIE)

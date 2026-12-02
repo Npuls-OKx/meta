@@ -1,0 +1,122 @@
+{
+  "id": "e4037953-17d6-40a4-9e59-92ec1f9c19a8",
+  "version": "0.1.0",
+  "name": "Kiesbare keuzedelen voor Apothekersassistent",
+  "description": "Kadert af wat de student kiest in de keuzedeelruimte van 720 SBU: hoogstens 2 uit het verbredende bereik, precies 1 uit het opgesomde bereik, en de keuze samen op 720 SBU.",
+  "scopes": [
+    {
+      "id": "7ebd6409-6d9b-43a8-a7da-bf8b0344d542",
+      "name": "Keuzedelen met klasse algemeen-verbredend",
+      "selection": {
+        "terms": [
+          {
+            "attribute": "programmeType",
+            "values": [
+              "keuzedeelprogramma"
+            ]
+          },
+          {
+            "attribute": "electiveUnitClass",
+            "values": [
+              "algemeen-verbredend"
+            ]
+          },
+          {
+            "attribute": "status",
+            "values": [
+              "gepubliceerd"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "9aef757f-a035-45cc-a05f-fcce6f944919",
+      "name": "Opgesomde verdiepende keuzedelen",
+      "specificationIds": [
+        "beaaaf4c-b267-41f7-9b8d-ac9a19a7dfe1",
+        "7dfef831-5552-459b-b00e-a59541d0eb03"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "7f972c76-b001-41d8-a7b8-938564aaaf7f",
+      "ruleType": "kiesbaarheid",
+      "parameters": {
+        "scopeId": "7ebd6409-6d9b-43a8-a7da-bf8b0344d542"
+      }
+    },
+    {
+      "id": "4e09f11f-cf7c-4843-9d18-41defa0c5b44",
+      "ruleType": "keuzeomvang",
+      "parameters": {
+        "scopeId": "7ebd6409-6d9b-43a8-a7da-bf8b0344d542",
+        "count": {
+          "max": 2
+        }
+      }
+    },
+    {
+      "id": "af41e88a-2dc6-4122-81d7-cce89c330732",
+      "ruleType": "keuzeomvang",
+      "parameters": {
+        "volume": {
+          "min": {
+            "value": 720,
+            "unit": "SBU"
+          },
+          "max": {
+            "value": 720,
+            "unit": "SBU"
+          }
+        }
+      }
+    },
+    {
+      "id": "839e49c8-b49d-4fa5-b8c8-44b6cb57043e",
+      "ruleType": "kiesbaarheid",
+      "parameters": {
+        "scopeId": "9aef757f-a035-45cc-a05f-fcce6f944919"
+      }
+    },
+    {
+      "id": "2fdd9b2e-a6af-40f1-8bfc-a6b51aa74e83",
+      "ruleType": "keuzeomvang",
+      "parameters": {
+        "scopeId": "9aef757f-a035-45cc-a05f-fcce6f944919",
+        "count": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "id": "2839cce6-8c64-4ee6-9dc2-30300c9e11f5",
+      "ruleType": "deelnamevoorwaarde",
+      "parameters": {
+        "targetSpecificationId": "7dfef831-5552-459b-b00e-a59541d0eb03",
+        "requiredLearningOutcomes": [
+          {
+            "learningOutcomeId": "f46bc824-8ff5-4a3d-bb21-47ebbba0942b",
+            "status": "behaald"
+          }
+        ]
+      }
+    },
+    {
+      "id": "43764a77-8148-4173-832a-6ccf6c8bcb8f",
+      "ruleType": "beschikbaarheid",
+      "parameters": {
+        "targetSpecificationId": "7dfef831-5552-459b-b00e-a59541d0eb03",
+        "locationIds": [
+          "1b1ff964-2d82-4405-8bad-9f537ddd3150"
+        ],
+        "period": {
+          "start": "2028-02-07",
+          "end": "2028-04-14"
+        }
+      }
+    }
+  ]
+}

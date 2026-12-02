@@ -1,0 +1,232 @@
+{
+  "naam": "Interactieketen keuzedelen: de informatiestromen van fase 6",
+  "plaat": "OKx hoofdplaat v1.7<concept>",
+  "toelichting": "De informatiestromen van fase 6 van leerroute 1, met persona Jochem binnen een instelling: van het kiesbaar maken van een keuzedeel tot de lesgroep in de leeromgeving. Per stroom staat erbij wat er overheen gaat, uit welk beeld van de voorbeelduitwerking zij komt, en of hoofdplaat v1.7 de lijn al kent; een lijn die zij niet kent wordt gestippeld getekend. Beeld F6-03 tekent het planningssysteem als bron van het kiesbare aanbod; in deze keten voert planning het aanbod terug aan de onderwijscatalogus (de stroom IS-OA-04, contract in de keten onderwijsaanbod), en ontsluit de catalogus het daarna als IS-KD-02. Die afwijking staat als signalering voor de regeltabel. De componentnamen zijn die van de view, zodat de tekenaar ze terugvindt.",
+  "stromen": [
+    {
+      "van": "Planningssysteem",
+      "naar": "Onderwijscatalogus",
+      "label": "IS-OA-04",
+      "op_de_plaat": true,
+      "stroom": "id-020f091db6ea4763aad7527a98afaf99",
+      "plaatlabel": "Bevestiging creatie opleidingprogramma aanbod",
+      "wat": [
+        "het geplande keuzedeelaanbod K0037 in periode 7, met eenheid-aanbod en leergelegenheden",
+        "de terugvoer waarna de catalogus de bron is van het kiesbare aanbod"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-01; interactieketen onderwijsaanbod, IS-OA-04",
+      "aanduiding": "IS-OA-04",
+      "beeld": "",
+      "status": "gespecificeerd in de keten onderwijsaanbod",
+      "naam": "Gepland aanbod naar de catalogus",
+      "naam_kort": "terugvoer gepland aanbod"
+    },
+    {
+      "van": "Onderwijscatalogus",
+      "naar": "Student Keuze Systeem (SKS)",
+      "label": "IS-KD-01",
+      "op_de_plaat": true,
+      "stroom": "id-5f2568d7b99a49eaa863f539ae362f4d",
+      "plaatlabel": "Onderwijsprogramma aanbod",
+      "wat": [
+        "de keuzedeelruimte met haar keuzedelen, studielast en kiesbaarheidsklasse",
+        "de regelset in de getypeerde vorm"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-02",
+      "aanduiding": "IS-KD-01",
+      "beeld": "F6-02",
+      "status": "zonder koppelingspecificatie, voorstel",
+      "naam": "Specificatie en keuzeregels naar het studentkeuzesysteem",
+      "naam_kort": "specificatie en keuzeregels"
+    },
+    {
+      "van": "Onderwijscatalogus",
+      "naar": "Student Keuze Systeem (SKS)",
+      "label": "IS-KD-02",
+      "op_de_plaat": true,
+      "stroom": "id-5f2568d7b99a49eaa863f539ae362f4d",
+      "plaatlabel": "Onderwijsprogramma aanbod",
+      "wat": [
+        "het kiesbare keuzedeelaanbod met periode, locatie en groepen"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-03",
+      "aanduiding": "IS-KD-02",
+      "beeld": "F6-03",
+      "status": "zonder koppelingspecificatie, voorstel",
+      "naam": "Kiesbaar keuzedeelaanbod naar het studentkeuzesysteem",
+      "naam_kort": "kiesbaar keuzedeelaanbod"
+    },
+    {
+      "van": "Student Keuze Systeem (SKS)",
+      "naar": "Onderwijscatalogus",
+      "label": "IS-KD-01",
+      "op_de_plaat": false,
+      "stroom": "",
+      "plaatlabel": "",
+      "wat": [
+        "de verwerkingsuitkomst van het keuzemoment, met de toegepaste regelsetversie"
+      ],
+      "bron": "PR 364, operatie 11",
+      "aanduiding": "IS-KD-01",
+      "beeld": "",
+      "status": "voorstel",
+      "naam": "Specificatie en keuzeregels naar het studentkeuzesysteem",
+      "naam_kort": "specificatie en keuzeregels"
+    },
+    {
+      "van": "Student Keuze Systeem (SKS)",
+      "naar": "Planningssysteem",
+      "label": "IS-KD-03",
+      "op_de_plaat": true,
+      "stroom": "id-726d0826868b4be1afc4145fbd9ad49c",
+      "plaatlabel": "",
+      "wat": [
+        "de verbintenissen op het keuzedeelaanbod in de toestand aangemeld",
+        "terug de capaciteitsgroep waarin de planner indeelde"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-05",
+      "aanduiding": "IS-KD-03",
+      "beeld": "F6-05",
+      "status": "voorstel, contract in IS-SI-02 en IS-OA-04",
+      "naam": "Keuzes naar planning",
+      "naam_kort": "keuzes naar planning"
+    },
+    {
+      "van": "Planningssysteem",
+      "naar": "Onderwijscatalogus",
+      "label": "IS-KD-04",
+      "op_de_plaat": true,
+      "stroom": "id-020f091db6ea4763aad7527a98afaf99",
+      "plaatlabel": "Bevestiging creatie opleidingprogramma aanbod",
+      "wat": [
+        "het keuzedeelaanbod na de indeling, met de capaciteitsgroep"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-07",
+      "aanduiding": "IS-KD-04",
+      "beeld": "F6-07",
+      "status": "gespecificeerd, contract in IS-OA-04",
+      "naam": "Bijgewerkt keuzedeelaanbod naar de catalogus",
+      "naam_kort": "bijgewerkt keuzedeelaanbod"
+    },
+    {
+      "van": "Student Keuze Systeem (SKS)",
+      "naar": "Kernregistratie systeem studenten (KRS)",
+      "label": "IS-KD-05",
+      "op_de_plaat": true,
+      "stroom": "id-642ea2bf4fcd4d58968ba4f952a7e990",
+      "plaatlabel": "Student Opleidingsprogramma verbintenis (type: keuzedeel/credential)",
+      "wat": [
+        "de keuze voor K0037 als aanmelding op het keuzedeelaanbod"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-08",
+      "aanduiding": "IS-KD-05",
+      "beeld": "F6-08",
+      "status": "voorstel, contract in IS-SI-01",
+      "naam": "Keuzes naar de kernregistratie en inschrijving terug",
+      "naam_kort": "keuze en inschrijving"
+    },
+    {
+      "van": "Kernregistratie systeem studenten (KRS)",
+      "naar": "Student Keuze Systeem (SKS)",
+      "label": "IS-KD-05",
+      "op_de_plaat": true,
+      "stroom": "id-865f297e8c1f4371aa143aa225fe4b7f",
+      "plaatlabel": "Student, opleidingprogramma verbintenis, relevante groepen",
+      "wat": [
+        "de verbintenis op het keuzedeel in de toestand ingeschreven"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-11",
+      "aanduiding": "IS-KD-05",
+      "beeld": "F6-11",
+      "status": "voorstel, contract in IS-SI-02",
+      "naam": "Keuzes naar de kernregistratie en inschrijving terug",
+      "naam_kort": "keuze en inschrijving"
+    },
+    {
+      "van": "Kernregistratie systeem studenten (KRS)",
+      "naar": "Student volg systeem (SVS)",
+      "label": "IS-KD-06",
+      "op_de_plaat": false,
+      "stroom": "",
+      "plaatlabel": "",
+      "wat": [
+        "de verbintenissen op het keuzedeel na de inschrijving"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-10",
+      "aanduiding": "IS-KD-06",
+      "beeld": "F6-10",
+      "status": "voorstel, contract in IS-SI-02",
+      "naam": "Verbintenissen naar het studentvolgsysteem",
+      "naam_kort": "verbintenissen naar het volgsysteem"
+    },
+    {
+      "van": "Planningssysteem",
+      "naar": "Roostersysteem",
+      "label": "IS-KD-07",
+      "op_de_plaat": true,
+      "stroom": "id-08467fe302794db6b935ff685e83efe0",
+      "plaatlabel": "Verzoek tot roosteren leergelegenheid",
+      "wat": [
+        "de leergelegenheden van K0037 met de capaciteitsgroep",
+        "terug de lessen met de lesgroep"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-12",
+      "aanduiding": "IS-KD-07",
+      "beeld": "F6-12",
+      "status": "voorstel, contract in IS-SI-04",
+      "naam": "Leergelegenheden naar het roostersysteem",
+      "naam_kort": "leergelegenheden naar het rooster"
+    },
+    {
+      "van": "Roostersysteem",
+      "naar": "Student Keuze Systeem (SKS)",
+      "label": "IS-KD-08",
+      "op_de_plaat": true,
+      "stroom": "id-7aaf2959ba45489296a1c1d89dae786c",
+      "plaatlabel": "",
+      "wat": [
+        "het rooster van K0037"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-14",
+      "aanduiding": "IS-KD-08",
+      "beeld": "F6-14",
+      "status": "voorstel, contract in IS-SI-05",
+      "naam": "Rooster en lesgroep naar het studentkeuzesysteem",
+      "naam_kort": "rooster en lesgroep"
+    },
+    {
+      "van": "Roostersysteem",
+      "naar": "Student Keuze Systeem (SKS)",
+      "label": "IS-KD-08",
+      "op_de_plaat": true,
+      "stroom": "id-7a7e0a17557f487a86fd347ad8569f24",
+      "plaatlabel": "",
+      "wat": [
+        "de geroosterde verbintenis met de lesgroep"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-15",
+      "aanduiding": "IS-KD-08",
+      "beeld": "F6-15",
+      "status": "voorstel, contract in IS-SI-05",
+      "naam": "Rooster en lesgroep naar het studentkeuzesysteem",
+      "naam_kort": "rooster en lesgroep"
+    },
+    {
+      "van": "Student Keuze Systeem (SKS)",
+      "naar": "Leer management systeem (LMS)",
+      "label": "IS-KD-09",
+      "op_de_plaat": true,
+      "stroom": "id-926ba88e5d2d41788005699e8eedf6bb",
+      "plaatlabel": "Opleidingsprogramma-, onderwijseenheid verbintenis, planningsgroep",
+      "wat": [
+        "de verbintenissen op eenheid en leergelegenheid, en de lesgroep"
+      ],
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F6-16",
+      "aanduiding": "IS-KD-09",
+      "beeld": "F6-16",
+      "status": "voorstel, contract in IS-SI-06",
+      "naam": "Verbintenis en lesgroep naar het leermanagementsysteem",
+      "naam_kort": "verbintenis en lesgroep"
+    }
+  ]
+}
