@@ -13,7 +13,7 @@ Dit harnas legt vast wat in oktober 2026 werkte, na vier ronden waarin de opdrac
 
 **Een beeld boven een alinea, maar alleen waar het iets toevoegt.** Een plaat die herhaalt wat de tekst zegt is decoratie. Een plaat die een verhouding toont die in woorden drie alinea's kost, verdient zijn plek. Toets elke plaat op de vraag: staat hier iets dat nergens anders staat.
 
-**Een kop is een label dat iets noemt wat de lezer al kent.** Een product, een status, een document, een plek, een datum. Twee soorten vervallen: de verhalende zin (`Hoe OKx hier kwam`) en het begrip dat in dat document is bedacht (`De terugloop`, `Lege niveaus`). `scripts/validate-docs.py` vangt de eerste soort op de lezerspaginas; de tweede blijft handwerk.
+**Een kop is een label dat iets noemt wat de lezer al kent.** Een product, een status, een document, een plek, een datum. Twee soorten vervallen: de verhalende zin (`Hoe OKx hier kwam`) en het begrip dat in dat document is bedacht (`De terugloop`, `Lege niveaus`). `tools/scripts/kopcontrole.py` vangt de eerste soort in elke kop die op een branch nieuw is; de tweede blijft handwerk.
 
 **Meten voor je oplevert.** Woorden per deel, beelden per deel, dode verwijzingen. Een deel dat vier keer zo zwaar is als zijn buren loopt vast, hoe goed het ook geschreven is.
 

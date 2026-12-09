@@ -5,7 +5,7 @@ testgevallen, dus een selectiebestand zonder versie laat de pull request falen. 
 onder een issue hangt of in een deck staat, moet zelf zeggen welke versie het is; anders is na
 een ronde niet te zien of iemand naar de vorige of de huidige kijkt.
 
-De regel staat in .cursor/rules/architecture-artifacts.mdc: een eerste beeld begint op 0.1.0,
+De regel staat in .agents/rules/architecture-artifacts.md: een eerste beeld begint op 0.1.0,
 nieuwe inhoud verhoogt de minor, een correctie de patch, en een beeld dat iets anders zegt dan
 de vorige versie de major.
 """

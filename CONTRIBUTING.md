@@ -27,7 +27,7 @@ Uitgebreider: de [landingspagina](README.md) en de [leesroute](project/leesroute
 - Meetings (notulen + optioneel transcript): `architecture/meetings/`
 - OKx context: `project/`, met de platen in `project/img/`
 - Gearchiveerd: het MOKA-sjabloon en de uitwerking erop, in `archief/MOKA/`
-- Agent-artifacten (projectaanvraag / featureplan / ontwerpdocument via Cursor): `architecture/agent-artifacts/` — zie `architecture/agent-artifacts/README.md`
+- Agent-artifacten (projectaanvraag / featureplan / ontwerpdocument via een command): `architecture/agent-artifacts/` — zie `architecture/agent-artifacts/README.md`
 
 ### Workflow (kort)
 
@@ -93,7 +93,7 @@ De handeling erbij, van een issue tot een pull request: [`project/bijdragen-voor
 
 ### AI-agents
 
-Werk je met een AI-agent (Cursor, Claude Code) in deze repo, dan is [`AGENTS.md`](AGENTS.md) het startpunt: principes, kaders, harde regels en de product-flow (requirements, uitwerking, onafhankelijke review). Skills staan canoniek in [`.agents/skills/`](.agents/) met een manifest.
+Werk je met een AI-agent (bijvoorbeeld Claude Code in VS Code) in deze repo, dan is [`AGENTS.md`](AGENTS.md) het startpunt: principes, kaders, harde regels en de product-flow (requirements, uitwerking, onafhankelijke review). Skills staan canoniek in [`.agents/skills/`](.agents/) met een manifest.
 
 ### Ontwerpprincipes
 

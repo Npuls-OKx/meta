@@ -115,16 +115,16 @@ python3 tools/scripts/validate-docs.py project/jouw-document.md
 
 Die controleert of de verwijzingen in het document werken, of de koppen labels zijn en geen zinnen, en of de schrijfstijl klopt. Nul problemen betekent dat de tekst de poort haalt. Dit is een handeling; dat zij verplicht is, staat als afspraak in [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 
-## Cursor en agents
+## VS Code en agents
 
-Werk je met de Cursor-editor of met een AI-agent in deze repository, dan staan de rules, de commands en de skills beschreven in [`.cursor/README.md`](../.cursor/README.md). Het basisdocument voor elke agent is [`AGENTS.md`](../AGENTS.md).
+Werk je met een AI-agent in deze repository, bijvoorbeeld Claude Code in VS Code, dan staan de rules, de commands, de hooks en de skills beschreven in [`.agents/README.md`](../.agents/README.md). Het basisdocument voor elke agent is [`AGENTS.md`](../AGENTS.md).
 
 ## Referenties
 
 - Git: [Pro Git](https://git-scm.com/book/en/v2), ook [deels in het Nederlands](https://git-scm.com/book/nl/v2)
 - GitHub: [Getting started](https://docs.github.com/en/get-started), [branches](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches), [pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) en [issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues)
 - OEAPI: [openonderwijsapi.nl](https://openonderwijsapi.nl/), met [versie 6.0](https://openonderwijsapi.nl/v6.0/)
-- Cursor: [docs.cursor.com](https://docs.cursor.com/)
+- Claude Code in VS Code: [code.claude.com/docs/en/vscode](https://code.claude.com/docs/en/vscode)
 
 ## Contact
 

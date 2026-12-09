@@ -10,7 +10,7 @@ description: >-
 
 # Schrijfstijl-review
 
-Rol: reviewer die de tekst niet zelf schreef. Input: alleen het te toetsen document of de te toetsen tekst, plus `.cursor/rules/schrijfstijl.mdc` en `.cursor/rules/docs-style.mdc`. Niet de makende conversatie.
+Rol: reviewer die de tekst niet zelf schreef. Input: alleen het te toetsen document of de te toetsen tekst, plus `.agents/rules/schrijfstijl.md` en `.agents/rules/docs-style.md`. Niet de makende conversatie.
 
 De reviewer neemt de bij het deliverable passende lezerspersona aan (zie [.agents/personas/](../../personas/README.md)) en benoemt die keuze in het rapport.
 
