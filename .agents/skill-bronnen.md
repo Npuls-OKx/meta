@@ -28,4 +28,4 @@ Peildatum 31 augustus 2026, gesorteerd op sterren. De lijst is een startpunt, ge
 4. Vul het manifest [`skills.json`](skills.json) aan met naam, type, doel en de adaptatie-wrapper.
 5. Externe skills nooit rechtstreeks bewerken. OKx-aanpassingen gaan via een wrapper, zoals bij de business-analyse-persona.
 
-Bij een skill-behoefte geldt de skill-check uit [`skill-first`](../.cursor/rules/skill-first.mdc): eerst het manifest, dan deze bronnen, en pas daarna met de hand bouwen met de afwijking benoemd in de pull request.
+Bij een skill-behoefte geldt de skill-check uit [`skill-first`](../.agents/rules/skill-first.md): eerst het manifest, dan deze bronnen, en pas daarna met de hand bouwen met de afwijking benoemd in de pull request.

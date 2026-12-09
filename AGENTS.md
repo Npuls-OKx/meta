@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Basisdocument voor AI-agents (Cursor, Claude Code, Codex en vergelijkbaar) die in deze repository werken. Lees dit eerst; de details staan achter de links.
+Basisdocument voor AI-agents (Claude Code, Codex, Copilot in VS Code en vergelijkbaar) die in deze repository werken. Lees dit eerst; de details staan achter de links.
 
 ## Wat is deze repository
 
@@ -23,14 +23,14 @@ De werkafspraken zijn levend; wijzigen via PR.
 
 - **Scenario's**: leerroutes 1-3 met de persona's uit de [leerroute-uitwerking](architecture/docs/specificatie/leerroute-uitwerking/README.md); latere leerroutes als delta.
 - **Intra-instelling eerst**, federatie gefaseerd (ADR 0008).
-- **Taal**: Nederlands, IT-vaktermen tussen haakjes. Stijl: [.cursor/rules/schrijfstijl.mdc](.cursor/rules/schrijfstijl.mdc).
+- **Taal**: Nederlands, IT-vaktermen tussen haakjes. Stijl: [.agents/rules/schrijfstijl.md](.agents/rules/schrijfstijl.md).
 - **Semantiek**: de zeven begrippenfamilies uit het [informatiemodel OKx](architecture/model/informatiemodel/informatiemodel.md) (kwalificatiekader, onderwijskundig kader instelling, onderwijsspecificatie, onderwijsaanbod, onderwijsverbintenis, onderwijsresultaat, resultaatstructuur), met de definities per begrip in de [begrippenlijst](architecture/docs/specificatie/begrippen/begrippenlijst.md); het [begrippenkader van de leerroute-uitwerking](architecture/docs/specificatie/leerroute-uitwerking/doc/begrippenkader.md) is de voorloper. De leeruitkomst is de sleutel: specificaties en de resultaatstructuur verwijzen ernaar; resultaten ontstaan op de verbintenis en vormen via de resultaatstructuur het bewijs voor een leeruitkomst. Subtypen voluit met backquotes; geen verzonnen termen. Een koppeling is de informatiestroom tussen twee componenten; een koppelvlak is de verzameling koppelingen van één component.
-- **Geen metadatakop (frontmatter)** in deliverables en agent-artifacten: GitHub (git-historie, issues, PR's) is de bron voor auteurschap, datums en traceerbaarheid; verwijs in de tekst ("Relateert aan: #12"). Uitzondering: `SKILL.md`-bestanden en `.mdc`-rules houden hun verplichte metadatakop (naam, beschrijving, `alwaysApply`).
+- **Geen metadatakop (frontmatter)** in deliverables en agent-artifacten: GitHub (git-historie, issues, PR's) is de bron voor auteurschap, datums en traceerbaarheid; verwijs in de tekst ("Relateert aan: #12"). Uitzondering: `SKILL.md`-bestanden en de rules in `.agents/rules/` houden hun verplichte metadatakop (naam, beschrijving, `alwaysApply` of `paths`).
 
 ## Harde regels
 
 1. **Raak nooit een `*.archimate`-bestand aan.** Nooit tekstueel mergen; zie [architecture/model/README.md](architecture/model/README.md) en ADR 0010. Een lijn of een wijziging die nog geen besluit is gaat niet het model in maar komt als voorstel op de plaat; zie [okx-voorstel-op-de-hoofdplaat](.agents/skills/okx-voorstel-op-de-hoofdplaat/SKILL.md). Vóór elke model-commit: `python3 tools/scripts/validate-archimate.py`.
-2. **Installaties alleen in de dev-container**, nooit op de host ([.cursor/rules/dev-omgeving.mdc](.cursor/rules/dev-omgeving.mdc); een controlescript (hook) bewaakt dit).
+2. **Installaties alleen in de dev-container**, nooit op de host ([.agents/rules/dev-omgeving.md](.agents/rules/dev-omgeving.md); een controlescript (hook) bewaakt dit).
 3. **1 issue = 1 branch = 1 PR**, feature-branches vanaf `dev`, alleen het OKx-team merget ([CONTRIBUTING.md](CONTRIBUTING.md)).
 4. **Een agent merget nooit zelfstandig, en op `Npuls-OKx/Public` merget een agent nooit.** Zie [Mergen](#mergen).
 5. **Deliverables volgen de product-flow**: story met gebruiker en waarde, acceptatiecriteria in het issue, plan met tegenlezing, uitwerking met onafhankelijke review, waardevalidatie. Twee stopmomenten, beide bij de opdrachtgever: akkoord op de criteria, en groen licht op het plan. Zie [hieronder](#product-flow-samenvatting).
@@ -123,7 +123,7 @@ De brug tussen beide is [`bron/versiemanifest.json`](architecture/model/bron/ver
 | | |
 |---|---|
 | Uitbrengen | exporteren met `exporteer-archimate-platen.py`, de export committen, en dan vastleggen met `maak-versiemanifest-plaat.py --plaat <naam> --schrijf --versie <versie>`. In die volgorde, want het manifest vult de commit van de export pas wanneer die bestaat |
-| Terugvinden | `git checkout <model_commit> -- architecture/model/model.archimate`, met Archi gesloten; het commando [`modelversie`](.cursor/commands/modelversie.md) schrijft de stappen uit |
+| Terugvinden | `git checkout <model_commit> -- architecture/model/model.archimate`, met Archi gesloten; het commando [`modelversie`](.agents/commands/modelversie.md) schrijft de stappen uit |
 | Herkomst | een plaat tot en met 1.7 komt uit een handmatige export uit de lokale Archi van de modelleur en is niet uit haar modelstaat te herbouwen; `reproduceerbaar: false` zegt dat. Vanaf 1.7.1 komt elke plaat uit het centraal gecommitte model |
 | Afgedwongen | `tools/tests/test_maak_versiemanifest_plaat.py` faalt bij een versie in een viewnaam, twee views met dezelfde naam, een versie die geen `MAJOR.MINOR.PATCH` is, een afgekorte commithash, een plaat die achterloopt op het model, een uitgebrachte plaat zonder regel in het manifest, of een export die niet bestaat. Het script weigert bovendien dezelfde versie opnieuw vast te leggen zodra de view is gewijzigd: een gewijzigde plaat krijgt een nieuw nummer |
 
@@ -139,16 +139,16 @@ Een map vertelt een nieuwkomer waar hij moet beginnen. Daarom draagt de hoofdmap
 
 Drie keuzes die hierin vastliggen. Het gaat om de **lezer en niet om de maker**: een gegenereerd document dat gelezen wordt staat in de hoofdmap, een gegenereerd gegeven dat niemand opent niet. De naam `gegenereerd` is de **waarschuwing**: wie daar met de hand iets wijzigt, verliest het bij de volgende ronde, en dat is de fout die #411 beschrijft. En **scripts verhuizen niet mee**: zij blijven in [tools/scripts/](tools/scripts/) en [tools/tests/](tools/tests/), zoals #464 ze daar bracht. Een script dat bij een document hoort, wordt in dat document met zijn pad genoemd.
 
-De maat staat in [.cursor/rules/mapindeling.mdc](.cursor/rules/mapindeling.mdc) en wordt afgedwongen door `tools/tests/test_mapindeling.py`. Die test draagt een lijst uitzonderingen in twee soorten: blijvend, met de reden erbij, en wachtend op werk, met het issuenummer erbij. Een uitzondering die wacht op werk en inmiddels voldoet laat de test ook falen, zodat de lijst niet blijft staan nadat het werk gedaan is.
+De maat staat in [.agents/rules/mapindeling.md](.agents/rules/mapindeling.md) en wordt afgedwongen door `tools/tests/test_mapindeling.py`. Die test draagt een lijst uitzonderingen in twee soorten: blijvend, met de reden erbij, en wachtend op werk, met het issuenummer erbij. Een uitzondering die wacht op werk en inmiddels voldoet laat de test ook falen, zodat de lijst niet blijft staan nadat het werk gedaan is.
 
 De koppelingspecificaties per koppeling (OC-P&R, OC-SIS, OC-LMS) leven als interactiepatronen met datamodelschema's in [Npuls-OKx/Public](https://github.com/Npuls-OKx/Public/tree/dev/Koppelvlakspecificaties); de [keuze-requirements met regelset-payload](architecture/docs/specificatie/student-keuze/keuze-requirements.md) staan onder `architecture/docs/specificatie/student-keuze/`.
 
 ## Agent-omgeving
 
-- **Skills** (canoniek [.agents/skills/](.agents/skills/); `.cursor/skills` en `.claude/skills` zijn symbolische links (symlinks)): het overzicht met doel en herkomst staat in het manifest [.agents/skills.json](.agents/skills.json). OKx-specifieke skills en extern gevendorde skills (via `npx skills`) staan gescheiden beschreven; externe skills nooit rechtstreeks bewerken, aanpassingen via een adaptatie-wrapper. Werkwijze: [.agents/README.md](.agents/README.md).
-- **Commands** (canoniek [.cursor/commands/](.cursor/commands/); `.claude/commands` is een symbolische link (symlink), zodat zowel Cursor als Claude Code ze vindt): herbruikbare opdrachten, o.a. `adr-opstellen`, `ontwerp-document`, `meeting-notulen-nl`, `release-notes`, `product-flow` en `presentatie`.
-- **Rules** ([.cursor/rules/](.cursor/rules/)): altijd geldend: `okx-governance`, `dev-omgeving`, `schrijfstijl`, `product-flow`, `vragen-nummeren`, `mapindeling`; gebonden aan bestandstype: `docs-style` (`**/*.md`), `architecture-artifacts` (`architecture/**/*.md`).
-- **Hooks** ([.cursor/hooks/](.cursor/hooks/)): installatie-guard richting de dev-container.
+- **Skills** (canoniek [.agents/skills/](.agents/skills/); `.claude/skills` is een symbolische link (symlink)): het overzicht met doel en herkomst staat in het manifest [.agents/skills.json](.agents/skills.json). OKx-specifieke skills en extern gevendorde skills (via `npx skills`) staan gescheiden beschreven; externe skills nooit rechtstreeks bewerken, aanpassingen via een adaptatie-wrapper. Werkwijze: [.agents/README.md](.agents/README.md).
+- **Commands** (canoniek [.agents/commands/](.agents/commands/); `.claude/commands` is een symbolische link (symlink)): herbruikbare opdrachten, o.a. `adr-opstellen`, `ontwerp-document`, `meeting-notulen-nl`, `release-notes`, `product-flow` en `presentatie`.
+- **Rules** (canoniek [.agents/rules/](.agents/rules/); `.claude/rules` is een symbolische link (symlink), zodat Claude Code ze vanzelf laadt): altijd geldend en door elke agent te lezen bij de start: `okx-governance`, `dev-omgeving`, `schrijfstijl`, `product-flow`, `vragen-nummeren`, `mapindeling`, `skill-first`; gebonden aan bestandspaden (`paths`): `docs-style` (`**/*.md`), `architecture-artifacts` (`architecture/**/*.md` en de platen).
+- **Hooks** ([.agents/hooks/](.agents/hooks/)): installatie-guard richting de dev-container, gekoppeld in [.claude/settings.json](.claude/settings.json).
 
 ### Product-flow (samenvatting)
 

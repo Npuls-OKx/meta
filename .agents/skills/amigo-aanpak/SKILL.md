@@ -76,4 +76,4 @@ Op basis van **alle gestandaardiseerde koppelingen** worden uiteindelijk **alle 
 ## Governance
 
 OKx-meta: issues en PR's; **alleen OKx-team merge**; link PR aan issues
-(`Fixes #…` / `See also #…`). Zie `.cursor/rules/okx-governance.mdc`.
+(`Fixes #…` / `See also #…`). Zie `.agents/rules/okx-governance.md`.

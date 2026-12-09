@@ -25,7 +25,7 @@ import sys
 FENCE = re.compile(r"^```(\w+)?(?:\s.*)?$")
 MDLINK = re.compile(r"\]\((?!https?://|mailto:|#)([^)#\s]+?\.(?:md|json|py|png|jpg|jpeg))(?:#[^)]*)?\)")
 
-# Een kop is een label en geen zin (.cursor/rules/schrijfstijl.mdc). Een kop die opent met een
+# Een kop is een label en geen zin (.agents/rules/schrijfstijl.md). Een kop die opent met een
 # vraagwoord of met een persoonsvorm is een zin: hij vertelt in plaats van te benoemen. De controle
 # vangt de openers die in de praktijk misgaan; subtielere gevallen blijven mensenwerk.
 KOP = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
