@@ -32,8 +32,10 @@ MAX_WOORDEN = 6
 KOP = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 NUMMERING = re.compile(r"^\s*\d+(\.\d+)*\.?\s+")
-# De code van een beeld of stap, zoals F4-06 of LR1-03, hoort bij het label en telt niet als woord.
-BEELDCODE = re.compile(r"^[A-Z]{1,3}\d*-\d+[a-z]?\b[:.]?\s*")
+# Een beeldkop opent met de code van een beeld, zoals F4-07 of LR1-03, gevolgd door de naam van de
+# processtap uit de regeltabel. Die naam is een gegeven en wordt getoetst bij de review van de
+# regeltabel; de kopcontrole slaat een beeldkop daarom over (#607).
+BEELDCODE = re.compile(r"^[A-Z]{1,3}\d*-\d+[a-z]?\b")
 LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 OPMAAK = re.compile(r"[`*_\[\]]")
 
@@ -59,13 +61,15 @@ UITZONDERINGEN: dict[str, str] = {}
 
 
 def kaal(tekst: str) -> str:
-    """De kop zonder nummering, beeldcode en opmaak."""
+    """De kop zonder nummering en opmaak."""
     t = OPMAAK.sub("", LINK.sub(r"\1", NUMMERING.sub("", tekst))).strip()
-    return BEELDCODE.sub("", t).strip()
+    return t
 
 
 def kopprobleem(tekst: str) -> str | None:
     """De reden waarom een kop een zin is, of None als hij een label is."""
+    if BEELDCODE.match(OPMAAK.sub("", NUMMERING.sub("", tekst)).strip()):
+        return None
     k = kaal(tekst)
     if k in UITZONDERINGEN:
         return None
