@@ -2,6 +2,12 @@
 
 Het agent-harnas van OKx-meta: rules, commands, hooks, skills en lezerspersona's op een plek. Basisdocument voor agents: [AGENTS.md](../AGENTS.md) op de repo-root.
 
+## Uitgangspunt
+
+Het harnas werkt in VS Code en is tool-onafhankelijk waar dat kan. De bron staat hier; een tool sluit aan met een dunne adapter die naar deze map wijst. Voor Claude Code zijn dat de symlinks in `.claude/` en de hook in `.claude/settings.json`; Codex en Copilot in VS Code lezen [AGENTS.md](../AGENTS.md). Een nieuwe tool krijgt een eigen adapter en geen eigen kopie van de rules.
+
+Elke wijziging aan het harnas draagt dit als vast acceptatiecriterium (zie de [product-flow](skills/okx-product-flow/SKILL.md), stap 0). [`tools/tests/test_harnas_tool_onafhankelijk.py`](../tools/tests/test_harnas_tool_onafhankelijk.py) toetst de adapters, de laadvoorwaarde van elke rule, de guard, en dat er geen map met een toolnaam als bron terugkomt.
+
 ## Structuur
 
 ```text
