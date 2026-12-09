@@ -233,6 +233,58 @@ class TestGuard(unittest.TestCase):
         # then
         self.assertEqual(uitvoer, "")
 
+    def assert_vraagt(self, commando: str) -> None:
+        uitvoer = guard(bash(commando))
+        self.assertNotEqual(uitvoer, "", commando)
+        self.assertEqual(json.loads(uitvoer)["hookSpecificOutput"]["permissionDecision"], "ask")
+
+    def assert_zwijgt(self, commando: str) -> None:
+        self.assertEqual(guard(bash(commando)), "", commando)
+
+    def test_given_install_after_separator_when_guard_runs_then_asks(self):
+        # given
+        commandos = [
+            "cd /tmp && pip install x",
+            "true; npm ci",
+            "false || uv add x",
+            "(cd web && pnpm add x)",
+            "echo klaar\npip3 install x",
+        ]
+        # when, then
+        for commando in commandos:
+            self.assert_vraagt(commando)
+
+    def test_given_install_after_prefix_when_guard_runs_then_asks(self):
+        # given
+        commandos = [
+            "python3 -m pip install x",
+            "sudo npm install -g x",
+            "PIP_INDEX_URL=https://example.org pip install x",
+            "env FOO=1 yarn add x",
+        ]
+        # when, then
+        for commando in commandos:
+            self.assert_vraagt(commando)
+
+    def test_given_install_named_in_quoted_text_when_guard_runs_then_no_output(self):
+        # given
+        commandos = [
+            'gh issue comment 1 --body "pip install x gaf de vraag"',
+            "git commit -m 'npm install toegevoegd'",
+            'echo "zie: cd /tmp && pip install x"',
+            "grep -rn 'pip install' docs/",
+        ]
+        # when, then
+        for commando in commandos:
+            self.assert_zwijgt(commando)
+
+    def test_given_install_named_in_heredoc_when_guard_runs_then_no_output(self):
+        # given
+        commando = "cat > notitie.md <<'EOF'\npip install x\nEOF\ngh issue create --body-file notitie.md"
+        # when, then
+        self.assert_zwijgt(commando)
+
+
 
 if __name__ == "__main__":
     unittest.main()
