@@ -15,6 +15,8 @@ Een andere tool sluit aan door hetzelfde script aan te roepen met dit formaat.
 Bron: https://code.claude.com/docs/en/hooks (PreToolUse decision control).
 Wil je een harde blokkade in plaats van een bevestigingsvraag, zet dan "deny".
 """
+from __future__ import annotations
+
 import sys
 import json
 import re

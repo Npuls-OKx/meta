@@ -60,15 +60,15 @@ Een criterium is toetsbaar: twee mensen komen er los van elkaar tot hetzelfde oo
 
 Autonoom opgesteld, zodra de criteria vaststaan. Het plan noemt per stap wat er gebeurt, welke bestanden het raakt, in welke volgorde, en hoe elk criterium wordt nagerekend. Botst het met openstaand werk, dan staat die afhankelijkheid erin.
 
-Het plan draagt een eigen kop `Wargame`: de route wordt vooraf doorgespeeld vanuit de ontvanger, zodat ook een route buiten de eigen redenering is gewogen voordat er iets wordt uitgevoerd. Vijf regels:
+Het plan draagt een eigen kop `Wargame`: de maker speelt de route vooraf door vanuit de ontvanger, en weegt zo ook een route buiten de eigen redenering voordat iemand iets uitvoert. Vijf regels:
 
 | Regel | Vraag |
 |---|---|
 | Perspectief ontvanger | Wie ontvangt het resultaat of de vraag, en wat kost het hem? |
 | Frictie | Wat vertraagt de uitvoering of laat haar vastlopen: open werk, toegang, tijd, een tool? |
 | Aard van de informatie | Is de informatie in de gevraagde vorm over te dragen, en volstaat materiaal dat er al ligt? |
-| Alternatieve route | Ten minste een andere route, met de reden waarom het die niet werd |
-| Terugval | Wat er gebeurt als de gekozen route vastloopt |
+| Alternatieve route | Welke andere route lag open, en waarom werd het die niet? |
+| Terugvaloptie | Wat gebeurt er als de gekozen route vastloopt? |
 
 ### 3. Tegenlezing van het plan
 

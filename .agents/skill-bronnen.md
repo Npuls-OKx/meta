@@ -24,7 +24,7 @@ Peildatum 31 augustus 2026, gesorteerd op sterren. De lijst is een startpunt, ge
 
 1. Zoek breed: `npx skills find "<zoekterm>"` en daarnaast `gh search repos "<zoekterm> skill" --sort stars`, plus de bronnen hierboven.
 2. Weeg kandidaten op passendheid bij de OKx-kaders: taal (Nederlandse uitvoer), conventies (schrijfstijl, testgevallen), en of de skill onze werkwijze aanvult in plaats van doorkruist.
-3. Vendor de gekozen skill: `npx skills add <owner/repo> -s <skill> -a cursor -y --copy`. Provenance komt in [`../skills-lock.json`](../skills-lock.json).
+3. Vendor de gekozen skill: `npx skills add <owner/repo> -s <skill> -a claude-code -y --copy`. Provenance komt in [`../skills-lock.json`](../skills-lock.json).
 4. Vul het manifest [`skills.json`](skills.json) aan met naam, type, doel en de adaptatie-wrapper.
 5. Externe skills nooit rechtstreeks bewerken. OKx-aanpassingen gaan via een wrapper, zoals bij de business-analyse-persona.
 

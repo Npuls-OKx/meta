@@ -10,7 +10,7 @@ OKx-meta is de **publieke kennisbank** van OKx (Npuls, pijler Leren Zonder Dremp
 
 De architectuurprincipes van OKx staan in [Referentiemateriaal/principes in Npuls-OKx/Public](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/principes/principes.md) (OKx-AP01 tot en met AP13; AMIGO als standaardiseringsroute is AP03), naast de [uitgangspunten](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md). Eisen komen vóór de techniekkeuze: een eis sneuvelt nooit omdat OEAPI of een andere technische standaard hem niet toestaat; zo'n mismatch is een signalering richting de standaard (uitgangspunt-voorstel voor Public in voorbereiding, relateert aan #139).
 
-Voor het werk in deze repository gelden vijf werkafspraken:
+Voor het werk in deze repository gelden deze werkafspraken:
 
 1. **Design first**: ontwerpen en reviewen vóór "af"; iteratief via issues en PR's.
 2. **Machine-interpreteerbaar**: gestructureerde markdown, JSON, valideerbare definities.
@@ -146,11 +146,11 @@ De koppelingspecificaties per koppeling (OC-P&R, OC-SIS, OC-LMS) leven als inter
 
 ## Agent-omgeving
 
-Uitgangspunt: het agent-harnas werkt in VS Code en is tool-onafhankelijk waar dat kan. Het staat canoniek onder [.agents/](.agents/README.md); een tool sluit aan met een dunne adapter, voor Claude Code de symlinks en de hook in `.claude/`. Elke wijziging aan het harnas draagt dat als vast acceptatiecriterium, en `tools/tests/test_harnas_tool_onafhankelijk.py` bewaakt het.
+Uitgangspunt: het agent-harnas werkt in VS Code en is tool-onafhankelijk waar dat kan, met de bron onder [.agents/](.agents/README.md#uitgangspunt) en een dunne adapter per tool. Elke wijziging aan het harnas draagt dat als vast acceptatiecriterium.
 
 - **Skills** (canoniek [.agents/skills/](.agents/skills/); `.claude/skills` is een symbolische link (symlink)): het overzicht met doel en herkomst staat in het manifest [.agents/skills.json](.agents/skills.json). OKx-specifieke skills en extern gevendorde skills (via `npx skills`) staan gescheiden beschreven; externe skills nooit rechtstreeks bewerken, aanpassingen via een adaptatie-wrapper. Werkwijze: [.agents/README.md](.agents/README.md).
 - **Commands** (canoniek [.agents/commands/](.agents/commands/); `.claude/commands` is een symbolische link (symlink)): herbruikbare opdrachten, o.a. `adr-opstellen`, `ontwerp-document`, `meeting-notulen-nl`, `release-notes`, `product-flow` en `presentatie`.
-- **Rules** (canoniek [.agents/rules/](.agents/rules/); `.claude/rules` is een symbolische link (symlink), zodat Claude Code ze vanzelf laadt): altijd geldend en door elke agent te lezen bij de start: `okx-governance`, `dev-omgeving`, `schrijfstijl`, `product-flow`, `vragen-nummeren`, `mapindeling`, `skill-first`, `samenwerken`; gebonden aan bestandspaden (`paths`): `docs-style` (`**/*.md`), `architecture-artifacts` (`architecture/**/*.md` en de platen).
+- **Rules** (canoniek [.agents/rules/](.agents/rules/); `.claude/rules` is een symbolische link (symlink), zodat Claude Code ze vanzelf laadt): altijd geldend (`alwaysApply: true`; een agent die `.claude/rules` niet laadt, leest deze bij de start zelf uit `.agents/rules/`): `okx-governance`, `dev-omgeving`, `schrijfstijl`, `product-flow`, `vragen-nummeren`, `mapindeling`, `skill-first`, `samenwerken`; gebonden aan bestandspaden (`paths`): `docs-style` (`**/*.md`), `architecture-artifacts` (`architecture/**/*.md` en de platen).
 - **Hooks** ([.agents/hooks/](.agents/hooks/)): installatie-guard richting de dev-container, gekoppeld in [.claude/settings.json](.claude/settings.json).
 
 ### Product-flow (samenvatting)
@@ -161,8 +161,8 @@ Elk deliverable doorloopt de keten uit [.agents/skills/okx-product-flow/SKILL.md
 |---|---|
 | 0 | **Story**: als `<gebruiker>` wil ik `<X>` met als doel dat `<waarde>`. Zonder benoemde gebruiker en waarde begint het werk niet |
 | 1 | **Acceptatiecriteria** in gesprek scherp gemaakt en vastgelegd in het issue, met per criterium een testgeval. *Stopmoment: akkoord van de opdrachtgever* |
-| 2 | **Implementatieplan**, autonoom, met een wargame: perspectief van de ontvanger, frictie, aard van de informatie, een alternatieve route en een terugval |
-| 3 | **Tegenlezing van het plan** door een onafhankelijke agent in een verse context, die afkeurt op vijf gronden, waaronder een plan zonder alternatieve route of terugval, en niet op volledigheid of smaak |
+| 2 | **Implementatieplan**, autonoom, met een wargame: perspectief van de ontvanger, frictie, aard van de informatie, een alternatieve route en een terugvaloptie |
+| 3 | **Tegenlezing van het plan** door een onafhankelijke agent in een verse context, die afkeurt op vijf gronden, waaronder een plan zonder alternatieve route of terugvaloptie |
 | 4 | *Stopmoment: groen licht van de opdrachtgever* |
 | 5 | **Uitwerken** met de specialist-skill, daarna onafhankelijke review door tester, specialist en schrijfstijl in verse subagent-contexten |
 | 6 | **Waardevalidatie**: levert het geleverde de waarde uit de story. Vervolgpunten worden kleine iteraties |
@@ -175,4 +175,4 @@ Elke PR-beschrijving opent met een samenvatting van hoogstens vijftien zinnen: h
 
 ## Skills toevoegen of bijwerken
 
-In de dev-container: `npx skills find "<zoekterm>"`, dan `npx skills add <owner/repo> -s <skill> -a cursor -y --copy`. Provenance staat in [skills-lock.json](skills-lock.json) (CLI-formaat); vul daarna het manifest [.agents/skills.json](.agents/skills.json) aan met doel, type en eventuele adaptatie. Bijwerken: `npx skills update`.
+In de dev-container: `npx skills find "<zoekterm>"`, dan `npx skills add <owner/repo> -s <skill> -a claude-code -y --copy`; de skill landt via de symlink `.claude/skills` in `.agents/skills/`. Provenance staat in [skills-lock.json](skills-lock.json) (CLI-formaat); vul daarna het manifest [.agents/skills.json](.agents/skills.json) aan met doel, type en eventuele adaptatie. Bijwerken: `npx skills update`.

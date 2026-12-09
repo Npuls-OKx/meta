@@ -14,6 +14,7 @@ Vier controles:
 3. Elke rule in .agents/rules/ draagt een description, en laadt altijd (alwaysApply: true) of
    bij bepaalde bestanden (paths). Een rule met geen van beide laadt in Claude Code ongewild bij
    elke start. Een README hoort niet in die map, want Claude Code laadt elk .md als rule.
+   De test leest wat git volgt; een nieuw bestand telt mee zodra het is toegevoegd.
 4. De installatie-guard vraagt bevestiging bij een installatie en zwijgt bij elk ander commando,
    in het formaat van een PreToolUse-hook; .claude/settings.json wijst naar dat script.
 """
@@ -30,8 +31,9 @@ RULES = WORTEL / ".agents" / "rules"
 GUARD = WORTEL / ".agents" / "hooks" / "guard-install.py"
 
 # Een verwijzing naar een pad onder .cursor/: een grens ervoor, zodat self.cursor en
-# style.cursor niet meetellen, en de schuine streep erna.
-CURSOR_PAD = re.compile(r"(?<![A-Za-z0-9_])\.cursor/")
+# style.cursor niet meetellen, en de schuine streep erna. Ook de vlag -a cursor van de
+# skills-CLI telt, want die maakt de map .cursor/ opnieuw aan.
+CURSOR_PAD = re.compile(r"(?<![A-Za-z0-9_])\.cursor/|-a cursor\b")
 
 HISTORISCH = (
     "CHANGELOG.md",
@@ -64,11 +66,16 @@ def metadatakop(tekst: str) -> dict[str, str]:
     if not tekst.startswith("---\n"):
         return {}
     kop = tekst[4:tekst.index("\n---", 4)]
-    velden = {}
+    velden: dict[str, str] = {}
+    sleutel = None
     for regel in kop.splitlines():
-        if ":" in regel and not regel.startswith(" "):
+        if regel.startswith((" ", "-")) and sleutel:
+            # Een YAML-lijst onder de sleutel, zoals paths met een glob per regel.
+            velden[sleutel] = (velden[sleutel] + " " + regel.strip()).strip()
+        elif ":" in regel:
             sleutel, waarde = regel.split(":", 1)
-            velden[sleutel.strip()] = waarde.strip()
+            sleutel = sleutel.strip()
+            velden[sleutel] = waarde.strip()
     return velden
 
 
@@ -131,6 +138,15 @@ class TestGeenCursorMeer(unittest.TestCase):
         self.assertEqual(treffers, [".agents/skills/x/SKILL.md:3"])
 
 
+    def test_given_cursor_flag_in_skills_command_when_scanned_then_hit(self):
+        # given
+        tekst = "npx skills add owner/repo -s x -a cursor -y --copy"
+        # when
+        treffers = verwijzingen_naar_cursor("AGENTS.md", tekst)
+        # then
+        self.assertEqual(treffers, ["AGENTS.md:1"])
+
+
 class TestClaudeAdapter(unittest.TestCase):
     def test_given_claude_directory_when_symlinks_read_then_each_points_into_agents(self):
         # given
@@ -173,9 +189,20 @@ class TestRules(unittest.TestCase):
                 fouten.append(f"{rule.name}: description ontbreekt")
             if kop.get("alwaysApply") != "true" and not kop.get("paths"):
                 fouten.append(f"{rule.name}: alwaysApply: true of paths ontbreekt")
+            if "globs" in kop:
+                fouten.append(f"{rule.name}: globs leest Claude Code niet; gebruik paths")
         # then
         self.assertTrue(rules)
         self.assertEqual(fouten, [])
+
+
+    def test_given_paths_as_yaml_list_when_header_read_then_paths_found(self):
+        # given
+        tekst = '---\ndescription: x\npaths:\n  - "**/*.md"\n  - "src/**"\n---\nTekst'
+        # when
+        kop = metadatakop(tekst)
+        # then
+        self.assertIn("**/*.md", kop["paths"])
 
 
 class TestGuard(unittest.TestCase):
