@@ -69,6 +69,15 @@ class GhSchrijfcommando(Fixture):
         # when / then
         self.assertEqual(hook(invoer).returncode, 2)
 
+    def test_given_repo_flag_before_subcommand_when_sentence_heading_then_blocked(self):
+        # given
+        commandos = ["gh -R Npuls-OKx/meta issue comment 5 --body-file zin.md",
+                     "gh --repo=Npuls-OKx/meta pr create --title t --body-file zin.md"]
+        # when
+        codes = [hook(bash(c, self.map)).returncode for c in commandos]
+        # then
+        self.assertEqual(codes, [2, 2])
+
     def test_given_relative_body_file_after_cd_when_hook_runs_then_read_from_that_directory(self):
         # given
         invoer = bash(f"cd {self.map} && gh issue create --title t --body-file zin.md", pathlib.Path("/"))
@@ -98,6 +107,74 @@ class GhSchrijfcommando(Fixture):
         invoer = bash("gh api repos/o/r/issues/1 --jq .title", self.map)
         # when / then
         self.assertEqual(hook(invoer).returncode, 0)
+
+
+class MeerSchrijfcommandos(Fixture):
+
+    def test_given_close_with_comment_when_sentence_heading_then_blocked(self):
+        # given
+        commandos = ["gh issue close 3 --comment '## Waarom dicht'", "gh pr close 4 -c '## Hoe verder'"]
+        # when
+        codes = [hook(bash(c, self.map)).returncode for c in commandos]
+        # then
+        self.assertEqual(codes, [2, 2])
+
+    def test_given_release_notes_file_when_sentence_heading_then_blocked(self):
+        # given
+        invoer = bash("gh release create v0.1.0 --notes-file zin.md", self.map)
+        # when / then
+        self.assertEqual(hook(invoer).returncode, 2)
+
+    def test_given_graphql_mutation_when_hook_runs_then_blocked_with_advice(self):
+        # given
+        invoer = bash("gh api graphql -f query='mutation { addComment(input: {body: \"x\"}) { clientMutationId } }'", self.map)
+        # when
+        uit = hook(invoer)
+        # then
+        self.assertEqual(uit.returncode, 2)
+        self.assertIn("GraphQL", uit.stderr)
+
+
+class VerborgenAchterTekst(Fixture):
+
+    def test_given_apostrophe_in_comment_line_before_gh_when_hook_runs_then_gh_still_checked(self):
+        # given
+        commando = "# eerst de scenario's\ngh issue comment 1 --body '## Hoe het werkt'"
+        # when / then
+        self.assertEqual(hook(bash(commando, self.map)).returncode, 2)
+
+    def test_given_escaped_apostrophe_before_gh_when_hook_runs_then_gh_still_checked(self):
+        # given
+        commando = "echo it\\'s klaar && gh issue comment 1 --body '## Hoe het werkt'"
+        # when / then
+        self.assertEqual(hook(bash(commando, self.map)).returncode, 2)
+
+    def test_given_unclosed_quote_with_gh_when_hook_runs_then_blocked(self):
+        # given
+        commando = "echo 'open && gh issue comment 1 --body-file label.md"
+        # when / then
+        self.assertEqual(hook(bash(commando, self.map)).returncode, 2)
+
+
+class BestandInHetzelfdeCommando(Fixture):
+
+    def test_given_file_overwritten_earlier_in_command_when_hook_runs_then_blocked(self):
+        # given: label.md bestaat schoon, maar wordt eerst overschreven
+        commando = 'printf "## Wat je\\n" > label.md && gh issue comment 1 --body-file label.md'
+        # when / then
+        self.assertEqual(hook(bash(commando, self.map)).returncode, 2)
+
+    def test_given_heredoc_appended_to_file_when_hook_runs_then_blocked(self):
+        # given
+        commando = "cat >> label.md <<'EOF'\n## Hoe dit werkt\nEOF\ngh issue comment 1 --body-file label.md"
+        # when / then
+        self.assertEqual(hook(bash(commando, self.map)).returncode, 2)
+
+    def test_given_tee_heredoc_with_labels_when_hook_runs_then_passes(self):
+        # given
+        commando = "tee body.md <<'EOF'\n## Leeswijzer\nEOF\ngh issue comment 1 --body-file body.md"
+        # when / then
+        self.assertEqual(hook(bash(commando, self.map)).returncode, 0)
 
 
 class OnleesbareTekst(Fixture):
@@ -166,11 +243,48 @@ class McpSchrijftools(unittest.TestCase):
         # when / then
         self.assertEqual(hook(invoer).returncode, 0)
 
+    def test_given_other_github_server_tool_names_when_sentence_heading_then_blocked(self):
+        # given: namen van de lokale GitHub MCP-server; de hook hangt niet aan een lijst van een server
+        invoer = [{"tool_name": f"mcp__github__{t}", "tool_input": {"body": ZINKOP}}
+                  for t in ("create_issue", "create_and_submit_pull_request_review")]
+        # when
+        codes = [hook(i).returncode for i in invoer]
+        # then
+        self.assertEqual(codes, [2, 2])
+
     def test_given_mcp_read_tool_when_hook_runs_then_passes(self):
         # given
-        invoer = {"tool_name": "mcp__claude_ai_github__issue_read", "tool_input": {"body": ZINKOP}}
+        invoer = {"tool_name": "mcp__claude_ai_github__issue_read", "tool_input": {"owner": "o", "issue_number": 1}}
         # when / then
         self.assertEqual(hook(invoer).returncode, 0)
+
+
+class KapotteModule(unittest.TestCase):
+
+    def laad(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("kopcontrole_github", HOOK)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["kopcontrole_github"] = mod  # dataclasses zoekt de module op naam
+        spec.loader.exec_module(mod)
+        mod.IMPORTFOUT = SyntaxError("kapot")
+        return mod
+
+    def test_given_broken_import_when_gh_write_then_blocked(self):
+        # given
+        mod = self.laad()
+        # when
+        code = mod.main(["--commando", "gh issue comment 1 --body-file x.md"])
+        # then
+        self.assertEqual(code, 2)
+
+    def test_given_broken_import_when_other_command_then_passes(self):
+        # given
+        mod = self.laad()
+        # when
+        code = mod.main(["--commando", "ls -la"])
+        # then
+        self.assertEqual(code, 0)
 
 
 class ToolOnafhankelijk(Fixture):

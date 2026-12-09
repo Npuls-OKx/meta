@@ -10,11 +10,11 @@ Elke wijziging aan het harnas draagt dit als vast acceptatiecriterium (zie de [p
 
 ## Controles
 
-Het harnas werkt opdrachtgericht ([samenwerken](rules/samenwerken.md)): het doel en de eindstand liggen vast, de invulling is vrij, en een controle toetst de eindstand. Zo gaat de creativiteit van een agent samen met een consistente uitkomst. Een vormregel die steeds misgaat, krijgt een script in plaats van meer tekst.
+Het harnas werkt opdrachtgericht ([samenwerken](rules/samenwerken.md)): het doel en de eindstand liggen vast, de invulling is vrij, en een controle toetst de eindstand. Een vormregel die steeds misgaat, krijgt een script in plaats van meer tekst.
 
 | Harnaselement | Eindstand | Controle |
 |---|---|---|
-| Koppen | label van een tot zes woorden, zonder vraagwoord, persoonsvorm of bijzin | [`kopcontrole.py`](../tools/scripts/kopcontrole.py) op de koppen die op een tak nieuw zijn, en de hook [`kopcontrole-github.py`](hooks/kopcontrole-github.py) op elke tekst naar GitHub |
+| Koppen | label van een tot vier woorden, hooguit zes, zonder vraagwoord, persoonsvorm of bijzin | [`kopcontrole.py`](../tools/scripts/kopcontrole.py) op de koppen die op een branch nieuw zijn, en de hook [`kopcontrole-github.py`](hooks/kopcontrole-github.py) op elke tekst naar GitHub |
 | Sluitwoord | `Closes #123` in elke PR-beschrijving | [`pull-request.yml`](../.github/workflows/pull-request.yml) |
 | Mapindeling | hoofdmap, `bron/`, `gegenereerd/` | [`test_mapindeling.py`](../tools/tests/test_mapindeling.py) |
 | Plaatversie | versie op de export, regel in het manifest | [`test_maak_versiemanifest_plaat.py`](../tools/tests/test_maak_versiemanifest_plaat.py) |
@@ -33,7 +33,7 @@ python3 tools/scripts/aftekenen.py --droog   # alleen de controles, ook voor de 
 python3 tools/scripts/aftekenen.py           # na commit en push: controles en status
 ```
 
-Slagen `validate-docs.py`, `kopcontrole.py` en de tests, dan zet het script de status `lokale-aftekening` op de commit, en de pull request toont die. GitHub Actions draait deze controles niet, zodat ze geen minuten kosten. Een status zetten vraagt schrijfrechten; bij een externe bijdrage draait de reviewer het script.
+Slagen `validate-docs.py`, `kopcontrole.py` en de tests, dan zet het script de status `lokale-aftekening` op de commit, en de pull request toont die. De controles draaien lokaal en kosten zo geen Actions-minuten. Een status zetten vraagt schrijfrechten; bij een externe bijdrage draait de reviewer het script.
 
 ## Structuur
 

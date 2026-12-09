@@ -107,10 +107,19 @@ class Kopprobleem(unittest.TestCase):
         # then
         self.assertIsNone(reden)
 
+    def test_given_question_mark_when_checked_then_sentence(self):
+        # given
+        koppen = ["Is dit klaar?", "Kan een student wisselen?"]
+        # when
+        redenen = [kc.kopprobleem(k) for k in koppen]
+        # then
+        self.assertEqual(redenen, ["is een vraag"] * 2)
+
     def test_given_labels_when_checked_then_no_finding(self):
         # given
         labels = ["Leeswijzer", "Inhoudsopgave", "Besluiten opdrachtgever Opening, 9 december 2026",
-                  "[Hoofdplaat](plaat.md)", "Fase 4: plannen en roosteren"]
+                  "[Hoofdplaat](plaat.md)", "Fase 4: plannen en roosteren", "Met je eigen data",
+                  "Voor u", "Wanneer-regel", "Wat-als-scenario"]
         # when
         redenen = [kc.kopprobleem(k) for k in labels]
         # then
@@ -182,6 +191,17 @@ class Tegen(unittest.TestCase):
         git(repo.map, "checkout", "-q", "werk")
         # when / then
         self.assertEqual(repo.meldingen(), [])
+
+    def test_given_path_with_non_ascii_characters_when_checked_then_not_skipped(self):
+        # given
+        repo = Repo({"README.md": "# Repo\n"})
+        repo.schrijf({"twéé.md": "## Waarom dit\n"})
+        repo.commit()
+        repo.schrijf({"één.md": "## Hoe dit werkt\n"})  # nog niet gevolgd
+        # when
+        meldingen = sorted(repo.meldingen())
+        # then
+        self.assertEqual([m.split(":")[0] for m in meldingen], ["twéé.md", "één.md"])
 
     def test_given_command_line_when_run_then_exit_code_one_on_finding(self):
         # given

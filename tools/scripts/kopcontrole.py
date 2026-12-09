@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Kopcontrole: een kop is een label en geen zin (.agents/rules/schrijfstijl.md).
 
-Eindstand: elke kop die een agent of een mens toevoegt, is een label van een tot zes woorden,
+Eindstand: elke kop die een agent of een mens toevoegt, is een label van een tot vier woorden, hooguit zes,
 zonder vraagwoord, persoonsvorm of andere zinsopening. De woordkeus is vrij; deze controle
 toetst alleen de eindstand (issue #602).
 
 Gebruik:
-  python3 tools/scripts/kopcontrole.py --tegen origin/dev   koppen die op deze tak nieuw zijn
+  python3 tools/scripts/kopcontrole.py --tegen origin/dev   koppen die op deze branch nieuw zijn
   python3 tools/scripts/kopcontrole.py --tekst body.md      alle koppen in een losse tekst
   python3 tools/scripts/kopcontrole.py --tekst -            idem, van stdin
 
-Met --tegen telt alleen een kop die er op het afsplitspunt met de ref nog niet was, in elk
+Met --tegen telt alleen een kop die er op het afsplitspunt (merge-base) met de ref nog niet was, in elk
 gewijzigd .md-bestand, ook een gegenereerd document. Een verplaatst bestand wordt vergeleken
 met zijn oude pad. Een bestaande zinkop blokkeert zo niemand; hij gaat mee zodra iemand hem
 wijzigt.
@@ -37,7 +37,8 @@ BEELDCODE = re.compile(r"^[A-Z]{1,3}\d*-\d+[a-z]?\b[:.]?\s*")
 LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 OPMAAK = re.compile(r"[`*_\[\]]")
 
-VRAAGWOORD = re.compile(r"^(wat|hoe|waarom|wanneer|waar|wie|welke|welk)\b", re.I)
+# (?![\w-]): "Wanneer-regel" en "Wat-als-scenario" zijn samenstellingen en blijven labels.
+VRAAGWOORD = re.compile(r"^(wat|hoe|hoeveel|waarom|wanneer|waar|wie|welke|welk)(?![\w-])", re.I)
 PERSOONSVORM = re.compile(
     r"^(dit|dat|deze|die|er|het|zo)\s+(is|zijn|was|waren|staat|staan|hoort|horen|werkt|werken|gaat|gaan|"
     r"komt|komen|doet|doen|heeft|hebben|kan|kunnen|moet|moeten|wordt|worden)\b",
@@ -46,7 +47,9 @@ PERSOONSVORM = re.compile(
 # "Zo lees je een beeld", "Zo werkt het": zo met een werkwoord erachter opent een zin.
 ZO = re.compile(r"^zo\s+[a-z]+", re.I)
 # "Lees je dit eerst": een werkwoord met het onderwerp erachter is een vraag of een zin.
-INVERSIE = re.compile(r"^[a-z]+\s+(je|jij|we|wij|u|ze|zij)\b", re.I)
+# Een voorzetsel met een voornaamwoord ("Met je eigen data", "Voor u") is wel een label.
+VOORZETSEL = r"(?!(?:met|voor|van|aan|bij|naar|over|door|om|op|uit|zonder|tot|in|na|onder|tegen|tussen|vanaf)\s)"
+INVERSIE = re.compile(r"^" + VOORZETSEL + r"[a-z]+\s+(je|jij|we|wij|u|ze|zij)\b", re.I)
 
 # "De systemen en wat zij doen": een vraagwoord met een onderwerp erachter is een bijzin.
 BIJZIN = re.compile(r"\b(wat|hoe|waarom|wanneer|waar)\s+(ik|je|jij|we|wij|ze|zij|hij|u|het|er|dit|dat)\b", re.I)
@@ -66,6 +69,8 @@ def kopprobleem(tekst: str) -> str | None:
     k = kaal(tekst)
     if k in UITZONDERINGEN:
         return None
+    if k.endswith("?"):
+        return "is een vraag"
     if VRAAGWOORD.match(k):
         return "opent met een vraagwoord"
     if PERSOONSVORM.match(k):
@@ -121,19 +126,22 @@ def externe_skills(wortel: pathlib.Path) -> tuple[str, ...]:
 def gewijzigde_markdown(cwd: pathlib.Path, basis: str) -> list[tuple[str | None, str]]:
     """Paren (oud pad op de basis, huidig pad) voor elk gewijzigd of nieuw .md-bestand."""
     paren: list[tuple[str | None, str]] = []
-    for regel in git(cwd, "diff", "--name-status", "-M", basis).splitlines():
-        delen = regel.split("\t")
-        status = delen[0]
-        if status.startswith("D"):
-            continue
+    # -z: paden met tekens buiten ASCII komen letterlijk terug, zonder aanhalingstekens en octale codes.
+    velden = git(cwd, "diff", "--name-status", "-z", "-M", basis).split("\0")
+    i = 0
+    while i < len(velden) and velden[i]:
+        status = velden[i]
         if status.startswith(("R", "C")):
-            paren.append((delen[1], delen[2]))
-        elif status.startswith("A"):
-            paren.append((None, delen[1]))
-        else:
-            paren.append((delen[1], delen[1]))
-    for pad in git(cwd, "ls-files", "--others", "--exclude-standard").splitlines():
-        if not pad.startswith(".claude/worktrees/"):
+            paren.append((velden[i + 1], velden[i + 2]))
+            i += 3
+            continue
+        if status.startswith("A"):
+            paren.append((None, velden[i + 1]))
+        elif not status.startswith("D"):
+            paren.append((velden[i + 1], velden[i + 1]))
+        i += 2
+    for pad in git(cwd, "ls-files", "-z", "--others", "--exclude-standard").split("\0"):
+        if pad and not pad.startswith(".claude/worktrees/"):
             paren.append((None, pad))
     extern = externe_skills(cwd)
     return [(o, n) for o, n in paren if n.endswith(".md") and not n.startswith(extern)]

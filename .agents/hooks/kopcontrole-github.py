@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kopcontrole op GitHub-teksten: een issue, comment of PR-beschrijving met een zinkop gaat niet de deur uit.
+"""Kopcontrole op GitHub-teksten: een issue, comment of PR-beschrijving gaat alleen met labelkoppen naar GitHub.
 
 Eindstand: elke tekst die een agent naar GitHub stuurt, draagt alleen labelkoppen
 (.agents/rules/schrijfstijl.md). De toets zelf staat in tools/scripts/kopcontrole.py;
@@ -28,6 +28,7 @@ Bron hookformaat: https://code.claude.com/docs/en/hooks (PreToolUse, exitcode 2 
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import pathlib
 import re
@@ -38,19 +39,43 @@ HIER = pathlib.Path(__file__).resolve().parent
 WORTEL = HIER.parent.parent
 sys.path.insert(0, str(HIER))
 sys.path.insert(0, str(WORTEL / "tools" / "scripts"))
-from commandopositie import op_commandopositie  # noqa: E402
-from kopcontrole import meldingen_in_tekst  # noqa: E402
+try:
+    from commandopositie import onvolledig, op_commandopositie
+    from kopcontrole import meldingen_in_tekst
+    IMPORTFOUT: Exception | None = None
+except Exception as fout:  # noqa: BLE001  een kapotte module mag de poort niet openzetten; zie main
+    IMPORTFOUT = fout
 
-GH_SCHRIJF = re.compile(r"(?:\S*/)?gh\s+(?:issue\s+(?:create|comment|edit)|pr\s+(?:create|edit|comment|review)|api)\b")
-SCHRIJFACTIES = {"issue": {"create", "comment", "edit"}, "pr": {"create", "edit", "comment", "review"}}
-MCP_SCHRIJF = re.compile(
-    r"^mcp__.*github.*__(add_issue_comment|issue_write|create_pull_request|update_pull_request|"
-    r"update_issue_comment|add_reply_to_pull_request_comment|pull_request_review_write|"
-    r"add_comment_to_pending_review)$"
+# Een globale vlag voor het subcommando: gh -R <repo> issue comment ...
+GH_GLOBAAL = r"(?:(?:-R|--repo)(?:\s+|=)\S+\s+)?"
+GH_SCHRIJF = re.compile(
+    r"(?:\S*/)?gh\s+" + GH_GLOBAAL + r"(?:issue\s+(?:create|comment|edit|close)|pr\s+(?:create|edit|comment|review|close|merge)"
+    r"|release\s+(?:create|edit)|api)\b"
 )
+# Ruwe herkenning voor een commando dat niet betrouwbaar te ontleden is (een aanhalingsteken dat niet sluit).
+GH_RUW = re.compile(r"\bgh\s+" + GH_GLOBAAL + r"(?:issue|pr|release|api)\b")
+# Per subcommando en actie: de vlaggen met letterlijke tekst en de vlaggen met een bestand.
+VLAGGEN = {
+    ("issue", "create"): (("--body", "-b"), ("--body-file", "-F")),
+    ("issue", "comment"): (("--body", "-b"), ("--body-file", "-F")),
+    ("issue", "edit"): (("--body", "-b"), ("--body-file", "-F")),
+    ("issue", "close"): (("--comment", "-c"), ()),
+    ("pr", "create"): (("--body", "-b"), ("--body-file", "-F")),
+    ("pr", "edit"): (("--body", "-b"), ("--body-file", "-F")),
+    ("pr", "comment"): (("--body", "-b"), ("--body-file", "-F")),
+    ("pr", "review"): (("--body", "-b"), ("--body-file", "-F")),
+    ("pr", "merge"): (("--body", "-b"), ("--body-file", "-F")),
+    ("pr", "close"): (("--comment", "-c"), ()),
+    ("release", "create"): (("--notes", "-n"), ("--notes-file", "-F")),
+    ("release", "edit"): (("--notes", "-n"), ("--notes-file", "-F")),
+}
+# Elke GitHub-tool via MCP die een tekst in `body` meestuurt, ongeacht de server en zijn versie.
+MCP_GITHUB = re.compile(r"^mcp__.*github.*__")
 OPERATOREN = {"&&", "||", ";", "|", "&", "(", ")", ";;", "|&"}
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1([^\n]*)\n(.*?)\n[ \t]*\2[ \t]*(?=\n|$)", re.S)
-DOEL = re.compile(r">\s*(\S+)")
+DOEL = re.compile(r"(>>|>|\btee\s+-a\s+|\btee\s+)\s*(\S+)")
+# Een bestand dat in hetzelfde commando wordt geschreven, bestaat bij het toetsen nog in zijn oude vorm.
+SCHRIJFDOEL = re.compile(r"(?:>>?|\btee\s+(?:-a\s+)?)\s*['\"]?([^\s'\";&|<>]+)")
 
 ADVIES = (
     "Schrijf de tekst eerst naar een bestand en geef dat mee, bijvoorbeeld "
@@ -63,6 +88,13 @@ class Onleesbaar(Exception):
     """Het commando schrijft naar GitHub, maar de tekst is niet te lezen."""
 
 
+@dataclasses.dataclass
+class Bronnen:
+    """Wat het commando zelf aan bestanden schrijft: via een heredoc (leesbaar) of anders (onleesbaar)."""
+    heredocs: dict[str, str]
+    geschreven: set[str]
+
+
 def heredoc_bestanden(command: str) -> tuple[str, dict[str, str]]:
     """Het commando zonder heredoc-inhoud, en per doelbestand de tekst die een heredoc erin schrijft."""
     bestanden: dict[str, str] = {}
@@ -71,19 +103,22 @@ def heredoc_bestanden(command: str) -> tuple[str, dict[str, str]]:
         begin = command.rfind("\n", 0, m.start()) + 1
         regel = command[begin:m.start()] + m.group(3)
         doel = DOEL.search(regel)
-        if doel:
-            bestanden[doel.group(1).strip("'\"")] = m.group(4) + "\n"
+        if doel and doel.group(1).strip() in (">", "tee"):
+            bestanden[doel.group(2).strip("'\"")] = m.group(4) + "\n"
         return "<<" + m.group(2) + m.group(3)
 
     return HEREDOC.sub(vervang, command), bestanden
 
 
-def lees_bestand(pad: str, cwd: pathlib.Path, heredocs: dict[str, str]) -> str:
+def lees_bestand(pad: str, cwd: pathlib.Path, bronnen: Bronnen) -> str:
     if pad in ("-", "/dev/stdin"):
         raise Onleesbaar("de tekst komt van stdin")
-    if pad in heredocs:
-        return heredocs[pad]
-    bestand = pathlib.Path(pad) if pathlib.Path(pad).is_absolute() else cwd / pad
+    if pad in bronnen.heredocs:
+        return bronnen.heredocs[pad]
+    if pad in bronnen.geschreven:
+        raise Onleesbaar(f"het bestand {pad} wordt in hetzelfde commando geschreven")
+    bestand = pathlib.Path(pad).expanduser()
+    bestand = bestand if bestand.is_absolute() else cwd / bestand
     if not bestand.is_file():
         raise Onleesbaar(f"het bestand {pad} bestaat nog niet")
     return bestand.read_text(encoding="utf-8")
@@ -100,7 +135,7 @@ def aanroepen(tokens: list[str], cwd: pathlib.Path) -> list[tuple[list[str], pat
     met de map waarin hij draait: een `cd <map>` eerder in de regel verzet die map."""
     uit: list[tuple[list[str], pathlib.Path]] = []
     huidig: list[str] | None = None
-    begin = True
+    begin, overslaan = True, 0
     for i, tok in enumerate(tokens):
         if tok in OPERATOREN:
             huidig, begin = None, True
@@ -109,10 +144,16 @@ def aanroepen(tokens: list[str], cwd: pathlib.Path) -> list[tuple[list[str], pat
             doel = pathlib.Path(tokens[i + 1]).expanduser()
             cwd = doel if doel.is_absolute() else cwd / doel
         begin = False
-        if (tok == "gh" or tok.endswith("/gh")) and i + 1 < len(tokens) and tokens[i + 1] in ("issue", "pr", "api"):
-            huidig = []
-            uit.append((huidig, cwd))
-        if huidig is not None:
+        if tok == "gh" or tok.endswith("/gh"):
+            j = i + 1
+            while j < len(tokens) and (tokens[j] in ("-R", "--repo") or tokens[j].startswith("--repo=")):
+                j += 1 if "=" in tokens[j] else 2
+            if j < len(tokens) and tokens[j] in ("issue", "pr", "api", "release"):
+                huidig = ["gh"]
+                uit.append((huidig, cwd))
+                overslaan = j
+                continue
+        if huidig is not None and i >= overslaan:
             huidig.append(tok)
     return uit
 
@@ -132,13 +173,14 @@ def waarde_van(args: list[str], i: int, namen: tuple[str, ...]) -> tuple[str | N
     return None, i
 
 
-def teksten_van(aanroep: list[str], cwd: pathlib.Path, heredocs: dict[str, str]) -> list[tuple[str, str]]:
+def teksten_van(aanroep: list[str], cwd: pathlib.Path, bronnen: Bronnen) -> list[tuple[str, str]]:
     """De teksten (naam, inhoud) die een gh-aanroep naar GitHub stuurt."""
     sub = aanroep[1]
     actie = aanroep[2] if len(aanroep) > 2 else ""
     args = aanroep[2:] if sub == "api" else aanroep[3:]
-    if sub != "api" and actie not in SCHRIJFACTIES[sub]:
+    if sub != "api" and (sub, actie) not in VLAGGEN:
         return []
+    tekstvlaggen, bestandvlaggen = VLAGGEN.get((sub, actie), ((), ()))
     uit, i = [], 0
     while i < len(args):
         if sub == "api":
@@ -146,19 +188,23 @@ def teksten_van(aanroep: list[str], cwd: pathlib.Path, heredocs: dict[str, str])
             if w is not None:
                 if w.startswith("body="):
                     uit.append(("body", letterlijk(w[5:])))
+                elif w.startswith("query=") and "mutation" in w:
+                    raise Onleesbaar("een GraphQL-mutatie; gebruik gh issue of gh pr met --body-file")
                 i = j
                 continue
             w, j = waarde_van(args, i, ("--field", "-F"))
             if w is not None:
+                if w.startswith("query=") and "mutation" in w:
+                    raise Onleesbaar("een GraphQL-mutatie; gebruik gh issue of gh pr met --body-file")
                 if w.startswith("body="):
                     v = w[5:]
-                    uit.append((v[1:], lees_bestand(v[1:], cwd, heredocs)) if v.startswith("@") else ("body", letterlijk(v)))
+                    uit.append((v[1:], lees_bestand(v[1:], cwd, bronnen)) if v.startswith("@") else ("body", letterlijk(v)))
                 i = j
                 continue
             w, j = waarde_van(args, i, ("--input",))
             if w is not None:
                 try:
-                    data = json.loads(lees_bestand(w, cwd, heredocs))
+                    data = json.loads(lees_bestand(w, cwd, bronnen))
                 except ValueError as fout:
                     raise Onleesbaar(f"--input {w} is geen JSON") from fout
                 if isinstance(data, dict) and isinstance(data.get("body"), str):
@@ -166,14 +212,14 @@ def teksten_van(aanroep: list[str], cwd: pathlib.Path, heredocs: dict[str, str])
                 i = j
                 continue
         else:
-            w, j = waarde_van(args, i, ("--body-file", "-F"))
+            w, j = waarde_van(args, i, bestandvlaggen) if bestandvlaggen else (None, i)
             if w is not None:
-                uit.append((w, lees_bestand(w, cwd, heredocs)))
+                uit.append((w, lees_bestand(w, cwd, bronnen)))
                 i = j
                 continue
-            w, j = waarde_van(args, i, ("--body", "-b"))
+            w, j = waarde_van(args, i, tekstvlaggen)
             if w is not None:
-                uit.append(("--body", letterlijk(w)))
+                uit.append((tekstvlaggen[0], letterlijk(w)))
                 i = j
                 continue
         i += 1
@@ -181,10 +227,13 @@ def teksten_van(aanroep: list[str], cwd: pathlib.Path, heredocs: dict[str, str])
 
 
 def schrijft_naar_github(command: str) -> bool:
+    """Waar bij een gh-schrijfcommando op een commandopositie, of bij een onleesbare regel met gh erin."""
     try:
-        return op_commandopositie(command, GH_SCHRIJF)
-    except Exception:  # herkenning faalt: dit is geen gh-schrijfcommando dat we kunnen zien
-        return False
+        if op_commandopositie(command, GH_SCHRIJF):
+            return True
+        return onvolledig(command) and bool(GH_RUW.search(command))
+    except Exception:  # noqa: BLE001  herkenning faalt: alleen tegenhouden als er gh in staat
+        return bool(GH_RUW.search(command))
 
 
 def beoordeel_commando(command: str, cwd: pathlib.Path) -> tuple[int, str]:
@@ -193,12 +242,13 @@ def beoordeel_commando(command: str, cwd: pathlib.Path) -> tuple[int, str]:
         return 0, ""
     try:
         zonder, heredocs = heredoc_bestanden(command)
+        bronnen = Bronnen(heredocs, {m.group(1) for m in SCHRIJFDOEL.finditer(zonder)} - set(heredocs))
         lexer = shlex.shlex(zonder, posix=True, punctuation_chars=True)
         lexer.whitespace_split = True
         tokens = list(lexer)
         meldingen = []
         for aanroep, map_ in aanroepen(tokens, cwd):
-            for naam, tekst in teksten_van(aanroep, map_, heredocs):
+            for naam, tekst in teksten_van(aanroep, map_, bronnen):
                 meldingen += meldingen_in_tekst(tekst, naam)
     except Onleesbaar as fout:
         return 2, f"Kopcontrole (#602): de hook kan de tekst van dit gh-commando niet lezen: {fout}. {ADVIES}"
@@ -218,7 +268,7 @@ def beoordeel_hook(raw: str) -> tuple[int, str]:
     if not isinstance(data, dict) or not isinstance(data.get("tool_input"), dict):
         return 0, ""
     tool, invoer = str(data.get("tool_name") or ""), data["tool_input"]
-    if MCP_SCHRIJF.match(tool):
+    if MCP_GITHUB.match(tool):
         body = invoer.get("body")
         meldingen = meldingen_in_tekst(body, "body") if isinstance(body, str) else []
         if meldingen:
@@ -236,10 +286,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--commando", help="toets dit shellcommando in plaats van hook-invoer op stdin")
     parser.add_argument("--cwd", default=".", help="map waartegen een relatief --body-file wordt gelezen")
     args = parser.parse_args(argv)
-    if args.commando is not None:
-        code, reden = beoordeel_commando(args.commando, pathlib.Path(args.cwd).resolve())
-    else:
-        code, reden = beoordeel_hook(sys.stdin.read())
+    invoer = args.commando if args.commando is not None else sys.stdin.read()
+    try:
+        if IMPORTFOUT is not None:
+            raise IMPORTFOUT
+        if args.commando is not None:
+            code, reden = beoordeel_commando(invoer, pathlib.Path(args.cwd).resolve())
+        else:
+            code, reden = beoordeel_hook(invoer)
+    except Exception as fout:  # noqa: BLE001  een fout opent de poort alleen voor wat niet naar GitHub gaat
+        naar_github = GH_RUW.search(invoer) or re.search(r"mcp__[^\"]*github", invoer)
+        code = 2 if naar_github else 0
+        reden = f"Kopcontrole (#602): de hook liep op een fout ({type(fout).__name__}: {fout}). {ADVIES}" if code else ""
     if reden:
         print(reden, file=sys.stderr)
     return code

@@ -20,24 +20,28 @@ SHA = "a" * 40
 class NepRunner:
     """Antwoordt als een schone, gepushte tak; een controle in `falend` faalt."""
 
-    def __init__(self, falend=(), status="", upstream=SHA, gewijzigd="doc.md\n"):
-        self.falend, self.status, self.upstream, self.gewijzigd = set(falend), status, upstream, gewijzigd
+    def __init__(self, falend=(), status="", op_github="  origin/602-kopcontrole", gewijzigd="doc.md\n", gh=0):
+        self.falend, self.status, self.op_github, self.gewijzigd, self.gh = set(falend), status, op_github, gewijzigd, gh
         self.gevraagd: list[list[str]] = []
+        self.mappen: list[tuple[list[str], object]] = []
 
-    def __call__(self, cmd):
+    def __call__(self, cmd, cwd=None):
         self.gevraagd.append(cmd)
+        self.mappen.append((cmd, cwd))
         if cmd[:2] == ["git", "status"]:
             return 0, self.status
         if cmd[:3] == ["git", "rev-parse", "HEAD"]:
             return 0, SHA
-        if cmd[:2] == ["git", "rev-parse"]:
-            return 0, self.upstream
+        if cmd[:2] == ["git", "branch"]:
+            return 0, self.op_github
+        if cmd[:2] == ["git", "worktree"]:
+            return 0, ""
         if cmd[:2] == ["git", "merge-base"]:
             return 0, "b" * 40
         if cmd[:2] == ["git", "diff"]:
             return 0, self.gewijzigd
         if cmd[0] == "gh":
-            return 0, "{}"
+            return self.gh, "{}" if self.gh == 0 else "commando niet gevonden: gh"
         naam = next((n for n in ("validate-docs", "kopcontrole", "unittest") if any(n in c for c in cmd)), "")
         return (1, f"{naam} faalde") if naam in self.falend else (0, "")
 
@@ -86,7 +90,7 @@ class Aftekenen(unittest.TestCase):
 
     def test_given_unpushed_commit_when_signed_off_then_refused_and_no_status(self):
         # given
-        runner = NepRunner(upstream="c" * 40)
+        runner = NepRunner(op_github="")
         # when
         code, regels = teken(runner)
         # then
@@ -117,7 +121,45 @@ class Aftekenen(unittest.TestCase):
         # when
         teken(runner)
         # then
-        self.assertFalse(any("validate-docs" in " ".join(c) for c in runner.gevraagd))
+        self.assertFalse(any("validate-docs" in " ".join(c) for c in runner.gevraagd if c[0] == af.sys.executable))
+
+
+    def test_given_clean_branch_when_signed_off_then_checks_run_in_a_copy_of_the_commit(self):
+        # given
+        runner = NepRunner()
+        # when
+        teken(runner)
+        # then
+        [toevoegen] = [c for c in runner.gevraagd if c[:3] == ["git", "worktree", "add"]]
+        kopie = toevoegen[4]
+        self.assertEqual(toevoegen[-1], SHA)
+        mappen = {cwd for cmd, cwd in runner.mappen if cmd[0] == af.sys.executable}
+        self.assertEqual(mappen, {kopie})
+        self.assertIn(["git", "worktree", "remove", "--force", kopie], runner.gevraagd)
+
+    def test_given_failing_check_when_signed_off_then_copy_still_removed(self):
+        # given
+        runner = NepRunner(falend={"unittest"})
+        # when
+        teken(runner)
+        # then
+        self.assertTrue(any(c[:3] == ["git", "worktree", "remove"] for c in runner.gevraagd))
+
+    def test_given_gh_missing_when_signing_then_clear_message_and_refused(self):
+        # given
+        runner = NepRunner(gh=127)
+        # when
+        code, regels = teken(runner)
+        # then
+        self.assertEqual(code, 1)
+        self.assertTrue(any("status kon niet gezet worden" in r for r in regels))
+
+    def test_given_missing_command_when_run_then_code_127_and_no_traceback(self):
+        # given / when
+        code, uit = af.run(["bestaat-niet-602"])
+        # then
+        self.assertEqual(code, 127)
+        self.assertIn("niet gevonden", uit)
 
 
 class GeenJobInGithubActions(unittest.TestCase):

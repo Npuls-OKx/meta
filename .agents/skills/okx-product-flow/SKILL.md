@@ -104,7 +104,7 @@ Daarna de **onafhankelijke review, eigen sporen, verse contexten**. Geef elke re
 - **Specialist**: [`okx-semantiek-review`](../okx-semantiek-review/SKILL.md) voor de vakinhoudelijke en semantische toets; bij tooling- of structuurwerk kan [`architecture-review`](../architecture-review/SKILL.md) de specialist zijn.
 - **Schrijfstijl**: [`okx-schrijfstijl-review`](../okx-schrijfstijl-review/SKILL.md) toetst elk tekstueel deliverable op de schrijfstijl-rule en de stijl-lessen; blokkerend op leestekens, kern en aard-niet-stand.
 
-Voor de pull request opent, tekent de maker de gepushte commit lokaal af met `python3 tools/scripts/aftekenen.py`: de deterministische controles draaien in de dev-container en zetten bij succes de status `lokale-aftekening`. De set staat in [Controles](../../README.md#controles).
+Voor de pull request opent, tekent de maker de gepushte commit lokaal af met `python3 tools/scripts/aftekenen.py`; zie [Controles](../../README.md#controles).
 
 ### 6. Waardevalidatie na oplevering
 

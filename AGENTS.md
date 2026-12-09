@@ -151,7 +151,7 @@ Uitgangspunt: het agent-harnas werkt in VS Code en is tool-onafhankelijk waar da
 - **Skills** (canoniek [.agents/skills/](.agents/skills/); `.claude/skills` is een symbolische link (symlink)): het overzicht met doel en herkomst staat in het manifest [.agents/skills.json](.agents/skills.json). OKx-specifieke skills en extern gevendorde skills (via `npx skills`) staan gescheiden beschreven; externe skills nooit rechtstreeks bewerken, aanpassingen via een adaptatie-wrapper. Werkwijze: [.agents/README.md](.agents/README.md).
 - **Commands** (canoniek [.agents/commands/](.agents/commands/); `.claude/commands` is een symbolische link (symlink)): herbruikbare opdrachten, o.a. `adr-opstellen`, `ontwerp-document`, `meeting-notulen-nl`, `release-notes`, `product-flow` en `presentatie`.
 - **Rules** (canoniek [.agents/rules/](.agents/rules/); `.claude/rules` is een symbolische link (symlink), zodat Claude Code ze vanzelf laadt): altijd geldend (`alwaysApply: true`; een agent die `.claude/rules` niet laadt, leest deze bij de start zelf uit `.agents/rules/`): `okx-governance`, `dev-omgeving`, `schrijfstijl`, `product-flow`, `vragen-nummeren`, `mapindeling`, `skill-first`, `samenwerken`; gebonden aan bestandspaden (`paths`): `docs-style` (`**/*.md`), `architecture-artifacts` (`architecture/**/*.md` en de platen).
-- **Hooks** ([.agents/hooks/](.agents/hooks/)): installatie-guard richting de dev-container, en de kopcontrole op elke tekst naar GitHub, gekoppeld in [.claude/settings.json](.claude/settings.json).
+- **Hooks** ([.agents/hooks/](.agents/hooks/)): de installatie-guard richting de dev-container en de kopcontrole op elke tekst naar GitHub; beide gekoppeld in [.claude/settings.json](.claude/settings.json).
 
 ### Product-flow (samenvatting)
 
