@@ -1,4 +1,4 @@
-# Dekking van de reviewsessies tegenover de stand van de leerroute-uitwerking
+# Dekking reviewsessies leerroute-uitwerking
 
 Dit verslag legt vier reviewsessies naast de stand van de voorbeelduitwerking en naast de open issues in GitHub, en adviseert over de volgorde waarin het werk landt. Het beslist niets: de volgordekeuze en de scopekeuzes liggen bij de opdrachtgever.
 
@@ -64,7 +64,7 @@ Fase 1 draagt 111 van de 275 regels, veertig procent, en fase 6 en 7 samen achtt
 
 Alle acht fasen staan op `dekking: volledig`. Dat zegt dat elk gat in de dekkingscontrole een motivering draagt, niet dat de inhoud is uitgereviewd. Fase 7 en 8 zijn in geen van de vier sessies inhoudelijk doorgelopen: de sessie van 4 november middag stopte na fase 6.
 
-### Wat de controleur meldt
+### Meldingen controleur
 
 De dertien bevindingen zijn alle van dezelfde soort: een objecttype dat binnen de scope van OKx valt en in geen enkele fase-verwachting staat. Veertien objecttypen hebben die status; dertien ervan leveren een bevinding.
 
@@ -108,7 +108,7 @@ Twee andere issues die PR 314 sluit, 499 en 500, staan onder *Aanbod- en keuzevr
 
 Dit is de belangrijkste verklaring voor het verloren overzicht, en het is met een merge op te lossen in plaats van met een herindeling.
 
-## Wat de sessies hebben besproken
+## Besproken onderwerpen
 
 Veertig onderwerpen, geclusterd. Per cluster staat wat er is gezegd en waar het landt. Citaten zijn woordelijk uit het transcript; de lezing eromheen is afleiding.
 
@@ -169,7 +169,7 @@ Het zwaartepunt van de sessie van 4 november middag. Tien beelden geraakt:
 
 Formatieve toetsing wordt niet door de keten gepland. Niels: *"formatieve voortgang wordt niet gepland via het ecosysteem wat hierboven beschreven is. Dat doet een docent in de les."* De resultaten stromen van het LMS naar het SVS en worden daar tegen de formatieve resultaatstructuur geplaatst; leergelegenheid en onderwijseenheid horen niet in dat bericht. En F5-05 moet het studiebeeld uitbreiden met de formatieve resultaatstructuur, zodat zichtbaar is of een student klaar is voor summatieve examinering.
 
-### Fase 6, keuzedelen, en het nieuwe concept
+### Fase 6: keuzedelen en nieuw concept
 
 Fase 6 is de minst uitgewerkte fase: acht beelden met twaalf regels, tegen fase 1 met dertien beelden en 111 regels. Dat is in de sessie van 10 november ook vastgesteld. Niek over F6-06: *"deze zou sowieso alles fout kunnen zijn, dus daar moeten we even rekening mee houden."*
 
@@ -283,7 +283,7 @@ Negenenveertig bevindingen zijn tegen de 209 open issues gelegd, en elke dekking
 | K2 | Garik maakt een high-level backlog buiten GitHub, naast de bestaande issues, en legt die donderdag 13:30 voor | niet | geen |
 | K3 | Twee zolderkamersessies gepland, maandag vanaf 10:00, om de leerroute-uitwerkingen af te maken | niet | geen |
 
-### Wat nergens staat
+### Ongedekte onderwerpen
 Acht bevindingen zijn door geen enkel open issue belegd. Drie daarvan vragen geen issue: twee zijn werkafspraken uit de sessie van 10 november (de backlogopzet van Garik Hakopian en de zolderkamersessies) en een is een reviewactie voor Niels van Duin (de 38 bevindingen uit zijn ronde staan alle op `doorgevoerd` in het register, maar of de interpretatie klopt kan alleen hij vaststellen).
 
 Vier vragen wel een issue, en een vijfde staat op `deels` terwijl het concept zelf onbelegd is:
@@ -299,7 +299,7 @@ Bij H6, het vastgestelde roostermoment, staat de status op `deels` omdat de drie
 ### Een dekkingsclaim die de merge raakt
 De tegenleesronde vond een gevolg van de correctie van 6 november dat nog niet is bijgewerkt. Criterium 2 van [#495](https://github.com/Npuls-OKx/meta/issues/495) luidt: *"De stroom vanuit het intakesysteem naar het KRS draagt de uitkomst van de intake en niet de plaatsingsgroep."* Die stroom bestaat in F3-07 niet meer: de afzender is op aanwijzing van de opdrachtgever gewijzigd naar de voorziening voor centraal aanmelden, omdat hoofdplaat v1.7a geen lijn van het intakesysteem naar de kernregistratie heeft. PR 314 draagt `Closes #495`, dus bij de merge sluit een issue op een criterium dat de uitwerking tegenspreekt. Dat criterium hoort bijgewerkt voordat 314 merget.
 
-## Hoeveel werk er staat
+## Omvang van het werk
 
 De bevindingen raken beelden in fase 1 tot en met 6. Geschat op de beeld-ID's die in de sessies bij naam zijn genoemd:
 
@@ -334,7 +334,7 @@ graph LR
   E --> F["de tweede iteratie<br/>per cluster een PR"]
 ```
 
-### Wat ervoor pleit
+### Argumenten voor
 
 **De huidige staat van 314 is bederfelijk.** De tak is op 6 november met `dev` samengevoegd: 39 conflicten, 54 hunks, waarvan een bestand met de hand moest, `tools/scripts/teken-hoofdplaat-ruim.py`, met zeven conflicthunks en twee functiefamilies naast elkaar. Sinds die merge staat `dev` stil. Vijf open pull requests raken precies dat ene bestand en zijn test: 364, 373, 377, 387 en 520. Landt een van die vijf eerst, dan moet die handmatige samenvoeging opnieuw.
 
@@ -344,7 +344,7 @@ graph LR
 
 **De opdrachtgever heeft deze route zelf al gekozen.** Op 6 november: *"ik wil eigenlijk toch die hele modeldoorloop mergen. En dan maar issues gaan open maken op stappen die niet goed zijn. Want er staat te veel open."*
 
-### Wat ertegen pleit, en wat dat kost
+### Argumenten tegen en kosten
 
 **Er landt inhoud op `dev` waarvan bekend is dat zij niet klopt.** F4-02 en F4-03 staan in de verkeerde richting, de locaties ontbreken in alle fasen, F6-01 mist een processtap en F6-06 kan geheel fout zijn. Wie `dev` leest zonder de issues erbij, leest dat als vastgesteld.
 
@@ -380,7 +380,7 @@ Cluster 2 en 5 vragen beide een beslissing voordat er iets te bouwen is: de rich
 
 **De tegenspraak over het vlekkenplan is niet opgelost.** Dit verslag stelt haar vast en kiest geen kant.
 
-## Wat dit verslag openlaat
+## Open punten
 
 1. Het eigenaarschap van het onderwijsaanbod. Twee lezingen, geen besluit, en het raakt F2-09 en F3-01 rechtstreeks.
 2. De plaats van het vastgestelde roostermoment. Drie kandidaten met hun kosten; de sessie koos de goedkoopste en waarschuwde er zelf voor.
@@ -414,7 +414,7 @@ De zesentwintig bevindingen op `deels` krijgen geen nieuw issue. Daar bestaat al
 
 Een voorstel dat dit verslag niet zelf uitvoert: de zeventien issues die na de merge van PR 314 onder milestone 17 overblijven horen naar milestone 26, zodat milestone 17 de eerste iteratie draagt en met de merge leeg raakt. Dat is een herindeling van werk van anderen, en de afspraak uit de sessie van 10 november is dat zulke verschuivingen eerst op een lijst komen en niet uit eigen beweging gebeuren.
 
-## Wat PR 314 niet bevat
+## Ontbrekend in PR 314
 
 Dit hoort bij het advies en stond er in de eerste versie van dit verslag te zwak in. PR 314 raakt **geen** van deze bestanden:
 
@@ -429,7 +429,7 @@ Wat hij wel raakt: 75 beelden onder `img/regels`, dertien vastgelegde afbeelding
 
 Daaruit volgt iets wat voor het advies telt: **de wijzigingen aan het informatiemodel en aan de begrippenlijst zitten niet in PR 314 en kunnen door de merge dus niet verloren gaan.** Zij zijn apart werk dat de modelleur in Archi doet, en de merge verandert daar niets aan. Wat de merge wel doet, is de uitwerking publiceren die naar die modelwijzigingen vooruitwijst.
 
-### De groepen, als voorbeeld van wat dat betekent
+### Voorbeeld: de groepen
 
 Drie groepsbegrippen staan niet in dezelfde producten:
 
@@ -443,6 +443,6 @@ PR 314 hernoemt `planninggroep` naar `plaatsingsgroep` in F7-01, F7-03 en F7-04,
 
 Dat is geen regressie: voor de merge stemt de uitwerking met de plaat en niet met het model, na de merge met het model en niet met de plaat. De tegenspraak verhuist. Zij was al belegd, maar alleen als openstaand punt 4 in [#389](https://github.com/Npuls-OKx/meta/issues/389), onder een andere milestone, en zonder de begrippenlijst erbij. Daarom staat zij nu als [#538](https://github.com/Npuls-OKx/meta/issues/538).
 
-### Wat dit aan het advies verandert
+### Gevolg voor het advies
 
 Het advies blijft: eerst mergen. Wat erbij hoort, en wat in de eerste versie van dit verslag onder de maat was opgeschreven: de merge publiceert een uitwerking die de hoofdplaat op vijf lijnen tegenspreekt op de groepsnaam, en die niet door een agent te repareren is omdat de labels uit de ArchiMate-view komen. Dat is een vierde ding dat ertegen pleit, naast de drie die hierboven al staan, en het is zwaarder dan de andere drie omdat het twee formeel vrijgegeven producten tegen elkaar zet: informatiemodel v0.2 en hoofdplaat v1.7a, beide vrijgegeven op 3 november.
