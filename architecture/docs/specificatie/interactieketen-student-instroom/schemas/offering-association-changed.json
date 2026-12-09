@@ -30,9 +30,7 @@
       "enum": [
         "opleiding-aanbod-verbintenis",
         "opleidingsprogramma-aanbod-verbintenis",
-        "onderwijseenheid-aanbod-verbintenis",
-        "leergelegenheid-verbintenis",
-        "lesgelegenheid-verbintenis"
+        "onderwijseenheid-aanbod-verbintenis"
       ],
       "DutchName": "verbintenisType",
       "$comment": "Dezelfde reeks die offering-association/voorstel draagt, zodat een afnemer die alleen het programmaniveau volgt de melding kan wegfilteren zonder iets op te halen."

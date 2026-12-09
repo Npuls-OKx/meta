@@ -28,15 +28,6 @@
       "state": "ingeschreven",
       "stateChangedAt": "2026-06-08T14:02:00Z",
       "placementGroupIds": ["a3d9e6c5-2f18-4970-8b43-6d1c5e92a748"]
-    },
-    {
-      "id": "12e0f8b6-74eb-4a1e-90ff-c130c4c71dda",
-      "associationType": "onderwijseenheid-aanbod-verbintenis",
-      "parentAssociationId": "f9b4d1a8-6e27-4c35-9d80-5a2e7f84c139",
-      "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
-      "offeringId": "04af26e6-96be-480a-8413-87a128164681",
-      "state": "ingeschreven",
-      "stateChangedAt": "2026-06-08T14:02:00Z"
     }
   ]
 }

@@ -6,7 +6,7 @@
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van de koppelvlakken, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
 | **Kaderstelling** | Het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), de [uitgangspunten](https://github.com/Npuls-OKx/Public/blob/dev/Koppelvlakspecificaties/uitgangspunten.md) en hoofdplaat v1.7, en de keten [onderwijsaanbod ontsluiten](../interactieketen-onderwijsaanbod/README.md) waarop zij voortbouwt |
-| **Inhoud** | Zeven interactiespecificaties met hun operaties en berichten, twee signaleringen, en de koppelvlakdiensten per applicatiecomponent |
+| **Inhoud** | Zeven interactiespecificaties met hun operaties en berichten, zes signaleringen, en de koppelvlakdiensten per applicatiecomponent |
 | **Status** | Voorstel. Vijf van de zes stromen die deze keten draagt, staan op v1.7 zonder koppelingspecificatie |
 
 ## Leeswijzer
@@ -86,7 +86,7 @@ Volgt op F4-08, waar het roosteren zelf gebeurt.
 
 ![Beeld F4-10: de student met zijn verbintenissen en zijn groep naar het leermanagementsysteem](../../../model/informatiemodel/img/regels/f4-10-roostersysteem-stuurt-student-verbintenissen-en-groep-naar-het-lms.svg)
 
-Dezelfde lading als IS-SI-02, langs het andere been van dezelfde junctie; de leeromgeving richt hiermee de deelnemers in. Beeld F4-10 tekent het roostersysteem als bron, deze keten de kernregistratie ([S4](signaleringen.md)).
+Dezelfde lading als IS-SI-02, langs het andere been van dezelfde junctie; de leeromgeving richt hiermee de deelnemers in. De kernregistratie levert alleen de bekostigde verbintenissen ([S4](signaleringen.md)).
 
 De specificatie waarop die onderdelen staan, komt uit IS-OA-07 van de keten onderwijsaanbod.
 

@@ -35,7 +35,7 @@
       "DutchName": "leergelegenheden",
       "items": {
         "type": "object",
-        "required": ["id", "name", "unitOfferingId", "roomType", "sessionCount", "sessionDuration", "groupIds"],
+        "required": ["id", "name", "unitOfferingId", "roomType", "sessionCount", "sessionDuration", "groupIds", "groupType"],
         "properties": {
           "id": {
             "type": "string",
@@ -81,7 +81,13 @@
               "type": "string",
               "format": "uuid"
             },
-            "DutchName": "plaatsingsgroepIds"
+            "DutchName": "groepIds",
+            "$comment": "de groepen die deze leergelegenheid afnemen, alle van de soort in groupType"
+          },
+          "groupType": {
+            "enum": ["plaatsingsgroep", "planningsgroep", "lesgroep"],
+            "DutchName": "groepssoort",
+            "$comment": "besluit 9 december 2026: de soort zegt welke groep het veld ernaast draagt, en daarmee het objecttype: Plaatsingsgroep, Planningsgroep of Lesgroep. Zo draagt hetzelfde contract de plaatsingsgroep uit de kernregistratie, de planningsgroep van een keuzedeel en de lesgroep die de planner vormt."
           }
         }
       }

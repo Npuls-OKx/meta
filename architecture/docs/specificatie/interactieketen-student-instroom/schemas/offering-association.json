@@ -3,7 +3,7 @@
   "$id": "https://okx.npuls.nl/schema/offering-association/voorstel",
   "title": "Offering association",
   "DutchName": "Aanbodverbintenis",
-  "$comment": "Voorstel. Het label voorstel in de $id houdt dit schema apart van de alfa-schema's die Npuls-OKx/Public draagt; werkbrief W3 van IS-SI-02 laat het daar landen. De kernregistratie ontsluit hiermee de onderwijsverbintenis van een student per niveau, zodat het studentkeuzesysteem weet wie er mag kiezen en de leeromgeving weet wie zij verwacht (IS-SI-06 wijst voor de velden hierheen). De verbintenissen staan plat in een array met een verwijzing naar hun bovenliggende verbintenis en naar hun student (U7); het niveau staat in een veld in plaats van in een schema per niveau, omdat de dienst verbintenistoestand de toestand per niveau draagt en de velden over de niveaus gelijk zijn. De reeks op state is dezelfde die IS-SI-01 voorstelt op application/voorstel; wat de uitvoering na ingeschreven ervan maakt belegt werkbrief W4.",
+  "$comment": "Voorstel. Het label voorstel in de $id houdt dit schema apart van de alfa-schema's die Npuls-OKx/Public draagt; werkbrief W3 van IS-SI-02 laat het daar landen. De kernregistratie ontsluit hiermee de bekostigde verbintenissen van een student per niveau, zodat het studentkeuzesysteem weet wie er mag kiezen en de leeromgeving weet wie zij verwacht (IS-SI-06 wijst voor de velden hierheen). De verbintenissen staan plat in een array met een verwijzing naar hun bovenliggende verbintenis en naar hun student (U7); het niveau staat in een veld in plaats van in een schema per niveau, omdat de dienst verbintenistoestand de toestand per niveau draagt en de velden over de niveaus gelijk zijn. De reeks op state is dezelfde die IS-SI-01 voorstelt op application/voorstel; wat de uitvoering na ingeschreven ervan maakt belegt werkbrief W4.",
   "type": "object",
   "required": [
     "programmeOfferingId",
@@ -85,12 +85,10 @@
             "enum": [
               "opleiding-aanbod-verbintenis",
               "opleidingsprogramma-aanbod-verbintenis",
-              "onderwijseenheid-aanbod-verbintenis",
-              "leergelegenheid-verbintenis",
-              "lesgelegenheid-verbintenis"
+              "onderwijseenheid-aanbod-verbintenis"
             ],
             "DutchName": "verbintenisType",
-            "$comment": "voorstel: de vijf verbintenissoorten die het informatiemodel draagt. De soort zegt op welk niveau de verbintenis hangt en welk objecttype zij is; dezelfde reeks die scheduled-enrolment/voorstel van IS-SI-05 draagt, met de opleiding erbij."
+            "$comment": "besluit 9 december 2026: de kernregistratie houdt alleen de bekostigde verbintenissen, voor bekostiging, kwalificering en diplomering richting RIO en DUO. Dat zijn de verbintenis op de opleiding, op het opleidingsprogramma en op een ingeschreven keuzedeel; de onderwijseenheid staat hier alleen voor dat keuzedeel. De verbintenissen op een leergelegenheid en een lesgelegenheid houdt het component dat ze maakt, en het studentvolgsysteem krijgt ze allemaal. De soort zegt op welk niveau de verbintenis hangt en welk objecttype zij is."
           },
           "parentAssociationId": {
             "type": [
@@ -149,9 +147,7 @@
                 "associationType": {
                   "enum": [
                     "opleidingsprogramma-aanbod-verbintenis",
-                    "onderwijseenheid-aanbod-verbintenis",
-                    "leergelegenheid-verbintenis",
-                    "lesgelegenheid-verbintenis"
+                    "onderwijseenheid-aanbod-verbintenis"
                   ]
                 }
               },

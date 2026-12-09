@@ -49,7 +49,7 @@
       "DutchName": "lesgelegenheden",
       "items": {
         "type": "object",
-        "required": ["id", "learningOpportunityId", "groupId", "start", "end", "locationId"],
+        "required": ["id", "learningOpportunityId", "groupId", "start", "end", "locationId", "groupType"],
         "properties": {
           "id": {
             "type": "string",
@@ -65,8 +65,13 @@
           "groupId": {
             "type": "string",
             "format": "uuid",
-            "DutchName": "plaatsingsgroepId",
-            "$comment": "de groep die deze les afneemt; werkbrief W6 weegt of dat de plaatsingsgroep uit de kernregistratie is of een lesgroep van de planner"
+            "DutchName": "groepId",
+            "$comment": "de groep die deze les afneemt; groupType zegt welke soort groep het is"
+          },
+          "groupType": {
+            "enum": ["plaatsingsgroep", "planningsgroep", "lesgroep"],
+            "DutchName": "groepssoort",
+            "$comment": "besluit 9 december 2026: de soort zegt welke groep het veld ernaast draagt, en daarmee het objecttype: Plaatsingsgroep, Planningsgroep of Lesgroep. Zo draagt hetzelfde contract de plaatsingsgroep uit de kernregistratie, de planningsgroep van een keuzedeel en de lesgroep die de planner vormt."
           },
           "start": {
             "type": "string",

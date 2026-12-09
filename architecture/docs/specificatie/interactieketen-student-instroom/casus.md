@@ -25,8 +25,8 @@ De vaste identificaties van deze keten. Elke voorbeeldpayload gebruikt ze, zodat
 | De verbintenis op het programma | `Opleidingsprogramma aanbod verbintenis` | `f9b4d1a8-6e27-4c35-9d80-5a2e7f84c139` | Toestand `aangemeld` |
 | De plaatsingsgroep | `Plaatsingsgroep` | `a3d9e6c5-2f18-4970-8b43-6d1c5e92a748` | Ontstaat bij de intake |
 | Het `eventId` van een melding | contracteigenschap, geen objecttype | `9f3c2e81-4d7a-4b56-8e30-1c6f5b29d407` | Elke meldingspayload in deze keten draagt deze waarde, zodat een toets op idempotentie dezelfde delivery kan herhalen |
-| De verbintenis op de onderwijseenheid | `Onderwijseenheid aanbod verbintenis` | `12e0f8b6-74eb-4a1e-90ff-c130c4c71dda` | Jochem op B1-K1, leerjaar 1; gaat mee naar de leeromgeving in IS-SI-06 |
-| De verbintenis op de leergelegenheid | `Leergelegenheid verbintenis` | `084ebac2-6ca8-44fc-b3f9-efca5b7bd1bd` | Jochem op Baliegesprekken 101, periode 1; beeld F4-10 beweegt haar naar de leeromgeving, en dat niveau staat open (W5 van IS-SI-06) |
+| De verbintenis op de onderwijseenheid | `Onderwijseenheid aanbod verbintenis` | `12e0f8b6-74eb-4a1e-90ff-c130c4c71dda` | Jochem op B1-K1, leerjaar 1; de kernregistratie houdt haar niet, want zij is niet bekostigd ([S5](signaleringen.md)) |
+| De verbintenis op de leergelegenheid | `Leergelegenheid verbintenis` | `084ebac2-6ca8-44fc-b3f9-efca5b7bd1bd` | Jochem op Baliegesprekken 101, periode 1; beeld F4-10 beweegt haar vanuit het roostersysteem naar de leeromgeving ([S4](signaleringen.md)) |
 | De geroosterde les | `Lesgelegenheid` | `2b47d9e6-5c81-4f03-a95d-8e16b7c43052` | Les 1, maandag 1 september 09:00 tot 11:00; ontstaat bij het roosteren (F4-08) |
 | Het lokaal van die les | `Onderwijslocatie` | `3c9e1a85-6d72-4b18-8a40-9f25d8e61347` | Simulatieruimte 2.14, het lokaalnummer dat het lokaaltype is geworden |
 | De docent op die les | `Medewerker` | `4a2d7f63-1b95-4e80-9c37-5d81a6f29e04` | Personeelsnummer 4711 |

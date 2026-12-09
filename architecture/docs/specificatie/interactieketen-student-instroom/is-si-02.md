@@ -9,7 +9,7 @@
 | **Inhoud** | Vijf operaties met hun statuscodes, vier berichten met hun velden, en zeven werkbrieven |
 | **Status** | Voorstel in zijn geheel. Hoofdplaat v1.7 draagt deze stroom zonder koppelingspecificatie, en Npuls-OKx/Public kent geen interactiepatroon tussen de kernregistratie en het studentkeuzesysteem |
 
-De lading: Jochem als student, zijn verbintenissen op de opleiding, het opleidingsprogramma en de onderwijseenheid in de toestand `ingeschreven`, en de plaatsingsgroep waarin de intake hem zette.
+De lading: Jochem als student, zijn bekostigde verbintenissen op de opleiding en het opleidingsprogramma in de toestand `ingeschreven`, en de plaatsingsgroep waarin de intake hem zette. Elk component houdt zijn eigen verbintenissen: de kernregistratie alleen de bekostigde, voor bekostiging, kwalificering en diplomering richting RIO en DUO (besluit 9 december 2026).
 
 ## 1. Interactie
 
@@ -19,7 +19,7 @@ De lading: Jochem als student, zijn verbintenissen op de opleiding, het opleidin
 
 | Applicatiecomponent | Functie in deze interactie |
 |---|---|
-| Kernregistratie systeem studenten (KRS) | Bezit de verbintenis en de plaatsingsgroep, ontsluit beide per aanbod, en meldt elke toestandsovergang |
+| Kernregistratie systeem studenten (KRS) | Bezit de bekostigde verbintenissen en de plaatsingsgroep, ontsluit beide per aanbod, en meldt elke toestandsovergang |
 | Student Keuze Systeem (SKS) | Haalt de verbintenis en de groep op, legt zijn afleveradres vast, en houdt dat beeld bij op de melding |
 
 De aanmelding wordt binnen de kernregistratie een inschrijving, en de verbintenissen gaan naar `ingeschreven`. Dat is geen koppeling (zie [S3](signaleringen.md) voor beeld F3-07): het intakesysteem valt buiten deze keten, en deze eenheid begint bij wat de kernregistratie daarna ontsluit (beeld F3-08).
@@ -119,15 +119,13 @@ De kolom Veld draagt de Engelse sleutel die over de koppeling gaat, de kolom Ned
 | `associations[].stateChangedAt` | toestandGewijzigdOp | datum-tijd (RFC 3339) | 1 | `Opleidingsprogramma aanbod verbintenis` | voorstel; `gewijzigdSinds` filtert hierop |
 | `associations[].placementGroupIds` | plaatsingsgroepIds | array | 0..n | `Plaatsingsgroep` | voorstel; de groep zelf komt met O3 |
 
-Het niveau staat in een veld en niet in een schema per niveau, want de velden zijn over de niveaus gelijk en de dienst `verbintenistoestand` draagt de toestand per niveau. Welk objecttype een verbintenis is, leest een afnemer af aan haar soort.
+Het niveau staat in een veld en niet in een schema per niveau, want de velden zijn over de niveaus gelijk en de dienst `verbintenistoestand` draagt de toestand per niveau. Welk objecttype een verbintenis is, leest een afnemer af aan haar soort. De reeks noemt alleen de bekostigde verbintenissen die de kernregistratie houdt; de onderwijseenheid staat erin voor een ingeschreven keuzedeel.
 
 | Waarde van `associations[].associationType` | Objecttype | Aanbod waarnaar `offeringId` wijst |
 |---|---|---|
 | `opleiding-aanbod-verbintenis` | `Opleiding aanbod verbintenis` | `Opleiding aanbod` |
 | `opleidingsprogramma-aanbod-verbintenis` | `Opleidingsprogramma aanbod verbintenis` | `Opleidingsprogramma aanbod` |
-| `onderwijseenheid-aanbod-verbintenis` | `Onderwijseenheid aanbod verbintenis` | `Onderwijseenheid aanbod` |
-| `leergelegenheid-verbintenis` | `Leergelegenheid verbintenis` | `Leergelegenheid` |
-| `lesgelegenheid-verbintenis` | `Lesgelegenheid verbintenis` | `Lesgelegenheid` |
+| `onderwijseenheid-aanbod-verbintenis` | `Onderwijseenheid aanbod verbintenis` | `Onderwijseenheid aanbod`, alleen een ingeschreven keuzedeel |
 
 De toestand loopt van de aanmelding naar de inschrijving, met twee uitgangen. Het keuzesysteem legt alleen een keuze voor aan een student wiens verbintenis op `ingeschreven` staat.
 
@@ -188,11 +186,11 @@ erDiagram
     }
     "Opleiding aanbod verbintenis" { }
     "Onderwijseenheid aanbod verbintenis" { }
-    "Leergelegenheid verbintenis" { }
-    "Lesgelegenheid verbintenis" { }
     "Onderwijseenheid aanbod" { }
     "Planningsgroep" { }
+    "Leergelegenheid verbintenis" { }
     "Leergelegenheid" { }
+    "Lesgelegenheid verbintenis" { }
     "Lesgelegenheid" { }
 ```
 

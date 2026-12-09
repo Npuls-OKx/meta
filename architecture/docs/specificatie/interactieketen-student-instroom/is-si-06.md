@@ -9,7 +9,7 @@
 | **Inhoud** | Vijf operaties met hun statuscodes, de berichtspecificatie bij IS-SI-02, en zes werkbrieven |
 | **Status** | Voorstel in zijn geheel. Hoofdplaat v1.7 draagt deze stroom zonder koppelingspecificatie, en Npuls-OKx/Public kent geen interactiepatroon tussen de kernregistratie en de leeromgeving |
 
-De lading: Jochem als student, zijn verbintenissen op het opleidingsprogramma en de onderwijseenheid, en de plaatsingsgroep waarin hij valt. Dat is dezelfde lading als IS-SI-02, langs hetzelfde been van de junctie, en de berichtspecificatie staat daar. Beeld F4-10 beweegt ook een `Leergelegenheid verbintenis` naar de leeromgeving; dat niveau staat open (W5).
+De lading: Jochem als student, zijn bekostigde verbintenissen op de opleiding en het opleidingsprogramma, en de plaatsingsgroep waarin hij valt. Dat is dezelfde lading als IS-SI-02, langs hetzelfde been van de junctie, en de berichtspecificatie staat daar. De verbintenissen op de onderwijseenheid en de gelegenheden komen langs een andere weg (W5).
 
 ## 1. Interactie
 
@@ -19,7 +19,7 @@ De lading: Jochem als student, zijn verbintenissen op het opleidingsprogramma en
 
 | Applicatiecomponent | Functie in deze interactie |
 |---|---|
-| Kernregistratie systeem studenten (KRS) | Bezit de verbintenis en de plaatsingsgroep, ontsluit beide per aanbod, en meldt elke wijziging erop |
+| Kernregistratie systeem studenten (KRS) | Bezit de bekostigde verbintenissen en de plaatsingsgroep, ontsluit beide per aanbod, en meldt elke wijziging erop |
 | Leer management systeem (LMS) | Haalt de verwachte deelnemers op, richt daarmee haar onderdelen in, en houdt dat beeld bij op de meldingen |
 
 Beeld F4-10 legt de persoonsgegevens bij het identiteitsbeheer (identity and access management of IAM). Deze koppeling draagt de verbintenis en de groep.
@@ -166,5 +166,5 @@ Deze regels horen niet in de koppelvlakspecificatie zelf. Elk van hen wordt een 
 | W2 | Het onderwerp `plaatsingsgroep` als aanbiedersdienst en afnemersdienst in de dienstenlijst, en de leden van de groep in het schema; group.json draagt vandaag `id`, `name` en `capacity`, en placement-group/voorstel van IS-SI-02 vult dat aan | Npuls-OKx/Public, mappen Applicatiediensten en Datamodelschema's |
 | W3 | De events `verbintenistoestand-gewijzigd` en `plaatsingsgroep-gewijzigd` in de reeks `events` van subscription.json, zodat de leeromgeving zich erop abonneert | Npuls-OKx/Public, map Datamodelschema's |
 | W4 | De claims op de componentpagina's: de kernregistratie als aanbieder en de leeromgeving als afnemer van verbintenistoestand, plaatsingsgroep en afleverabonnement | Npuls-OKx/Public, mappen Applicatiecomponenten en Applicatiediensten |
-| W5 | Het niveau `leergelegenheid` over deze koppeling: offering-association.json draagt `leergelegenheid-verbintenis` in de reeks `associationType`, en beeld F4-10 beweegt een `Leergelegenheid verbintenis` naar de leeromgeving; of deze koppeling dat niveau meeneemt en wie het levert ligt niet vast | Npuls-OKx/meta, bij IS-SI-02 en bij de voorbeelduitwerking |
+| W5 | De verbintenissen op de onderwijseenheid, de leergelegenheid en de lesgelegenheid naar de leeromgeving: de kernregistratie houdt ze niet (besluit 9 december 2026), en beeld F4-10 laat ze uit het roostersysteem komen. De koppeling die ze draagt volgt na de herziening van fase 4 ([S4](signaleringen.md)) | Npuls-OKx/meta, bij de voorbeelduitwerking en deze keten |
 | W6 | De twee benen van deze junctie op dezelfde endpoints, eventnamen en schema's houden: wat IS-SI-02 bij de kernregistratie ophaalt en wat deze eenheid ophaalt is dezelfde dienst bij hetzelfde component | Npuls-OKx/meta, bij IS-SI-02 |
