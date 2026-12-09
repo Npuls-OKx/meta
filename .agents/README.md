@@ -14,7 +14,7 @@ Het harnas werkt opdrachtgericht ([samenwerken](rules/samenwerken.md)): het doel
 
 | Harnaselement | Eindstand | Controle |
 |---|---|---|
-| Koppen | label van een tot vier woorden, hooguit zes, zonder vraagwoord, persoonsvorm of bijzin | [`kopcontrole.py`](../tools/scripts/kopcontrole.py) op de koppen die op een branch nieuw zijn, en de hook [`kopcontrole-github.py`](hooks/kopcontrole-github.py) op elke tekst naar GitHub |
+| Koppen | label van een tot vier woorden, hooguit zes, zonder vraagwoord, persoonsvorm of bijzin; een beeldkop met de naam van een processtap, zoals F4-07, valt erbuiten | [`kopcontrole.py`](../tools/scripts/kopcontrole.py) op de koppen die op een branch nieuw zijn, en de hook [`kopcontrole-github.py`](hooks/kopcontrole-github.py) op elke tekst naar GitHub |
 | Sluitwoord | `Closes #123` in elke PR-beschrijving | [`pull-request.yml`](../.github/workflows/pull-request.yml) |
 | Mapindeling | hoofdmap, `bron/`, `gegenereerd/` | [`test_mapindeling.py`](../tools/tests/test_mapindeling.py) |
 | Plaatversie | versie op de export, regel in het manifest | [`test_maak_versiemanifest_plaat.py`](../tools/tests/test_maak_versiemanifest_plaat.py) |

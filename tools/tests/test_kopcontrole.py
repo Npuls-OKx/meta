@@ -99,13 +99,23 @@ class Kopprobleem(unittest.TestCase):
         # then
         self.assertIn("7 woorden", reden)
 
-    def test_given_image_code_when_counted_then_code_is_not_a_word(self):
-        # given: zes woorden na de code
-        kop = "F4-06 Plaatsingsgroep vormen voor de eerste periode"
+    def test_given_image_heading_with_step_name_when_checked_then_skipped(self):
+        # given: de naam van een processtap uit de regeltabel, met en zonder streepje (#607)
+        koppen = ["F4-07 - Planner plant de lesgroepen fijnmazig over alle opleidingen",
+                  "F4-07 Planner plant de lesgroepen fijnmazig over alle opleidingen",
+                  "**F4-11** Roosteraar roostert de lesgroep met studenten, lokaal en docent"]
+        # when
+        redenen = [kc.kopprobleem(k) for k in koppen]
+        # then
+        self.assertEqual(redenen, [None] * 3)
+
+    def test_given_eight_words_without_image_code_when_checked_then_still_reported(self):
+        # given
+        kop = "Planner plant de lesgroepen fijnmazig over alle opleidingen"
         # when
         reden = kc.kopprobleem(kop)
         # then
-        self.assertIsNone(reden)
+        self.assertIn("8 woorden", reden)
 
     def test_given_question_mark_when_checked_then_sentence(self):
         # given
