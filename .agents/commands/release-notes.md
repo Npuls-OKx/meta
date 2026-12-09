@@ -14,7 +14,7 @@ Maak **release notes** in Markdown voor een GitHub **Release** bij een nieuwe **
    - **Documentatie** (`doc/`, `README.md`, `CONTRIBUTING.md`)
    - **Architectuur** ([Referentiemateriaal/adr in Npuls-OKx/Public](https://github.com/Npuls-OKx/Public/tree/dev/Referentiemateriaal/adr), `architecture/model/model.archimate`, meetings)
    - **Governance / bijdragen** (ADR’s, principes)
-   - **Overig** (OKE, MOKA-templates, `.cursor`, CI)
+   - **Overig** (OKE, MOKA-templates, `.agents`, CI)
 4. **Toon:** helder, **Nederlands** (tenzij de gebruiker Engels vraagt), volledige zinnen. Geen overdreven hype; wel concreet wat er voor stakeholders verandert.
 5. **Eerste release (0.0.x):** vermeld kort dat dit een **vroege** / **baseline**-release kan zijn en wat gebruikers mogen verwachten (kennisbasis, geen “afgerond product”).
 

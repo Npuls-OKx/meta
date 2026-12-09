@@ -143,7 +143,7 @@ Werk een scenario uit met minimaal:
 
 ## Governance (repository)
 
-- OKx-meta: issues en PR’s; **alleen OKx-team merge**; link PR aan issues (`Fixes #…` / `See also #…`). Zie `.cursor/rules/okx-governance.mdc`.
+- OKx-meta: issues en PR’s; **alleen OKx-team merge**; link PR aan issues (`Fixes #…` / `See also #…`). Zie `.agents/rules/okx-governance.md`.
 
 ## Visueel
 
@@ -168,5 +168,5 @@ Werk een scenario uit met minimaal:
 - [ ] **Mijlpaal eindbeeld:** op de in het profiel bedoelde plek (bijv. **start onderwijsuitvoering**), niet ten onrechte einddiplomering.
 - [ ] **Figuren:** Mermaid-ID’s onderhoudbaar (`camelCase`); bestaande diagrammen niet herscheppen tenzij de gebruiker dat vraagt.
 - [ ] **Toon:** concept-eerst, technische diepte in *voor wie dieper wil*-blokken; geen mermaid die niet leesbaar is op een breed scherm.
-- [ ] **Governance:** PR gekoppeld aan issues waar van toepassing (`.cursor/rules/okx-governance.mdc`).
+- [ ] **Governance:** PR gekoppeld aan issues waar van toepassing (`.agents/rules/okx-governance.md`).
 - [ ] **Traceerbaarheid:** verwijzing naar relevante **§** of **issue** voor vervolgwerk.

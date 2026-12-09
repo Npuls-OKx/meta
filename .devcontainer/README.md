@@ -8,11 +8,11 @@ cloont werkt na een paar klikken in **exact dezelfde** omgeving.
 ## Eenmalig: vereisten
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/macOS) of Docker Engine (Linux), draaiend.
-- In VS Code: extensie **Dev Containers** (`ms-vscode-remote.remote-containers`). Cursor heeft Dev Containers ingebouwd.
+- In VS Code: extensie **Dev Containers** (`ms-vscode-remote.remote-containers`).
 
 ## Gebruiken
 
-1. Open de repo-map in Cursor of VS Code.
+1. Open de repo-map in VS Code.
 2. Kies **"Reopen in Container"** (commandpalet: `Dev Containers: Reopen in Container`).
 3. De container wordt 1x gebouwd. Daarna draaien terminal, agents en installaties **in de container**.
 
@@ -28,7 +28,7 @@ cat /.dockerenv # bestaat -> je zit in een container
 - Python 3.12 + `pip` (zie [`requirements.txt`](requirements.txt), o.a. Pillow).
 - Node.js LTS + `npm` (via devcontainer-feature) + `markdownlint-cli2` + `mermaid-cli`.
 - **GitHub CLI (`gh`)** (via devcontainer-feature) - zie hieronder.
-- **Claude Code** (`Anthropic.claude-code`) - VS Code/Cursor-extensie; zie hieronder.
+- **Claude Code** (`Anthropic.claude-code`) - VS Code-extensie; zie hieronder.
 - `imagemagick`, `graphviz`, `pandoc`, `chromium`.
 - **Archi 5.10** headless (`/opt/Archi`, commando `archi`): exporteert platen en stromen uit `model.archimate` via `tools/scripts/exporteer-archimate-platen.py`; geen display nodig.
 
@@ -54,12 +54,12 @@ De login wordt bewaard in een **named volume** (`okx-meta-gh-config`, gemount op
 
 Daarmee kunnen mens en agent hetzelfde: committen, pushen, PR's openen (`gh pr create`),
 reviewen en mergen - allemaal **binnen** de container, conform
-[`dev-omgeving.mdc`](../.cursor/rules/dev-omgeving.mdc).
+[`dev-omgeving`](../.agents/rules/dev-omgeving.md).
 
 ## Claude Code (extensie)
 
 De extensie wordt automatisch geïnstalleerd bij **Rebuild Container**. Eenmalig inloggen
-via de Claude Code-sidebar in Cursor/VS Code (Anthropic-account of API key, afhankelijk
+via de Claude Code-sidebar in VS Code (Anthropic-account of API key, afhankelijk
 van jullie licentie). Zie [Claude Code in VS Code](https://code.claude.com/docs/en/vscode).
 
 ## Extra tooling toevoegen (reproduceerbaar voor het team)
@@ -71,19 +71,19 @@ Installeer **niet** ad-hoc; voeg het toe aan de juiste plek en rebuild:
 | Python-pakket | [`requirements.txt`](requirements.txt) |
 | Systeem/CLI-tool | [`Dockerfile`](Dockerfile) |
 | Node-tool (globaal) | `postCreateCommand` in [`devcontainer.json`](devcontainer.json) |
-| VS Code/Cursor-extensie | `customizations.vscode.extensions` in [`devcontainer.json`](devcontainer.json) |
+| VS Code-extensie | `customizations.vscode.extensions` in [`devcontainer.json`](devcontainer.json) |
 | CLI met eigen feature (bv. `gh`) | `features` in [`devcontainer.json`](devcontainer.json) |
 
 Daarna: commandpalet -> **`Dev Containers: Rebuild Container`**.
 
 ## Afspraak voor agents
 
-De regel [`.cursor/rules/dev-omgeving.mdc`](../.cursor/rules/dev-omgeving.mdc)
+De regel [`.agents/rules/dev-omgeving.md`](../.agents/rules/dev-omgeving.md)
 (altijd actief) verbiedt installaties op de host en verwijst naar deze container.
 
-Daarbovenop onderschept de hook [`.cursor/hooks.json`](../.cursor/hooks.json)
-(`beforeShellExecution` -> [`.cursor/hooks/guard-install.py`](../.cursor/hooks/guard-install.py))
+Daarbovenop onderschept de hook in [`.claude/settings.json`](../.claude/settings.json)
+(`PreToolUse` op Bash -> [`.agents/hooks/guard-install.py`](../.agents/hooks/guard-install.py))
 pakket-installaties (`pip install`, `npm install`, enz.) en vraagt eerst om
-bevestiging. De hook draait op de host via `python`; mac/Linux-collega's met enkel
-`python3` passen het commando in `hooks.json` daarop aan. Wil je een keiharde
-blokkade i.p.v. een vraag, zet dan `"ask"` op `"deny"` in `guard-install.py`.
+bevestiging. De hook draait via `python3`. Een andere agent-tool sluit aan door
+hetzelfde script aan te roepen. Wil je een harde blokkade in plaats van een vraag,
+zet dan `"ask"` op `"deny"` in `guard-install.py`.

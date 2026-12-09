@@ -98,4 +98,4 @@ Deze skill is de specialist-skill voor stap 2 (uitwerken) van [`okx-product-flow
 - [ ] Geen Gherkin of eigen eis-mechaniek in de boom (functionele-eis-id's als verwijzing naar de koppelvlakspecificaties zijn juist verplicht); achtergrondmechaniek alleen via verwijzing naar het ADR.
 - [ ] Nieuwe bestanden staan in de README-index van de map en van `architecture/docs/`.
 
-Bredere schrijfstijl staat in [`docs-style`](../../../.cursor/rules/docs-style.mdc).
+Bredere schrijfstijl staat in [`docs-style`](../../../.agents/rules/docs-style.md).

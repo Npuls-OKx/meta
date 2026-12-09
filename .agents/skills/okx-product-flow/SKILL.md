@@ -44,6 +44,8 @@ De gebruiker is een echte rol, geen systeem en geen "wij". Kies hem uit de [leze
 
 Een werkwijze-issue krijgt wel een story en **geen** plek in de requirementsboom: de boom beschrijft de OKx-keten en niet onze eigen werkplek. De milestone is dan herleidbaar naar het maakvermogen in plaats van naar een doel of epic.
 
+Een wijziging aan het agent-harnas (rules, commands, hooks, skills) draagt altijd een vast acceptatiecriterium: het werkt in VS Code en is tool-onafhankelijk waar dat kan. Het harnas staat canoniek onder `.agents/`, een tool sluit aan met een dunne adapter, en `tools/tests/test_harnas_tool_onafhankelijk.py` slaagt.
+
 ### 1. Acceptatiecriteria, in gesprek en in het issue
 
 De criteria komen tot stand in gesprek met de opdrachtgever: gerichte vragen met opties en een aanbeveling per optie, niet een document ter goedkeuring. Ze landen in het **issue**, niet in een los bestand, want het issue is de werkbrief.
@@ -58,16 +60,27 @@ Een criterium is toetsbaar: twee mensen komen er los van elkaar tot hetzelfde oo
 
 Autonoom opgesteld, zodra de criteria vaststaan. Het plan noemt per stap wat er gebeurt, welke bestanden het raakt, in welke volgorde, en hoe elk criterium wordt nagerekend. Botst het met openstaand werk, dan staat die afhankelijkheid erin.
 
+Het plan draagt een eigen kop `Wargame`: de maker speelt de route vooraf door vanuit de ontvanger, en weegt zo ook een route buiten de eigen redenering voordat iemand iets uitvoert. Vijf regels:
+
+| Regel | Vraag |
+|---|---|
+| Perspectief ontvanger | Wie ontvangt het resultaat of de vraag, en wat kost het hem? |
+| Frictie | Wat vertraagt de uitvoering of laat haar vastlopen: open werk, toegang, tijd, een tool? |
+| Aard van de informatie | Is de informatie in de gevraagde vorm over te dragen, en volstaat materiaal dat er al ligt? |
+| Alternatieve route | Welke andere route lag open, en waarom werd het die niet? |
+| Terugvaloptie | Wat gebeurt er als de gekozen route vastloopt? |
+
 ### 3. Tegenlezing van het plan
 
-Een onafhankelijke tegenlezer beoordeelt het plan in een **verse context**, op het sterkste beschikbare model met hoge inspanning, en krijgt alleen het issue met de criteria en het plan. Niet de makende conversatie. De tegenlezer kiest zijn eigen skills.
+Een onafhankelijke tegenlezer beoordeelt het plan in een **verse context**, op het sterkste beschikbare model met hoge inspanning, en krijgt alleen het issue met de criteria en het plan. Niet de makende conversatie. De opdracht volgt [`samenwerken`](../../rules/samenwerken.md): doel en eindtoestand voorop, aanpak en skills bij de tegenlezer.
 
-**Afkeuren mag op precies vier gronden:**
+**Afkeuren mag op precies vijf gronden:**
 
 1. Een criterium dat niet toetsbaar is, of dat geen waarde voor de benoemde gebruiker beschrijft.
 2. Een plan dat de waarde uit de story niet levert.
 3. Een oplossingsrichting die de waarde ondergraaft of de volgende iteratie blokkeert.
 4. Een increment dat te groot is om in een keer waarde te leveren.
+5. Een plan dat geen alternatieve route of terugvaloptie heeft gewogen. De grond toetst of er gewogen is; de keuze zelf blijft bij de maker.
 
 **Afkeuren mag niet op:**
 
@@ -83,9 +96,9 @@ Na een geslaagde tegenlezing vraagt de agent de opdrachtgever om groen licht. Zo
 
 ### 5. Uitwerken en de review van het resultaat
 
-De maker kiest vooraf de lezerspersona bij het deliverable; afleiden uit de context mag, de keuze wordt ter controle benoemd in de PR-beschrijving of op een stopmoment. De stap begint met de skill-check uit [`skill-first`](../../../.cursor/rules/skill-first.mdc): eerst het manifest ([.agents/skills.json](../../skills.json)) controleren op een passende skill; ontbreekt die, dan staat dat expliciet in de PR-beschrijving en wordt het gat als issue overwogen. Daarna wordt het deliverable uitgewerkt met de passende specialist-skill: [`mbo-informatie-modelleur`](../mbo-informatie-modelleur/SKILL.md) voor informatiemodellen en payloads, [`okx-oeapi-scenario-uitwerking`](../okx-oeapi-scenario-uitwerking/SKILL.md) voor scenario's, het command `ontwerp-document` voor ontwerpen, `adr-opstellen` voor ADR's. Voor scripts en valideerbare definities stelt [`okx-test-persona`](../okx-test-persona/SKILL.md) eerst de testgevallen op en implementeert ze vóór de productiecode.
+De maker kiest vooraf de lezerspersona bij het deliverable; afleiden uit de context mag, de keuze wordt ter controle benoemd in de PR-beschrijving of op een stopmoment. De stap begint met de skill-check uit [`skill-first`](../../../.agents/rules/skill-first.md): eerst het manifest ([.agents/skills.json](../../skills.json)) controleren op een passende skill; ontbreekt die, dan staat dat expliciet in de PR-beschrijving en wordt het gat als issue overwogen. Daarna wordt het deliverable uitgewerkt met de passende specialist-skill: [`mbo-informatie-modelleur`](../mbo-informatie-modelleur/SKILL.md) voor informatiemodellen en payloads, [`okx-oeapi-scenario-uitwerking`](../okx-oeapi-scenario-uitwerking/SKILL.md) voor scenario's, het command `ontwerp-document` voor ontwerpen, `adr-opstellen` voor ADR's. Voor scripts en valideerbare definities stelt [`okx-test-persona`](../okx-test-persona/SKILL.md) eerst de testgevallen op en implementeert ze vóór de productiecode.
 
-Daarna de **onafhankelijke review, eigen sporen, verse contexten**. Geef elke reviewer alleen het issue met de criteria, het deliverable en zijn skill; niet de makende conversatie.
+Daarna de **onafhankelijke review, eigen sporen, verse contexten**. Geef elke reviewer alleen het issue met de criteria, het deliverable en zijn skill; niet de makende conversatie. De opdracht volgt [`samenwerken`](../../rules/samenwerken.md).
 
 - **Tester**: [`okx-requirements-tester`](../okx-requirements-tester/SKILL.md) loopt de testgevallen geval-voor-geval af; bij scripts en valideerbare definities zijn dat de gevallen van [`okx-test-persona`](../okx-test-persona/SKILL.md).
 - **Specialist**: [`okx-semantiek-review`](../okx-semantiek-review/SKILL.md) voor de vakinhoudelijke en semantische toets; bij tooling- of structuurwerk kan [`architecture-review`](../architecture-review/SKILL.md) de specialist zijn.
@@ -364,7 +377,7 @@ Zeven koppen, elk een label van een woord, en elke kop die niet van toepassing i
 
 ## Kaders
 
-- Governance: `.cursor/rules/okx-governance.mdc` (issues, PR's, alleen OKx-team merget;
+- Governance: `.agents/rules/okx-governance.md` (issues, PR's, alleen OKx-team merget;
   een agent merget nooit uit zichzelf en op Public nooit).
-- Stijl: `.cursor/rules/schrijfstijl.mdc`.
+- Stijl: `.agents/rules/schrijfstijl.md`.
 - Reviews niet door de maker: de reviewende subagent krijgt een schone opdracht zonder de maak-context.
