@@ -18,9 +18,13 @@ Wil je een harde blokkade in plaats van een bevestigingsvraag, zet dan "deny".
 """
 from __future__ import annotations
 
-import sys
 import json
+import pathlib
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from commandopositie import op_commandopositie  # noqa: E402  gedeeld met kopcontrole-github.py
 
 # Een installatie telt alleen op een commandopositie: aan het begin van een deelcommando,
 # eventueel na sudo, env of een omgevingsvariabele, en met een pad ervoor (.venv/bin/pip).
@@ -37,14 +41,6 @@ INSTALL_PATTERNS = [
     r"yarn\s+(add|global\s+add)\b",
 ]
 INSTALL = re.compile(r"(?:\S*/)?(?:" + "|".join(INSTALL_PATTERNS) + ")")
-
-# Tekst die geen commando is: de inhoud van een heredoc en alles tussen aanhalingstekens.
-HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1([^\n]*)\n.*?\n[ \t]*\2[ \t]*(?=\n|$)", re.S)
-QUOTED = re.compile(r"'[^']*'|\"(?:\\.|[^\"\\])*\"")
-# Waar een nieuw deelcommando begint.
-SEPARATOR = re.compile(r"&&|\|\||[;|(\n`]|\$\(")
-# Wat voor een commando mag staan zonder dat het het commando zelf is.
-PREFIX = re.compile(r"^(?:(?:sudo|env|exec|time|nohup|command)\s+(?:-\S+\s+)*|[A-Za-z_]\w*=\S*\s+)*")
 
 AGENT_MSG = (
     "Projecthook: installeer geen pakketten op de host. "
@@ -73,12 +69,7 @@ def command_from(raw: str) -> str:
 
 def installs(command: str) -> bool:
     """Waar als een deelcommando een installatie is; genoemde tekst telt niet."""
-    zonder_tekst = QUOTED.sub("''", HEREDOC.sub(lambda m: m.group(3), command))
-    for deel in SEPARATOR.split(zonder_tekst):
-        kern = PREFIX.sub("", deel.strip())
-        if INSTALL.match(kern):
-            return True
-    return False
+    return op_commandopositie(command, INSTALL)
 
 
 def decision(command: str) -> dict | None:

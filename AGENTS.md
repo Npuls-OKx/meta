@@ -35,7 +35,7 @@ De werkafspraken zijn levend; wijzigen via PR.
 3. **1 issue = 1 branch = 1 PR**, feature-branches vanaf `dev`, alleen het OKx-team merget ([CONTRIBUTING.md](CONTRIBUTING.md)).
 4. **Een agent merget nooit zelfstandig, en op `Npuls-OKx/Public` merget een agent nooit.** Zie [Mergen](#mergen).
 5. **Deliverables volgen de product-flow**: story met gebruiker en waarde, acceptatiecriteria in het issue, plan met tegenlezing, uitwerking met onafhankelijke review, waardevalidatie. Twee stopmomenten, beide bij de opdrachtgever: akkoord op de criteria, en groen licht op het plan. Zie [hieronder](#product-flow-samenvatting).
-6. Markdown-deliverables halen de voorcontrole: `python3 tools/scripts/validate-docs.py <pad>`.
+6. Markdown-deliverables halen de voorcontrole: `python3 tools/scripts/validate-docs.py <pad>`. Voor een pull request tekent de maker lokaal af met `python3 tools/scripts/aftekenen.py`; zie [Controles](.agents/README.md#controles).
 7. **Specificeren bovenop OEAPI gaat via een submodule, nooit via een fork.** De OEAPI-specificatie komt binnen als git-submodule op een vastgezet versielabel; het OKx-werk ligt daar als overlay bovenop. Zie [Specificeren bovenop OEAPI](#specificeren-bovenop-oeapi).
 
 ## Mergen
@@ -151,7 +151,7 @@ Uitgangspunt: het agent-harnas werkt in VS Code en is tool-onafhankelijk waar da
 - **Skills** (canoniek [.agents/skills/](.agents/skills/); `.claude/skills` is een symbolische link (symlink)): het overzicht met doel en herkomst staat in het manifest [.agents/skills.json](.agents/skills.json). OKx-specifieke skills en extern gevendorde skills (via `npx skills`) staan gescheiden beschreven; externe skills nooit rechtstreeks bewerken, aanpassingen via een adaptatie-wrapper. Werkwijze: [.agents/README.md](.agents/README.md).
 - **Commands** (canoniek [.agents/commands/](.agents/commands/); `.claude/commands` is een symbolische link (symlink)): herbruikbare opdrachten, o.a. `adr-opstellen`, `ontwerp-document`, `meeting-notulen-nl`, `release-notes`, `product-flow` en `presentatie`.
 - **Rules** (canoniek [.agents/rules/](.agents/rules/); `.claude/rules` is een symbolische link (symlink), zodat Claude Code ze vanzelf laadt): altijd geldend (`alwaysApply: true`; een agent die `.claude/rules` niet laadt, leest deze bij de start zelf uit `.agents/rules/`): `okx-governance`, `dev-omgeving`, `schrijfstijl`, `product-flow`, `vragen-nummeren`, `mapindeling`, `skill-first`, `samenwerken`; gebonden aan bestandspaden (`paths`): `docs-style` (`**/*.md`), `architecture-artifacts` (`architecture/**/*.md` en de platen).
-- **Hooks** ([.agents/hooks/](.agents/hooks/)): installatie-guard richting de dev-container, gekoppeld in [.claude/settings.json](.claude/settings.json).
+- **Hooks** ([.agents/hooks/](.agents/hooks/)): de installatie-guard richting de dev-container en de kopcontrole op elke tekst naar GitHub; beide gekoppeld in [.claude/settings.json](.claude/settings.json).
 
 ### Product-flow (samenvatting)
 

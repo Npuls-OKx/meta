@@ -36,4 +36,4 @@ Informatie die te complex is voor een invultabel of een gesprek, komt het best o
 
 ## Plek in de product-flow
 
-De rule werkt binnen de stappen van de [product-flow](../skills/okx-product-flow/SKILL.md). Het plan in stap 2 speelt zijn route vooraf door (wargame) en weegt zo ook een route buiten de eigen redenering; de tegenlezer in stap 3 toetst die afweging.
+De rule werkt binnen de stappen van de [product-flow](../skills/okx-product-flow/SKILL.md). Het plan in stap 2 speelt zijn route vooraf door (wargame) en weegt zo ook een route buiten de eigen redenering; de tegenlezer in stap 3 toetst die afweging. De eindstand toetst een controle waar dat kan: de lijst staat in [Controles](../README.md#controles), en de maker tekent een pull request lokaal af.
