@@ -27,17 +27,17 @@ flowchart LR
   T["Tekening<br/>deze map"] --> P["Persona<br/>wie is de lerende"]
   P --> U["Leerroute-uitwerking<br/>wat de instelling doet"]
   U --> S["Scenario-uitwerkingen<br/>per happy flow en afwijking"]
-  S --> V["Informatiemodel-modeldoorloop<br/>welke objecten bewegen"]
+  S --> V["Leerroute-uitwerking in het model<br/>welke objecten bewegen"]
 ```
 
-| Leerroute | Persona | Uitwerking | Scenario's | Modeldoorloop |
+| Leerroute | Persona | Uitwerking | Scenario's | In het model |
 |---|---|---|---|---|
-| 1 Regulier | [Jochem](../doc/persona_jochem.md) | [hoofddocument](../doc/leerroute-uitwerking-lr1.md), met leerroute 1 als basis | [1.1 tot 1.4](../doc/scenario-uitwerkingen/README.md) | [Jochem in het informatiemodel](../../../../model/informatiemodel/modeldoorloop-leerroute-1-jochem.md) |
+| 1 Regulier | [Jochem](../doc/persona_jochem.md) | [hoofddocument](../doc/leerroute-uitwerking-lr1.md), met leerroute 1 als basis | [1.1 tot 1.4](../doc/scenario-uitwerkingen/README.md) | [Jochem in het informatiemodel](../../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md) |
 | 2 Temporiseren | [Larissa](../doc/persona_larissa.md) | als verschil in het hoofddocument | [2.1 tot 2.4](../doc/scenario-uitwerkingen/README.md) | open, zie [#442](https://github.com/Npuls-OKx/meta/issues/442) |
 | 3 Versnellen | [Linda](../doc/persona_linda.md) | als verschil in het hoofddocument | [3.1 tot 3.4](../doc/scenario-uitwerkingen/README.md) | open, zie [#443](https://github.com/Npuls-OKx/meta/issues/443) |
 | 4 tot en met 9 | open, zie [#441](https://github.com/Npuls-OKx/meta/issues/441) | open | open | open |
 
-Het kaderscenario dat bij leerroute 1 hoort staat in Npuls-OKx/Public: [leerroute 1, regulier](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/kaderscenario's/leerroute-1-regulier.md). De werkwijze met deze drie lagen staat in [#440](https://github.com/Npuls-OKx/meta/issues/440), en de leerroutes komen samen in de milestone [Instellingsreizen per leerroute](https://github.com/Npuls-OKx/meta/milestone/24).
+Het leerroute scenario dat bij leerroute 1 hoort staat in Npuls-OKx/Public: [leerroute 1, regulier](https://github.com/Npuls-OKx/Public/blob/dev/Referentiemateriaal/kaderscenario's/leerroute-1-regulier.md). De werkwijze met deze drie lagen staat in [#440](https://github.com/Npuls-OKx/meta/issues/440), en de leerroutes komen samen in de milestone [Instellingsreizen per leerroute](https://github.com/Npuls-OKx/meta/milestone/24).
 
 ## Herkomst van de tekeningen
 

@@ -47,6 +47,16 @@
       "adaptatie": "okx-presentatie (het OKx-specifieke deel); de huisstijl zelf is Npuls-breed en wordt ongewijzigd gebruikt"
     },
     {
+      "naam": "okx-interactiespecificatie",
+      "type": "okx-specifiek",
+      "doel": "De vorm van een interactiespecificatie: per kiesbare eenheid het contract tussen twee componenten, als document om te bekijken. Draagt de maten, de casus vooraf en de koprij per operatietabel."
+    },
+    {
+      "naam": "okx-json-bericht-in-beeld",
+      "type": "okx-specifiek",
+      "doel": "Tekent de indeling van een JSON-bericht als plaat in de vorm van een JSON-viewer, met de typen uit RFC 8259 en JSON Schema; voor een payload van een leverancier of een instelling die naast het OKx-model wordt gelegd."
+    },
+    {
       "naam": "okx-koppelingspecificatie",
       "type": "okx-specifiek",
       "doel": "Vaste opbouw en conventies voor koppelingspecificaties en payload-specificaties: verplichte inleiding, kern naar voren, veldnaamgeving, schema- en boomconventies, indienchecklist."
@@ -62,9 +72,9 @@
       "doel": "De lezersroute vormgeven: de route in delen met een vraag per deel, de verdieping in vier vaste regels, en de platen in de Npuls-vormtaal uit tools/scripts/teken-npuls-plaat.py, met een versie volgens SemVer op elk beeld."
     },
     {
-      "naam": "okx-modeldoorloop",
+      "naam": "okx-leerroute-uitwerking-model",
       "type": "okx-specifiek",
-      "doel": "Een persona stap voor stap in het informatiemodel uitdrukken (MIM 1 en 2): regeltabel per processtap, controle tegen de platen, beelden in ArchiMate-vormtaal en het gegenereerde leesdocument met bijlage en vragen, met het invulblad als eigen bestand."
+      "doel": "Een persona stap voor stap in het informatiemodel uitdrukken (MIM 1 en 2): regeltabel per processtap, controle tegen de platen, beelden in ArchiMate-vormtaal met de herkomst in beeld (eerder ontstaan, ontstaat hier, groepen ernaast), metingen van invoer, herkomst en gebruik, en het gegenereerde leesdocument met bijlage en vragen, met het invulblad als eigen bestand."
     },
     {
       "naam": "okx-oeapi-scenario-uitwerking",
@@ -114,7 +124,7 @@
     {
       "naam": "okx-schrijfstijl-review",
       "type": "okx-specifiek",
-      "doel": "Onafhankelijke schrijfstijl-reviewer: toetst teksten tegen schrijfstijl.mdc en de stijl-lessen (leestekens, kern, aard-niet-stand); eigen spoor in stap 3 van de product-flow."
+      "doel": "Onafhankelijke schrijfstijl-reviewer: toetst teksten tegen de rule schrijfstijl en de stijl-lessen (leestekens, kern, aard-niet-stand); eigen spoor in stap 3 van de product-flow."
     },
     {
       "naam": "okx-semantiek-review",

@@ -17,7 +17,7 @@ Je bent de **specialist-reviewer**, niet de maker. Je input is het deliverable (
 1. **Semantisch kader.** Begrippen conform de ankertabel in het begrippenkader (`architecture/docs/specificatie/leerroute-uitwerking/doc/begrippenkader.md`): specificatie versus aanbod versus verbintenis versus resultaat; subtypen voluit en met backquotes (`opleidingsprogrammaspecificatie`); leeruitkomst als sleutel.
 2. **Terminologieregels.** "Koppeling" (informatiestroom tussen twee componenten) versus "koppelvlak" (alle koppelingen van een component); "onderwijsspecificatiestructuur", niet "boom"; "momentopname (snapshot)"; geen verzonnen termen; Nederlands met de IT-vakterm tussen haakjes.
 3. **Resultaatbegrippen.** Onderwijsresultaten op leeruitkomsten (ROSA Kernmodel Onderwijsinformatie); voorwaarden in behaalde leeruitkomsten, niet in doorlopen specificaties.
-4. **Schrijfstijl.** `.cursor/rules/schrijfstijl.mdc`: kort en feitelijk, geen em-dash-accenten, bullets en tabellen boven proza, show don't tell (figuren bij voorbeelden).
+4. **Schrijfstijl.** `.agents/rules/schrijfstijl.md`: kort en feitelijk, geen em-dash-accenten, bullets en tabellen boven proza, show don't tell (figuren bij voorbeelden).
 5. **Consistentie binnen het deliverable.** Zelfde term voor hetzelfde begrip, overal; enums en figuren in lijn met de tekst.
 
 ## Uitvoer
