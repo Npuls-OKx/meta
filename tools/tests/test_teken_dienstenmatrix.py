@@ -16,6 +16,11 @@ from pathlib import Path
 WORTEL = Path(__file__).resolve().parent.parent.parent
 KETEN = WORTEL / "architecture/docs/specificatie/interactieketen-onderwijsaanbod/README.md"
 
+# De ketens in deze repository, als lijst en niet als glob: een keten die nog in een oudere vorm
+# staat breekt de tests dan niet, en een keten die ontbreekt faalt met haar naam (#594).
+KETENS = ["interactieketen-onderwijsaanbod", "interactieketen-keuzedelen"]
+SPECMAP = WORTEL / "architecture/docs/specificatie"
+
 spec = importlib.util.spec_from_file_location(
     "matrix", WORTEL / "tools/scripts/teken-dienstenmatrix.py")
 dm = importlib.util.module_from_spec(spec)
@@ -260,6 +265,25 @@ class Exitcode(unittest.TestCase):
 
 
 class InDezeRepository(unittest.TestCase):
+
+    def test_given_elke_keten_when_toetsen_then_sluit_elke_claim_en_elk_contract_aan(self):
+        bekend = dm.dienstenlijst()
+        for keten in KETENS:
+            with self.subTest(keten=keten):
+                readme = SPECMAP / keten / "README.md"
+                self.assertTrue(readme.is_file(), f"de keten {keten} ontbreekt")
+                rijen = dm.claims(readme)
+                self.assertTrue(rijen, f"{keten} claimt geen dienst")
+                self.assertEqual(dm.bevindingen_van(rijen, bekend), [], keten)
+                aanduidingen = sorted({a for r in rijen
+                                       for a in re.findall(r"IS-[A-Z]{2}-\d+", r["eenheid_vol"])})
+                for aanduiding in aanduidingen:
+                    svg, meldingen = dm.teken_interactie(rijen, aanduiding)
+                    self.assertIsNotNone(svg, aanduiding)
+                    self.assertEqual(meldingen, [], aanduiding)
+                    klaar, meldingen = dm.contract_per_dienst(readme.parent, rijen, aanduiding)
+                    self.assertTrue(klaar, f"{aanduiding} draagt hoofdstuk 3 niet per dienst")
+                    self.assertEqual(meldingen, [], aanduiding)
 
     def test_given_de_keten_in_deze_repository_when_toetsen_then_heeft_elke_dienst_beide_rollen(self):
         rijen = dm.claims(KETEN)

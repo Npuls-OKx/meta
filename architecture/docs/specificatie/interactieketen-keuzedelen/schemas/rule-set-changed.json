@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/rule-set-changed/voorstel",
+  "title": "Rule set changed",
+  "DutchName": "Regelset-gewijzigd",
+  "$comment": "Voorstel van de interactieketen keuzedelen, IS-KD-01 (werkbrief W7). Het lichaam van de melding regelset-gewijzigd, met dezelfde veldnamen als specification-changed/alfa. De melding draagt de aanleiding en laat de regelset bij de bezitter (U4, melden en dan ophalen).",
+  "type": "object",
+  "required": [
+    "ruleSetId",
+    "oldVersion",
+    "newVersion",
+    "changeClass"
+  ],
+  "properties": {
+    "ruleSetId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "regelsetId"
+    },
+    "oldVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "DutchName": "oudeVersie"
+    },
+    "newVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "DutchName": "nieuweVersie"
+    },
+    "changeClass": {
+      "enum": [
+        "additief",
+        "brekend"
+      ],
+      "DutchName": "wijzigingsklasse",
+      "$comment": "additief laat een lopend keuzemoment op de gepinde versie; brekend leidt tot een verwerkingsuitkomst. Of deze lijst gelijk wordt aan die van specification-changed/alfa is een signalering"
+    }
+  }
+}

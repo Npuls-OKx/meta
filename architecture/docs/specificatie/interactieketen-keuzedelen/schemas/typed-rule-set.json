@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/typed-rule-set/voorstel",
+  "title": "Typed rule set",
+  "DutchName": "Regelset in getypeerde vorm",
+  "$comment": "Voorstel van de interactieketen keuzedelen, IS-KD-01 (werkbrief W1). De getypeerde vorm uit besluit B2 van de opdrachtgever: benoemde bereiken als opsomming of selectie, en regels met een regeltype en de parameters die bij dat type horen. rule-set/alfa draagt de regels als vrije objecten en eist appliesTo; besluit B4 maakt appliesTo optioneel, omdat ruleSetReferences op de specificatie leidend is. Een eigen bestandsnaam naast rule-set.json, zodat het vastgelegde schema onaangeroerd blijft tot de kerngroep techniek de vorm vaststelt. student-choice-rule/voorstel van de keten onderwijsaanbod typeert dezelfde regel in een andere vorm; beide staan als signalering in beide ketens. Zolang dit schema voorstel is eindigt de $id op /voorstel.",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "name",
+    "rules"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "id"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "DutchName": "versie"
+    },
+    "name": {
+      "type": "string",
+      "DutchName": "naam"
+    },
+    "description": {
+      "type": "string",
+      "DutchName": "omschrijving"
+    },
+    "appliesTo": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "vanToepassingOp",
+      "$comment": "optioneel met besluit B4; in rule-set/alfa verplicht"
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scope"
+      },
+      "DutchName": "bereiken"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      },
+      "DutchName": "regels",
+      "$comment": "alle regels gelden samen (EN-semantiek)"
+    }
+  },
+  "$defs": {
+    "scope": {
+      "title": "Scope",
+      "DutchName": "Bereik",
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "$comment": "precies een van specificationIds en selection",
+      "oneOf": [
+        {
+          "required": [
+            "specificationIds"
+          ]
+        },
+        {
+          "required": [
+            "selection"
+          ]
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "id"
+        },
+        "name": {
+          "type": "string",
+          "DutchName": "naam"
+        },
+        "specificationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "DutchName": "specificatieIds",
+          "$comment": "de opsomming: de set ligt vast"
+        },
+        "selection": {
+          "$ref": "#/$defs/selection",
+          "DutchName": "selectie",
+          "$comment": "het criterium ligt vast en de set volgt op het peilmoment"
+        }
+      }
+    },
+    "selection": {
+      "title": "Selection",
+      "DutchName": "Selectie",
+      "type": "object",
+      "required": [
+        "terms"
+      ],
+      "$comment": "EN tussen de termen, OF binnen een term",
+      "properties": {
+        "terms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/term"
+          },
+          "DutchName": "termen"
+        }
+      }
+    },
+    "term": {
+      "title": "Term",
+      "DutchName": "Term",
+      "type": "object",
+      "required": [
+        "attribute",
+        "values"
+      ],
+      "properties": {
+        "attribute": {
+          "type": "string",
+          "DutchName": "attribuut",
+          "$comment": "een veld van education-specification/alfa, zoals programmeType, electiveUnitClass of status"
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "DutchName": "waarden"
+        }
+      }
+    },
+    "rule": {
+      "title": "Rule",
+      "DutchName": "Regel",
+      "type": "object",
+      "required": [
+        "id",
+        "ruleType",
+        "parameters"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "id"
+        },
+        "ruleType": {
+          "type": "string",
+          "DutchName": "regelType",
+          "$comment": "open lijst, zodat een afnemer een onbekend type aantreft en reden onbekendRegeltype geeft in plaats van de payload bij de validatie af te wijzen. Vastgestelde waarden: kiesbaarheid, deelnamevoorwaarde, keuzeomvang, beschikbaarheid. Een waarde erbij is MINOR en gaat langs de kerngroep techniek"
+        },
+        "parameters": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/eligibilityParameters"
+            },
+            {
+              "$ref": "#/$defs/preconditionParameters"
+            },
+            {
+              "$ref": "#/$defs/volumeParameters"
+            },
+            {
+              "$ref": "#/$defs/availabilityParameters"
+            },
+            {
+              "type": "object",
+              "$comment": "een regeltype dat nog niet is vastgesteld"
+            }
+          ],
+          "$comment": "de parametervorm hangt aan ruleType; de takken onder allOf leggen die binding vast. Een type dat de kerngroep techniek nog niet vaststelde valt in de laatste tak",
+          "DutchName": "parameters"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ruleType": {
+                "const": "kiesbaarheid"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "$ref": "#/$defs/eligibilityParameters"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ruleType": {
+                "const": "deelnamevoorwaarde"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "$ref": "#/$defs/preconditionParameters"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ruleType": {
+                "const": "keuzeomvang"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "$ref": "#/$defs/volumeParameters"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ruleType": {
+                "const": "beschikbaarheid"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "$ref": "#/$defs/availabilityParameters"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "eligibilityParameters": {
+      "DutchName": "Parameters kiesbaarheid",
+      "type": "object",
+      "required": [
+        "scopeId"
+      ],
+      "properties": {
+        "scopeId": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "bereikId"
+        }
+      }
+    },
+    "preconditionParameters": {
+      "DutchName": "Parameters deelnamevoorwaarde",
+      "type": "object",
+      "required": [
+        "targetSpecificationId",
+        "requiredLearningOutcomes"
+      ],
+      "properties": {
+        "targetSpecificationId": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "doelSpecificatieId"
+        },
+        "requiredLearningOutcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/requiredLearningOutcome"
+          },
+          "DutchName": "vereisteLeeruitkomsten"
+        }
+      }
+    },
+    "requiredLearningOutcome": {
+      "DutchName": "Vereiste leeruitkomst",
+      "type": "object",
+      "required": [
+        "learningOutcomeId",
+        "status"
+      ],
+      "properties": {
+        "learningOutcomeId": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "leeruitkomstId"
+        },
+        "status": {
+          "enum": [
+            "behaald"
+          ],
+          "DutchName": "status"
+        }
+      }
+    },
+    "volumeParameters": {
+      "DutchName": "Parameters keuzeomvang",
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "volume"
+          ]
+        },
+        {
+          "required": [
+            "count"
+          ]
+        }
+      ],
+      "properties": {
+        "scopeId": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "bereikId",
+          "$comment": "zonder bereik geldt de regel over de hele keuzecontext"
+        },
+        "volume": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "$ref": "https://okx.npuls.nl/schema/volume/alfa",
+              "DutchName": "min"
+            },
+            "max": {
+              "$ref": "https://okx.npuls.nl/schema/volume/alfa",
+              "DutchName": "max"
+            }
+          },
+          "DutchName": "omvang",
+          "$comment": "Omvanggrenzen: een ondergrens en een bovengrens, elk in de vorm van volume/alfa"
+        },
+        "count": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "DutchName": "min"
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0,
+              "DutchName": "max"
+            }
+          },
+          "DutchName": "aantal"
+        }
+      }
+    },
+    "availabilityParameters": {
+      "DutchName": "Parameters beschikbaarheid",
+      "type": "object",
+      "required": [
+        "targetSpecificationId"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "locationIds"
+          ]
+        },
+        {
+          "required": [
+            "period"
+          ]
+        }
+      ],
+      "properties": {
+        "targetSpecificationId": {
+          "type": "string",
+          "format": "uuid",
+          "DutchName": "doelSpecificatieId"
+        },
+        "locationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "DutchName": "locatieIds"
+        },
+        "period": {
+          "$ref": "https://okx.npuls.nl/schema/period/alfa",
+          "DutchName": "periode"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "uitsnede-keuzedelen",
+  "titel": "Van keuzedeelruimte en regelset via gepland keuzedeelaanbod naar verbintenis en lesgroep",
+  "herkomst": "Interactieketen keuzedelen; objecttypen uit architecture/model/informatiemodel/informatiemodel.json",
+  "rij_labels": [
+    "de keuzedeelruimte en haar regels",
+    "het keuzedeel en zijn structuur",
+    "het geplande keuzedeelaanbod",
+    "de keuze en de verbintenissen",
+    "de groepen en het rooster"
+  ],
+  "objecten": [
+    {"naam": "Keuzedeelruimte", "rij": 0},
+    {"naam": "Student keuze regelset", "rij": 0, "noot": "IS-KD-01 levert haar als eigen object"},
+
+    {"naam": "Keuzedeel specificatie", "rij": 1},
+    {"naam": "Onderwijseenheid specificatie", "rij": 1},
+    {"naam": "Leeronderdeel specificatie", "rij": 1},
+
+    {"naam": "Keuzedeel aanbod", "rij": 2, "noot": "IS-KD-02 ontsluit het met periode en locatie"},
+    {"naam": "Onderwijseenheid aanbod", "rij": 2},
+    {"naam": "Leergelegenheid", "rij": 2},
+
+    {"naam": "Aanmelding", "rij": 3},
+    {"naam": "Keuzedeel aanbod verbintenis", "rij": 3},
+    {"naam": "Onderwijseenheid aanbod verbintenis", "rij": 3},
+    {"naam": "Leergelegenheid verbintenis", "rij": 3},
+
+    {"naam": "Planningsgroep", "rij": 4},
+    {"naam": "Plaatsingsgroep", "rij": 4},
+    {"naam": "Lesgroep", "rij": 4},
+    {"naam": "Lesgelegenheid", "rij": 4}
+  ],
+  "verberg": []
+}

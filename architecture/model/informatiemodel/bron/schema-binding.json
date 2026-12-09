@@ -37,6 +37,10 @@
       "soort": "vervoer",
       "reden": "Zegt welke randvoorwaarde bij het plannen onvervulbaar bleef, als code met omschrijving en de betrokken specificatie-ids. De veldtabel van is-oa-04 bindt `bottlenecks` aan de geschonden randvoorwaarde en noemt geen objecttype; regels.md draagt de codelijst als aanzet, met een genormeerde codelijst nog te volgen. Het bericht staat nooit alleen: het is genest in de aanbodinstantie van education-offering.json. Alleen involvedSpecificationIds wijst naar objecttypen."
     },
+    "choice-processing-outcome.json": {
+      "soort": "vervoer",
+      "reden": "Overlay op processing-status.json: wat het inrichten van een keuzemoment opleverde, met een verwijzing naar het ingerichte, de toegepaste regelsetversie en een reden. Het draagt verwijzingen en een toestand, geen eigen onderwerp."
+    },
     "code.json": {
       "soort": "waardeobject",
       "landt_op": [
@@ -120,6 +124,21 @@
           "examenplanspecificatie": "Summatieve resultaat structuur"
         }
       }
+    },
+    "elective-space-overlay.json": {
+      "soort": "begrip",
+      "draagt": [
+        "Keuzedeelruimte",
+        "Keuzedeel specificatie"
+      ],
+      "reden": "Overlay op education-specification.json, op dezelfde array educationSpecifications: de landelijke code op een specificatie en de voorsortering op het manifest-item van de keuzedeelruimte. Het schema draagt zelf geen typeveld; de laag volgt uit specificationType in het dragende schema. De voorsortering is een eigenschap van de relatie tussen keuzedeelruimte en keuzedeel."
+    },
+    "eligibility-outcome.json": {
+      "soort": "begrip",
+      "mist_objecttype": [
+        "Kiesbaarheidsuitkomst"
+      ],
+      "reden": "Het oordeel van het studentkeuzesysteem welke specificaties een student op een peilmoment mag kiezen, met per specificatie de reden. Het heeft een eigen onderwerp, maar het informatiemodel kent geen objecttype voor de uitkomst, het keuzemoment of de keuzecontext; dat staat als signalering in de keten keuzedelen."
     },
     "expertise-profile.json": {
       "soort": "begrip",
@@ -213,6 +232,10 @@
       ],
       "reden": "Het pint alleen een versie van een ander object: `specificationId` plus `version` plus de relatiesoort. informatiemodel.json kent geen objecttype voor een manifestregel, en drie veldtabellen noemen er ook geen: is-oa-01 4.6 en 4.8 zeggen `de gepinde versie per onderdeel`, is-oa-03 zegt `legt per onderdeel de versie vast waarop de planning rust`. De waarden in `relation` benoemen welke modelrelatie geldt (onderdeel-van of variant-van, regels.md), niet een objecttype. De drie velden staan hieronder wel als attribuutsoort van de houdende specificatielaag, want daar staat het veld."
     },
+    "notification-envelope.json": {
+      "soort": "vervoer",
+      "reden": "Richt het kanaal in: de soort van een melding, haar eigen id en het moment van ontstaan. Kanaaleigenschappen (U5), geen objecttype."
+    },
     "offering-open-for-application.json": {
       "soort": "begrip",
       "draagt": [
@@ -245,6 +268,13 @@
         "Verzoek tot Aanbod / Intekening op specificatie"
       ]
     },
+    "offering-search-result.json": {
+      "soort": "begrip",
+      "draagt": [
+        "Keuzedeel aanbod"
+      ],
+      "reden": "Het antwoord van de zoekvraag: per aanbod de sleutel met de kenmerken waarop gefilterd wordt (status, locatie, periode, groepen). Elk element heeft een eigen identiteit in offeringId; in de keten keuzedelen is dat een Keuzedeel aanbod."
+    },
     "offering-status-changed.json": {
       "soort": "vervoer",
       "reden": "Het draagt de aanleiding en niets meer: een verwijzing naar het aanbod (offeringId, version, specificationReference) met de statusovergang eromheen. Het schema zegt dat zelf: de melding laat de inhoud bij de bezitter, conform U4 melden en dan ophalen. oldStatus en newStatus zijn het voor en na van de attribuutsoort status op de aanbodlaag, die education-offering.json al draagt; offeringType wijst alleen aan welke laag de melding betreft. eventId is een kanaaleigenschap (U5). Het veld offeringType blijft hier als discriminator vermeld omdat het de laag aanwijst waarover de melding gaat, niet omdat het schema die laag draagt."
@@ -270,6 +300,10 @@
     "processing-status.json": {
       "soort": "vervoer",
       "reden": "Draagt een status met twee verwijzingen, de specificatie en het opleidingsaanbod, en geen eigen objecttype. Waarop de status terugslaat verschilt per eenheid: is-oa-03 (bericht 3) bindt hem aan `Verzoek tot Aanbod / Intekening op specificatie`, is-oa-01 (4.2) noemt hem de toestand van de inname zonder objecttype, is-oa-04 de planpoging op `Opleiding aanbod` en is-oa-06 (C4) verwerkingsinformatie zonder objecttype. Die vier lezingen van hetzelfde veld staan als gat."
+    },
+    "request-error.json": {
+      "soort": "vervoer",
+      "reden": "Het lichaam bij een HTTP-foutcode: een code, een omschrijving en de betrokken parameters. Eigenschappen van het contract, geen objecttype."
     },
     "result-model.json": {
       "soort": "waardeobject",
@@ -307,6 +341,14 @@
         "Onderwijslocatie type"
       ],
       "reden": "Draagt een objecttype en verwijst met locationIds naar Onderwijslocatie, zonder dat objecttype zelf te dragen. De tabel De schemas in is-oa-02 noemt beide objecttypen bij dit schema; de locatie zelf volgt location.json."
+    },
+    "rule-set-changed.json": {
+      "soort": "vervoer",
+      "reden": "Het lichaam van een melding: de aanleiding dat een regelset een nieuwe versie kreeg, met de oude en de nieuwe versie en de wijzigingsklasse. De regelset blijft bij de bezitter (U4)."
+    },
+    "rule-set-reference.json": {
+      "soort": "vervoer",
+      "reden": "Het draagt alleen verwijzingen naar een regelset: ruleSetId plus version, met de periode waarin die versie gold. De regelset zelf komt over typed-rule-set.json."
     },
     "rule-set.json": {
       "soort": "begrip",
@@ -348,6 +390,10 @@
       "soort": "vervoer",
       "reden": "Een statusmelding. `objectId` verwijst naar de specificatie, `oldStatus` en `newStatus` zijn twee waarden van de attribuutsoort `status` die education-specification.json al op het objecttype zet, met dezelfde zes waarden (concept, vastgesteld, gepubliceerd, gedeactiveerd, gearchiveerd, vervallen). De overgang is een gebeurtenis en geen objecteigenschap. IS-OA-01 4.3 en IS-OA-07 L6 binden het onderwerp aan `Opleiding specificatie` als wortel van de opgenomen structuur, maar dat is de aanwijzer, niet het begrip."
     },
+    "specification-summary.json": {
+      "soort": "vervoer",
+      "reden": "Overlay op specification-reference.json voor het antwoord van een lijstopvraag: de velden die een selectie-bereik nodig heeft, overgenomen van de specificatie zelf. Het draagt geen eigen onderwerp; de specificatie komt over education-specification.json."
+    },
     "student-choice-rule.json": {
       "soort": "begrip",
       "draagt": [
@@ -358,6 +404,13 @@
     "subscription.json": {
       "soort": "vervoer",
       "reden": "Richt het afleverkanaal in: callbackUrl plus de soorten melding waarop een partij zich abonneert, met het id dat de server in de respons toekent. De veldtabel van is-oa-03 (bericht 4) noemt alle drie de velden inrichting van de koppeling, en is-oa-04 (Abonnement, de voorwaarde) zegt dat zij daarmee buiten het informatiemodel staan (U5). Het bericht vervalt zodra de aflevering over een bus of broker loopt. Geen enkel veld wijst naar een objecttype."
+    },
+    "typed-rule-set.json": {
+      "soort": "begrip",
+      "draagt": [
+        "Student keuze regelset"
+      ],
+      "reden": "De regelset in de getypeerde vorm van besluit B2: eigen identiteit met id en versie, benoemde bereiken en regels met een regeltype. Draagt hetzelfde objecttype als rule-set.json, met een eigen bestandsnaam zolang de vorm voorstel is. Bereik en regel zijn delen van de regelset en hebben in het informatiemodel geen eigen objecttype. Staat in architecture/docs/specificatie/interactieketen-keuzedelen/schemas/typed-rule-set.json met $id op /voorstel."
     },
     "volume.json": {
       "soort": "waardeobject",

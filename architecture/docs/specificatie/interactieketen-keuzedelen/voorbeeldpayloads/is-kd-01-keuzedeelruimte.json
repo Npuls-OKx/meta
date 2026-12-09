@@ -1,0 +1,151 @@
+{
+  "educationSpecifications": [
+    {
+      "id": "fb5be5ae-faa0-4b4b-8085-474fce9aae08",
+      "specificationType": "keuzedeelruimtespecificatie",
+      "version": "0.1.0",
+      "parentSpecificationId": "7ae25c1e-ee27-43a2-a001-761ee39ea5c7",
+      "name": "Keuzedeelruimte",
+      "description": "Ruimte binnen de kwalificatie die met keuzedelen wordt ingevuld.",
+      "status": "gepubliceerd",
+      "studyLoad": {
+        "value": 720,
+        "unit": "SBU"
+      },
+      "cohort": "2026",
+      "validFrom": "2026-08-01",
+      "validUntil": null,
+      "ruleSetReferences": [
+        "e4037953-17d6-40a4-9e59-92ec1f9c19a8"
+      ],
+      "manifest": [
+        {
+          "specificationId": "beaaaf4c-b267-41f7-9b8d-ac9a19a7dfe1",
+          "version": "0.1.0",
+          "relation": "referentie",
+          "presortedFor": {
+            "learningRoute": "leerroute-1",
+            "targetGroup": "regulier"
+          }
+        },
+        {
+          "specificationId": "afcf61eb-4dd4-4451-adec-2fb741ab2984",
+          "version": "0.1.0",
+          "relation": "referentie",
+          "presortedFor": {
+            "learningRoute": "leerroute-1",
+            "targetGroup": "regulier"
+          }
+        },
+        {
+          "specificationId": "8a65a727-c407-45eb-ae7e-5c022d427a5f",
+          "version": "0.1.0",
+          "relation": "referentie",
+          "presortedFor": {
+            "learningRoute": "leerroute-1",
+            "targetGroup": "regulier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beaaaf4c-b267-41f7-9b8d-ac9a19a7dfe1",
+      "specificationType": "opleidingsprogrammaspecificatie",
+      "version": "0.1.0",
+      "parentSpecificationId": null,
+      "name": "K0037 Farmaceutische Patientenzorg",
+      "status": "gepubliceerd",
+      "studyLoad": {
+        "value": 480,
+        "unit": "SBU"
+      },
+      "programmeType": "keuzedeelprogramma",
+      "electiveUnitClass": "beroepsspecifiek-verdiepend",
+      "validFrom": "2026-08-01",
+      "codes": [
+        {
+          "codeType": "keuzedeelcode",
+          "code": "K0037"
+        }
+      ]
+    },
+    {
+      "id": "3e1a6db0-4c7f-48c7-bf24-7625ea3e79a2",
+      "specificationType": "onderwijseenheidspecificatie",
+      "version": "0.1.0",
+      "parentSpecificationId": "beaaaf4c-b267-41f7-9b8d-ac9a19a7dfe1",
+      "name": "D1-K1 Voert farmaceutische patientenzorg uit",
+      "status": "gepubliceerd",
+      "studyLoad": {
+        "value": 480,
+        "unit": "SBU"
+      }
+    },
+    {
+      "id": "2e1490d9-9b04-41f2-b687-82a6b9b4ba30",
+      "specificationType": "leeronderdeelspecificatie",
+      "version": "0.1.0",
+      "parentSpecificationId": "3e1a6db0-4c7f-48c7-bf24-7625ea3e79a2",
+      "name": "Het medicatieoverzicht opstellen",
+      "status": "gepubliceerd",
+      "studyLoad": {
+        "value": 240,
+        "unit": "SBU"
+      }
+    },
+    {
+      "id": "7994912f-c858-4ef2-b861-e2b45e91a8b9",
+      "specificationType": "leeronderdeelspecificatie",
+      "version": "0.1.0",
+      "parentSpecificationId": "3e1a6db0-4c7f-48c7-bf24-7625ea3e79a2",
+      "name": "Zorg aan specifieke doelgroepen",
+      "status": "gepubliceerd",
+      "studyLoad": {
+        "value": 240,
+        "unit": "SBU"
+      }
+    },
+    {
+      "id": "afcf61eb-4dd4-4451-adec-2fb741ab2984",
+      "specificationType": "opleidingsprogrammaspecificatie",
+      "version": "0.1.0",
+      "parentSpecificationId": null,
+      "name": "K0262 ARBO, kwaliteitszorg en hulpverlening geschikt voor niveau 3",
+      "status": "gepubliceerd",
+      "studyLoad": {
+        "value": 240,
+        "unit": "SBU"
+      },
+      "programmeType": "keuzedeelprogramma",
+      "electiveUnitClass": "algemeen-verbredend",
+      "validFrom": "2026-08-01",
+      "codes": [
+        {
+          "codeType": "keuzedeelcode",
+          "code": "K0262"
+        }
+      ]
+    },
+    {
+      "id": "8a65a727-c407-45eb-ae7e-5c022d427a5f",
+      "specificationType": "opleidingsprogrammaspecificatie",
+      "version": "0.1.0",
+      "parentSpecificationId": null,
+      "name": "K0023 Digitale vaardigheden gevorderd",
+      "status": "gepubliceerd",
+      "studyLoad": {
+        "value": 240,
+        "unit": "SBU"
+      },
+      "programmeType": "keuzedeelprogramma",
+      "electiveUnitClass": "algemeen-verbredend",
+      "validFrom": "2026-08-01",
+      "codes": [
+        {
+          "codeType": "keuzedeelcode",
+          "code": "K0023"
+        }
+      ]
+    }
+  ]
+}

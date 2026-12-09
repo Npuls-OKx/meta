@@ -16,6 +16,11 @@ WORTEL = Path(__file__).resolve().parent.parent.parent
 SPECIFICATIE = WORTEL / "architecture/docs/specificatie/interactieketen-onderwijsaanbod"
 MODEL = WORTEL / "architecture/model/informatiemodel/informatiemodel.json"
 
+# De ketens in deze repository, als lijst en niet als glob: een keten die nog in een oudere vorm
+# staat breekt de tests dan niet, en een keten die ontbreekt faalt met haar naam (#594).
+KETENS = ["interactieketen-onderwijsaanbod", "interactieketen-keuzedelen"]
+SPECMAP = WORTEL / "architecture/docs/specificatie"
+
 spec = importlib.util.spec_from_file_location("erd", WORTEL / "tools/scripts/teken-bericht-erd.py")
 erd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(erd)
@@ -329,6 +334,20 @@ class Exitcode(unittest.TestCase):
 
 
 class InDezeRepository(unittest.TestCase):
+
+    def test_given_elke_keten_when_controleren_then_lopen_de_erds_niet_achter(self):
+        bekend, relaties = erd.lees_model(MODEL)
+        binding = erd.lees_binding(WORTEL / erd.BINDING)
+        for keten in KETENS:
+            map_ = SPECMAP / keten
+            self.assertTrue(map_.is_dir(), f"de keten {keten} ontbreekt")
+            bestanden = sorted(map_.glob("is-??-*.md"))
+            self.assertTrue(bestanden, f"{keten} draagt geen interactiespecificatie")
+            for bestand in bestanden:
+                with self.subTest(bestand=bestand.name):
+                    _, veranderd = erd.verwerk(bestand, bekend, relaties, controleer=True,
+                                               binding=binding)
+                    self.assertFalse(veranderd, f"draai tools/scripts/teken-bericht-erd.py op {bestand.name}")
 
     def test_given_is_oa_01_when_controleren_then_lopen_de_erds_niet_achter(self):
         """De ERDs komen uit het model en de binding; lopen zij achter, dan klopt het document niet."""

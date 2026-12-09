@@ -19,6 +19,17 @@ from pathlib import Path
 WORTEL = Path(__file__).resolve().parent.parent.parent
 SPECIFICATIE = WORTEL / "architecture/docs/specificatie/interactieketen-onderwijsaanbod"
 
+# De ketens in deze repository, als lijst en niet als glob: een keten die nog in een oudere vorm
+# staat breekt de tests dan niet, en een keten die ontbreekt faalt met haar naam (#594).
+KETENS = ["interactieketen-onderwijsaanbod", "interactieketen-keuzedelen"]
+SPECMAP = WORTEL / "architecture/docs/specificatie"
+# Een keten die schema's van een andere keten hergebruikt, zoekt ook daar.
+HERGEBRUIK = {"interactieketen-keuzedelen": ["interactieketen-onderwijsaanbod",
+                                             "interactieketen-student-instroom"]}
+# Een keten die nog op een andere branch staat: haar schema's ontbreken tot de merge, en dan
+# telt alleen de melding dat zij ontbreken niet mee. Staat de keten er, dan telt alles (#594).
+NOG_NIET_OP_DEV = {"interactieketen-student-instroom": "PR 387"}
+
 spec = importlib.util.spec_from_file_location(
     "controleer_interactiespec", WORTEL / "tools/scripts/controleer-interactiespec.py"
 )
@@ -236,6 +247,25 @@ class Herkenning(unittest.TestCase):
 
 
 class InDezeRepository(unittest.TestCase):
+
+    def test_given_elke_keten_when_checked_then_every_payload_validates(self):
+        public = WORTEL / ci.PUBLIC_STANDAARD
+        if not public.is_dir():
+            self.skipTest(f"{ci.PUBLIC_STANDAARD} ontbreekt; zet Npuls-OKx/Public ernaast")
+        for keten in KETENS:
+            with self.subTest(keten=keten):
+                map_ = SPECMAP / keten
+                self.assertTrue(map_.is_dir(), f"de keten {keten} ontbreekt")
+                mappen = [map_ / "schemas"] + [SPECMAP / k / "schemas" for k in HERGEBRUIK.get(keten, [])]
+                uitkomsten, gaten, bevindingen = ci.controleer(map_, mappen + [public])
+                ontbreekt = [k for k in HERGEBRUIK.get(keten, [])
+                             if k in NOG_NIET_OP_DEV and not (SPECMAP / k).is_dir()]
+                if ontbreekt:
+                    bevindingen = [b for b in bevindingen
+                                   if "staat in geen van de schemamappen" not in b]
+                self.assertEqual(bevindingen, [], keten)
+                self.assertEqual([p.plek for p in gaten], [], keten)
+                self.assertTrue(uitkomsten, f"{keten} draagt geen enkele voorbeeldpayload")
     """De controle op de interactiespecificatie onderwijsaanbod zelf."""
 
     def test_given_the_specification_in_this_repository_when_checked_then_no_findings(self):

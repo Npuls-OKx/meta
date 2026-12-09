@@ -1,0 +1,124 @@
+{
+  "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+  "choiceContextSpecificationId": "fb5be5ae-faa0-4b4b-8085-474fce9aae08",
+  "choiceContextVersion": "0.1.0",
+  "referenceMoment": "2027-11-01T09:00:00+01:00",
+  "evaluation": "uitgevoerd",
+  "appliedRuleSets": [
+    {
+      "ruleSetId": "e4037953-17d6-40a4-9e59-92ec1f9c19a8",
+      "version": "0.1.0"
+    }
+  ],
+  "resolvedScopes": [
+    {
+      "scopeId": "7ebd6409-6d9b-43a8-a7da-bf8b0344d542",
+      "specificationReferences": [
+        {
+          "specificationId": "afcf61eb-4dd4-4451-adec-2fb741ab2984",
+          "version": "0.1.0"
+        },
+        {
+          "specificationId": "8a65a727-c407-45eb-ae7e-5c022d427a5f",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "scopeId": "9aef757f-a035-45cc-a05f-fcce6f944919",
+      "specificationReferences": [
+        {
+          "specificationId": "beaaaf4c-b267-41f7-9b8d-ac9a19a7dfe1",
+          "version": "0.1.0"
+        },
+        {
+          "specificationId": "7dfef831-5552-459b-b00e-a59541d0eb03",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  ],
+  "alreadyChosen": [
+    {
+      "specificationId": "afcf61eb-4dd4-4451-adec-2fb741ab2984",
+      "version": "0.1.0"
+    }
+  ],
+  "remainingVolume": {
+    "value": 480,
+    "unit": "SBU"
+  },
+  "outcomes": [
+    {
+      "specificationReference": {
+        "specificationId": "beaaaf4c-b267-41f7-9b8d-ac9a19a7dfe1",
+        "version": "0.1.0"
+      },
+      "eligible": true,
+      "offeringReferences": [
+        {
+          "offeringId": "daffa71f-d6dc-470e-9914-4477ea15075f",
+          "version": "0.1.0",
+          "status": "gepland",
+          "locationId": "59807057-a6f1-473b-9084-114644557a68",
+          "period": {
+            "start": "2028-02-07",
+            "end": "2028-04-14"
+          },
+          "groups": [
+            {
+              "id": "55169145-f993-4bfe-8b89-888807820d8d",
+              "name": "KD-K0037-28-P7",
+              "capacity": 24
+            }
+          ]
+        }
+      ],
+      "reasons": []
+    },
+    {
+      "specificationReference": {
+        "specificationId": "8a65a727-c407-45eb-ae7e-5c022d427a5f",
+        "version": "0.1.0"
+      },
+      "eligible": false,
+      "offeringReferences": [],
+      "reasons": [
+        {
+          "code": "keuzeomvangOnhaalbaar",
+          "description": "Met dit keuzedeel erbij staat de keuze op 480 SBU en blijft 240 SBU open, die binnen deze regelset alleen met een keuzedeel van 480 SBU uit het opgesomde bereik te vullen is.",
+          "involvedRuleIds": [
+            "af41e88a-2dc6-4122-81d7-cce89c330732",
+            "4e09f11f-cf7c-4843-9d18-41defa0c5b44",
+            "2fdd9b2e-a6af-40f1-8bfc-a6b51aa74e83"
+          ]
+        }
+      ]
+    },
+    {
+      "specificationReference": {
+        "specificationId": "7dfef831-5552-459b-b00e-a59541d0eb03",
+        "version": "0.1.0"
+      },
+      "eligible": false,
+      "offeringReferences": [],
+      "reasons": [
+        {
+          "code": "vereisteLeeruitkomstOpen",
+          "description": "De vereiste leeruitkomst draagt nog geen status behaald.",
+          "involvedRuleIds": [
+            "2839cce6-8c64-4ee6-9dc2-30300c9e11f5"
+          ]
+        },
+        {
+          "code": "buitenLocatieOfPeriode",
+          "description": "Dit keuzedeel wordt op een andere locatie aangeboden dan de locatie in de vraag.",
+          "involvedRuleIds": [
+            "43764a77-8148-4173-832a-6ccf6c8bcb8f"
+          ]
+        }
+      ]
+    }
+  ],
+  "reasons": []
+}

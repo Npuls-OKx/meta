@@ -1,0 +1,35 @@
+{
+  "programmeOfferingId": "daffa71f-d6dc-470e-9914-4477ea15075f",
+  "programmeOfferingVersion": "0.2.0",
+  "students": [
+    {
+      "id": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+      "personIdentifier": "b1f0c7d2-5a84-4e3b-9f61-2c7d8e45a013",
+      "givenName": "Jochem",
+      "familyName": "de Vries"
+    }
+  ],
+  "associations": [
+    {
+      "id": "94929546-836e-4447-8e63-7270206c5855",
+      "associationType": "onderwijseenheid-aanbod-verbintenis",
+      "parentAssociationId": "2175f89c-8564-400a-bff3-8bf641ff2c94",
+      "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+      "offeringId": "bcc133dd-8e0b-4745-8324-68e0e852d514",
+      "state": "ingeschreven",
+      "stateChangedAt": "2027-11-20T14:00:00+01:00"
+    },
+    {
+      "id": "91c7831c-8509-4c0e-8489-de6d48bd36ef",
+      "associationType": "leergelegenheid-verbintenis",
+      "parentAssociationId": "94929546-836e-4447-8e63-7270206c5855",
+      "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+      "offeringId": "6d7a7201-eea3-4655-a3a7-dc8807b95a74",
+      "state": "ingeschreven",
+      "stateChangedAt": "2028-01-12T15:00:00+01:00",
+      "placementGroupIds": [
+        "72c85a81-c42c-4e75-b79d-19b1768dc25d"
+      ]
+    }
+  ]
+}

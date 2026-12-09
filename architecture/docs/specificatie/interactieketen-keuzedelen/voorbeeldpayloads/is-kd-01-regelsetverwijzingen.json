@@ -1,0 +1,16 @@
+{
+  "ruleSetReferences": [
+    {
+      "ruleSetId": "e4037953-17d6-40a4-9e59-92ec1f9c19a8",
+      "version": "0.1.0",
+      "validFrom": "2027-09-01",
+      "validUntil": "2027-11-14"
+    },
+    {
+      "ruleSetId": "e4037953-17d6-40a4-9e59-92ec1f9c19a8",
+      "version": "0.2.0",
+      "validFrom": "2027-11-15",
+      "validUntil": null
+    }
+  ]
+}
