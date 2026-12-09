@@ -109,7 +109,8 @@ De kolom Veld draagt de Engelse sleutel die over de koppeling gaat, de kolom Ned
 | `learningOpportunities[].unitOfferingId` | onderwijseenheidAanbodId | uuid | 1 | `Onderwijseenheid aanbod` | F4-07: B1-K1, leerjaar 1 |
 | `learningOpportunities[].roomType` | onderwijslocatieTypeCode | string | 1 | `Onderwijslocatie type` | de code uit [room-type.json](../interactieketen-onderwijsaanbod/schemas/room-type.json) van IS-OA-02; het model legt geen lijn van de leergelegenheid hierheen (W5) |
 | `learningOpportunities[].expertiseProfileId` | expertiseOfFunctieprofielId | uuid | 0..1 | `Expertise of functieprofiel` | [expertise-profile.json](../interactieketen-onderwijsaanbod/schemas/expertise-profile.json) van IS-OA-02; zelfde ontbrekende lijn (W5) |
-| `learningOpportunities[].groupIds` | plaatsingsgroepIds | array uuid | 1..n | `Plaatsingsgroep` | F4-07: twee groepen van 24, zelfde ontbrekende lijn (W5) |
+| `learningOpportunities[].groupIds` | groepIds | array uuid | 1..n | `Plaatsingsgroep`, `Planningsgroep` of `Lesgroep` | F4-07: twee plaatsingsgroepen van 24, zelfde ontbrekende lijn (W5) |
+| `learningOpportunities[].groupType` | groepssoort | enum | 1 | `Plaatsingsgroep`, `Planningsgroep` of `Lesgroep` | besluit 9 december 2026; de soort van alle groepen in `groupIds` |
 | `groups` | plaatsingsgroepen | array | 1..n | `Plaatsingsgroep` | de vorm van [group.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/group.json) |
 | `groups[].id` | plaatsingsgroepId | uuid | 1 | `Plaatsingsgroep` | [casus.md](casus.md), komt uit IS-SI-03 |
 | `groups[].name` | naam | string | 1 | `Plaatsingsgroep` | F4-06: APO26-1A |
@@ -156,14 +157,22 @@ erDiagram
     }
     "Plaatsingsgroep" {
         string learningOpportunities_groupIds FK "1..n"
+        string learningOpportunities_groupType "1"
         string groups "1..n"
         string groups_id PK "1"
         string groups_name "1"
         string groups_capacity "1"
     }
+    "Planningsgroep" {
+        string learningOpportunities_groupIds FK "1..n"
+        string learningOpportunities_groupType "1"
+    }
+    "Lesgroep" {
+        string learningOpportunities_groupIds FK "1..n"
+        string learningOpportunities_groupType "1"
+    }
     "Lesgelegenheid" { }
     "Competenties / Skills" { }
-    "Planningsgroep" { }
     "Inzicht" { }
     "Kennis" { }
     "Vaardigheid" { }
@@ -239,7 +248,8 @@ sequenceDiagram
 | `sessions[].end` | eindtijdstip | datum-tijd (RFC 3339) | 1 | `Lesgelegenheid` | F4-08: twee lesuren van de instelling |
 | `sessions[].learningOpportunityId` | leergelegenheidId | uuid | 1 | `Lesgelegenheid` | het model laat `Leergelegenheid` de `Lesgelegenheid` aggregeren |
 | `sessions[].locationId` | onderwijslocatieId | uuid | 1 | `Onderwijslocatie` | F4-08: het lokaaltype is lokaal 2.14 geworden |
-| `sessions[].groupId` | plaatsingsgroepId | uuid | 1 | `Plaatsingsgroep` | de groep die deze les afneemt (W6) |
+| `sessions[].groupId` | groepId | uuid | 1 | `Plaatsingsgroep`, `Planningsgroep` of `Lesgroep` | de groep die deze les afneemt (W6) |
+| `sessions[].groupType` | groepssoort | enum | 1 | `Plaatsingsgroep`, `Planningsgroep` of `Lesgroep` | besluit 9 december 2026: `plaatsingsgroep`, `planningsgroep` of `lesgroep` |
 | `sessions[].staffIds` | medewerkerIds | array uuid | 0..n | `Medewerker` | F4-08: de docent, vooraf bepaald of op expertise gekozen |
 | `locations` | locaties | array | 0..n | `Onderwijslocatie` | de vorm van [location.json](https://github.com/Npuls-OKx/Public/blob/dev/Informatie-en-gegevensmodellen/schemas/location.json), met `locationType` `ruimte` |
 | `staff` | medewerkers | array | 0..n | `Medewerker` | voorstel |
@@ -279,6 +289,15 @@ erDiagram
     }
     "Plaatsingsgroep" {
         string sessions_groupId FK "1"
+        string sessions_groupType "1"
+    }
+    "Planningsgroep" {
+        string sessions_groupId FK "1"
+        string sessions_groupType "1"
+    }
+    "Lesgroep" {
+        string sessions_groupId FK "1"
+        string sessions_groupType "1"
     }
     "Medewerker" {
         string sessions_staffIds FK "0..n"
@@ -286,7 +305,6 @@ erDiagram
         string staff_id PK "1"
         string staff_personnelNumber "0..1"
     }
-    "Planningsgroep" { }
 ```
 
 | Lijn | Betekenis |

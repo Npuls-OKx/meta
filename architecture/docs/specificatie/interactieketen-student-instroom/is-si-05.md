@@ -109,7 +109,8 @@ De kolom Veld draagt de Engelse sleutel die over de koppeling gaat, de kolom Ned
 | `learningOpportunities[].status` | status | enum | 1 | `Leergelegenheid` | F4-08 zet `geroosterd`, W2 |
 | `sessions[].id` | lesgelegenheidId | uuid | 1 | `Lesgelegenheid` | casus.md, ontstaat bij het roosteren |
 | `sessions[].learningOpportunityId` | leergelegenheidId | uuid | 1 | `Lesgelegenheid` | het informatiemodel laat de leergelegenheid de lesgelegenheid aggregeren |
-| `sessions[].groupId` | plaatsingsgroepId | uuid | 0..1 | `Plaatsingsgroep` | casus.md; F4-09 laat de planner een eigen lesgroep vormen |
+| `sessions[].groupId` | groepId | uuid | 0..1 | `Plaatsingsgroep`, `Planningsgroep` of `Lesgroep` | casus.md; F4-09 laat de planner een eigen lesgroep vormen |
+| `sessions[].groupType` | groepssoort | enum | 0..1 | `Plaatsingsgroep`, `Planningsgroep` of `Lesgroep` | besluit 9 december 2026: `plaatsingsgroep`, `planningsgroep` of `lesgroep`, verplicht naast `groupId` |
 | `sessions[].start` | aanvangstijdstip | datum-tijd (RFC 3339) | 1 | `Lesgelegenheid` | F4-08, maandag 1 september 09:00 |
 | `sessions[].end` | eindtijdstip | datum-tijd (RFC 3339) | 1 | `Lesgelegenheid` | F4-08, tot 11:00 |
 | `sessions[].locationId` | onderwijslocatieId | uuid | 0..1 | `Onderwijslocatie` | F4-08, het lokaaltype is een lokaalnummer geworden |
@@ -153,6 +154,15 @@ erDiagram
     }
     "Plaatsingsgroep" {
         uuid sessions_groupId FK "0..1"
+        enum sessions_groupType "0..1"
+    }
+    "Planningsgroep" {
+        uuid sessions_groupId FK "0..1"
+        enum sessions_groupType "0..1"
+    }
+    "Lesgroep" {
+        uuid sessions_groupId FK "0..1"
+        enum sessions_groupType "0..1"
     }
     "Onderwijslocatie" {
         uuid sessions_locationId FK "0..1"
@@ -165,7 +175,6 @@ erDiagram
         uuid staff_id PK "1"
         string staff_personnelNumber "0..1"
     }
-    "Planningsgroep" { }
 ```
 
 | Lijn | Betekenis |
