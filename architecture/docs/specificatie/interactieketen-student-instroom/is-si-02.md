@@ -119,7 +119,7 @@ De kolom Veld draagt de Engelse sleutel die over de koppeling gaat, de kolom Ned
 | `associations[].stateChangedAt` | toestandGewijzigdOp | datum-tijd (RFC 3339) | 1 | `Opleidingsprogramma aanbod verbintenis` | voorstel; `gewijzigdSinds` filtert hierop |
 | `associations[].placementGroupIds` | plaatsingsgroepIds | array | 0..n | `Plaatsingsgroep` | voorstel; de groep zelf komt met O3 |
 
-Het niveau staat in een veld en niet in een schema per niveau, want de velden zijn over de niveaus gelijk en de dienst `verbintenistoestand` draagt de toestand per niveau. Welk objecttype een verbintenis is, leest een afnemer af aan haar soort. De reeks noemt alleen de bekostigde verbintenissen die de kernregistratie houdt; de onderwijseenheid staat erin voor een ingeschreven keuzedeel.
+Het niveau staat in een veld en niet in een schema per niveau, want de velden zijn over de niveaus gelijk en de dienst `verbintenistoestand` draagt de toestand per niveau. Welk objecttype een verbintenis is, leest een afnemer af aan haar soort. Over deze koppeling levert de kernregistratie alleen de drie bekostigde soorten hieronder; de onderwijseenheid staat erin voor een ingeschreven keuzedeel. Het schema draagt ook de verbintenissen op de leergelegenheid en de lesgelegenheid, voor de componenten die ze houden.
 
 | Waarde van `associations[].associationType` | Objecttype | Aanbod waarnaar `offeringId` wijst |
 |---|---|---|

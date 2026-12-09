@@ -85,10 +85,12 @@
             "enum": [
               "opleiding-aanbod-verbintenis",
               "opleidingsprogramma-aanbod-verbintenis",
-              "onderwijseenheid-aanbod-verbintenis"
+              "onderwijseenheid-aanbod-verbintenis",
+              "leergelegenheid-verbintenis",
+              "lesgelegenheid-verbintenis"
             ],
             "DutchName": "verbintenisType",
-            "$comment": "besluit 9 december 2026: de kernregistratie houdt alleen de bekostigde verbintenissen, voor bekostiging, kwalificering en diplomering richting RIO en DUO. Dat zijn de verbintenis op de opleiding, op het opleidingsprogramma en op een ingeschreven keuzedeel; de onderwijseenheid staat hier alleen voor dat keuzedeel. De verbintenissen op een leergelegenheid en een lesgelegenheid houdt het component dat ze maakt, en het studentvolgsysteem krijgt ze allemaal. De soort zegt op welk niveau de verbintenis hangt en welk objecttype zij is."
+            "$comment": "voorstel: de vijf verbintenissoorten die het informatiemodel draagt. De soort zegt op welk niveau de verbintenis hangt en welk objecttype zij is. Elk component levert de soorten die het zelf houdt (besluit 9 december 2026): de kernregistratie alleen de bekostigde, de opleiding, het opleidingsprogramma en een ingeschreven keuzedeel; het studentkeuzesysteem en het roostersysteem ook die op de gelegenheden."
           },
           "parentAssociationId": {
             "type": [
@@ -147,7 +149,9 @@
                 "associationType": {
                   "enum": [
                     "opleidingsprogramma-aanbod-verbintenis",
-                    "onderwijseenheid-aanbod-verbintenis"
+                    "onderwijseenheid-aanbod-verbintenis",
+                    "leergelegenheid-verbintenis",
+                    "lesgelegenheid-verbintenis"
                   ]
                 }
               },
