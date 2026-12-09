@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe het studentkeuzesysteem de verbintenissen van een student op een gekozen keuzedeel en zijn lesgroep aan het leermanagementsysteem levert, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketen keuzedelen](README.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F6-16 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-16---studentkeuzesysteem-stuurt-verbintenis-en-lesgroep-naar-het-lms), en het contract van [IS-SI-06](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md) |
+| **Kaderstelling** | De [interactieketen keuzedelen](README.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F6-16 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-16---studentkeuzesysteem-stuurt-verbintenis-en-lesgroep-naar-het-lms), en het contract van [IS-SI-06](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md) |
 | **Inhoud** | Vijf operaties, elk met een link naar het contract dat haar draagt, twee berichten met de keuzedeelpayload, en twee voorbeeldpayloads die valideren |
 | **Status** | Voorstel: het studentkeuzesysteem claimt verbintenistoestand-aanbieder en plaatsingsgroep-aanbieder op het contract van IS-SI-06 van de keten student-instroom ([PR 387](https://github.com/Npuls-OKx/meta/pull/387)), waar de kernregistratie dezelfde diensten aan de leeromgeving levert |
 
@@ -64,7 +64,7 @@ sequenceDiagram
 
 ## 3. Operaties en berichtspecificatie
 
-Elke operatie hier voert het contract van [IS-SI-06](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md) uit, met de nummers van dat contract. Een leverancier bouwt `/verbintenissen` en `/plaatsingsgroepen` per bezitter. De foutafhandeling staat daar, de objecttypen in het [informatiemodel](../../../model/informatiemodel/informatiemodel.md).
+Elke operatie hier voert het contract van [IS-SI-06](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md) uit, met de nummers van dat contract. Een leverancier bouwt `/verbintenissen` en `/plaatsingsgroepen` per bezitter. De foutafhandeling staat daar, de objecttypen in het [informatiemodel](../../../model/informatiemodel/informatiemodel.md).
 
 #### verbintenistoestand-aanbieder, bij het studentkeuzesysteem
 
@@ -72,12 +72,12 @@ Elke operatie hier voert het contract van [IS-SI-06](https://github.com/Npuls-OK
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O1 | `GET /verbintenissen` · ophalen | [IS-SI-06, O1](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md#o1--get-verbintenissen--ophalen) | `aanbodId` wijst het keuzedeelaanbod aan; het antwoord draagt de verbintenis op de eenheid en op de leergelegenheid |
-| O2 | webhook `verbintenistoestand-gewijzigd` · melden | [IS-SI-06, O2](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md#o2--webhook-verbintenistoestand-gewijzigd--melden) | niets |
+| O1 | `GET /verbintenissen` · ophalen | [IS-SI-06, O1](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md#o1--get-verbintenissen--ophalen) | `aanbodId` wijst het keuzedeelaanbod aan; het antwoord draagt de verbintenis op de eenheid en op de leergelegenheid |
+| O2 | webhook `verbintenistoestand-gewijzigd` · melden | [IS-SI-06, O2](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md#o2--webhook-verbintenistoestand-gewijzigd--melden) | niets |
 
 **Bericht: de verbintenissen voor de leeromgeving**
 
-Schema `offering-association.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/schemas/offering-association.json)) · voorbeeldpayload [`is-kd-09-verbintenissen.json`](voorbeeldpayloads/is-kd-09-verbintenissen.json)
+Schema `offering-association.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/schemas/offering-association.json)) · voorbeeldpayload [`is-kd-09-verbintenissen.json`](voorbeeldpayloads/is-kd-09-verbintenissen.json)
 
 <!-- erd -->
 ```mermaid
@@ -145,12 +145,12 @@ Deze dienst host de `callbackUrl` voor O2 en roept O1 aan.
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O3 | `GET /plaatsingsgroepen` · ophalen | [IS-SI-06, O3](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md#o3--get-plaatsingsgroepen--ophalen) | De lesgroep K0037-P7-A op de leergelegenheid |
-| O4 | webhook `plaatsingsgroep-gewijzigd` · melden | [IS-SI-06, O4](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md#o4--webhook-plaatsingsgroep-gewijzigd--melden) | niets |
+| O3 | `GET /plaatsingsgroepen` · ophalen | [IS-SI-06, O3](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md#o3--get-plaatsingsgroepen--ophalen) | De lesgroep K0037-P7-A op de leergelegenheid |
+| O4 | webhook `plaatsingsgroep-gewijzigd` · melden | [IS-SI-06, O4](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md#o4--webhook-plaatsingsgroep-gewijzigd--melden) | niets |
 
 **Bericht: de lesgroep**
 
-Schema `placement-group.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/schemas/placement-group.json)) · voorbeeldpayload [`is-kd-09-lesgroep.json`](voorbeeldpayloads/is-kd-09-lesgroep.json)
+Schema `placement-group.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/schemas/placement-group.json)) · voorbeeldpayload [`is-kd-09-lesgroep.json`](voorbeeldpayloads/is-kd-09-lesgroep.json)
 
 <!-- erd -->
 ```mermaid
@@ -207,7 +207,7 @@ Deze dienst host de `callbackUrl` voor O4 en roept O3 aan.
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O5 | `POST /abonnementen` · aanleveren | [IS-SI-06, O5](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md#o5--post-abonnementen--aanleveren) | niets |
+| O5 | `POST /abonnementen` · aanleveren | [IS-SI-06, O5](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-06.md#o5--post-abonnementen--aanleveren) | niets |
 
 #### afleverabonnement-afnemer, bij het leermanagementsysteem
 
@@ -227,5 +227,5 @@ Deze dienst registreert de `callbackUrl` van de leeromgeving met O5.
 
 | Punt | Stand |
 |---|---|
-| Wie de verbintenis aan de leeromgeving levert: het studentkeuzesysteem hier, de kernregistratie in IS-SI-06 | S34 in [signaleringen.md](signaleringen.md) |
+| Wie de verbintenis op de gelegenheid en de lesgroep aan de leeromgeving levert: het studentkeuzesysteem hier, het roostersysteem in beeld F4-10; de kernregistratie levert in IS-SI-06 alleen de bekostigde | S34 in [signaleringen.md](signaleringen.md) |
 | Of de leeromgeving de student als persoon van het identiteitsbeheer krijgt, zoals F4-10 zegt | IS-SI-06, hoofdstuk 1 |

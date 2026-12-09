@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe het roostersysteem het rooster van een gekozen keuzedeel en de geroosterde verbintenis van een student aan het studentkeuzesysteem levert, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketen keuzedelen](README.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F6-14 en F6-15 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-14---roostersysteem-ontsluit-de-geroosterde-leergelegenheid-naar-het-studentkeuzesysteem), en het contract van [IS-SI-05](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md) |
+| **Kaderstelling** | De [interactieketen keuzedelen](README.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F6-14 en F6-15 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-14---roostersysteem-ontsluit-de-geroosterde-leergelegenheid-naar-het-studentkeuzesysteem), en het contract van [IS-SI-05](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md) |
 | **Inhoud** | Zes operaties, elk met een link naar het contract dat haar draagt, drie berichten met de keuzedeelpayload, en drie voorbeeldpayloads die valideren |
 | **Status** | Voorstel: het contract staat in IS-SI-05 van de keten student-instroom ([PR 387](https://github.com/Npuls-OKx/meta/pull/387)), als voorstel |
 
@@ -68,7 +68,7 @@ sequenceDiagram
 
 ## 3. Operaties en berichtspecificatie
 
-Elke operatie hier voert het contract van [IS-SI-05](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md) uit, met de nummers van dat contract. Het roostersysteem bouwt `/verbintenissen` voor de verbintenissen die bij het roosteren ontstaan, zoals in IS-SI-05. De foutafhandeling staat daar, de objecttypen in het [informatiemodel](../../../model/informatiemodel/informatiemodel.md).
+Elke operatie hier voert het contract van [IS-SI-05](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md) uit, met de nummers van dat contract. Het roostersysteem bouwt `/verbintenissen` voor de verbintenissen die bij het roosteren ontstaan, zoals in IS-SI-05. De foutafhandeling staat daar, de objecttypen in het [informatiemodel](../../../model/informatiemodel/informatiemodel.md).
 
 #### geroosterd-onderwijsaanbod-aanbieder, bij het roostersysteem
 
@@ -76,13 +76,13 @@ Elke operatie hier voert het contract van [IS-SI-05](https://github.com/Npuls-OK
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O1 | `GET /geroosterd-aanbod` · ophalen | [IS-SI-05, O1](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o1--get-geroosterd-aanbod--ophalen) | Het rooster op het keuzedeelaanbod K0037 |
-| O2 | `GET /geroosterd-aanbod/{id}` · ophalen | [IS-SI-05, O2](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o2--get-geroosterd-aanbodid--ophalen) | niets |
-| O3 | webhook `rooster-vastgesteld` · melden | [IS-SI-05, O3](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o3--webhook-rooster-vastgesteld--melden) | `programmeOfferingId` wijst het keuzedeelaanbod aan |
+| O1 | `GET /geroosterd-aanbod` · ophalen | [IS-SI-05, O1](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o1--get-geroosterd-aanbod--ophalen) | Het rooster op het keuzedeelaanbod K0037 |
+| O2 | `GET /geroosterd-aanbod/{id}` · ophalen | [IS-SI-05, O2](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o2--get-geroosterd-aanbodid--ophalen) | niets |
+| O3 | webhook `rooster-vastgesteld` · melden | [IS-SI-05, O3](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o3--webhook-rooster-vastgesteld--melden) | `programmeOfferingId` wijst het keuzedeelaanbod aan |
 
 **Bericht: rooster vastgesteld**
 
-Schema `schedule-notification.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/schemas/schedule-notification.json)) · voorbeeldpayload [`is-kd-08-rooster-vastgesteld.json`](voorbeeldpayloads/is-kd-08-rooster-vastgesteld.json)
+Schema `schedule-notification.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/schemas/schedule-notification.json)) · voorbeeldpayload [`is-kd-08-rooster-vastgesteld.json`](voorbeeldpayloads/is-kd-08-rooster-vastgesteld.json)
 
 <!-- erd -->
 ```mermaid
@@ -102,7 +102,7 @@ erDiagram
 
 **Bericht: het rooster van het keuzedeel**
 
-Schema `timetable.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/schemas/timetable.json)) · voorbeeldpayload [`is-kd-08-rooster.json`](voorbeeldpayloads/is-kd-08-rooster.json)
+Schema `timetable.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/schemas/timetable.json)) · voorbeeldpayload [`is-kd-08-rooster.json`](voorbeeldpayloads/is-kd-08-rooster.json)
 
 <!-- erd -->
 ```mermaid
@@ -151,7 +151,7 @@ erDiagram
 | `programmeOfferingId`, `programmeOfferingVersion` | `opleidingsprogrammaAanbodId`, `-Versie` | uuid, semver | 1 | ja | `Keuzedeel aanbod` | voorstel |
 | `period`, `determinedAt` | `periode`, `vastgesteldOp` | object, date-time | 1 | ja | het rooster | voorstel |
 | `learningOpportunities[]` | `leergelegenheden[]` | array van `id`, `courseOfferingId`, `name`, `status` | 1..n | ja | `Leergelegenheid`, onder `Onderwijseenheid aanbod` | voorstel |
-| `sessions[]` | `lessen[]` | array van `id`, `learningOpportunityId`, `groupId`, `start`, `end`, `locationId`, `staffIds` | 1..n | ja | `Lesgelegenheid`, met `Lesgroep`, `Onderwijslocatie` en `Medewerker` | voorstel |
+| `sessions[]` | `lessen[]` | array van `id`, `learningOpportunityId`, `groupId`, `groupType`, `start`, `end`, `locationId`, `staffIds` | 1..n | ja | `Lesgelegenheid`, met `Lesgroep`, `Onderwijslocatie` en `Medewerker` | voorstel |
 | `locations[]`, `staff[]` | `locaties[]`, `medewerkers[]` | array | 0..n | nee | `Onderwijslocatie`, `Medewerker` | voorstel |
 
 #### geroosterd-onderwijsaanbod-afnemer, bij het studentkeuzesysteem
@@ -166,12 +166,12 @@ Deze dienst host de `callbackUrl` voor O3 en roept O1 en O2 aan.
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O4 | `GET /verbintenissen` · ophalen | [IS-SI-05, O4](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o4--get-verbintenissen--ophalen) | De verbintenis van Jochem op de leergelegenheid van K0037 |
-| O5 | webhook `verbintenis-geroosterd` · melden | [IS-SI-05, O5](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o5--webhook-verbintenis-geroosterd--melden) | niets |
+| O4 | `GET /verbintenissen` · ophalen | [IS-SI-05, O4](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o4--get-verbintenissen--ophalen) | De verbintenis van Jochem op de leergelegenheid van K0037 |
+| O5 | webhook `verbintenis-geroosterd` · melden | [IS-SI-05, O5](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o5--webhook-verbintenis-geroosterd--melden) | niets |
 
 **Bericht: de geroosterde verbintenis**
 
-Schema `scheduled-enrolment.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/schemas/scheduled-enrolment.json)) · voorbeeldpayload [`is-kd-08-verbintenis-geroosterd.json`](voorbeeldpayloads/is-kd-08-verbintenis-geroosterd.json)
+Schema `scheduled-enrolment.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/schemas/scheduled-enrolment.json)) · voorbeeldpayload [`is-kd-08-verbintenis-geroosterd.json`](voorbeeldpayloads/is-kd-08-verbintenis-geroosterd.json)
 
 <!-- erd -->
 ```mermaid
@@ -235,7 +235,7 @@ Deze dienst host de `callbackUrl` voor O5 en roept O4 aan.
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O6 | `POST /abonnementen` · aanleveren | [IS-SI-05, O6](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o6--post-abonnementen--aanleveren) | niets |
+| O6 | `POST /abonnementen` · aanleveren | [IS-SI-05, O6](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-05.md#o6--post-abonnementen--aanleveren) | niets |
 
 #### afleverabonnement-afnemer, bij het studentkeuzesysteem
 

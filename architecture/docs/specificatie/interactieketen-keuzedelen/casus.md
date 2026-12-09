@@ -7,7 +7,7 @@ De kolom Bron zegt waar de identificatie vandaan komt.
 | Bron | Betekenis |
 |---|---|
 | Onderwijsaanbod | De [casus van de keten onderwijsaanbod](../interactieketen-onderwijsaanbod/casus.md) draagt dit object al; uuid en versie staan hier onveranderd |
-| Student-instroom | De casus van de keten student-instroom ([PR 387](https://github.com/Npuls-OKx/meta/pull/387), op commit [`aeed361`](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/casus.md)) draagt dit object al |
+| Student-instroom | De casus van de keten student-instroom ([PR 387](https://github.com/Npuls-OKx/meta/pull/387), op commit [`c00187a`](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/casus.md)) draagt dit object al |
 | Eerdere uitwerking | De [eerdere uitwerking keuzedelen kiesbaar maken](https://github.com/Npuls-OKx/meta/blob/fb15800/architecture/docs/specificatie/koppelvlak-keuzedeel-kiesbaar/README.md) gaf het object deze uuid; zij blijft staan |
 | Deze keten | Het object krijgt hier zijn eerste uuid |
 

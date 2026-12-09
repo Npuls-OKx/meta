@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe het studentkeuzesysteem de keuze van een student op een keuzedeel aan de kernregistratie aanlevert, en hoe de kernregistratie de inschrijving op dat keuzedeel terugmeldt, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketen keuzedelen](README.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F6-08 en F6-11 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-08---studentkeuzesysteem-stuurt-jochems-verbintenissen-op-k0037-naar-de-kernregistratie), en de contracten van [IS-SI-01](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.md) en [IS-SI-02](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md) |
+| **Kaderstelling** | De [interactieketen keuzedelen](README.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F6-08 en F6-11 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-08---studentkeuzesysteem-stuurt-jochems-verbintenissen-op-k0037-naar-de-kernregistratie), en de contracten van [IS-SI-01](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.md) en [IS-SI-02](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md) |
 | **Inhoud** | Zeven operaties, elk met een link naar het contract dat haar draagt, twee berichten met de keuzedeelpayload, en twee voorbeeldpayloads die valideren |
 | **Status** | Voorstel: de contracten staan in de keten student-instroom ([PR 387](https://github.com/Npuls-OKx/meta/pull/387)), als voorstel |
 
@@ -80,12 +80,12 @@ Elke operatie hier voert een contract uit dat in de keten student-instroom staat
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O1 | `POST /aanmeldingen` · aanleveren | [IS-SI-01, O1](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.md#o1--post-aanmeldingen--aanleveren) | `offeringId` wijst het keuzedeelaanbod aan; het studentkeuzesysteem levert aan in plaats van de voorziening voor centraal aanmelden |
-| O2 | `GET /aanmeldingen/{id}` · ophalen | [IS-SI-01, O2](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.md#o2--get-aanmeldingenid--ophalen) | niets |
+| O1 | `POST /aanmeldingen` · aanleveren | [IS-SI-01, O1](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.md#o1--post-aanmeldingen--aanleveren) | `offeringId` wijst het keuzedeelaanbod aan; het studentkeuzesysteem levert aan in plaats van de voorziening voor centraal aanmelden |
+| O2 | `GET /aanmeldingen/{id}` · ophalen | [IS-SI-01, O2](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.md#o2--get-aanmeldingenid--ophalen) | niets |
 
 **Bericht: de keuze als aanmelding**
 
-Schema `application.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/schemas/application.json)) · voorbeeldpayload [`is-kd-05-keuze.json`](voorbeeldpayloads/is-kd-05-keuze.json)
+Schema `application.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/schemas/application.json)) · voorbeeldpayload [`is-kd-05-keuze.json`](voorbeeldpayloads/is-kd-05-keuze.json)
 
 <!-- erd -->
 ```mermaid
@@ -131,7 +131,7 @@ Deze dienst roept O1 en O2 aan bij de kernregistratie.
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O3 | webhook `aanmelding-verwerkt` · melden | [IS-SI-01, O3](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.md#o3--webhook-aanmelding-verwerkt--melden) | niets; de uitkomst van de inname van de keuze |
+| O3 | webhook `aanmelding-verwerkt` · melden | [IS-SI-01, O3](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.md#o3--webhook-aanmelding-verwerkt--melden) | niets; de uitkomst van de inname van de keuze |
 
 #### verwerkingsuitkomst-afnemer, bij het studentkeuzesysteem
 
@@ -145,12 +145,12 @@ Deze dienst host de `callbackUrl` voor O3.
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O5 | `GET /verbintenissen` · ophalen | [IS-SI-02, O1](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md#o1--get-verbintenissen--ophalen) | `aanbodId` wijst het keuzedeelaanbod aan; het bericht staat in [IS-KD-06](is-kd-06.md#3-operaties-en-berichtspecificatie) |
-| O6 | webhook `verbintenistoestand-gewijzigd` · melden | [IS-SI-02, O2](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md#o2--webhook-verbintenistoestand-gewijzigd--melden) | De overgang van `aangemeld` naar `ingeschreven` op de verbintenis op het keuzedeel |
+| O5 | `GET /verbintenissen` · ophalen | [IS-SI-02, O1](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md#o1--get-verbintenissen--ophalen) | `aanbodId` wijst het keuzedeelaanbod aan; het bericht staat in [IS-KD-06](is-kd-06.md#3-operaties-en-berichtspecificatie) |
+| O6 | webhook `verbintenistoestand-gewijzigd` · melden | [IS-SI-02, O2](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md#o2--webhook-verbintenistoestand-gewijzigd--melden) | De overgang van `aangemeld` naar `ingeschreven` op de verbintenis op het keuzedeel |
 
 **Bericht: de inschrijving gemeld**
 
-Schema `offering-association-changed.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/schemas/offering-association-changed.json)) · voorbeeldpayload [`is-kd-05-melding-ingeschreven.json`](voorbeeldpayloads/is-kd-05-melding-ingeschreven.json)
+Schema `offering-association-changed.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/schemas/offering-association-changed.json)) · voorbeeldpayload [`is-kd-05-melding-ingeschreven.json`](voorbeeldpayloads/is-kd-05-melding-ingeschreven.json)
 
 <!-- erd -->
 ```mermaid
@@ -196,7 +196,7 @@ Deze dienst host de `callbackUrl` voor O6 en roept O5 aan, zoals in IS-SI-02.
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O4 | `POST /abonnementen` · aanleveren | [IS-SI-02, O5](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md#o5--post-abonnementen--aanleveren) | het studentkeuzesysteem registreert zich voor `aanmelding-verwerkt` en `verbintenistoestand-gewijzigd` |
+| O4 | `POST /abonnementen` · aanleveren | [IS-SI-02, O5](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md#o5--post-abonnementen--aanleveren) | het studentkeuzesysteem registreert zich voor `aanmelding-verwerkt` en `verbintenistoestand-gewijzigd` |
 
 #### afleverabonnement-afnemer, bij het studentkeuzesysteem
 

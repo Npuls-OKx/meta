@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe het planningssysteem de leergelegenheden van een gekozen keuzedeel met hun capaciteitsgroep als roosteropdracht aan het roostersysteem levert, en hoe het roostersysteem de uitkomst meldt, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketen keuzedelen](README.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F6-12 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-12---planningssysteem-stuurt-de-leergelegenheden-van-k0037-naar-het-roostersysteem), en het contract van [IS-SI-04](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md) |
+| **Kaderstelling** | De [interactieketen keuzedelen](README.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F6-12 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-12---planningssysteem-stuurt-de-leergelegenheden-van-k0037-naar-het-roostersysteem), en het contract van [IS-SI-04](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md) |
 | **Inhoud** | Vier operaties, elk met een link naar het contract dat haar draagt, twee berichten met de keuzedeelpayload, en twee voorbeeldpayloads die valideren |
 | **Status** | Voorstel: het contract staat in IS-SI-04 van de keten student-instroom ([PR 387](https://github.com/Npuls-OKx/meta/pull/387)), als voorstel |
 
@@ -64,7 +64,7 @@ sequenceDiagram
 
 ## 3. Operaties en berichtspecificatie
 
-Elke operatie hier voert het contract van [IS-SI-04](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md) uit, met de nummers van dat contract. De foutafhandeling staat daar, de objecttypen in het [informatiemodel](../../../model/informatiemodel/informatiemodel.md).
+Elke operatie hier voert het contract van [IS-SI-04](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md) uit, met de nummers van dat contract. De foutafhandeling staat daar, de objecttypen in het [informatiemodel](../../../model/informatiemodel/informatiemodel.md).
 
 #### roosteropdracht-inname-aanbieder, bij het roostersysteem
 
@@ -72,12 +72,12 @@ Elke operatie hier voert het contract van [IS-SI-04](https://github.com/Npuls-OK
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O1 | `POST /roosteropdrachten` · aanleveren | [IS-SI-04, O1](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md#o1--post-roosteropdrachten--aanleveren) | De twee leergelegenheden van K0037, met `unitOfferingId` op het eenheid-aanbod D1-K1 en de capaciteitsgroep in `groups` |
-| O2 | `GET /roosteropdrachten/{id}` · ophalen | [IS-SI-04, O2](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md#o2--get-roosteropdrachtenid--ophalen) | niets |
+| O1 | `POST /roosteropdrachten` · aanleveren | [IS-SI-04, O1](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md#o1--post-roosteropdrachten--aanleveren) | De twee leergelegenheden van K0037, met `unitOfferingId` op het eenheid-aanbod D1-K1 en de capaciteitsgroep in `groups` |
+| O2 | `GET /roosteropdrachten/{id}` · ophalen | [IS-SI-04, O2](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md#o2--get-roosteropdrachtenid--ophalen) | niets |
 
 **Bericht: de roosteropdracht voor het keuzedeel**
 
-Schema `scheduling-request.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/schemas/scheduling-request.json)) · voorbeeldpayload [`is-kd-07-roosteropdracht.json`](voorbeeldpayloads/is-kd-07-roosteropdracht.json)
+Schema `scheduling-request.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/schemas/scheduling-request.json)) · voorbeeldpayload [`is-kd-07-roosteropdracht.json`](voorbeeldpayloads/is-kd-07-roosteropdracht.json)
 
 <!-- erd -->
 ```mermaid
@@ -102,6 +102,7 @@ erDiagram
     }
     "Planningsgroep" {
         array learningOpportunities_groupIds FK "1..n, verplicht"
+        enum learningOpportunities_groupType "1, verplicht"
     }
     "Lesgelegenheid" { }
 ```
@@ -123,7 +124,8 @@ erDiagram
 | `learningOpportunities[].unitOfferingId` | `leergelegenheden[].onderwijseenheidAanbodId` | uuid | 1 | ja | `Onderwijseenheid aanbod` | voorstel |
 | `learningOpportunities[].roomType` | `leergelegenheden[].lokaaltype` | string, hier `leerapotheek` | 1 | ja | `Onderwijslocatie type` | voorstel |
 | `learningOpportunities[].sessionCount`, `sessionDuration` | `aantalLessen`, `lesduur` | integer | 1 | ja | `Leergelegenheid` | voorstel |
-| `learningOpportunities[].groupIds`, `groups[]` | `groepIds`, `groepen[]` | array | 1..n | ja | `Planningsgroep` | voorstel; IS-SI-04 noemt het een plaatsingsgroep, zie W1 |
+| `learningOpportunities[].groupIds`, `groups[]` | `groepIds`, `groepen[]` | array | 1..n | ja | `Planningsgroep` | voorstel |
+| `learningOpportunities[].groupType` | `leergelegenheden[].groepssoort` | enum, hier `planningsgroep` | 1 | ja | `Planningsgroep` | besluit 9 december 2026, zie W1 |
 
 #### roosteropdracht-inname-afnemer, bij het planningssysteem
 
@@ -137,11 +139,11 @@ Deze dienst roept O1 en O2 aan bij het roostersysteem.
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O3 | webhook `roosteropdracht-verwerkt` · melden | [IS-SI-04, O3](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md#o3--webhook-roosteropdracht-verwerkt--melden) | De lessen met de lesgroep in `groupId` |
+| O3 | webhook `roosteropdracht-verwerkt` · melden | [IS-SI-04, O3](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md#o3--webhook-roosteropdracht-verwerkt--melden) | De lessen met de lesgroep in `groupId` |
 
 **Bericht: de uitkomst van het roosteren**
 
-Schema `scheduling-result.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/schemas/scheduling-result.json)) · voorbeeldpayload [`is-kd-07-roosteruitkomst.json`](voorbeeldpayloads/is-kd-07-roosteruitkomst.json)
+Schema `scheduling-result.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/schemas/scheduling-result.json)) · voorbeeldpayload [`is-kd-07-roosteruitkomst.json`](voorbeeldpayloads/is-kd-07-roosteruitkomst.json)
 
 <!-- erd -->
 ```mermaid
@@ -157,6 +159,7 @@ erDiagram
     }
     "Lesgroep" {
         uuid sessions_groupId FK "1, verplicht"
+        enum sessions_groupType "1, verplicht"
     }
     "Onderwijslocatie" {
         uuid sessions_locationId FK "1, 0..n, verplicht"
@@ -180,7 +183,8 @@ erDiagram
 | `requestId`, `status` | `opdrachtId`, `status` | uuid, enum, hier `geroosterd` | 1 | ja | de roosteropdracht | voorstel |
 | `learningOpportunities[].id`, `status` | `leergelegenheden[].id`, `status` | uuid, enum | 1 | ja | `Leergelegenheid` | voorstel |
 | `sessions[].id`, `start`, `end` | `lessen[].id`, `begin`, `eind` | uuid, date-time | 1 | ja | `Lesgelegenheid` | voorstel |
-| `sessions[].groupId` | `lessen[].groepId` | uuid | 1 | ja | `Lesgroep` | voorstel; zie W1 |
+| `sessions[].groupId` | `lessen[].groepId` | uuid | 1 | ja | `Lesgroep` | voorstel |
+| `sessions[].groupType` | `lessen[].groepssoort` | enum, hier `lesgroep` | 1 | ja | `Lesgroep` | besluit 9 december 2026, zie W1 |
 | `sessions[].locationId`, `staffIds` | `lessen[].locatieId`, `medewerkerIds` | uuid | 1, 0..n | ja, nee | `Onderwijslocatie`, `Medewerker` | voorstel |
 
 Les 1 staat op donderdag 10 februari 2028 van 13:00 tot 16:00 in het praktijklokaal farmacie, met docent 4711, voor de lesgroep K0037-P7-A van achttien studenten uit drie plaatsingsgroepen.
@@ -197,7 +201,7 @@ Deze dienst host de `callbackUrl` voor O3.
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O4 | `POST /abonnementen` · aanleveren | [IS-SI-04, O4](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md#o4--post-abonnementen--aanleveren) | niets |
+| O4 | `POST /abonnementen` · aanleveren | [IS-SI-04, O4](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-04.md#o4--post-abonnementen--aanleveren) | niets |
 
 #### afleverabonnement-afnemer, bij het planningssysteem
 
@@ -209,7 +213,7 @@ Deze dienst registreert de `callbackUrl` van het planningssysteem met O4.
 
 | Nr | Wat erbij moet | In welk schema of document | Versie-impact |
 |---|---|---|---|
-| W1 | Welke groep een veld draagt: de roosteropdracht noemt haar groepen plaatsingsgroepen, het keuzedeel levert een planningsgroep aan en krijgt een lesgroep terug | `scheduling-request.json` en `scheduling-result.json`, met een groepssoort of een eigen veld per soort | Additief, als een optioneel veld |
+| W1 | De groepssoort `groupType` naast de groep, besloten op 9 december 2026: het keuzedeel levert een planningsgroep aan en krijgt een lesgroep terug. De keten student-instroom draagt het veld al | `scheduling-request.json` en `scheduling-result.json` | Verplicht veld, in PR 387 opgenomen |
 | W2 | Het lokaaltype `leerapotheek` als waarde naast `skillslab` | `room-type.json` van de keten onderwijsaanbod | Een codewaarde erbij |
 
 ## 5. Wat open blijft

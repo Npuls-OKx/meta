@@ -5,7 +5,7 @@
 | **Document doel** | Zet uiteen hoe het studentkeuzesysteem de verbintenissen van de studenten op een keuzedeelaanbod aan het planningssysteem ontsluit, en hoe het planningssysteem meldt dat het de keuzes in een capaciteitsgroep heeft ingedeeld, ten behoeve van de bouw of de verificatie van een implementatie volgens deze specificatie |
 | **Doelgroep** | De implementatiespecialist en de tester bij een instelling of een leverancier, en wie een profiel of consumer bouwt |
 | **Dient als input voor** | De bouw van het koppelvlak, de testgevallen erbij, en de acceptatie van een opgeleverde koppeling |
-| **Kaderstelling** | De [interactieketen keuzedelen](README.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F6-05 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-05---studentkeuzesysteem-stuurt-jochems-verbintenissen-op-k0037-naar-het-planningssysteem), en de contracten van [IS-SI-02](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md) en [IS-OA-04](../interactieketen-onderwijsaanbod/is-oa-04.md) |
+| **Kaderstelling** | De [interactieketen keuzedelen](README.md), het [informatiemodel OKx](../../../model/informatiemodel/informatiemodel.md), beeld F6-05 van de [voorbeelduitwerking](../../../model/informatiemodel/leerroute-uitwerking-model-lr1-jochem.md#f6-05---studentkeuzesysteem-stuurt-jochems-verbintenissen-op-k0037-naar-het-planningssysteem), en de contracten van [IS-SI-02](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md) en [IS-OA-04](../interactieketen-onderwijsaanbod/is-oa-04.md) |
 | **Inhoud** | Vier operaties, elk met een link naar het contract dat haar draagt, drie berichten met de keuzedeelpayload, en drie voorbeeldpayloads die valideren |
 | **Status** | Voorstel: het studentkeuzesysteem claimt verbintenistoestand-aanbieder als bezitter van de verbintenis in de toestand `aangemeld`. Het contract staat in IS-SI-02 van de keten student-instroom ([PR 387](https://github.com/Npuls-OKx/meta/pull/387)), en de verwerkingsuitkomst in IS-OA-04 |
 
@@ -76,12 +76,12 @@ Elke operatie hier voert een contract uit dat al in een andere keten staat, en e
 
 | Id | Operatie | Contract | Wat het keuzedeel toevoegt |
 |---|---|---|---|
-| O1 | webhook `verbintenistoestand-gewijzigd` · melden | [IS-SI-02, O2](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md#o2--webhook-verbintenistoestand-gewijzigd--melden) | De melding bij een nieuwe keuze, met `oldState` leeg en `newState` `aangemeld` |
-| O2 | `GET /verbintenissen` · ophalen | [IS-SI-02, O1](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md#o1--get-verbintenissen--ophalen) | `aanbodId` wijst het keuzedeelaanbod aan; het antwoord draagt de verbintenis op het keuzedeel en die op de eenheid |
+| O1 | webhook `verbintenistoestand-gewijzigd` · melden | [IS-SI-02, O2](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md#o2--webhook-verbintenistoestand-gewijzigd--melden) | De melding bij een nieuwe keuze, met `oldState` leeg en `newState` `aangemeld` |
+| O2 | `GET /verbintenissen` · ophalen | [IS-SI-02, O1](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/is-si-02.md#o1--get-verbintenissen--ophalen) | `aanbodId` wijst het keuzedeelaanbod aan; het antwoord draagt de verbintenis op het keuzedeel en die op de eenheid |
 
 **Bericht: de keuze gemeld**
 
-Schema `offering-association-changed.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/schemas/offering-association-changed.json)) · voorbeeldpayload [`is-kd-03-melding-verbintenis-aangemeld.json`](voorbeeldpayloads/is-kd-03-melding-verbintenis-aangemeld.json)
+Schema `offering-association-changed.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/schemas/offering-association-changed.json)) · voorbeeldpayload [`is-kd-03-melding-verbintenis-aangemeld.json`](voorbeeldpayloads/is-kd-03-melding-verbintenis-aangemeld.json)
 
 <!-- erd -->
 ```mermaid
@@ -130,7 +130,7 @@ erDiagram
 
 **Bericht: de verbintenissen op het keuzedeelaanbod**
 
-Schema `offering-association.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/aeed361ba98a7072a104e8bd1de4581eb18ab10a/architecture/docs/specificatie/interactieketen-student-instroom/schemas/offering-association.json)) · voorbeeldpayload [`is-kd-03-verbintenissen-aangemeld.json`](voorbeeldpayloads/is-kd-03-verbintenissen-aangemeld.json)
+Schema `offering-association.json` uit de keten student-instroom ([vastgepind](https://github.com/Npuls-OKx/meta/blob/c00187a8b97f6cbd20b5a9623a15244ad2ca3405/architecture/docs/specificatie/interactieketen-student-instroom/schemas/offering-association.json)) · voorbeeldpayload [`is-kd-03-verbintenissen-aangemeld.json`](voorbeeldpayloads/is-kd-03-verbintenissen-aangemeld.json)
 
 <!-- erd -->
 ```mermaid

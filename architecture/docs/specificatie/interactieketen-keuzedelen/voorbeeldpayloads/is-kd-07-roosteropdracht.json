@@ -15,7 +15,8 @@
       "sessionDuration": 180,
       "groupIds": [
         "55169145-f993-4bfe-8b89-888807820d8d"
-      ]
+      ],
+      "groupType": "planningsgroep"
     },
     {
       "id": "952e6680-42fc-490b-97ca-a2364d246117",
@@ -26,7 +27,8 @@
       "sessionDuration": 180,
       "groupIds": [
         "55169145-f993-4bfe-8b89-888807820d8d"
-      ]
+      ],
+      "groupType": "planningsgroep"
     }
   ],
   "groups": [
