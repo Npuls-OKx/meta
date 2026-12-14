@@ -1,0 +1,10 @@
+# Poortbestanden van de aftekening (#613). Een wijziging vraagt een review van het team met
+# schrijfrechten; tools/scripts/aftekenen.py faalt bovendien zonder --poortwijziging van een teamlid.
+# Testbestanden, eisenbestanden en documenten vallen hier buiten.
+/tools/scripts/aftekenen.py @Npuls-OKx/systeem-informatie-si
+/tools/scripts/testgevallen.py @Npuls-OKx/systeem-informatie-si
+/.agents/hooks/ @Npuls-OKx/systeem-informatie-si
+/.agents/githooks/ @Npuls-OKx/systeem-informatie-si
+/.claude/settings.json @Npuls-OKx/systeem-informatie-si
+/.github/CODEOWNERS @Npuls-OKx/systeem-informatie-si
+/.devcontainer/devcontainer.json @Npuls-OKx/systeem-informatie-si

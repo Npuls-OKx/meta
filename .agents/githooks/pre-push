@@ -1,0 +1,24 @@
+#!/bin/sh
+# pre-push (#613): toont bij elke push de uitslag van de droge aftekening en laat de push altijd door.
+# De dev-container zet core.hooksPath op deze map (.devcontainer/devcontainer.json). Geldt voor elk
+# gereedschap, want git roept hem aan. De status zet alleen `python3 tools/scripts/aftekenen.py`.
+
+wortel=$(git rev-parse --show-toplevel 2>/dev/null) || wortel=$(pwd)
+cd "$wortel" 2>/dev/null || exit 0
+
+if [ ! -f tools/scripts/aftekenen.py ]; then
+    echo "pre-push (#613): tools/scripts/aftekenen.py ontbreekt; geen droge aftekening. De push gaat door." >&2
+    exit 0
+fi
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "pre-push (#613): python3 ontbreekt; geen droge aftekening. De push gaat door." >&2
+    exit 0
+fi
+
+echo "pre-push (#613): droge aftekening met python3 tools/scripts/aftekenen.py --droog" >&2
+python3 tools/scripts/aftekenen.py --droog </dev/null >&2 2>&1
+code=$?
+if [ "$code" -ne 0 ]; then
+    echo "pre-push (#613): de droge aftekening is niet geslaagd (exitcode $code). De push gaat door; teken af met python3 tools/scripts/aftekenen.py voor de pull request." >&2
+fi
+exit 0

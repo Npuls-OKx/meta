@@ -11,6 +11,10 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PROJECT_DIR}/.agents/hooks/kopcontrole-github.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.agents/hooks/aftekening-poort.py\""
           }
         ]
       },
@@ -20,6 +24,10 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PROJECT_DIR}/.agents/hooks/kopcontrole-github.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.agents/hooks/aftekening-poort.py\""
           }
         ]
       }
