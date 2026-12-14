@@ -228,7 +228,7 @@ Dit is wat OKx in de middenlaag legt. Boven staat het sectorkader, met MORA, waa
 ### Inhoud
 De lagen volgen de sectorketen: Sector is laag 4 (MORA en MOSA), Domein en Solution vormen samen de middenlaag in laag 6, Implementatie is laag 7.
 De splitsing van laag 6 in Domein en Solution volgt de vlakken domeinarchitectuur en solutionarchitectuur van de product breakdown versie 0.2.0. Projectmanagement (backlog, roadmap, releasebeheer) staat bij Solution.
-Telling: 25 producten met een vlaklabel in de product breakdown; 8 in Domein, 16 in Solution en 1 in Implementatie. MORA staat erbij als kader, en leveranciers en instellingen als de partijen die in laag 7 bouwen; dat zijn geen producten van OKx.
+Telling: 25 producten met een vlaklabel in de product breakdown; 8 in Domein en 16 in Solution, samen 24 in de middenlaag, en 1 in Implementatie. MORA staat erbij als kader, en leveranciers en instellingen als de partijen die in laag 7 bouwen; dat zijn geen producten van OKx.
 Koppelvlakspecificaties, OEAPI-profielen en conformiteitstesten staan in laag 6, omdat de sectorketen daar de uitwisselafspraak en de conformiteitsvoorziening legt. In laag 7 levert OKx het adoptiedocument.
 Dik omlijnd: de producten van de route op de volgende slide. Oranje: het informatiemodel.
 Welk product in welke laag staat, besliste de opdrachtgever op 14 december 2026.
