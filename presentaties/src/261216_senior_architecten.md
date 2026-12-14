@@ -212,7 +212,7 @@ flowchart TB
 <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.78rem;">
   <img src="/platen/product-breakdown.svg" style="width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: white;" />
   <div class="muted">product breakdown</div>
-  <div style="display: flex; align-items: center; gap: 0.4rem; font-weight: 700; color: var(--np-orange);"><carbon-layers style="font-size: 1.2rem;" />middenlaag: 25 producten</div>
+  <div style="display: flex; align-items: center; gap: 0.4rem; font-weight: 700; color: var(--np-orange);"><carbon-layers style="font-size: 1.2rem;" />middenlaag: 24 van 25 producten</div>
 </div>
 </div>
 
