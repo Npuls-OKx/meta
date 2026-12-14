@@ -439,7 +439,7 @@
     {
       "id": "FE-14",
       "laag": "functioneel",
-      "tekst": "Elke verwijzing `src=\"/...\"` en `url(/...)` in het deck wijst naar een bestaand bestand onder `presentaties/src/public/`. Elke gebruikte `/platen/<naam>` heeft in `presentaties/platen.json` een regel met `kopie` gelijk aan `<naam>`, en de uitvoer van `python3 tools/scripts/platen-inventariseren.py` bevat geen melding die de naam of de kopie van zo'n regel noemt.",
+      "tekst": "Elke verwijzing `src=\"/...\"` en `url(/...)` in het deck wijst naar een bestaand bestand onder `presentaties/src/public/`. Elke gebruikte `/platen/<naam>` heeft in `presentaties/platen.json` een regel met `kopie` gelijk aan `<naam>` en een veld `hash`. De eerste zestien tekens van de sha256 van de kopie `presentaties/src/public/platen/<naam>` zijn gelijk aan dat veld `hash`, zodat de kopie gelijk is aan de plaat die het manifest beschrijft. Ligt de bron van de plaat in `Npuls-OKx/meta`, dan geldt hetzelfde voor het bronbestand op `pad` in de commit.",
       "herleid": [
         "BE-20",
         "BE-19"
@@ -495,7 +495,7 @@
     {
       "id": "FE-20",
       "laag": "functioneel",
-      "tekst": "De indeling op LAGEN volgt de sectorketen in `project/sectorketen-viewpoint.md`. In `Domein` staan de zeven producten uit het vlak Domein. In `Solution` staan de producten uit de vlakken Solution en Project, plus Koppelvlakspecificaties, OEAPI-profielen en Conformiteitstesten, omdat laag 6 van de sectorketen de uitwisselafspraak, de projectkant en de conformiteitsvoorziening draagt. In `Implementatie` staat Adoptiedocumenten. `Sector` toont MORA als kader waar OKx aan bijdraagt. De notitie van LAGEN heeft `Bron: project/sectorketen-viewpoint.md` en `Bron: architecture/product-breakdown/README.md`.",
+      "tekst": "De vier lagen op LAGEN volgen de sectorketen in `project/sectorketen-viewpoint.md`: `Sector` is laag 4 (MORA en MOSA), `Domein` en `Solution` vormen samen de middenlaag in laag 6 (solutionarchitectuur), en `Implementatie` is laag 7. De splitsing van laag 6 in `Domein` en `Solution` volgt de vlakken van de product breakdown in `architecture/product-breakdown/README.md`. `Sector` toont MORA als kader waar OKx aan bijdraagt. Welk product in welke laag staat, legt de opdrachtgever vast in een comment onder #620; LAGEN volgt dat besluit. Het deel Inhoud van de notitie noemt `laag 4`, `laag 6` en `laag 7`, en de notitie heeft de regels `Bron: project/sectorketen-viewpoint.md`, `Bron: architecture/product-breakdown/README.md` en een regel `Bron:` met een URL die begint met `https://github.com/Npuls-OKx/meta/issues/620#issuecomment-`.",
       "herleid": [
         "BE-6"
       ],
@@ -504,7 +504,7 @@
     {
       "id": "FE-21",
       "laag": "functioneel",
-      "tekst": "ROUTE bevat een `np-pipeline` met zeven `np-step`-elementen en een `np-arrow` tussen elk paar. Stap i noemt in deze volgorde: Leerroute, Persona, Leerroute scenario, Leerroute scenario uitwerking, Informatiemodel OKx, Interactieketen, Koppelvlakspecificatie. Elke stap draagt een klein label met zijn laag uit LAGEN (`Domein` of `Solution`); Leerroute en Persona dragen het label `Kader`. De notitie heeft `Bron: architecture/product-breakdown/README.md`.",
+      "tekst": "ROUTE bevat een `np-pipeline` met vijf `np-step`-elementen en een `np-arrow` tussen elk paar, in de volgorde van de product breakdown. Het eerste `<strong>`-element van stap i heeft precies deze tekst: `Leerroutes en persona's`, `Leerroute scenario`, `Leerroute scenario uitwerking`, `Interactieketens`, `Koppelvlakspecificaties`. Stap 1 draagt het label `Kader`: invoer uit laag 2 van de sectorketen (business architectuur), en het deel Inhoud van de notitie noemt `laag 2`. Stap 2 tot en met 5 dragen als label de naam van de subgraph waarin dat product op LAGEN staat. Het informatiemodel staat buiten de pijplijn, als bouwsteen die de uitwerking gebruikt (zie FE-22). De notitie heeft `Bron: architecture/product-breakdown/README.md`.",
       "herleid": [
         "BE-7"
       ],
@@ -513,7 +513,7 @@
     {
       "id": "FE-22",
       "laag": "functioneel",
-      "tekst": "Op ROUTE draagt alleen de stap Informatiemodel OKx de klasse `orange` en het woord `herbruikbaar`. BREDE WERKING noemt de zeven begrippenfamilies letterlijk en in deze volgorde: kwalificatiekader, onderwijskundig kader instelling, onderwijsspecificatie, onderwijsaanbod, onderwijsverbintenis, onderwijsresultaat, resultaatstructuur. De notitie van BREDE WERKING heeft `Bron: architecture/model/informatiemodel/informatiemodel.md`.",
+      "tekst": "Op ROUTE staat Informatiemodel OKx buiten de `np-pipeline`, als een `np-card` met de klasse `accent-orange`, met als eerste `<strong>`-tekst `Informatiemodel OKx`, het woord `herbruikbaar` en de tekst `gebruikt in Leerroute scenario uitwerking`. Geen ander element op ROUTE draagt `accent-orange`. BREDE WERKING noemt de zeven begrippenfamilies letterlijk en in deze volgorde: kwalificatiekader, onderwijskundig kader instelling, onderwijsspecificatie, onderwijsaanbod, onderwijsverbintenis, onderwijsresultaat, resultaatstructuur. De notitie van BREDE WERKING heeft `Bron: architecture/model/informatiemodel/informatiemodel.md`.",
       "herleid": [
         "BE-8"
       ],
@@ -558,7 +558,7 @@
     {
       "id": "FE-27",
       "laag": "functioneel",
-      "tekst": "WERKWIJZE toont in een element met de klasse `np-big-number` ten minste een feit uit de tabel Totalen van de comment Nulmeting criterium 7, met het getal en de maat zoals daar: 20 pull requests; 129 acceptatiecriteria; 44 (34%) criteria met een testgeval; 62 (48%) criteria met een testgeval of alleen een controlescript; 15 van 20 pull requests met minstens een criterium met testgeval; 52 reviewbevindingen; 36 (69%) bevindingen die een testgeval had kunnen vangen. Elk getal in een `np-big-number` op WERKWIJZE komt uit deze lijst. De notitie heeft `Bron: https://github.com/Npuls-OKx/meta/issues/613#issuecomment-7702805954 | nulmeting`.",
+      "tekst": "WERKWIJZE toont in een element met de klasse `np-big-number` ten minste een feit uit de tabel Totalen van de comment Nulmeting criterium 7, met het getal en de maat zoals daar. Vaststellingen, zonder label: 20 pull requests; 129 acceptatiecriteria; 52 reviewbevindingen. Tellingen waarin volgens de comment een oordeel zit (kolom Oordeel en `oordelen.json`) mogen er alleen staan met het woord `inschatting` in hetzelfde ouderelement: 44 (34%) criteria met een testgeval; 62 (48%) criteria met een testgeval of alleen een controlescript; 15 van 20 pull requests met minstens een criterium met testgeval; 36 (69%) bevindingen die een testgeval had kunnen vangen. Ten minste een getoond feit is een vaststelling. Elk getal in een `np-big-number` op WERKWIJZE komt uit deze lijsten. De notitie heeft `Bron: https://github.com/Npuls-OKx/meta/issues/613#issuecomment-7702805954 | nulmeting`.",
       "herleid": [
         "BE-13"
       ],
@@ -612,7 +612,7 @@
     {
       "id": "FE-33",
       "laag": "functioneel",
-      "tekst": "`./deck senior_architecten pdf` en `./deck senior_architecten pptx` schrijven `presentaties/export/261216_senior_architecten/261216_senior_architecten.pdf` en `presentaties/export/261216_senior_architecten/261216_senior_architecten.pptx`. Beide staan in git (`git ls-files`), in een commit met een committerdatum uiterlijk 15 december 2026 23:59 (Europe/Amsterdam), die niet ouder is dan de laatste commit op het bronbestand. De pptx-route vraagt `soffice`, uit de `Dockerfile` van de dev-container.",
+      "tekst": "`./deck senior_architecten pdf` en `./deck senior_architecten pptx` schrijven `presentaties/export/261216_senior_architecten/261216_senior_architecten.pdf` en `presentaties/export/261216_senior_architecten/261216_senior_architecten.pptx`. Beide staan in git (`git ls-files`). De commit die een exportbestand het laatst toevoegde (`git log --diff-filter=A`) heeft een auteursdatum uiterlijk 15 december 2026 23:59:59 (+01:00); de auteursdatum blijft bij een rebase staan. De laatste commit op het bronbestand van het deck is een voorouder van of gelijk aan de laatste commit op elk exportbestand, zodat de export niet achterloopt op de bron. De pptx-route vraagt `soffice`, uit de `Dockerfile` van de dev-container.",
       "herleid": [
         "BE-23"
       ],
@@ -795,7 +795,7 @@
     {
       "id": "TE-15",
       "laag": "technisch",
-      "tekst": "Elke `src=\"/...\"` en `url(/...)` in het deck wijst naar een bestand onder `presentaties/src/public/`; elke gebruikte `/platen/<naam>` is het veld `kopie` van een regel in `presentaties/platen.json`, en geen koplijn van `python3 tools/scripts/platen-inventariseren.py` (ONTBREEKT, GEWIJZIGD, NIEUWERE, KOPIE OUD, KOPIE LOS, ONBEKENDE REPO) heeft de `naam` of de `kopie` van die regel als onderwerp.",
+      "tekst": "Elke `src=\"/...\"` en `url(/...)` in het deck wijst naar een bestand onder `presentaties/src/public/`. Elke gebruikte `/platen/<naam>` is het veld `kopie` van een regel in `presentaties/platen.json` met een veld `hash`. De eerste zestien tekens van sha256 over `presentaties/src/public/platen/<naam>` zijn gelijk aan die `hash`, en bij een bron in `Npuls-OKx/meta` geldt dat ook voor het bestand op `pad` onder de wortel van de commit. Dit is de toets van `hash_van()` uit `platen-inventariseren.py` op de commit zelf, zonder de vaste werkmappen van dat script.",
       "herleid": [
         "FE-14"
       ],
@@ -813,7 +813,7 @@
     {
       "id": "TE-17",
       "laag": "technisch",
-      "tekst": "De zichtbare tekst van CONTEXT bevat `Verbinder Architectuur`. Per laag sector, domein, solution, implementatie is er een rij: het kleinste element dat een `np-num` en het woord van de laag bevat. De rijen staan in die volgorde in het document, hun eigen `margin-left` plus `padding-left` (px, of rem en em maal 16) loopt strikt op, en de kernzin bevat `verbinden` of `verbindt`.",
+      "tekst": "De zichtbare tekst van CONTEXT bevat `Verbinder Architectuur`. Per laag sector, domein, solution, implementatie is er een rij: het kleinste element dat een `np-num` en het woord van de laag bevat. De rijen staan in die volgorde in het document. De `margin-left` plus `padding-left` uit het inline `style`-attribuut van de rij zelf (px, of rem en em maal 16; een stylesheet telt niet) loopt strikt op. De kernzin bevat `verbinden` of `verbindt`.",
       "herleid": [
         "FE-16"
       ],
@@ -858,7 +858,7 @@
     {
       "id": "TE-22",
       "laag": "technisch",
-      "tekst": "Op LAGEN staat een knoop met een label dat begint met `MORA` in de subgraph `Sector`, en de notitie heeft de regels `Bron: project/sectorketen-viewpoint.md` en `Bron: architecture/product-breakdown/README.md`.",
+      "tekst": "Op LAGEN staat een knoop met een label dat begint met `MORA` in de subgraph `Sector`. De regels onder `### Inhoud` noemen `laag 4`, `laag 6` en `laag 7`. De notitie heeft de regels `Bron: project/sectorketen-viewpoint.md` en `Bron: architecture/product-breakdown/README.md`, en een regel die begint met `Bron: https://github.com/Npuls-OKx/meta/issues/620#issuecomment-`.",
       "herleid": [
         "FE-20"
       ],
@@ -867,7 +867,7 @@
     {
       "id": "TE-23",
       "laag": "technisch",
-      "tekst": "ROUTE bevat een `np-pipeline` met in documentvolgorde zeven `np-step` en een `np-arrow` tussen elk paar. Stap i noemt hoofdletterongevoelig de i-de naam uit FE-21 en draagt precies een van de woorden `Kader`, `Domein`, `Solution`: `Kader` voor stap 1 en 2, voor de andere stappen de subgraph waarin het bijbehorende product (Leerroute scenario, Leerroute scenario uitwerking, Informatiemodel OKx, Interactieketens, Koppelvlakspecificaties) op LAGEN staat, en die is `Domein` of `Solution`. De notitie heeft `Bron: architecture/product-breakdown/README.md`.",
+      "tekst": "ROUTE bevat een `np-pipeline` met in documentvolgorde vijf `np-step` en een `np-arrow` tussen elk paar. De tekst van het eerste `<strong>` in stap i is exact `Leerroutes en persona's`, `Leerroute scenario`, `Leerroute scenario uitwerking`, `Interactieketens`, `Koppelvlakspecificaties`. Van de woorden `Kader`, `Sector`, `Domein`, `Solution`, `Implementatie` draagt stap 1 alleen `Kader`, en stap 2 tot en met 5 alleen de naam van de subgraph waarin hun product op LAGEN staat. De regels onder `### Inhoud` noemen `laag 2`, en de notitie heeft `Bron: architecture/product-breakdown/README.md`.",
       "herleid": [
         "FE-21"
       ],
@@ -876,7 +876,7 @@
     {
       "id": "TE-24",
       "laag": "technisch",
-      "tekst": "Van de stappen op ROUTE heeft alleen stap 5 (zelf of in een onderliggend element) de klasse `orange` en alleen stap 5 het woord `herbruikbaar`. De zichtbare tekst van BREDE WERKING bevat de zeven begrippenfamilies in de volgorde van FE-22, en haar notitie heeft `Bron: architecture/model/informatiemodel/informatiemodel.md`.",
+      "tekst": "Op ROUTE draagt precies een element de klasse `accent-orange`. Dat element heeft ook de klasse `np-card` en staat buiten elke `np-pipeline`. De tekst van zijn eerste `<strong>` is exact `Informatiemodel OKx`, en het bevat het woord `herbruikbaar` en de tekst `gebruikt in Leerroute scenario uitwerking`. De zichtbare tekst van BREDE WERKING bevat de zeven begrippenfamilies in de volgorde van FE-22, en haar notitie heeft `Bron: architecture/model/informatiemodel/informatiemodel.md`.",
       "herleid": [
         "FE-22"
       ],
@@ -921,7 +921,7 @@
     {
       "id": "TE-29",
       "laag": "technisch",
-      "tekst": "WERKWIJZE heeft ten minste een element met klasse `np-big-number`; elk getal daarin komt uit de getallen van de tabel Totalen in FE-27. Ten minste een `np-big-number` bevat het hoofdgetal van een feit en alleen getallen van dat feit, en zijn ouderelement bevat de maat van dat feit. De notitie heeft `Bron: https://github.com/Npuls-OKx/meta/issues/613#issuecomment-7702805954 | nulmeting`.",
+      "tekst": "WERKWIJZE heeft ten minste een element met klasse `np-big-number`. Voor elk zo'n element geldt: van de zeven maten uit FE-27 staat er ten minste een in de tekst van het ouderelement, en de langste daarvan bepaalt het feit. Het element bevat het hoofdgetal van dat feit (20, 129, 52, 44, 62, 15 of 36) en alleen getallen van dat feit. Is het feit een telling met oordeel (44, 62, 15 of 36), dan staat het woord `inschatting` in het ouderelement. Ten minste een getoond feit is een vaststelling (20, 129 of 52). De notitie heeft `Bron: https://github.com/Npuls-OKx/meta/issues/613#issuecomment-7702805954 | nulmeting`.",
       "herleid": [
         "FE-27"
       ],
@@ -975,7 +975,7 @@
     {
       "id": "TE-35",
       "laag": "technisch",
-      "tekst": "`git ls-files` kent `presentaties/export/261216_senior_architecten/261216_senior_architecten.pdf` en `.pptx`; de committerdatum van de laatste commit op elk is uiterlijk 2026-12-15 23:59:59 +01:00 en niet eerder dan die van de laatste commit op het deck.",
+      "tekst": "`git ls-files` kent `presentaties/export/261216_senior_architecten/261216_senior_architecten.pdf` en `.pptx`. Voor elk heeft de commit die het bestand het laatst toevoegde (`git log --diff-filter=A`) een auteursdatum uiterlijk 2026-12-15 23:59:59 +01:00. De laatste commit op het deck is een voorouder van of gelijk aan de laatste commit op dat bestand (`git merge-base --is-ancestor`).",
       "herleid": [
         "FE-33"
       ],

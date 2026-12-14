@@ -15,6 +15,7 @@ datzelfde script, met de witruimte samengevoegd.
 """
 
 import datetime
+import hashlib
 import html
 import importlib.util
 import json
@@ -57,22 +58,21 @@ PRODUCTS = [
     "Interacties", "Operaties", "JSON-schema's", "Applicatiecomponenten", "Koppelvlakdiensten",
     "Interactiepatronen", "Koppelvlakspecificaties", "OEAPI-profielen", "Conformiteitstesten", "Adoptiedocumenten",
 ]
-ROUTE_STEPS = ["Leerroute", "Persona", "Leerroute scenario", "Leerroute scenario uitwerking",
-               "Informatiemodel OKx", "Interactieketen", "Koppelvlakspecificatie"]
-ROUTE_PRODUCT = {3: "Leerroute scenario", 4: "Leerroute scenario uitwerking", 5: "Informatiemodel OKx",
-                 6: "Interactieketens", 7: "Koppelvlakspecificaties"}
+ROUTE_STEPS = ["Leerroutes en persona's", "Leerroute scenario", "Leerroute scenario uitwerking",
+               "Interactieketens", "Koppelvlakspecificaties"]
 FAMILIES = ["kwalificatiekader", "onderwijskundig kader instelling", "onderwijsspecificatie", "onderwijsaanbod",
             "onderwijsverbintenis", "onderwijsresultaat", "resultaatstructuur"]
 WORKFLOW_STEPS = ["Criteria", "Plan", "Tegenlezing", "Uitwerking", "Review", "Aftekening"]
-# De tabel Totalen uit de comment Nulmeting criterium 7 in #613: hoofdgetal, toegestane getallen, maat.
+# De tabel Totalen uit de comment Nulmeting criterium 7 in #613: hoofdgetal, toegestane getallen, maat,
+# en of het een vaststelling is. Een telling met een oordeel erin mag alleen met het woord inschatting.
 BASELINE_FACTS = [
-    ("20", {"20"}, "pull requests"),
-    ("129", {"129"}, "acceptatiecriteria"),
-    ("44", {"44", "34"}, "criteria met een testgeval"),
-    ("62", {"62", "48"}, "criteria met een testgeval of alleen een controlescript"),
-    ("15", {"15", "20"}, "pull requests met minstens een criterium met testgeval"),
-    ("52", {"52"}, "reviewbevindingen"),
-    ("36", {"36", "69"}, "bevindingen die een testgeval had kunnen vangen"),
+    ("20", {"20"}, "pull requests", True),
+    ("129", {"129"}, "acceptatiecriteria", True),
+    ("52", {"52"}, "reviewbevindingen", True),
+    ("44", {"44", "34"}, "criteria met een testgeval", False),
+    ("62", {"62", "48"}, "criteria met een testgeval of alleen een controlescript", False),
+    ("15", {"15", "20"}, "pull requests met minstens een criterium met testgeval", False),
+    ("36", {"36", "69"}, "bevindingen die een testgeval had kunnen vangen", False),
 ]
 BASELINE_BRON = "Bron: https://github.com/Npuls-OKx/meta/issues/613#issuecomment-7702805954 | nulmeting"
 QUESTION_WORDS = {"wat", "welke", "hoe", "waarom", "wanneer", "wie", "waar"}
@@ -363,7 +363,7 @@ def topic_of(line):
 
 
 NODE_DEF = re.compile(
-    r"([A-Za-z0-9_][\w-]*)\s*(\(\[|\[\[|\[\(|\(\(|\{\{|\[/|\[\\|\[|\(|\{|>)\s*(.*?)\s*"
+    r"(?<![\w])([A-Za-z0-9_]+)\s*(\(\[|\[\[|\[\(|\(\(|\{\{|\[/|\[\\|\[|\(|\{|>)\s*(.*?)\s*"
     r"(\]\)|\]\]|\)\]|\)\)|\}\}|/\]|\\\]|\]|\)|\})")
 
 
@@ -461,11 +461,29 @@ def pptx_slide_texts(data_or_path):
     return texts
 
 
-def last_commit_time(rel):
-    result = subprocess.run(["git", "log", "-1", "--format=%ct", "--", rel], cwd=WORTEL,
+def git_out(*args):
+    result = subprocess.run(["git", *args], cwd=WORTEL, capture_output=True, text=True, timeout=30)
+    return result.stdout.strip() if result.returncode == 0 else ""
+
+
+def last_commit(rel):
+    """De laatste commit die het pad raakt, of een lege tekst."""
+    return git_out("log", "-1", "--format=%H", "--", rel)
+
+
+def adding_commit_time(rel):
+    """De auteursdatum (epoch) van de commit die het pad het laatst toevoegde, of None.
+
+    De auteursdatum blijft gelijk bij een rebase of een cherry-pick; de committerdatum verschuift dan.
+    """
+    out = git_out("log", "--diff-filter=A", "--format=%at", "--", rel).splitlines()
+    return int(out[0]) if out and out[0].isdigit() else None
+
+
+def is_ancestor(older, newer):
+    result = subprocess.run(["git", "merge-base", "--is-ancestor", older, newer], cwd=WORTEL,
                             capture_output=True, text=True, timeout=30)
-    out = result.stdout.strip()
-    return int(out) if result.returncode == 0 and out.isdigit() else None
+    return result.returncode == 0
 
 
 # ---------------------------------------------------------------- overige controles
@@ -551,23 +569,65 @@ def manifest():
     return json.loads(MANIFEST.read_text(encoding="utf-8"))
 
 
-_INVENTORY = None
+def short_hash(path):
+    """Zoals hash_van() in platen-inventariseren.py: de eerste zestien tekens van sha256."""
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:16]
 
 
-def inventory_heads():
-    """De koplijnen van platen-inventariseren.py als (soort, onderwerp)."""
-    global _INVENTORY
-    if _INVENTORY is None:
-        result = subprocess.run([sys.executable, str(WORTEL / "tools" / "scripts" / "platen-inventariseren.py")],
-                                cwd=WORTEL, capture_output=True, text=True, timeout=120)
-        heads = []
-        for line in result.stdout.splitlines():
-            match = re.match(r"^(ONTBREEKT|GEWIJZIGD|NIEUWERE|KOPIE OUD|KOPIE LOS|ONBEKENDE REPO)\s+(\S+?):?(?:\s|$)",
-                             line)
-            if match:
-                heads.append((match.group(1), match.group(2)))
-        _INVENTORY = heads
-    return _INVENTORY
+def plate_problems(entry):
+    """Een gebruikte plaat: de kopie en, bij een bron in meta, de bron hebben de hash uit het manifest.
+
+    Alles wordt gelezen in de commit die getoetst wordt; een bron in Npuls-OKx/Public telt via de kopie,
+    die gelijk moet zijn aan de hash die het manifest van die bron vastlegde.
+    """
+    name, expected = entry.get("kopie"), entry.get("hash")
+    if not expected:
+        return [f"{entry.get('naam')}: manifestregel zonder hash"]
+    problems = []
+    copy = PUBLIC / "platen" / name
+    if not copy.is_file():
+        problems.append(f"{name}: kopie ontbreekt onder presentaties/src/public/platen/")
+    elif short_hash(copy) != expected:
+        problems.append(f"{name}: kopie wijkt af van de hash {expected} in platen.json")
+    if entry.get("bron") == "Npuls-OKx/meta":
+        source = WORTEL / entry.get("pad", "")
+        if not source.is_file():
+            problems.append(f"{entry.get('naam')}: bron {entry.get('pad')} ontbreekt in meta")
+        elif short_hash(source) != expected:
+            problems.append(f"{entry.get('naam')}: bron wijkt af van de hash {expected} in platen.json")
+    return problems
+
+
+def fact_for(parent_text):
+    """Het feit met de meest specifieke maat (de langste) die in de tekst van het ouderelement staat."""
+    text = parent_text.lower()
+    found = [fact for fact in BASELINE_FACTS if fact[2] in text]
+    return max(found, key=lambda fact: len(fact[2])) if found else None
+
+
+def big_number_problems(root):
+    """FE-27: elk np-big-number koppelt zijn getallen aan precies de meest specifieke maat ernaast."""
+    bigs = with_class(root, "np-big-number")
+    if not bigs:
+        return ["geen np-big-number"]
+    problems, established = [], False
+    for big in bigs:
+        shown = numbers(big.text())
+        parent = big.parent.text() if big.parent is not None else ""
+        fact = fact_for(parent)
+        if fact is None:
+            problems.append(f"{big.text()}: geen maat uit de nulmeting naast het getal")
+            continue
+        main, allowed, measure, is_established = fact
+        if main not in shown or not shown <= allowed:
+            problems.append(f"{big.text()}: getal hoort niet bij de maat {measure}")
+            continue
+        if not is_established and not has_word("inschatting", parent):
+            problems.append(f"{big.text()}: {measure} is een telling met oordeel en staat zonder inschatting")
+        established = established or is_established
+    if not problems and not established:
+        problems.append("geen enkel getoond feit is een vaststelling")
+    return problems
 
 
 # ---------------------------------------------------------------- testbasis
@@ -864,7 +924,7 @@ class CarrierTests(DeckTestCase):
         self.assertEqual([], missing, "slides zonder drager")
 
     def test_given_asset_references_when_resolved_then_files_exist_and_plates_are_clean(self):
-        """TE-15: elke src en url wijst naar een bestand onder public; elke /platen/-naam is een kopie in platen.json zonder melding van platen-inventariseren."""
+        """TE-15: elke src en url wijst naar een bestand onder public; elke /platen/-naam is een kopie in platen.json waarvan kopie en meta-bron de hash uit het manifest hebben."""
         # given
         text = self.deck().text
         refs = re.findall(r"""src=["'](/[^"']+)["']""", text) + re.findall(r"url\((/[^)]+)\)", text)
@@ -873,13 +933,11 @@ class CarrierTests(DeckTestCase):
         missing = [r for r in refs if not (PUBLIC / r.lstrip("/")).is_file()]
         plates = sorted({r[len("/platen/"):] for r in refs if r.startswith("/platen/")})
         unmanifested = [p for p in plates if not any(e.get("kopie") == p for e in entries)]
-        subjects = {subject for _, subject in inventory_heads()}
-        reported = [p for p in plates for e in entries if e.get("kopie") == p
-                    and (e.get("naam") in subjects or p in subjects)]
+        reported = [m for p in plates for e in entries if e.get("kopie") == p for m in plate_problems(e)]
         # then
         self.assertEqual([], missing, "verwijzingen zonder bestand onder presentaties/src/public/")
         self.assertEqual([], unmanifested, "platen zonder regel in presentaties/platen.json")
-        self.assertEqual([], reported, "platen met een melding van platen-inventariseren.py")
+        self.assertEqual([], reported, "platen die afwijken van hun hash in platen.json")
 
     def test_given_deck_when_word_counter_runs_then_exit_zero_and_no_em_dash(self):
         """TE-16: tel-woorden.py eindigt met exitcode 0 op het deck, en het deck bevat geen em-dash."""
@@ -1010,55 +1068,76 @@ class LayerTests(DeckTestCase):
         # then
         self.assertEqual([], [p for p in PRODUCTS if p not in norm(text)])
 
-    def test_given_lagen_when_read_then_mora_in_sector_and_two_sources(self):
-        """TE-22: Sector op LAGEN bevat de knoop MORA; de notitie heeft Bron: project/sectorketen-viewpoint.md en Bron: architecture/product-breakdown/README.md."""
+    def test_given_lagen_when_read_then_mora_in_sector_sources_and_layer_numbers(self):
+        """TE-22: Sector op LAGEN bevat de knoop MORA; Inhoud noemt laag 4, laag 6 en laag 7; de notitie heeft de bronnen sectorketen, product breakdown en een comment onder #620."""
         # given
         block = self.lagen_block()
-        bron = self.slide("LAGEN").parts()["bron"]
+        parts = self.slide("LAGEN").parts()
         # when
         mora = [path for label, path in parse_flowchart(block)[2] if label.startswith("MORA")]
+        inhoud = " ".join(parts["inhoud"]).lower()
+        decision = [line for line in parts["bron"]
+                    if line.startswith("Bron: https://github.com/Npuls-OKx/meta/issues/620#issuecomment-")]
         # then
         self.assertIn(("Sector",), mora)
-        self.assertIn("Bron: project/sectorketen-viewpoint.md", bron)
-        self.assertIn("Bron: architecture/product-breakdown/README.md", bron)
+        for layer in ("laag 4", "laag 6", "laag 7"):
+            self.assertTrue(has_word(layer, inhoud), f"Inhoud noemt {layer} niet")
+        self.assertIn("Bron: project/sectorketen-viewpoint.md", parts["bron"])
+        self.assertIn("Bron: architecture/product-breakdown/README.md", parts["bron"])
+        self.assertTrue(decision, "geen bron met een comment onder #620")
 
-    def test_given_route_when_pipeline_read_then_seven_steps_with_arrows_and_layer_labels(self):
-        """TE-23: ROUTE heeft een np-pipeline met zeven np-step en een np-arrow tussen elk paar, in vaste volgorde, met per stap Kader of de laag die het product op LAGEN heeft."""
+    def test_given_route_when_pipeline_read_then_five_steps_with_exact_titles_and_layer_labels(self):
+        """TE-23: ROUTE heeft een np-pipeline met vijf np-step en een np-arrow tussen elk paar; het eerste strong van stap i is exact de i-de titel; stap 1 draagt Kader met laag 2 in Inhoud, stap 2 tot en met 5 de subgraph van hun product op LAGEN."""
         # given
         slide = self.slide("ROUTE")
-        lagen = LayerTests.lagen_block(self)
+        lagen = self.lagen_block()
         # when
         sequence = pipeline_steps(slide.root)
         kinds = [kind for kind, _ in sequence]
-        steps = [node.text() for kind, node in sequence if kind == "step"]
+        steps = [node for kind, node in sequence if kind == "step"]
+        titles = [next((n.text() for n in step.iter() if n.tag == "strong"), "") for step in steps]
         # then
-        self.assertEqual(["step"] + ["arrow", "step"] * 6, kinds)
-        for i, (name, text) in enumerate(zip(ROUTE_STEPS, steps), 1):
-            self.assertIn(name.lower(), text.lower(), f"stap {i} noemt {name} niet")
-            labels = [w for w in ("Kader", "Domein", "Solution") if has_word(w, text)]
-            expected = "Kader" if i <= 2 else layer_of(lagen, ROUTE_PRODUCT[i])
-            self.assertIn(expected, ("Kader", "Domein", "Solution"), f"stap {i}: product niet in Domein of Solution")
-            self.assertEqual([expected], labels, f"stap {i} draagt niet het label {expected}")
+        self.assertEqual(["step"] + ["arrow", "step"] * 4, kinds)
+        self.assertEqual(ROUTE_STEPS, titles)
+        for i, (title, step) in enumerate(zip(titles, steps), 1):
+            labels = [w for w in ["Kader"] + LAYERS if has_word(w, step.text())]
+            expected = "Kader" if i == 1 else layer_of(lagen, title)
+            self.assertIsNotNone(expected, f"stap {i}: {title} staat niet in een subgraph op LAGEN")
+            self.assertEqual([expected], labels, f"stap {i} draagt niet alleen het label {expected}")
+        self.assertTrue(has_word("laag 2", " ".join(slide.parts()["inhoud"])), "Inhoud noemt laag 2 niet")
         self.assertIn("Bron: architecture/product-breakdown/README.md", slide.parts()["bron"])
 
-    def test_given_route_and_brede_werking_when_read_then_model_highlighted_and_families_in_order(self):
-        """TE-24: op ROUTE draagt alleen de stap Informatiemodel OKx orange en herbruikbaar; BREDE WERKING noemt de zeven families in volgorde, met de bron van het informatiemodel."""
+    def test_given_route_and_brede_werking_when_read_then_model_card_outside_pipeline_and_families_in_order(self):
+        """TE-24: op ROUTE is het enige element met accent-orange een np-card buiten de np-pipeline, met eerste strong Informatiemodel OKx, herbruikbaar en gebruikt in Leerroute scenario uitwerking; BREDE WERKING noemt de zeven families in volgorde, met de bron van het informatiemodel."""
         # given
-        steps = [node for kind, node in pipeline_steps(self.slide("ROUTE").root) if kind == "step"]
+        root = self.slide("ROUTE").root
         wide = self.slide("BREDE WERKING")
         # when
-        orange = [i for i, n in enumerate(steps, 1) if any("orange" in d.classes for d in n.iter())]
-        reusable = [i for i, n in enumerate(steps, 1) if "herbruikbaar" in n.text().lower()]
+        orange = [n for n in root.iter() if "accent-orange" in n.classes]
+        pipelines = with_class(root, "np-pipeline")
+        card = orange[0] if len(orange) == 1 else None
         position, positions = 0, []
         for family in FAMILIES:
             position = wide.visible.lower().find(family, position)
             positions.append(position)
         # then
-        self.assertEqual([5], orange)
-        self.assertEqual([5], reusable)
+        self.assertIsNotNone(card, f"ROUTE heeft {len(orange)} elementen met accent-orange, verwacht een")
+        self.assertIn("np-card", card.classes)
+        self.assertFalse(any(p.contains(card) for p in pipelines), "de kaart staat in de np-pipeline")
+        self.assertEqual("Informatiemodel OKx", next((n.text() for n in card.iter() if n.tag == "strong"), ""))
+        self.assertTrue(has_word("herbruikbaar", card.text()))
+        self.assertIn("gebruikt in Leerroute scenario uitwerking", card.text())
         self.assertNotIn(-1, positions, "niet elke familie staat in volgorde op BREDE WERKING")
         self.assertIn("Bron: architecture/model/informatiemodel/informatiemodel.md", wide.parts()["bron"])
 
+    def test_given_edge_before_node_when_mermaid_parsed_then_label_read(self):
+        """TE-20: een knoop direct na een pijl, zoals a-->b["Backlog"], levert het label Backlog op."""
+        # given
+        block = 'flowchart TB\n  subgraph Domein\n    a-->b["Backlog"]\n    c --> d[Roadmap]\n  end\n'
+        # when
+        labels = [label for label, _ in parse_flowchart(block)[2]]
+        # then
+        self.assertEqual(["Backlog", "Roadmap"], labels)
 
 # ---------------------------------------------------------------- brede werking
 
@@ -1143,22 +1222,47 @@ class WorkflowTests(DeckTestCase):
         self.assertIn("<carbon-machine-learning-model", slide.raw)
         self.assertIn("Bron: .agents/skills/okx-product-flow/SKILL.md", slide.parts()["bron"])
 
-    def test_given_big_numbers_when_compared_with_baseline_then_fact_with_measure(self):
-        """TE-29: elk getal in een np-big-number op WERKWIJZE komt uit de tabel Totalen, ten minste een met zijn maat ernaast, en de notitie heeft de bron van de nulmeting."""
+    def test_given_big_numbers_when_compared_with_baseline_then_each_bound_to_its_measure(self):
+        """TE-29: elk np-big-number op WERKWIJZE bevat het hoofdgetal en alleen getallen van het feit met de meest specifieke maat in zijn ouderelement; een telling met oordeel staat met inschatting; ten minste een feit is een vaststelling; de notitie heeft de bron van de nulmeting."""
         # given
         slide = self.slide("WERKWIJZE")
-        allowed = set().union(*(nums for _, nums, _ in BASELINE_FACTS))
         # when
-        bigs = with_class(slide.root, "np-big-number")
-        stray = [n.text() for n in bigs if not numbers(n.text()) or not numbers(n.text()) <= allowed]
-        matched = [n.text() for n in bigs for main, nums, measure in BASELINE_FACTS
-                   if main in numbers(n.text()) and numbers(n.text()) <= nums
-                   and n.parent is not None and measure in n.parent.text().lower()]
+        problems = big_number_problems(slide.root)
         # then
-        self.assertTrue(bigs, "geen np-big-number op WERKWIJZE")
-        self.assertEqual([], stray, "np-big-number met een getal buiten de nulmeting")
-        self.assertTrue(matched, "geen feit met getal en maat zoals in de nulmeting")
+        self.assertEqual([], problems)
         self.assertIn(BASELINE_BRON, slide.parts()["bron"])
+
+    def test_given_number_next_to_wrong_measure_when_checked_then_problem_reported(self):
+        """TE-29: 20 naast de maat pull requests met minstens een criterium met testgeval is een fout feit."""
+        # given
+        root = tree('<div><span class="np-big-number">20</span> pull requests met minstens een criterium met testgeval</div>')
+        # when
+        problems = big_number_problems(root)
+        # then
+        self.assertEqual(1, len(problems))
+        self.assertIn("hoort niet bij de maat", problems[0])
+
+    def test_given_judgement_without_estimate_or_no_established_fact_when_checked_then_problems_reported(self):
+        """TE-29: een telling met oordeel zonder inschatting, of alleen inschattingen, levert een melding op."""
+        # given
+        bare = tree('<div><span class="np-big-number">36 (69%)</span> bevindingen die een testgeval had kunnen vangen</div>')
+        only_estimate = tree('<div><span class="np-big-number">44 (34%)</span> criteria met een testgeval, inschatting</div>')
+        # when
+        found_bare = big_number_problems(bare)
+        found_estimate = big_number_problems(only_estimate)
+        # then
+        self.assertTrue(any("zonder inschatting" in p for p in found_bare))
+        self.assertEqual(["geen enkel getoond feit is een vaststelling"], found_estimate)
+
+    def test_given_established_and_estimated_facts_when_checked_then_no_problem(self):
+        """TE-29: een vaststelling naast een inschatting met het woord inschatting levert geen melding op."""
+        # given
+        root = tree('<div><div><span class="np-big-number">129</span> acceptatiecriteria</div>'
+                    '<div><span class="np-big-number">44 (34%)</span> criteria met een testgeval, inschatting</div></div>')
+        # when
+        problems = big_number_problems(root)
+        # then
+        self.assertEqual([], problems)
 
     def test_given_werkwijze_when_read_then_baseline_scope_and_follow_up_measurement(self):
         """TE-30: WERKWIJZE noemt nulmeting met twintig pull requests van 11 november tot en met 9 december 2026, en nameting."""
@@ -1242,20 +1346,34 @@ class ExportTests(DeckTestCase):
         self.assertEqual(1, len(entry))
         self.assertEqual(("product-breakdown.svg", "0.2.0"), (entry[0].get("kopie"), entry[0].get("versie")))
 
-    def test_given_export_when_git_checked_then_committed_in_time_and_after_source(self):
-        """TE-35: pdf en pptx staan in git; hun laatste commit is uiterlijk 15 december 2026 23:59 (Europe/Amsterdam) en niet ouder dan de laatste commit op het deck."""
+    def test_given_export_when_git_checked_then_added_in_time_and_after_source(self):
+        """TE-35: pdf en pptx staan in git; de commit die elk toevoegde heeft een auteursdatum uiterlijk 15 december 2026 23:59 (Europe/Amsterdam); de laatste commit op het deck is een voorouder van of gelijk aan de laatste commit op elk exportbestand."""
         # given
         deadline = int(DEADLINE.timestamp())
-        source_time = last_commit_time(DECK_REL)
+        source = last_commit(DECK_REL)
         # when
         tracked = {rel: git_tracked(rel) for rel in (EXPORT_PDF_REL, EXPORT_PPTX_REL)}
-        times = {rel: last_commit_time(rel) for rel in tracked}
+        added = {rel: adding_commit_time(rel) for rel in tracked}
+        latest = {rel: last_commit(rel) for rel in tracked}
         # then
         self.assertEqual({rel: True for rel in tracked}, tracked, "export staat niet in git")
-        self.assertIsNotNone(source_time, "het deck staat niet in een commit")
-        for rel, moment in times.items():
-            self.assertLessEqual(moment, deadline, f"{rel} is na de leverdatum gecommit")
-            self.assertGreaterEqual(moment, source_time, f"{rel} is ouder dan de laatste wijziging van het deck")
+        self.assertTrue(source, "het deck staat niet in een commit")
+        for rel in tracked:
+            self.assertIsNotNone(added[rel], f"{rel}: geen commit die het bestand toevoegde")
+            self.assertLessEqual(added[rel], deadline, f"{rel} is na de leverdatum toegevoegd")
+            self.assertTrue(latest[rel] and is_ancestor(source, latest[rel]),
+                            f"{rel} is ouder dan de laatste wijziging van het deck")
+
+    def test_given_plate_entry_with_other_hash_when_checked_then_problem_reported(self):
+        """TE-15: een kopie die afwijkt van de hash in het manifest levert een melding op."""
+        # given
+        entry = {"naam": "product-breakdown", "bron": "Npuls-OKx/Public", "pad": "x.svg",
+                 "kopie": "product-breakdown.svg", "hash": "0000000000000000"}
+        # when
+        problems = plate_problems(entry)
+        # then
+        self.assertEqual(1, len(problems))
+        self.assertIn("kopie wijkt af", problems[0])
 
     def test_given_pdf_when_pages_counted_then_eight(self):
         """TE-36: de gecommitte pdf telt acht pagina's, ook als de pagina's in een gecomprimeerde objectstroom staan."""
