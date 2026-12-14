@@ -32,7 +32,8 @@
   // markdownlint-cli2 : linten van markdown docs
   // @mermaid-js/mermaid-cli : mermaid-diagrammen renderen (gebruikt de chromium uit de Dockerfile)
   // De chown is nodig omdat een named volume als root wordt aangemaakt.
-  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.config/gh && npm install -g markdownlint-cli2 @mermaid-js/mermaid-cli",
+  // core.hooksPath wijst naar .agents/githooks, zodat pre-push de droge aftekening toont (#613).
+  "postCreateCommand": "git config core.hooksPath .agents/githooks && sudo chown -R vscode:vscode /home/vscode/.config/gh && npm install -g markdownlint-cli2 @mermaid-js/mermaid-cli",
 
   "containerEnv": {
     "PUPPETEER_SKIP_DOWNLOAD": "true",

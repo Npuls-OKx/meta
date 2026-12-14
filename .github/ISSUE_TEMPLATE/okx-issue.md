@@ -13,6 +13,12 @@ labels: []
      Elke kop hieronder is een label van een woord. Laat een kop weg wanneer hij niet van
      toepassing is; laat hem niet leeg staan. -->
 
+Eisen: eisen/<nr>-<naam>/
+
+<!-- De vaste regel naar de eisenmap van dit issue, met in bron/eisen.json de criteria, de eisen en
+     de testbestanden. Vul nummer en naam in, bijvoorbeeld "Eisen: eisen/613-vergrendelde-testgevallen/".
+     Elk issue heeft deze regel, ook een kleine taak; tools/scripts/aftekenen.py leest hem. -->
+
 ## Aanleiding
 
 <!-- Wat dit issue moet opleveren, in een zin. Niet wat er is gebeurd, maar welk besluit of welke
