@@ -86,6 +86,12 @@ def run(cmd: list[str], cwd: pathlib.Path | str | None = None) -> tuple[int, str
         return 127, f"commando niet gevonden: {cmd[0]}"
     return resultaat.returncode, (resultaat.stdout + resultaat.stderr).strip()
 
+def json_vooraan(uit: str):
+    """Lees het JSON-deel aan het begin van de uitvoer; gh zet soms een tip (hint) op stderr erachter."""
+    data, _ = json.JSONDecoder().raw_decode(uit.lstrip())
+    return data
+
+
 
 # ---------------------------------------------------------------- issues en pull request
 
@@ -96,7 +102,7 @@ def haal_pull_request(run: Runner) -> tuple[dict | None, str]:
     if code != 0:
         return None, uit
     try:
-        data = json.loads(uit)
+        data = json_vooraan(uit)
     except ValueError:
         return None, f"onleesbaar antwoord van gh: {uit[:200]}"
     if not isinstance(data, dict):
