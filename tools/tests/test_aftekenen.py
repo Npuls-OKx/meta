@@ -33,11 +33,13 @@ class NepRunner:
 
     def __init__(self, falend=(), status="", op_github="  origin/700-x", gewijzigd="doc.md", gh=0,
                  branch="700-x", pr=True, pr_beschrijving="See also #613", gewijzigd_sinds_afsplitsing="doc.md",
-                 status_gh=0, login="teamlid-4821", uitvoer_testgevallen=""):
+                 status_gh=0, login="teamlid-4821", uitvoer_testgevallen="", issueteksten=None, verloop=None):
         self.falend, self.status, self.op_github, self.gewijzigd, self.gh = set(falend), status, op_github, gewijzigd, gh
         self.branch, self.pr, self.pr_beschrijving = branch, pr, pr_beschrijving
         self.sinds = gewijzigd_sinds_afsplitsing
         self.status_gh, self.login, self.uitvoer_testgevallen = status_gh, login, uitvoer_testgevallen
+        self.issueteksten = dict(issueteksten or {})
+        self.verloop = dict(verloop or {})
         self.gevraagd: list[list[str]] = []
         self.mappen: list[tuple[list[str], object]] = []
 
@@ -94,6 +96,21 @@ class NepRunner:
             return self.status_gh, "{}" if self.status_gh == 0 else "HTTP 403: Resource not accessible"
         if "issue" in cmd and "comment" in cmd:
             return 0, "https://github.com/Npuls-OKx/meta/issues/700#issuecomment-1"
+        regel = " ".join(cmd)
+        m = re.search(r"issues/(\d+)/comments", regel)
+        if m:
+            return 0, json.dumps(self.verloop.get(int(m.group(1)), []))
+        nummer = None
+        if "issue" in cmd and "view" in cmd:
+            nummer = int(next(t for t in cmd[cmd.index("view") + 1:] if t.isdigit()))
+        m = re.search(r"issues/(\d+)(?:\s|$)", regel)
+        if m:
+            nummer = int(m.group(1))
+        if nummer is not None:
+            tekst = self.issueteksten.get(nummer, f"## Story\n\nEisen: eisen/{nummer}-x/\n")
+            if any(t in ("-q", "--jq") for t in cmd):
+                return 0, tekst
+            return 0, json.dumps({"number": nummer, "body": tekst})
         return 0, "{}"
 
     # -- wat er gevraagd is
@@ -491,10 +508,15 @@ class VingerafdrukVlag(unittest.TestCase):
         self.assertEqual(runner.verloopregels(), {})
 
 
+def verloopcomment(uitslag, minuut=1):
+    return {"body": f"## Aftekening\n\nUitslag: {uitslag}\n", "user": {"login": "teamlid"},
+            "created_at": f"2026-12-14T10:{minuut:02d}:00Z", "updated_at": f"2026-12-14T10:{minuut:02d}:00Z"}
+
+
 class Verloopregel(unittest.TestCase):
 
-    def test_given_green_sign_off_when_finished_then_each_issue_gets_a_line_with_links(self):
-        """TE-36: na een groene aftekening krijgt elk issue een verloopregel met uitslag, commit en pull request."""
+    def test_given_first_green_sign_off_when_finished_then_each_linked_issue_gets_a_line_with_links(self):
+        """TE-36: de eerste groene aftekening zet in elk issue met een `Eisen:`-regel een verloopregel met kop, uitslag en links."""
         # given
         runner = NepRunner(branch="700-x", pr_beschrijving="Closes #8101")
         # when
@@ -505,12 +527,23 @@ class Verloopregel(unittest.TestCase):
         self.assertEqual(sorted(verloop), [700, 8101])
         for nummer, tekst in verloop.items():
             with self.subTest(issue=nummer):
-                self.assertIn("geslaagd", tekst)
+                self.assertTrue(tekst.startswith("## Aftekening\n"), tekst)
+                self.assertIn("Uitslag: geslaagd", tekst)
                 self.assertIn(f"/commit/{SHA}", tekst)
                 self.assertIn(PR_URL, tekst)
 
-    def test_given_red_sign_off_when_finished_then_line_names_first_failed_check_and_step(self):
-        """TE-36: na een rode aftekening noemt de verloopregel de eerste gefaalde controle en haar flowstap."""
+    def test_given_issue_without_requirements_line_when_finished_then_no_line_there(self):
+        """TE-36: een gevonden issue zonder `Eisen:`-regel krijgt geen verloopregel."""
+        # given
+        runner = NepRunner(falend={"testgevallen"}, branch="700-x", pr_beschrijving="Closes #8101",
+                           issueteksten={8101: "## Story\n\nGeen eisenmap.\n"})
+        # when
+        teken(runner)
+        # then
+        self.assertEqual(sorted(runner.verloopregels()), [700])
+
+    def test_given_first_red_sign_off_when_finished_then_line_names_first_failed_check_and_step(self):
+        """TE-36: de eerste rode aftekening noemt de eerste gefaalde controle en haar flowstap."""
         # given
         runner = NepRunner(falend={"kopcontrole", "unittest"})
         # when
@@ -518,7 +551,8 @@ class Verloopregel(unittest.TestCase):
         # then
         self.assertEqual(code, 1)
         tekst = runner.verloopregels()[700]
-        self.assertIn("gefaald", tekst)
+        self.assertTrue(tekst.startswith("## Aftekening\n"), tekst)
+        self.assertIn("Uitslag: gefaald", tekst)
         self.assertIn("kopcontrole", tekst)
         self.assertNotIn("unittest", tekst)
         self.assertIn("stap 5", tekst)
@@ -534,6 +568,54 @@ class Verloopregel(unittest.TestCase):
         tekst = runner.verloopregels()[700]
         self.assertIn("testgevallen", tekst)
         self.assertRegex(tekst, r"stap \d")
+
+    def test_given_previous_line_red_when_red_again_then_no_new_line(self):
+        """TE-36: rood na rood is geen overgang en schrijft niets."""
+        # given
+        runner = NepRunner(falend={"kopcontrole"}, verloop={700: [verloopcomment("geslaagd", 1),
+                                                                  verloopcomment("gefaald", 2)]})
+        # when
+        teken(runner)
+        # then
+        self.assertEqual(runner.verloopregels(), {})
+
+    def test_given_previous_line_red_when_green_then_green_line(self):
+        """TE-36: groen na rood is een overgang."""
+        # given
+        runner = NepRunner(verloop={700: [verloopcomment("gefaald", 1)]})
+        # when
+        teken(runner)
+        # then
+        self.assertIn("Uitslag: geslaagd", runner.verloopregels()[700])
+
+    def test_given_previous_line_green_when_green_again_then_no_new_line(self):
+        """TE-36: groen na groen schrijft niets."""
+        # given
+        runner = NepRunner(verloop={700: [verloopcomment("gefaald", 1), verloopcomment("geslaagd", 2)]})
+        # when
+        teken(runner)
+        # then
+        self.assertEqual(runner.verloopregels(), {})
+
+    def test_given_previous_line_green_when_red_then_red_line(self):
+        """TE-36: rood na groen is een overgang naar rood."""
+        # given
+        runner = NepRunner(falend={"unittest"}, verloop={700: [verloopcomment("geslaagd", 1)]})
+        # when
+        teken(runner)
+        # then
+        self.assertIn("Uitslag: gefaald", runner.verloopregels()[700])
+
+    def test_given_other_comments_after_last_line_when_signed_off_then_last_line_still_decides(self):
+        """TE-36: een gewone comment na de laatste verloopregel verandert de vorige uitslag niet."""
+        # given
+        gewoon = {"body": "Uitslag: gefaald, zei iemand.", "user": {"login": "lezer"},
+                  "created_at": "2026-12-14T10:09:00Z", "updated_at": "2026-12-14T10:09:00Z"}
+        runner = NepRunner(verloop={700: [verloopcomment("geslaagd", 1), gewoon]})
+        # when
+        teken(runner)
+        # then
+        self.assertEqual(runner.verloopregels(), {})
 
     def test_given_dry_run_when_finished_then_no_line_written(self):
         """TE-36: de droge aftekening schrijft niets in een issue."""

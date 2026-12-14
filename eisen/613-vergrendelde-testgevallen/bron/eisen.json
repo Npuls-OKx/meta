@@ -3,31 +3,31 @@
   "criteria": [
     {
       "id": "AC-1",
-      "tekst": "Een issue verwijst op de vaste regel `Eisen: eisen/<nr>-<naam>/` naar zijn eisenmap, en de aftekening leidt het issue af uit branchnaam en sluitwoorden en faalt met issue en flowstap in de melding als regel, eisenbestand of testbestand ontbreekt."
+      "tekst": "Koppeling. Een issue verwijst op een vaste regel naar zijn eisenmap: Eisen: eisen/<nr>-<naam>/. Het eisenbestand bron/eisen.json in die map noemt de eisen en de testbestanden. aftekenen.py leidt het issue af uit de branchnaam en uit elk sluitwoord in de pull request. De aftekening faalt als de regel, het eisenbestand of een genoemd testbestand ontbreekt. De melding noemt het issue en de stap uit de product-flow."
     },
     {
       "id": "AC-2",
-      "tekst": "`aftekenen.py --vingerafdruk` berekent een hash over eisenbestand en testbestanden, en de aftekening faalt zonder `Testgevallen goedgekeurd: <hash>`, bij een afwijkende hash, of zonder twee tegenlezingen van rollen los van de makers op dezelfde hash."
+      "tekst": "Vingerafdruk en akkoord. aftekenen.py --vingerafdruk berekent een hash over het eisenbestand en de testbestanden. Twee tegenlezers, los van de makers, plaatsen elk Tegenlezing eisen, <rol>: akkoord <hash>. Daarna volgt Testgevallen goedgekeurd: <hash>. De aftekening faalt als de goedkeuring ontbreekt, als de hash afwijkt, of als er geen twee tegenlezingen met dezelfde hash zijn."
     },
     {
       "id": "AC-3",
-      "tekst": "Elk issue, ook een kleine taak, heeft een eisenmap met ten minste een testbestand."
+      "tekst": "Geen vrijstelling. Elk issue heeft een eisenmap met ten minste een testbestand, ook een kleine taak."
     },
     {
       "id": "AC-4",
-      "tekst": "Een hook weigert `--no-verify`, het zelf zetten van een status of check run, het wijzigen van `core.hooksPath` en `aftekenen.py --poortwijziging` door een agent; een `pre-push`-hook toont de uitslag van `aftekenen.py --droog` zonder de push tegen te houden; de bron staat onder `.agents/hooks/` met een dunne adapter per gereedschap."
+      "tekst": "Geen omweg. Een hook weigert --no-verify, het zelf zetten van een status of check run, het wijzigen van core.hooksPath en aftekenen.py --poortwijziging door een agent. Een pre-push-hook in git toont de uitslag van aftekenen.py --droog en houdt de push niet tegen. De bron staat onder .agents/, met een dunne adapter per gereedschap."
     },
     {
       "id": "AC-5",
-      "tekst": "Een controle faalt bij een gat in de keten van criterium via business-, functionele en technische eis naar testgeval, bij een testgeval naar een onbekende eis en bij een herleiding die een laag overslaat; een Won't-eis telt niet mee."
+      "tekst": "Herleiding. Een controle faalt bij een gat in de keten: een acceptatiecriterium zonder business-eis, een Must- of Should-eis zonder functionele eis, een functionele eis zonder technische eis, een technische eis zonder testgeval, een testgeval dat naar een onbekende eis wijst, of een herleiding die een laag overslaat. Een Won't-eis telt niet mee."
     },
     {
       "id": "AC-6",
-      "tekst": "Een lopend issue uit milestone \"Leerroute-uitwerking v0.1.0\" doorloopt de poort van rood naar groen, met het verloop in dat issue."
+      "tekst": "Bewijs. Een lopend issue uit milestone \"Leerroute-uitwerking v0.1.0\" doorloopt de poort van rood naar groen; het verloop staat in dat issue."
     },
     {
       "id": "AC-7",
-      "tekst": "Een nulmeting over de laatste twintig pull requests en dezelfde meting na twintig pull requests onder de poort staan in dit issue als waardevalidatie."
+      "tekst": "Meting. Een nulmeting over de laatste twintig pull requests: het aandeel met een testgeval per criterium, en het aantal reviewbevindingen dat een testgeval had kunnen vangen. Na twintig pull requests onder de poort dezelfde meting. Beide staan in dit issue, als waardevalidatie."
     }
   ],
   "eisen": [
@@ -294,8 +294,8 @@
     {
       "id": "BE-27",
       "laag": "business",
-      "moscow": "Must",
-      "tekst": "De opdrachtgever krijgt in dit issue een nulmeting over de laatste twintig gemergde pull requests: het aandeel met een testgeval per criterium en het aantal reviewbevindingen dat een testgeval had kunnen vangen.",
+      "moscow": "Won't",
+      "tekst": "De opdrachtgever krijgt in dit issue een nulmeting over de laatste twintig gemergde pull requests: het aandeel met een testgeval per criterium en het aantal reviewbevindingen dat een testgeval had kunnen vangen. Won't in dit issue: de nulmeting draait als hulpscript in de scratchpad en de uitkomst komt als comment in dit issue; de meting valt buiten de poort.",
       "herleid": [
         "AC-7"
       ],
@@ -304,8 +304,8 @@
     {
       "id": "BE-28",
       "laag": "business",
-      "moscow": "Must",
-      "tekst": "Na twintig pull requests onder de poort krijgt de opdrachtgever in dit issue dezelfde meting, zodat het verschil met de nulmeting de waarde van de poort laat zien.",
+      "moscow": "Won't",
+      "tekst": "Na twintig pull requests onder de poort krijgt de opdrachtgever in dit issue dezelfde meting, zodat het verschil met de nulmeting de waarde van de poort laat zien. Won't in dit issue: de nulmeting draait als hulpscript in de scratchpad en de uitkomst komt als comment in dit issue; de meting valt buiten de poort.",
       "herleid": [
         "AC-7"
       ],
@@ -350,6 +350,57 @@
         "AC-5"
       ],
       "maker": "business-analist"
+    },
+    {
+      "id": "BE-33",
+      "laag": "business",
+      "moscow": "Must",
+      "tekst": "Voor elke pull request onder de poort is per criterium af te lezen welke testgevallen het dekken, zodat de nameting telt zonder oordeel achteraf.",
+      "herleid": [
+        "AC-7"
+      ],
+      "maker": "architect"
+    },
+    {
+      "id": "BE-34",
+      "laag": "business",
+      "moscow": "Must",
+      "tekst": "Een tegenlezing of goedkeuring telt alleen van iemand met schrijfrechten op de repository, onbewerkt en in de juiste volgorde; een buitenstaander kan in de publieke repository de poort niet groen krijgen.",
+      "herleid": [
+        "AC-2"
+      ],
+      "maker": "architect"
+    },
+    {
+      "id": "BE-35",
+      "laag": "business",
+      "moscow": "Must",
+      "tekst": "Een tegenlezing en een goedkeuring ontstaan alleen via een commando van de poort, als bewuste en controleerbare handeling; het rechtstreeks plaatsen van die regels door een agent wordt geweigerd.",
+      "herleid": [
+        "AC-2",
+        "AC-4"
+      ],
+      "maker": "architect"
+    },
+    {
+      "id": "BE-36",
+      "laag": "business",
+      "moscow": "Must",
+      "tekst": "De criteria in het eisenbestand zijn dezelfde als de genummerde criteria in het issue, zodat de keten precies de criteria dekt waarop de opdrachtgever akkoord gaf.",
+      "herleid": [
+        "AC-5"
+      ],
+      "maker": "architect"
+    },
+    {
+      "id": "BE-37",
+      "laag": "business",
+      "moscow": "Won't",
+      "tekst": "Een agent die het commando voor tegenlezing of akkoord expres misbruikt, blijft in dit issue een restrisico; een eigen identiteit per agent volgt in #612.",
+      "herleid": [
+        "AC-4"
+      ],
+      "maker": "architect"
     },
     {
       "id": "FE-1",
@@ -402,27 +453,30 @@
       "laag": "functioneel",
       "tekst": "`aftekenen.py --vingerafdruk` toont naast de hash een leesoverzicht: per criterium de business-eisen met hun MoSCoW, het aantal testgevallen dat de keten bereikt, en de uitslag van de testbestanden. De opdrachtgever beoordeelt daarmee criteria en dekking zonder testcode; zijn akkoord op de criteria blijft het stopmoment in het issue.",
       "herleid": [
-        "BE-5"
+        "BE-5",
+        "BE-33"
       ],
       "maker": "architect"
     },
     {
       "id": "FE-7",
       "laag": "functioneel",
-      "tekst": "Het eisenbestand legt per eis en per testgeval de rol van de maker vast. Een tegenlezing staat als comment in het issue met de rol van de tegenlezer, de hash en het oordeel. De aftekening telt een tegenlezing alleen bij oordeel akkoord, een hash gelijk aan de goedkeuring, een rol die niet bij de makers staat en een comment die na plaatsing niet is bewerkt, en eist er twee van verschillende rollen.",
+      "tekst": "Het eisenbestand legt per eis en per testgeval de rol van de maker vast. Een tegenlezing staat als comment in het issue met de rol van de tegenlezer, het oordeel en de hash. De aftekening haalt de comments over alle pagina's op en telt een tegenlezing alleen bij oordeel akkoord, een hash gelijk aan de goedkeuring, een rol die niet bij de makers staat, een comment die na plaatsing niet is bewerkt, een plaats voor de goedkeuring en een schrijver met schrijfrechten op de repository (admin, maintain of write). Zij eist twee geldige tegenlezingen van verschillende rollen.",
       "herleid": [
         "BE-7",
-        "BE-8"
+        "BE-8",
+        "BE-34"
       ],
       "maker": "architect"
     },
     {
       "id": "FE-8",
       "laag": "functioneel",
-      "tekst": "De aftekening zoekt in de comments van het issue de laatste regel `Testgevallen goedgekeurd: <hash>`. Zij faalt zonder die regel, zonder twee geldige tegenlezingen op die hash, en bij een hash die afwijkt van de vingerafdruk van de commit-kopie; dan met de melding \"testgevallen gewijzigd na akkoord\".",
+      "tekst": "De aftekening zoekt in de comments van het issue, over alle pagina's, de laatste regel `Testgevallen goedgekeurd: <hash>` die niet is bewerkt en geschreven is door iemand met schrijfrechten (admin, maintain of write). Zij faalt zonder zo'n regel, zonder twee geldige tegenlezingen op die hash ervoor, en bij een hash die afwijkt van de vingerafdruk van de commit-kopie; dan met de melding \"testgevallen gewijzigd na akkoord\".",
       "herleid": [
         "BE-8",
-        "BE-9"
+        "BE-9",
+        "BE-34"
       ],
       "maker": "architect"
     },
@@ -476,7 +530,7 @@
     {
       "id": "FE-14",
       "laag": "functioneel",
-      "tekst": "Een hook onder `.agents/hooks/` weigert op een commandopositie van de agent het overslaan van git-hooks bij commit of push (`--no-verify` en elke afkorting) en elke wijziging van `core.hooksPath`, via `git config`, via `git -c` of via een omgevingsvariabele.",
+      "tekst": "Een hook onder `.agents/hooks/` weigert op een commandopositie van de agent het overslaan van git-hooks bij commit of push (`--no-verify` en elke afkorting) en elke wijziging van `core.hooksPath`, via `git config`, via `git -c` of via een omgevingsvariabele. Een uitzondering is de reparatie `git config core.hooksPath .agents/githooks`, met precies die waarde.",
       "herleid": [
         "BE-13"
       ],
@@ -485,7 +539,7 @@
     {
       "id": "FE-15",
       "laag": "functioneel",
-      "tekst": "De hook weigert elk `gh`-commando en elke GitHub-MCP-aanroep die een commit-status of check run schrijft. De ruleset op `dev` eist de status `lokale-aftekening`, en alleen een geslaagde aftekening zet die.",
+      "tekst": "De hook weigert elk `gh`-commando dat een commit-status of check run schrijft, en elke GitHub-MCP-aanroep met een schrijvend werkwoord (zoals create of update) op een status of check run. Een leestool met status in de naam gaat door. De ruleset op `dev` eist de status `lokale-aftekening`, en alleen een geslaagde aftekening zet die.",
       "herleid": [
         "BE-14"
       ],
@@ -494,7 +548,7 @@
     {
       "id": "FE-16",
       "laag": "functioneel",
-      "tekst": "`aftekenen.py --poortwijziging` draait de volledige set met de versie van de branch en zet de status met een beschrijving die de poortwijziging en de login van het teamlid noemt; de hook weigert die vlag voor de agent. `CODEOWNERS` wijst de poortbestanden toe aan een team met schrijfrechten, en de ruleset eist voor die bestanden een review van een code owner.",
+      "tekst": "`aftekenen.py --poortwijziging` draait de volledige set met de versie van de branch en zet de status met een beschrijving die de poortwijziging en de login van het teamlid noemt; de hook weigert die vlag voor de agent. `CODEOWNERS` wijst de poortbestanden toe aan een team met schrijfrechten.",
       "herleid": [
         "BE-15"
       ],
@@ -521,7 +575,7 @@
     {
       "id": "FE-19",
       "laag": "functioneel",
-      "tekst": "De beslislogica van de hooks staat onder `.agents/hooks/`, met de gedeelde herkenning van commandoposities. Een agent-gereedschap koppelt via een dunne adapter die alleen doorgeeft, voor Claude Code `.claude/settings.json` op `Bash` en de GitHub-MCP-aanroepen. De git-hook geldt voor elk gereedschap. Een nieuw gereedschap vraagt alleen een nieuwe adapter.",
+      "tekst": "De beslislogica van de hooks staat onder `.agents/hooks/`. Er is een parser: de gedeelde herkenning van commandoposities levert per deelcommando de tokens met de voorvoegsels, en een gedeelde module haalt de tekst uit een gh-schrijfcommando of MCP-aanroep, gebruikt door de kopcontrole en de poorthook. Een agent-gereedschap koppelt via een dunne adapter die alleen doorgeeft, voor Claude Code `.claude/settings.json` op `Bash` en de GitHub-MCP-aanroepen. De git-hook geldt voor elk gereedschap. Een nieuw gereedschap vraagt alleen een nieuwe adapter.",
       "herleid": [
         "BE-18"
       ],
@@ -593,7 +647,7 @@
     {
       "id": "FE-27",
       "laag": "functioneel",
-      "tekst": "De echte aftekening schrijft per gevonden issue een verloopregel in dat issue: de uitslag, bij rood de eerste gefaalde controle met haar flowstap, en links naar de commit en de pull request. De droge aftekening schrijft niets. Zo staat het verloop van rood naar groen van elk issue, ook een issue uit milestone \"Leerroute-uitwerking v0.1.0\", in dat issue zonder handwerk.",
+      "tekst": "De echte aftekening schrijft een verloopregel met een vaste kop in een gevonden issue met een `Eisen:`-regel, alleen bij een overgang: de eerste rode uitslag en de groene uitslag. De regel noemt de uitslag, bij rood de eerste gefaalde controle met haar flowstap, en links naar de commit en de pull request. De droge aftekening schrijft niets. Zo staat het verloop van rood naar groen van elk issue, ook een issue uit milestone \"Leerroute-uitwerking v0.1.0\", in dat issue zonder handwerk.",
       "herleid": [
         "BE-26"
       ],
@@ -602,20 +656,61 @@
     {
       "id": "FE-28",
       "laag": "functioneel",
-      "tekst": "Een meetscript onder `tools/scripts/` meet een opgegeven reeks gemergde pull requests: per pull request de gesloten issues, het aantal criteria, het aandeel criteria met een testgeval en het aantal reviewbevindingen dat een testgeval had kunnen vangen. Het levert een tabel die de opdrachtgever in het issue leest. Nulmeting en nameting draaien hetzelfde script; alleen de reeks verschilt: de twintig laatste voor de merge van de poort en de twintig eerste erna.",
+      "tekst": "Een meetscript onder `tools/scripts/` meet een opgegeven reeks gemergde pull requests: per pull request de gesloten issues, het aantal criteria, het aandeel criteria met een testgeval en het aantal reviewbevindingen dat een testgeval had kunnen vangen. Het levert een tabel die de opdrachtgever in het issue leest. Nulmeting en nameting draaien hetzelfde script; alleen de reeks verschilt: de twintig laatste voor de merge van de poort en de twintig eerste erna. Won't in dit issue: de nulmeting draait als hulpscript in de scratchpad en de uitkomst komt als comment in dit issue; de meting valt buiten de poort.",
       "herleid": [
         "BE-27",
         "BE-28"
       ],
-      "maker": "architect"
+      "maker": "architect",
+      "moscow": "Won't"
     },
     {
       "id": "FE-29",
       "laag": "functioneel",
-      "tekst": "Wat het meetscript niet uit GitHub kan afleiden, staat als oordeel in een bronbestand in de eisenmap van #613: per pull request voor de poort welk criterium een testgeval had, en per reviewbevinding de link en of een testgeval haar had kunnen vangen, met de rol van de beoordelaar. Voor pull requests onder de poort leest het script de keten uit het eisenbestand. Het script telt; het oordeelt niet.",
+      "tekst": "Wat het meetscript niet uit GitHub kan afleiden, staat als oordeel in een bronbestand in de eisenmap van #613: per pull request voor de poort welk criterium een testgeval had, en per reviewbevinding de link en of een testgeval haar had kunnen vangen, met de rol van de beoordelaar. Voor pull requests onder de poort leest het script de keten uit het eisenbestand. Het script telt; het oordeelt niet. Won't in dit issue: de nulmeting draait als hulpscript in de scratchpad en de uitkomst komt als comment in dit issue; de meting valt buiten de poort.",
       "herleid": [
         "BE-27",
         "BE-28"
+      ],
+      "maker": "architect",
+      "moscow": "Won't"
+    },
+    {
+      "id": "FE-30",
+      "laag": "functioneel",
+      "tekst": "De poort heeft een commando om een tegenlezing te plaatsen, met rol en oordeel, en een commando voor het akkoord. Beide berekenen de hash zelf uit de commit-kopie en schrijven de vaste regel in het issue. Het akkoordcommando weigert zonder twee geldige tegenlezingen op de huidige hash.",
+      "herleid": [
+        "BE-35",
+        "BE-10"
+      ],
+      "maker": "architect"
+    },
+    {
+      "id": "FE-31",
+      "laag": "functioneel",
+      "tekst": "De hook weigert het rechtstreeks plaatsen van een tegenlezingsregel of goedkeuringsregel: via `gh issue comment`, `gh issue edit`, `gh api` op een comments-pad en via een GitHub-MCP-aanroep. De weigering wijst naar het commando van de poort.",
+      "herleid": [
+        "BE-35"
+      ],
+      "maker": "architect"
+    },
+    {
+      "id": "FE-32",
+      "laag": "functioneel",
+      "tekst": "De hook beoordeelt ook een commando binnen `bash -c`, `sh -c` en `eval`, en weigert het geheel wanneer het ingesloten commando geweigerd zou worden.",
+      "herleid": [
+        "BE-13",
+        "BE-14",
+        "BE-35"
+      ],
+      "maker": "architect"
+    },
+    {
+      "id": "FE-33",
+      "laag": "functioneel",
+      "tekst": "De aftekening haalt de genummerde criteria onder `## Acceptatiecriteria` uit de issuetekst en vergelijkt ze met de criteria in het eisenbestand. Bij een verschil in aantal of tekst faalt zij met `#N` en `stap 1`.",
+      "herleid": [
+        "BE-36"
       ],
       "maker": "architect"
     },
@@ -667,7 +762,7 @@
     {
       "id": "TE-6",
       "laag": "technisch",
-      "tekst": "Elke foutregel van `testgevallen.py` zal `#<N>` van het issue bevatten en `stap <n>` van `okx-product-flow`: `stap 1` voor koppeling, eisenbestand, keten en akkoord, `stap 5` voor een testbestand dat niet slaagt.",
+      "tekst": "Elke foutregel van `testgevallen.py` zal `#<N>` van het issue bevatten en `stap <n>` van `okx-product-flow`: `stap 1` voor koppeling, criteria, eisenbestand, keten, akkoord en een GitHub die niet antwoordt, `stap 5` voor een testbestand dat niet slaagt.",
       "herleid": [
         "FE-4"
       ],
@@ -713,7 +808,7 @@
     {
       "id": "TE-11",
       "laag": "technisch",
-      "tekst": "`testgevallen.beoordeel_akkoord(comments, vingerafdruk, makers)` zal een tegenlezing alleen tellen als een eigen regel `Tegenlezing eisen, <rol>: akkoord <hash>` met `<hash>` gelijk aan de geldende goedkeuring, `<rol>` hoofdletterongevoelig buiten `makers`, en `updated_at` gelijk aan `created_at`; zonder twee geldige tegenlezingen van verschillende rollen geeft het een melding met `tegenlezing`.",
+      "tekst": "`testgevallen.beoordeel_akkoord(comments, vingerafdruk, makers, schrijvers)` zal een tegenlezing alleen tellen als eigen regel `Tegenlezing eisen, <rol>: akkoord <hash>` met `<hash>` gelijk aan de geldende goedkeuring, in een onbewerkte comment (`updated_at` gelijk aan `created_at`) van een login in `schrijvers`, geplaatst voor de goedkeuring, en met een rol buiten `makers`. Rollen worden genormaliseerd: kleine letters, streepjes en liggende streepjes als spatie, witruimte samengevoegd. Zonder twee geldige tegenlezingen van verschillende genormaliseerde rollen geeft het een melding met `tegenlezing`.",
       "herleid": [
         "FE-7"
       ],
@@ -722,7 +817,7 @@
     {
       "id": "TE-12",
       "laag": "technisch",
-      "tekst": "`beoordeel_akkoord` zal de laatste comment met een eigen regel `Testgevallen goedgekeurd: <hash>` als geldende goedkeuring nemen. Zonder zo'n regel meldt het \"geen goedkeuring\"; wijkt `<hash>` af van de vingerafdruk, dan meldt het \"testgevallen gewijzigd na akkoord\"; tegenlezingen op een eerdere hash tellen niet.",
+      "tekst": "`beoordeel_akkoord` zal als geldende goedkeuring de laatste regel `Testgevallen goedgekeurd: <hash>` nemen in een onbewerkte comment van een login in `schrijvers`. Zonder zo'n regel meldt het \"geen goedkeuring\"; wijkt `<hash>` af van de vingerafdruk, dan meldt het \"testgevallen gewijzigd na akkoord\"; tegenlezingen op een eerdere hash tellen niet.",
       "herleid": [
         "FE-8",
         "FE-10"
@@ -741,10 +836,11 @@
     {
       "id": "TE-14",
       "laag": "technisch",
-      "tekst": "`testgevallen.py --issue <N> ...` zal per issue koppeling, keten, akkoord en testuitslag toetsen en alleen met exitcode 0 eindigen als elk issue slaagt; anders exitcode 1 met een melding per gefaald issue. Zonder `--issue` eindigt het niet met exitcode 0.",
+      "tekst": "`testgevallen.py --issue <N> ...` zal de comments ophalen met `gh api repos/{owner}/{repo}/issues/<N>/comments --paginate` (met of zonder `--slurp`), de schrijvers bepalen met `gh api repos/{owner}/{repo}/collaborators/<login>/permission` (schrijfrechten bij `permission` admin of write, of `role_name` admin, maintain of write), per issue koppeling, criteria, keten, akkoord en testuitslag toetsen en alleen met exitcode 0 eindigen als elk issue slaagt; anders exitcode 1 met een melding per gefaald issue. Zonder `--issue` eindigt het niet met exitcode 0.",
       "herleid": [
         "FE-2",
         "FE-3",
+        "FE-7",
         "FE-8",
         "FE-9"
       ],
@@ -780,7 +876,7 @@
     {
       "id": "TE-18",
       "laag": "technisch",
-      "tekst": "De hook `.agents/hooks/aftekening-poort.py` zal op een commandopositie weigeren (code 2): `--no-verify` en elke afkorting vanaf `--no-v` bij `git push` of `git commit`, `-n` bij `git commit` (ook in een cluster), `git -c core.hooksPath=...`, `git config` die `core.hooksPath` zet of wist (hoofdletterongevoelig), en een `GIT_CONFIG_*`-variabele met `core.hooksPath`. `git push -n`, lezen met `--get` en tekst in aanhalingstekens of een heredoc gaan door.",
+      "tekst": "De hook `.agents/hooks/aftekening-poort.py` zal op een commandopositie weigeren (code 2): `--no-verify` en elke afkorting vanaf `--no-v` bij `git push` of `git commit`, `-n` bij `git commit` (ook in een cluster), `git -c core.hooksPath=...`, `git config` die `core.hooksPath` zet of wist (hoofdletterongevoelig), en een `GIT_CONFIG_*`-variabele met `core.hooksPath`. Door gaan: `git config core.hooksPath .agents/githooks` met precies die waarde, `git push -n`, lezen met `--get`, en tekst in aanhalingstekens of een heredoc.",
       "herleid": [
         "FE-14"
       ],
@@ -789,7 +885,7 @@
     {
       "id": "TE-19",
       "laag": "technisch",
-      "tekst": "De hook zal `gh api` op een pad met `statuses` of `check-runs` met een schrijvende methode, een GraphQL-mutatie op een check run, en een MCP-tool `mcp__*github*` met `status` of `check_run` in de naam weigeren (code 2). Lezen (`gh pr checks`, `commits/<sha>/status`) en andere GitHub-MCP-aanroepen gaan door.",
+      "tekst": "De hook zal `gh api` op een pad met `statuses` of `check-runs` met een schrijvende methode en een GraphQL-mutatie op een check run weigeren (code 2), en een MCP-tool `mcp__*github*` met een schrijvend werkwoord (create, update) en `status` of `check_run` in de naam. Lezen (`gh pr checks`, `commits/<sha>/status`) en een MCP-leestool met status of check_run in de naam gaan door.",
       "herleid": [
         "FE-15"
       ],
@@ -863,7 +959,7 @@
     {
       "id": "TE-27",
       "laag": "technisch",
-      "tekst": "De hook zal `beoordeel_commando(command)` en `beoordeel_hook(raw)` aanbieden, als proces hook-invoer op stdin of `--commando` lezen, en bij weigering eindigen met code 2 en de reden op stderr; onleesbare invoer gaat door. `.claude/settings.json` zal de hook voor `Bash` en voor elke `mcp__*github*`-tool aanroepen met alleen `python3 \"${CLAUDE_PROJECT_DIR}/.agents/hooks/aftekening-poort.py\"`.",
+      "tekst": "De hook zal `beoordeel_commando(command, cwd=None)` en `beoordeel_hook(raw)` aanbieden, als proces hook-invoer op stdin of `--commando` lezen, en bij weigering eindigen met code 2 en de reden op stderr; onleesbare invoer gaat door. `.claude/settings.json` zal de hook voor `Bash` en voor elke `mcp__*github*`-tool aanroepen met alleen `python3 \"${CLAUDE_PROJECT_DIR}/.agents/hooks/aftekening-poort.py\"`.",
       "herleid": [
         "FE-19"
       ],
@@ -945,27 +1041,63 @@
     {
       "id": "TE-36",
       "laag": "technisch",
-      "tekst": "Na de set zal de echte aftekening per issue `gh issue comment <N> --body <tekst>` aanroepen, met in de tekst `geslaagd` of `gefaald`, bij rood de naam van de eerste gefaalde controle en `stap <n>`, een link met `/commit/<sha>` en de url van de pull request. `--droog` en `--vingerafdruk` schrijven geen comment.",
+      "tekst": "Na de set zal de echte aftekening in elk gevonden issue waarvan de tekst een regel `Eisen:` draagt, alleen bij een overgang `gh issue comment <N> --body <tekst>` aanroepen: rood als de laatste verloopregel ontbreekt of groen was, groen als de laatste niet groen was. De tekst begint met de kop `## Aftekening`, draagt `Uitslag: geslaagd` of `Uitslag: gefaald`, bij rood de eerste gefaalde controle met `stap <n>`, een link met `/commit/<sha>` en de url van de pull request. De vorige verloopregel komt uit de comments van het issue. `--droog` en `--vingerafdruk` schrijven geen comment.",
       "herleid": [
         "FE-27"
       ],
       "maker": "test engineer"
     },
     {
-      "id": "TE-37",
+      "id": "TE-39",
       "laag": "technisch",
-      "tekst": "`tools/scripts/meet_testdekking.py` zal met `--pr <N>` (herhaalbaar) en `--oordelen <pad>` per pull request de gesloten issues, het aantal criteria (genummerde punten onder `## Acceptatiecriteria`, opgeteld over de issues), het aantal criteria met een testgeval en het aantal vangbare bevindingen meten via `meet_pr`, en een markdowntabel tonen met een rij per pull request met `#<pr>`, `<met>/<criteria>` en het aantal vangbare bevindingen.",
+      "tekst": "`testgevallen.py --tegenlezing <rol> --oordeel <akkoord|afgekeurd> --issue <N> --map <kopie>` zal de vingerafdruk zelf berekenen en `gh issue comment <N> --body` aanroepen met de regel `Tegenlezing eisen, <rol>: <oordeel> <hash>`. Een ander oordeel geeft een exitcode ongelijk aan 0 zonder comment.",
       "herleid": [
-        "FE-28"
+        "FE-30"
       ],
       "maker": "test engineer"
     },
     {
-      "id": "TE-38",
+      "id": "TE-40",
       "laag": "technisch",
-      "tekst": "Het bronbestand `eisen/613-vergrendelde-testgevallen/bron/meting.json` zal per pull request `pr`, `rol`, `criteria_met_testgeval` en `bevindingen` met `link` en `vangbaar` dragen. Voor een issue met een regel `Eisen:` leest `meet_pr` de criteria en de dekking uit het eisenbestand en de testbestanden in de merge-commit (`git show <oid>:<pad>`). Ontbreekt het oordeel of de rol voor een pull request, dan eindigt het script met exitcode 1 en een melding met `#<pr>`.",
+      "tekst": "`testgevallen.py --akkoord --issue <N> --map <kopie>` zal de vingerafdruk zelf berekenen en alleen bij twee geldige tegenlezingen op die hash (TE-11, zonder eis van een goedkeuring) `gh issue comment <N> --body` aanroepen met de regel `Testgevallen goedgekeurd: <hash>`; anders eindigt het met exitcode 1, een melding met `tegenlezing` en zonder comment.",
       "herleid": [
-        "FE-29"
+        "FE-30"
+      ],
+      "maker": "test engineer"
+    },
+    {
+      "id": "TE-41",
+      "laag": "technisch",
+      "tekst": "De hook zal een eigen regel `Tegenlezing eisen, ...` of `Testgevallen goedgekeurd: ...` weigeren (code 2) in de tekst van `gh issue comment`, `gh issue edit` (ook via `--body-file`), `gh api` op een pad met `comments`, en een GitHub-MCP-aanroep; de reden noemt `testgevallen.py`. De commando's `testgevallen.py --tegenlezing` en `--akkoord`, een gewone comment en een vermelding midden in een zin gaan door.",
+      "herleid": [
+        "FE-31"
+      ],
+      "maker": "test engineer"
+    },
+    {
+      "id": "TE-42",
+      "laag": "technisch",
+      "tekst": "De hook zal het commando binnen `bash -c`, `sh -c` en `eval` beoordelen, ook genest, en het geheel weigeren (code 2) wanneer het ingesloten commando geweigerd zou worden; een onschuldig ingesloten commando gaat door.",
+      "herleid": [
+        "FE-32"
+      ],
+      "maker": "test engineer"
+    },
+    {
+      "id": "TE-43",
+      "laag": "technisch",
+      "tekst": "`testgevallen.criteria_uit(issuetekst) -> list[str]` zal per genummerd punt onder `## Acceptatiecriteria` in de issuetekst alleen de eerste regel nemen, met `**`, `*` en backticks eruit en de witruimte samengevoegd. `testgevallen.py` zal die lijst op volgorde vergelijken met de `tekst` van `criteria` in het eisenbestand, na dezelfde bewerking. De volgende regels van een punt, zoals \"Gegeven ...\", tellen niet mee. Bij een verschil in aantal of tekst eindigt het met exitcode 1 en een melding met `#<N>` en `stap 1`.",
+      "herleid": [
+        "FE-33"
+      ],
+      "maker": "test engineer"
+    },
+    {
+      "id": "TE-44",
+      "laag": "technisch",
+      "tekst": "`.agents/hooks/commandopositie.py` zal `tokens_per_deelcommando(command) -> list[list[str]]` aanbieden: per deelcommando de tokens na shell-ontleding, met voorvoegsels als `VAR=waarde` erbij en zonder de inhoud van een heredoc. `.agents/hooks/githubtekst.py` zal `teksten_uit_commando(command, cwd) -> list[tuple[str, str]]` aanbieden voor de tekst van een gh-schrijfcommando. `aftekening-poort.py` gebruikt beide en ontleedt niet zelf met `shlex`; `kopcontrole-github.py` gebruikt `githubtekst`.",
+      "herleid": [
+        "FE-19"
       ],
       "maker": "test engineer"
     }
@@ -981,10 +1113,6 @@
     },
     {
       "bestand": "tools/tests/test_aftekening_poort.py",
-      "maker": "test engineer"
-    },
-    {
-      "bestand": "tools/tests/test_meet_testdekking.py",
       "maker": "test engineer"
     }
   ]

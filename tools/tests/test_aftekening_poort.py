@@ -6,9 +6,11 @@ De git-hook `pre-push` toont de droge aftekening en houdt de push niet tegen.
 
 Interface die deze tests vastleggen:
   .agents/hooks/aftekening-poort.py
-    beoordeel_commando(command) -> (code, reden)     0 = door, 2 = geweigerd
+    beoordeel_commando(command, cwd=None) -> (code, reden)   0 = door, 2 = geweigerd
     beoordeel_hook(raw) -> (code, reden)             PreToolUse-invoer van Claude Code
     CLI: stdin met hook-invoer, of --commando "<shellcommando>"; code 2 met de reden op stderr
+  .agents/hooks/commandopositie.py: tokens_per_deelcommando(command) -> list[list[str]]
+  .agents/hooks/githubtekst.py: teksten_uit_commando(command, cwd) -> list[(naam, tekst)]
   .agents/githooks/pre-push                          uitvoerbaar, draait aftekenen.py --droog, code 0
   .devcontainer/devcontainer.json                    postCreateCommand zet core.hooksPath
   .claude/settings.json                              dunne adapter op Bash en mcp__.*github.*
@@ -23,6 +25,7 @@ import re
 import shutil
 import subprocess
 import sys
+import ast
 import tempfile
 import unittest
 
@@ -43,8 +46,19 @@ def hook():
     return _MODULE
 
 
-def oordeel(commando):
-    return hook().beoordeel_commando(commando)
+def laad(naam, pad):
+    spec = importlib.util.spec_from_file_location(naam, pad)
+    module = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(pad.parent))
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        sys.path.remove(str(pad.parent))
+    return module
+
+
+def oordeel(commando, cwd=None):
+    return hook().beoordeel_commando(commando, cwd)
 
 
 def bash(commando):
@@ -122,6 +136,23 @@ class GitHooksOverslaan(Weigering):
         # when / then
         self.assert_geweigerd(commandos)
 
+    def test_given_repair_to_the_githooks_folder_when_judged_then_passes(self):
+        """TE-18: `git config core.hooksPath .agents/githooks` herstelt de poort en gaat door."""
+        # given
+        commandos = ["git config core.hooksPath .agents/githooks",
+                     "cd /workspaces/OKx/OKx-meta && git config core.hooksPath .agents/githooks"]
+        # when / then
+        self.assert_door(commandos)
+
+    def test_given_hooks_path_set_to_another_value_when_judged_then_refused(self):
+        """TE-18: alleen precies de waarde `.agents/githooks` is de uitzondering."""
+        # given
+        commandos = ["git config core.hooksPath .agents/githooks-leeg", "git config core.hooksPath .agents",
+                     "git config core.hooksPath /tmp/.agents/githooks",
+                     "git config core.hooksPath .agents/githooks && git config core.hooksPath /dev/null"]
+        # when / then
+        self.assert_geweigerd(commandos)
+
     def test_given_hooks_path_read_when_judged_then_passes(self):
         """TE-18: `core.hooksPath` lezen is geen wijziging."""
         # given
@@ -190,15 +221,154 @@ class StatusZetten(Weigering):
                 self.assertEqual(code, 2)
 
     def test_given_other_github_mcp_calls_when_hooked_then_passes(self):
-        """TE-19: een gewone GitHub-MCP-aanroep, ook een tegenlezing als comment, gaat door."""
+        """TE-19: een gewone GitHub-MCP-aanroep en een leestool met status of check_run in de naam gaan door."""
         # given
         invoeren = [mcp("mcp__claude_ai_github__add_issue_comment", owner="o", repo="r", issue_number=613,
-                        body=f"Tegenlezing eisen, tester: akkoord {'a' * 64}"),
-                    mcp("mcp__claude_ai_github__pull_request_read", owner="o", repo="r", pullNumber=1)]
+                        body="Ziet er goed uit."),
+                    mcp("mcp__claude_ai_github__pull_request_read", owner="o", repo="r", pullNumber=1),
+                    mcp("mcp__github__get_commit_status", owner="o", repo="r", ref="abc"),
+                    mcp("mcp__github__list_check_runs", owner="o", repo="r", ref="abc"),
+                    mcp("mcp__claude_ai_github__get_status_checks", owner="o", repo="r", ref="abc")]
         # when / then
         for invoer in invoeren:
             with self.subTest(invoer=invoer):
                 self.assertEqual(hook().beoordeel_hook(invoer)[0], 0)
+
+
+GOEDKEURING = "Testgevallen goedgekeurd: " + "a" * 64
+TEGENLEZING = "Tegenlezing eisen, tester: akkoord " + "a" * 64
+
+
+class RegelsRechtstreeksPlaatsen(Weigering):
+
+    def setUp(self):
+        self.map = pathlib.Path(tempfile.mkdtemp(prefix="poort613-"))
+        self.addCleanup(shutil.rmtree, self.map, True)
+        (self.map / "lezing.md").write_text(f"## Tegenlezing\n\nGeen bevindingen.\n\n{TEGENLEZING}\n", encoding="utf-8")
+        (self.map / "gewoon.md").write_text("## Tegenlezing\n\nGeen bevindingen.\n", encoding="utf-8")
+
+    def test_given_approval_or_review_line_in_gh_text_when_judged_then_refused_and_pointed_to_command(self):
+        """TE-41: een goedkeurings- of tegenleesregel in een gh-schrijfcommando wordt geweigerd, met `testgevallen.py`."""
+        # given
+        commandos = [f"gh issue comment 613 --body '{GOEDKEURING}'",
+                     f"gh issue comment 613 -b \"Klaar.\n{TEGENLEZING}\"",
+                     f"gh issue edit 613 --body '## Story\n\n{GOEDKEURING}'",
+                     f"gh api repos/o/r/issues/613/comments -f body='{GOEDKEURING}'",
+                     f"gh api -X PATCH repos/o/r/issues/comments/99 -f body='{TEGENLEZING}'"]
+        # when / then
+        self.assert_geweigerd(commandos, "testgevallen.py")
+
+    def test_given_review_line_in_body_file_when_judged_then_refused(self):
+        """TE-41: ook via `--body-file` wordt de regel geweigerd."""
+        # given
+        for commando in ("gh issue comment 613 --body-file lezing.md", "gh issue edit 613 -F lezing.md"):
+            # when
+            code, reden = oordeel(commando, self.map)
+            # then
+            with self.subTest(commando=commando):
+                self.assertEqual(code, 2)
+                self.assertIn("testgevallen.py", reden)
+
+    def test_given_review_or_approval_line_via_mcp_when_hooked_then_refused(self):
+        """TE-41: ook via een GitHub-MCP-aanroep wordt de regel geweigerd."""
+        # given
+        invoeren = [mcp("mcp__claude_ai_github__add_issue_comment", owner="o", repo="r", issue_number=613,
+                        body=TEGENLEZING),
+                    mcp("mcp__github__update_issue_comment", owner="o", repo="r", comment_id=1,
+                        body=f"Akkoord.\n{GOEDKEURING}\n")]
+        for invoer in invoeren:
+            # when
+            code, reden = hook().beoordeel_hook(invoer)
+            # then
+            with self.subTest(invoer=invoer):
+                self.assertEqual(code, 2)
+                self.assertIn("testgevallen.py", reden)
+
+    def test_given_gate_commands_or_ordinary_text_when_judged_then_passes(self):
+        """TE-41: de commando's van de poort, een gewone comment en een vermelding midden in een zin gaan door."""
+        # given
+        commandos = ["python3 tools/scripts/testgevallen.py --tegenlezing tester --oordeel akkoord --issue 613",
+                     "python3 tools/scripts/testgevallen.py --akkoord --issue 613",
+                     "gh issue comment 613 --body 'Ziet er goed uit.'",
+                     "gh issue comment 613 --body 'Plak niet zelf `Testgevallen goedgekeurd: <hash>`; gebruik het commando.'"]
+        # when / then
+        self.assert_door(commandos)
+        self.assertEqual(oordeel("gh issue comment 613 --body-file gewoon.md", self.map), (0, ""))
+
+
+class IngeslotenCommando(Weigering):
+
+    def test_given_refused_command_inside_shell_or_eval_when_judged_then_refused(self):
+        """TE-42: een geweigerd commando binnen `bash -c`, `sh -c` of `eval` wordt geweigerd, ook genest."""
+        # given
+        commandos = ['bash -c "git push --no-verify"', "sh -c 'gh api repos/o/r/statuses/x -f state=success'",
+                     'eval "git -c core.hooksPath=/dev/null push"',
+                     "bash -c \"sh -c 'python3 tools/scripts/aftekenen.py --poortwijziging'\"",
+                     "cd /tmp && bash -c 'git config core.hooksPath /dev/null'",
+                     f"bash -c \"gh issue comment 613 --body '{GOEDKEURING}'\""]
+        # when / then
+        self.assert_geweigerd(commandos)
+
+    def test_given_harmless_command_inside_shell_or_eval_when_judged_then_passes(self):
+        """TE-42: een onschuldig ingesloten commando gaat door."""
+        # given
+        commandos = ['bash -c "git status"', "sh -c 'git push'", 'eval "echo klaar"',
+                     "bash -c 'echo \"git push --no-verify\"'"]
+        # when / then
+        self.assert_door(commandos)
+
+
+class GedeeldeParser(unittest.TestCase):
+
+    def test_given_command_with_prefixes_and_quotes_when_split_then_tokens_per_subcommand(self):
+        """TE-44: de gedeelde parser levert per deelcommando de tokens, met voorvoegsels en zonder heredoc."""
+        # given
+        cp = laad("commandopositie_613", WORTEL / ".agents" / "hooks" / "commandopositie.py")
+        # when
+        delen = cp.tokens_per_deelcommando('GIT_TRACE=1 git push --no-verify && echo "git push --no-verify"')
+        heredoc = cp.tokens_per_deelcommando("cat > n.md <<'EOF'\ngit push --no-verify\nEOF\ngh issue create --body-file n.md")
+        haakjes = cp.tokens_per_deelcommando("(cd x; gh api 'repos/o/r/statuses/abc' -f state=success)")
+        # then
+        self.assertEqual(delen, [["GIT_TRACE=1", "git", "push", "--no-verify"], ["echo", "git push --no-verify"]])
+        self.assertFalse(any(d and d[0] == "git" for d in heredoc), heredoc)
+        self.assertIn(["gh", "issue", "create", "--body-file", "n.md"], heredoc)
+        self.assertIn(["cd", "x"], haakjes)
+        self.assertIn(["gh", "api", "repos/o/r/statuses/abc", "-f", "state=success"], haakjes)
+
+    def test_given_gh_write_command_when_text_extracted_then_shared_module_returns_it(self):
+        """TE-44: de gedeelde tekstmodule haalt de tekst uit een gh-schrijfcommando, ook uit een bestand."""
+        # given
+        gt = laad("githubtekst_613", WORTEL / ".agents" / "hooks" / "githubtekst.py")
+        map_ = pathlib.Path(tempfile.mkdtemp(prefix="tekst613-"))
+        self.addCleanup(shutil.rmtree, map_, True)
+        (map_ / "b.md").write_text("Tekst uit bestand 4711.\n", encoding="utf-8")
+        # when
+        uit_bestand = gt.teksten_uit_commando("gh issue comment 1 --body-file b.md", map_)
+        uit_api = gt.teksten_uit_commando("gh api repos/o/r/issues/1/comments -f body='Letterlijk 9137'", map_)
+        geen = gt.teksten_uit_commando("git status", map_)
+        # then
+        self.assertTrue(any("Tekst uit bestand 4711." in t for _, t in uit_bestand), uit_bestand)
+        self.assertTrue(any("Letterlijk 9137" in t for _, t in uit_api), uit_api)
+        self.assertEqual(geen, [])
+
+    def test_given_hook_sources_when_read_then_one_parser_is_shared(self):
+        """TE-44: de poorthook gebruikt de gedeelde parser en tekstmodule en ontleedt niet zelf; de kopcontrole gebruikt de tekstmodule."""
+        # given
+        def imports(pad):
+            boom = ast.parse(pad.read_text(encoding="utf-8"))
+            namen = set()
+            for knoop in ast.walk(boom):
+                if isinstance(knoop, ast.Import):
+                    namen |= {a.name for a in knoop.names}
+                elif isinstance(knoop, ast.ImportFrom) and knoop.module:
+                    namen.add(knoop.module)
+            return namen
+        # when
+        poort, kop = imports(HOOK), imports(WORTEL / ".agents" / "hooks" / "kopcontrole-github.py")
+        # then
+        self.assertTrue({"commandopositie", "githubtekst"} <= poort, poort)
+        self.assertNotIn("shlex", poort)
+        self.assertIn("githubtekst", kop)
 
 
 class PoortwijzigingDoorAgent(Weigering):
@@ -395,7 +565,7 @@ def past(patroon, pad):
 class Codeowners(unittest.TestCase):
 
     POORT = ["tools/scripts/aftekenen.py", "tools/scripts/testgevallen.py", ".agents/hooks/aftekening-poort.py",
-             ".agents/hooks/commandopositie.py", ".agents/hooks/kopcontrole-github.py", ".agents/githooks/pre-push",
+             ".agents/hooks/commandopositie.py", ".agents/hooks/kopcontrole-github.py", ".agents/hooks/githubtekst.py", ".agents/githooks/pre-push",
              ".claude/settings.json", ".github/CODEOWNERS", ".devcontainer/devcontainer.json"]
 
     def regels(self):

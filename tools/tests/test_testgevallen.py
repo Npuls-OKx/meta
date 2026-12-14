@@ -53,13 +53,23 @@ def echt(cmd, cwd=None):
 
 
 class NepGitHub:
-    """Antwoordt op gh als GitHub; elk ander commando draait echt."""
+    """Antwoordt op gh als GitHub; elk ander commando draait echt.
 
-    def __init__(self, issues=None, comments=None, fout=None):
+    Comments komen in pagina's van twee, zoals de REST-API ze per pagina levert: zonder
+    `--paginate` alleen de eerste pagina, met `--paginate` alle pagina's achter elkaar en met
+    `--slurp` erbij als lijst van pagina's. Rechten volgen uit `rollen` (login naar role_name);
+    een login die er niet in staat, heeft schrijfrechten.
+    """
+
+    PAGINA = 2
+
+    def __init__(self, issues=None, comments=None, fout=None, rollen=None):
         self.issues = dict(issues or {})
         self.comments = dict(comments or {})
         self.fout = fout
+        self.rollen = dict(rollen or {})
         self.gevraagd = []
+        self.geplaatst = []
 
     def __call__(self, cmd, cwd=None):
         cmd = [str(c) for c in cmd]
@@ -69,9 +79,27 @@ class NepGitHub:
         if self.fout:
             return 1, self.fout
         regel = " ".join(cmd)
+        m = re.search(r"collaborators/([^/\s]+)/permission", regel)
+        if m:
+            rol = self.rollen.get(m.group(1), "write")
+            if rol == "none":
+                return 1, "HTTP 404: Not Found"
+            permissie = {"maintain": "write", "triage": "read"}.get(rol, rol)
+            return 0, json.dumps({"permission": permissie, "role_name": rol, "user": {"login": m.group(1)}})
+        if "issue" in cmd and "comment" in cmd:
+            nummer = int(next(c for c in cmd[cmd.index("comment") + 1:] if c.isdigit()))
+            tekst = cmd[cmd.index("--body") + 1] if "--body" in cmd else cmd[cmd.index("-b") + 1]
+            self.geplaatst.append((nummer, tekst))
+            return 0, f"https://github.com/Npuls-OKx/meta/issues/{nummer}#issuecomment-1"
         m = re.search(r"issues/(\d+)/comments", regel)
         if m:
-            return 0, json.dumps(self.comments.get(int(m.group(1)), []))
+            alles = self.comments.get(int(m.group(1)), [])
+            paginas = [alles[i:i + self.PAGINA] for i in range(0, len(alles), self.PAGINA)] or [[]]
+            if "--paginate" not in cmd:
+                return 0, json.dumps(paginas[0])
+            if "--slurp" in cmd:
+                return 0, json.dumps(paginas)
+            return 0, "".join(json.dumps(p) for p in paginas)
         if "issue" in cmd and "view" in cmd:
             nummer = next(int(c) for c in cmd[cmd.index("view") + 1:] if c.lstrip("#").isdigit())
             return self.issue(nummer, cmd)
@@ -120,7 +148,7 @@ if __name__ == "__main__":
 def basis_eisen(bestand="tools/tests/test_voorbeeld700.py"):
     return {
         "issue": 700,
-        "criteria": [{"id": "AC-1", "tekst": "Een criterium."}],
+        "criteria": [{"id": "AC-1", "tekst": "Een criterium voor de poort."}],
         "eisen": [
             {"id": "BE-1", "laag": "business", "moscow": "Must", "tekst": "b", "herleid": ["AC-1"],
              "maker": "business-analist"},
@@ -167,8 +195,10 @@ class Repo:
             return "0" * 64
 
 
-def body(eisenmap="eisen/700-voorbeeld/"):
-    return f"## Story\n\nAls opdrachtgever wil ik iets.\n\nEisen: {eisenmap}\n\n## Acceptatiecriteria\n\n1. Iets.\n"
+def body(eisenmap="eisen/700-voorbeeld/", criteria=("Een criterium voor de poort.",)):
+    lijst = "\n".join(f"{i}. {c}" for i, c in enumerate(criteria, 1))
+    return (f"## Story\n\nAls opdrachtgever wil ik iets.\n\nEisen: {eisenmap}\n\n## Acceptatiecriteria\n\n{lijst}\n\n"
+            f"## Restrisico\n\n1. Geen criterium.\n")
 
 
 def draai_main(argv, run):
@@ -611,12 +641,72 @@ class Keten(unittest.TestCase):
 H1 = "1" * 64
 H2 = "2" * 64
 MAKERS = {"business-analist", "architect", "test engineer"}
+SCHRIJVERS = {"agent0", "agent1", "agent2", "teamlid", "lezer"}
 
 
 class Akkoord(unittest.TestCase):
 
-    def beoordeel(self, comments, huidig=H1):
-        return tg().beoordeel_akkoord(comments, huidig, MAKERS)
+    def beoordeel(self, comments, huidig=H1, schrijvers=SCHRIJVERS):
+        return tg().beoordeel_akkoord(comments, huidig, MAKERS, schrijvers)
+
+    def test_given_review_by_login_without_write_access_when_judged_then_not_counted(self):
+        """TE-11: een tegenlezing telt alleen van een login met schrijfrechten."""
+        # given
+        comments = akkoord(H1)
+        # when
+        meldingen = self.beoordeel(comments, schrijvers=SCHRIJVERS - {"agent1"})
+        # then
+        self.assertTrue(heeft_melding(meldingen, "tegenlezing"), meldingen)
+
+    def test_given_approval_by_login_without_write_access_when_judged_then_no_approval(self):
+        """TE-12: een goedkeuring van een login zonder schrijfrechten telt niet."""
+        # given
+        comments = akkoord(H1)
+        # when
+        meldingen = self.beoordeel(comments, schrijvers=SCHRIJVERS - {"teamlid"})
+        # then
+        self.assertTrue(heeft_melding(meldingen, "geen goedkeuring"), meldingen)
+
+    def test_given_edited_approval_comment_when_judged_then_no_approval(self):
+        """TE-12: een goedkeuring in een comment die na plaatsing is bewerkt, telt niet."""
+        # given
+        comments = akkoord(H1)
+        comments[2] = comment(comments[2]["body"], 3, login="teamlid", bewerkt=True)
+        # when
+        meldingen = self.beoordeel(comments)
+        # then
+        self.assertTrue(heeft_melding(meldingen, "geen goedkeuring"), meldingen)
+
+    def test_given_review_placed_after_the_approval_when_judged_then_not_counted(self):
+        """TE-11: een tegenlezing telt alleen als zij voor de goedkeuring staat."""
+        # given
+        lezingen = akkoord(H1)
+        comments = [lezingen[0], comment(f"Testgevallen goedgekeurd: {H1}", 2, login="teamlid"),
+                    comment(f"Tegenlezing eisen, semantiek-specialist: akkoord {H1}", 3, login="agent1")]
+        # when
+        meldingen = self.beoordeel(comments)
+        # then
+        self.assertTrue(heeft_melding(meldingen, "tegenlezing"), meldingen)
+
+    def test_given_maker_role_written_differently_when_judged_then_still_a_maker(self):
+        """TE-11: rollen worden genormaliseerd; `test-engineer` en `Test  Engineer` zijn de maker `test engineer`."""
+        # given
+        for variant in ("test-engineer", "Test  Engineer", "test_engineer", " test engineer "):
+            comments = akkoord(H1, rollen=("tester", variant))
+            # when
+            meldingen = self.beoordeel(comments)
+            # then
+            with self.subTest(variant=variant):
+                self.assertTrue(heeft_melding(meldingen, "tegenlezing"), meldingen)
+
+    def test_given_one_role_written_two_ways_when_judged_then_counted_once(self):
+        """TE-11: twee schrijfwijzen van dezelfde rol zijn een rol."""
+        # given
+        comments = akkoord(H1, rollen=("semantiek-specialist", "Semantiek specialist"))
+        # when
+        meldingen = self.beoordeel(comments)
+        # then
+        self.assertTrue(heeft_melding(meldingen, "tegenlezing"), meldingen)
 
     def test_given_two_reviews_and_approval_on_current_hash_when_judged_then_no_message(self):
         """TE-11: twee tegenlezingen van verschillende rollen en een goedkeuring op de huidige hash volstaan."""
@@ -997,7 +1087,7 @@ class PoortPerIssue(unittest.TestCase):
         code, uit = poort(repo, gh)
         # then
         self.assertEqual(code, 1)
-        self.assertTrue(heeft_regel(uit, "#700"), uit)
+        self.assertTrue(heeft_regel(uit, "#700", "stap 1"), uit)
         self.assertIn("dial tcp 4711", uit)
 
     def test_given_unknown_issue_when_checked_then_exit_one_naming_it(self):
@@ -1193,7 +1283,7 @@ class VingerafdrukOverzicht(unittest.TestCase):
         # given
         repo = Repo(self, eisen=overzicht_eisen(),
                     bestanden={"tools/tests/test_voorbeeld700.py": OVERZICHT_TESTBESTAND})
-        gh = NepGitHub(issues={700: body()}, comments={700: []})
+        gh = NepGitHub(issues={700: body(criteria=("een", "twee"))}, comments={700: []})
         # when
         code, uit = draai_main(["--vingerafdruk", "--issue", "700", "--map", str(repo.map)], gh)
         # then
@@ -1225,6 +1315,221 @@ class VingerafdrukOverzicht(unittest.TestCase):
         # then
         self.assertEqual(code, 1)
         self.assertTrue(heeft_regel(uit, "#700", "stap 1"), uit)
+
+
+class OphalenVanGitHub(unittest.TestCase):
+
+    def test_given_comments_over_several_pages_when_checked_then_fetched_with_paginate(self):
+        """TE-14: de comments komen over alle pagina's, met `--paginate`."""
+        # given
+        repo = Repo(self)
+        oud = [comment(f"Opmerking {i}.", i, login="lezer") for i in range(1, 6)]
+        nieuw = akkoord(repo.hash(), begin=10)
+        gh = NepGitHub(issues={700: body()}, comments={700: oud + nieuw})
+        # when
+        code, uit = poort(repo, gh)
+        # then
+        self.assertEqual(code, 0, uit)
+        aanroepen = [c for c in gh.gevraagd if any(re.search(r"issues/700/comments", t) for t in c)]
+        self.assertTrue(aanroepen)
+        self.assertTrue(all("--paginate" in c for c in aanroepen), aanroepen)
+
+    def test_given_reviewer_with_read_access_only_when_checked_then_exit_one(self):
+        """TE-14: de schrijfrechten komen uit GitHub; een lezer telt niet als tegenlezer."""
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: body()}, comments={700: akkoord(repo.hash())}, rollen={"agent1": "read"})
+        # when
+        code, uit = poort(repo, gh)
+        # then
+        self.assertEqual(code, 1)
+        self.assertTrue(heeft_regel(uit, "#700", "tegenlezing"), uit)
+        self.assertTrue(any(re.search(r"collaborators/agent1/permission", t) for c in gh.gevraagd for t in c))
+
+    def test_given_approver_without_access_when_checked_then_no_approval(self):
+        """TE-14: een goedkeurder die GitHub niet als medewerker kent, telt niet."""
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: body()}, comments={700: akkoord(repo.hash())}, rollen={"teamlid": "none"})
+        # when
+        code, uit = poort(repo, gh)
+        # then
+        self.assertEqual(code, 1)
+        self.assertTrue(heeft_regel(uit, "#700", "geen goedkeuring"), uit)
+
+    def test_given_maintain_and_admin_roles_when_checked_then_they_count_as_write_access(self):
+        """TE-14: admin, maintain en write tellen als schrijfrechten."""
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: body()}, comments={700: akkoord(repo.hash())},
+                       rollen={"agent0": "maintain", "agent1": "admin", "teamlid": "write"})
+        # when
+        code, uit = poort(repo, gh)
+        # then
+        self.assertEqual(code, 0, uit)
+
+
+class CriteriaTegenIssuetekst(unittest.TestCase):
+
+    def test_given_issue_with_three_criteria_and_file_with_two_when_checked_then_exit_one(self):
+        """TE-43: drie criteria in het issue en twee in het eisenbestand geven exitcode 1 met het issue en stap 1."""
+        # given
+        eisen = overzicht_eisen()
+        repo = Repo(self, eisen=eisen, bestanden={"tools/tests/test_voorbeeld700.py": bestand_met('''
+            def test_a(self):
+                """TE-1: a."""
+                self.assertTrue(True)
+
+            def test_b(self):
+                """TE-2: b."""
+                self.assertTrue(True)
+            ''')})
+        gh = NepGitHub(issues={700: body(criteria=("een", "twee", "drie"))}, comments={700: akkoord(repo.hash())})
+        # when
+        code, uit = poort(repo, gh)
+        # then
+        self.assertEqual(code, 1)
+        self.assertTrue(heeft_regel(uit, "#700", "stap 1"), uit)
+
+    def test_given_matching_first_lines_with_markdown_and_other_whitespace_when_checked_then_exit_zero(self):
+        """TE-43: alleen de eerste regel telt, zonder markdown en met samengevoegde witruimte."""
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: body(criteria=("**Een**  criterium voor `de poort`.",))},
+                       comments={700: akkoord(repo.hash())})
+        # when
+        code, uit = poort(repo, gh)
+        # then
+        self.assertEqual(code, 0, uit)
+
+    def test_given_lines_after_the_first_differ_when_checked_then_they_do_not_count(self):
+        """TE-43: de regels na de eerste, zoals het testgeval, tellen niet mee."""
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: body(criteria=("Een criterium voor de poort.\n   Gegeven x, wanneer y, dan z.",))},
+                       comments={700: akkoord(repo.hash())})
+        # when
+        code, uit = poort(repo, gh)
+        # then
+        self.assertEqual(code, 0, uit)
+
+    def test_given_text_only_on_a_continuation_line_when_checked_then_exit_one(self):
+        """TE-43: een eerste regel die alleen samen met de volgende regel klopt, telt als verschil."""
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: body(criteria=("Een criterium voor\n   de poort.",))},
+                       comments={700: akkoord(repo.hash())})
+        # when
+        code, uit = poort(repo, gh)
+        # then
+        self.assertEqual(code, 1)
+        self.assertTrue(heeft_regel(uit, "#700", "stap 1"), uit)
+
+    def test_given_criteria_of_this_issue_when_compared_then_first_lines_equal_the_requirements_file(self):
+        """TE-43: `criteria_uit` geeft per punt de eerste regel zonder markdown; de criteria van #613 staan zo in het eisenbestand."""
+        # given
+        eisen = json.loads((WORTEL / "eisen" / "613-vergrendelde-testgevallen" / "bron" / "eisen.json")
+                           .read_text(encoding="utf-8"))
+        regels = [f"{i}. {c['tekst']}\n   Gegeven x, wanneer y, dan z." for i, c in enumerate(eisen["criteria"], 1)]
+        tekst = "## Story\n\nEisen: eisen/613-vergrendelde-testgevallen/\n\n## Acceptatiecriteria\n\n" + "\n".join(regels)
+        # when
+        eerste = tg().criteria_uit(tekst)
+        # then
+        self.assertEqual(eerste, [c["tekst"] for c in eisen["criteria"]])
+        self.assertTrue(all(c["tekst"] and "**" not in c["tekst"] and "`" not in c["tekst"]
+                            for c in eisen["criteria"]))
+        self.assertEqual(tg().criteria_uit("1. **Kop.** Een `x`  y.\n   Gegeven z.\n"), ["Kop. Een x y."])
+
+    def test_given_criterion_text_differs_when_checked_then_exit_one(self):
+        """TE-43: een criterium met een andere tekst laat de poort falen."""
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: body(criteria=("Een ander criterium voor de poort.",))},
+                       comments={700: akkoord(repo.hash())})
+        # when
+        code, uit = poort(repo, gh)
+        # then
+        self.assertEqual(code, 1)
+        self.assertTrue(heeft_regel(uit, "#700", "stap 1"), uit)
+
+    def test_given_issue_without_criteria_heading_when_checked_then_exit_one(self):
+        """TE-43: een issue zonder kop Acceptatiecriteria heeft nul criteria en verschilt van het eisenbestand."""
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: "## Story\n\nEisen: eisen/700-voorbeeld/\n"}, comments={700: akkoord(repo.hash())})
+        # when
+        code, uit = poort(repo, gh)
+        # then
+        self.assertEqual(code, 1)
+        self.assertTrue(heeft_regel(uit, "#700", "stap 1"), uit)
+
+
+class CommandosVoorTegenlezingEnAkkoord(unittest.TestCase):
+
+    def test_given_review_command_when_run_then_review_line_with_computed_hash_is_posted(self):
+        """TE-39: het commando voor de tegenlezing berekent de hash en plaatst de vaste regel."""
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: body()}, comments={700: []})
+        for rol, oordeel in (("tester", "akkoord"), ("semantiek-specialist", "afgekeurd")):
+            # when
+            code, uit = draai_main(["--tegenlezing", rol, "--oordeel", oordeel, "--issue", "700",
+                                    "--map", str(repo.map)], gh)
+            # then
+            with self.subTest(rol=rol):
+                self.assertEqual(code, 0, uit)
+                nummer, tekst = gh.geplaatst[-1]
+                self.assertEqual(nummer, 700)
+                self.assertIn(f"Tegenlezing eisen, {rol}: {oordeel} {repo.hash()}", tekst.splitlines())
+
+    def test_given_review_command_with_unknown_verdict_when_run_then_nothing_posted(self):
+        """TE-39: een ander oordeel dan akkoord of afgekeurd plaatst niets."""
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: body()}, comments={700: []})
+        # when
+        code, _ = draai_main(["--tegenlezing", "tester", "--oordeel", "prima", "--issue", "700",
+                              "--map", str(repo.map)], gh)
+        # then
+        self.assertNotEqual(code, 0)
+        self.assertEqual(gh.geplaatst, [])
+
+    def test_given_two_valid_reviews_on_current_hash_when_approved_then_approval_line_posted(self):
+        """TE-40: met twee geldige tegenlezingen op de huidige hash plaatst het akkoordcommando de goedkeuring."""
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: body()}, comments={700: akkoord(repo.hash())[:2]})
+        # when
+        code, uit = draai_main(["--akkoord", "--issue", "700", "--map", str(repo.map)], gh)
+        # then
+        self.assertEqual(code, 0, uit)
+        [(nummer, tekst)] = gh.geplaatst
+        self.assertEqual(nummer, 700)
+        self.assertIn(f"Testgevallen goedgekeurd: {repo.hash()}", tekst.splitlines())
+
+    def test_given_reviews_that_do_not_count_when_approved_then_refused_and_nothing_posted(self):
+        """TE-40: zonder twee geldige tegenlezingen op de huidige hash weigert het akkoordcommando."""
+        # given
+        repo = Repo(self)
+        h = repo.hash()
+        gevallen = {
+            "een tegenlezing": akkoord(h, rollen=("tester",))[:1],
+            "oude hash": akkoord(H1)[:2],
+            "maker als tegenlezer": akkoord(h, rollen=("tester", "architect"))[:2],
+            "afgekeurd": [comment(f"Tegenlezing eisen, tester: akkoord {h}", 1, login="agent0"),
+                          comment(f"Tegenlezing eisen, schrijfstijl: afgekeurd {h}", 2, login="agent1")],
+            "zonder schrijfrechten": akkoord(h)[:2] + [],
+        }
+        for naam, comments in gevallen.items():
+            gh = NepGitHub(issues={700: body()}, comments={700: comments},
+                           rollen={"agent1": "read"} if naam == "zonder schrijfrechten" else {})
+            # when
+            code, uit = draai_main(["--akkoord", "--issue", "700", "--map", str(repo.map)], gh)
+            # then
+            with self.subTest(geval=naam):
+                self.assertEqual(code, 1)
+                self.assertEqual(gh.geplaatst, [])
+                self.assertIn("tegenlezing", uit.lower())
 
 
 if __name__ == "__main__":
