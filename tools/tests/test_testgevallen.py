@@ -752,6 +752,7 @@ class Akkoord(unittest.TestCase):
         gevallen = {
             "buiten schrijvers": comment(f"Testgevallen goedgekeurd: {H2}", 30, login="buitenstaander"),
             "bewerkt": comment(f"Testgevallen goedgekeurd: {H2}", 30, login="teamlid", bewerkt=True),
+            "midden in een zin": comment(f"Ik zet straks `Testgevallen goedgekeurd: {H2}` neer.", 30, login="teamlid"),
         }
         for naam, later in gevallen.items():
             # when

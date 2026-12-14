@@ -582,6 +582,21 @@ class Verloopregel(unittest.TestCase):
         self.assertIn("testgevallen", tekst)
         self.assertRegex(tekst, r"stap \d")
 
+    def test_given_testgevallen_fails_with_step_five_when_finished_then_line_takes_that_step(self):
+        """TE-36: de flowstap van `testgevallen` komt uit haar melding, ook als dat `stap 5` is."""
+        # given
+        for stap in (5, 1):
+            runner = NepRunner(falend={"testgevallen"},
+                               uitvoer_testgevallen=f"#700 (stap {stap}): tools/tests/test_x.py: test_a mislukt")
+            # when
+            teken(runner)
+            # then
+            with self.subTest(stap=stap):
+                tekst = runner.verloopregels()[700]
+                self.assertIn("testgevallen", tekst)
+                self.assertIn(f"stap {stap}", tekst)
+                self.assertNotIn(f"stap {6 - stap}", tekst)
+
     def test_given_previous_line_red_when_red_again_then_no_new_line(self):
         """TE-36: rood na rood is geen overgang en schrijft niets."""
         # given
