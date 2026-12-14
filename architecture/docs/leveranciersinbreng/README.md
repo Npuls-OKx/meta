@@ -1,4 +1,4 @@
-# Prompts voor de AI-agent van een leverancier
+# Leveranciersprompts
 
 OKx beschrijft de uitwisseling tussen systemen als interactieketens. Een interactieketen is een reeks interacties die samen één stuk van het onderwijsproces afmaken. Elke interactie bouwen we op uit vaste bouwstenen: applicatiecomponenten, koppelvlakdiensten, operaties en berichten met een JSON-schema. Daaronder liggen het informatiemodel en de begrippenlijst.
 
