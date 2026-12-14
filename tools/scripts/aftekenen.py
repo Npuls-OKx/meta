@@ -126,11 +126,24 @@ def aftekenen(tegen: str, droog: bool, run: Runner = run, schrijf: Callable[[str
     return 0
 
 
+def vingerafdruk(run: Runner = run, schrijf: Callable[[str], None] = print) -> int:
+    """Toont per issue de vingerafdruk van de testgevallen, de regel om te plakken en de uitslag (#613)."""
+    _, branch = run(["git", "rev-parse", "--abbrev-ref", "HEAD"])
+    code, uit = run([sys.executable, str(WORTEL / "tools" / "scripts" / "testgevallen.py"),
+                     "--vingerafdruk", "--branch", branch])
+    schrijf(uit)
+    return code
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Lokale aftekening van een commit.")
     parser.add_argument("--tegen", default="origin/dev", help="ref waartegen gewijzigde bestanden en koppen tellen")
     parser.add_argument("--droog", action="store_true", help="alleen de controles draaien in de werkmap, geen status zetten")
+    parser.add_argument("--vingerafdruk", action="store_true",
+                        help="vingerafdruk van de testgevallen van het issue tonen, met de regel om te plakken")
     args = parser.parse_args(argv)
+    if args.vingerafdruk:
+        return vingerafdruk()
     return aftekenen(args.tegen, args.droog)
 
 
