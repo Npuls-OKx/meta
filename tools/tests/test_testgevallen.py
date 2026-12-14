@@ -1509,7 +1509,7 @@ class CriteriaTegenIssuetekst(unittest.TestCase):
         self.assertEqual(eerste, [c["tekst"] for c in eisen["criteria"]])
         self.assertTrue(all(c["tekst"] and "**" not in c["tekst"] and "`" not in c["tekst"]
                             for c in eisen["criteria"]))
-        self.assertEqual(tg().criteria_uit("1. **Kop.** Een `x`  y.\n   Gegeven z.\n"), ["Kop. Een x y."])
+        self.assertEqual(tg().criteria_uit("## Acceptatiecriteria\n\n1. **Kop.** Een `x`  y.\n   Gegeven z.\n"), ["Kop. Een x y."])
 
     def test_given_criterion_text_differs_when_checked_then_exit_one(self):
         """TE-43: een criterium met een andere tekst laat de poort falen."""
