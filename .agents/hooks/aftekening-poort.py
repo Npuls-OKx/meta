@@ -20,7 +20,9 @@ Twee ingangen, beide tool-onafhankelijk:
 
 De hook-invoer is het PreToolUse-formaat van Claude Code, gekoppeld in .claude/settings.json.
 Code 0 laat door, code 2 weigert met de reden op stderr. Onleesbare invoer en een onverwachte fout
-in de hook laten door: de hook mag het werk niet stilleggen. De poort zelf staat in
+in de hook laten door: de hook mag het werk niet stilleggen. Een uitzondering: een commando dat te
+diep genest is (een `RecursionError`, of `$(` dieper dan MAX_SUBSTITUTIE) wordt geweigerd, want
+juist daar kan een omweg in zitten die de hook niet meer ziet. De poort zelf staat in
 tools/scripts/aftekenen.py; deze hook houdt alleen de omwegen dicht.
 
 De ontleding komt uit commandopositie.py en githubtekst.py, gedeeld met de andere hooks.
@@ -52,6 +54,7 @@ AFTEKENEN = "`python3 tools/scripts/aftekenen.py`"
 HERSTEL = ".agents/githooks"
 SHELLS = {"bash", "sh", "zsh", "dash", "ksh"}
 MAX_DIEPTE = 20
+MAX_SUBSTITUTIE = 20  # zoveel `$(` binnen elkaar beoordeelt de hook
 
 # Een regel die de poort leest en die alleen testgevallen.py plaatst.
 EIGEN_REGEL = re.compile(r"^[ \t]*(?:Tegenlezing eisen,|Testgevallen goedgekeurd:)", re.M)
@@ -76,11 +79,11 @@ REDENEN = {
         "`lokale-aftekening`. Draai " + AFTEKENEN + "."
     ),
     "check run": (
-        "Zelf een check run schrijven wordt geweigerd: alleen een geslaagde aftekening zet de status "
+        "Zelf een controleresultaat (check run) schrijven wordt geweigerd: alleen een geslaagde aftekening zet de status "
         "`lokale-aftekening`. Draai " + AFTEKENEN + "."
     ),
     "mcp": (
-        "Een GitHub-tool die een status of check run schrijft, wordt geweigerd: alleen een geslaagde "
+        "Een GitHub-tool die een status of controleresultaat (check run) schrijft, wordt geweigerd: alleen een geslaagde "
         "aftekening zet de status `lokale-aftekening`. Draai " + AFTEKENEN + "."
     ),
     "poortwijziging": (
@@ -89,7 +92,7 @@ REDENEN = {
         "dan aan een teamlid."
     ),
     "regel": (
-        "Een regel `Tegenlezing eisen, ...` of `Testgevallen goedgekeurd: ...` plaats je niet zelf. Gebruik "
+        "Een regel `Tegenlezing eisen, ...` of `Testgevallen goedgekeurd: ...` zet testgevallen.py. Gebruik "
         "`python3 tools/scripts/testgevallen.py --tegenlezing <rol> --oordeel <akkoord|afgekeurd> --issue <nr>` "
         "of `python3 tools/scripts/testgevallen.py --akkoord --issue <nr>`; " + AFTEKENEN + " leest die regels."
     ),
@@ -100,8 +103,8 @@ REDENEN = {
         "`tools/scripts/testgevallen.py`; " + AFTEKENEN + " leest ze."
     ),
     "diepte": (
-        "Het commando is dieper genest dan de hook beoordeelt (`bash -c`, `sh -c` of `eval`). Schrijf het "
-        "vlakker; de aftekening doe je met " + AFTEKENEN + "."
+        "Het commando is dieper genest dan de hook beoordeelt (`bash -c`, `sh -c`, `eval` of `$(`). Schrijf "
+        "het vlakker; de aftekening doe je met " + AFTEKENEN + "."
     ),
 }
 
@@ -229,6 +232,8 @@ def beoordeel_config(args: list[str]) -> None:
         return
     if not posities or not is_hookspath(posities[0]):
         return
+    if (sub == "" and len(posities) == 1 and not any(v in CONFIG_VERWIJDER for v in vlaggen)):
+        return  # `git config core.hooksPath` zonder waarde leest
     herstel = (
         sub in ("", "set")
         and posities[1:] == [HERSTEL]
@@ -376,8 +381,27 @@ def shell_zonder_script(woorden: list[str]) -> bool:
     return not any(not w.startswith(("-", "+")) for w in woorden[k + 1:])
 
 
+def substitutiediepte(command: str) -> int:
+    """Hoeveel `$(` het diepst binnen elkaar staan; aanhalingstekens tellen niet, dat is ruim genoeg."""
+    stapel: list[bool] = []
+    diepst = 0
+    i = 0
+    while i < len(command):
+        if command.startswith("$(", i):
+            stapel.append(True)
+            diepst = max(diepst, sum(stapel))
+            i += 2
+            continue
+        if command[i] == "(":
+            stapel.append(False)
+        elif command[i] == ")" and stapel:
+            stapel.pop()
+        i += 1
+    return diepst
+
+
 def beoordeel(command: str, cwd: pathlib.Path, diepte: int = 0) -> None:
-    if diepte > MAX_DIEPTE:
+    if diepte > MAX_DIEPTE or substitutiediepte(command) > MAX_SUBSTITUTIE:
         weiger("diepte")
     for woorden in tokens_per_deelcommando(command):
         beoordeel_deel(woorden, cwd, diepte)
@@ -396,6 +420,8 @@ def beoordeel_commando(command: str, cwd: pathlib.Path | str | None = None) -> t
         beoordeel(command, map_)
     except Weigering as reden:
         return 2, str(reden)
+    except RecursionError:
+        return 2, f"{KOP}: {REDENEN['diepte']}"
     return 0, ""
 
 
@@ -445,6 +471,8 @@ def main(argv: list[str] | None = None) -> int:
             code, reden = beoordeel_commando(args.commando, pathlib.Path(args.cwd).resolve())
         else:
             code, reden = beoordeel_hook(sys.stdin.read())
+    except RecursionError:  # te diep genest: weigeren, want daar ziet de hook een omweg niet meer
+        code, reden = 2, f"{KOP}: {REDENEN['diepte']}"
     except Exception as fout:  # noqa: BLE001  een fout in de hook laat door; de aftekening zelf blijft de poort
         print(f"{KOP}: de hook liep op een fout ({type(fout).__name__}: {fout}) en laat het commando door.",
               file=sys.stderr)

@@ -1537,6 +1537,19 @@ class CriteriaTegenIssuetekst(unittest.TestCase):
 
 class CommandosVoorTegenlezingEnAkkoord(unittest.TestCase):
 
+    def test_given_abbreviated_long_flag_when_run_then_refused_and_nothing_posted(self):
+        """TE-45: een afgekorte lange vlag zoals `--akk` of `--tegen` wordt niet aangenomen."""
+        # given
+        repo = Repo(self)
+        for argv in (["--akk"], ["--a"], ["--tegen", "tester", "--oordeel", "akkoord"], ["--vinger"]):
+            gh = NepGitHub(issues={700: body()}, comments={700: akkoord(repo.hash())[:2]})
+            # when
+            code, _ = draai_main(argv + ["--issue", "700", "--map", str(repo.map)], gh)
+            # then
+            with self.subTest(argv=argv):
+                self.assertNotEqual(code, 0)
+                self.assertEqual(gh.geplaatst, [])
+
     def test_given_review_command_when_run_then_review_line_with_computed_hash_is_posted(self):
         """TE-39: het commando voor de tegenlezing berekent de hash en plaatst de vaste regel."""
         # given

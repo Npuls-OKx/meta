@@ -38,6 +38,7 @@ import importlib.util
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -272,12 +273,21 @@ def droog(tegen: str, run: Runner, schrijf: Callable[[str], None]) -> int:
 
 
 def maak_kopie(ref: str, kopieen: list[str], run: Runner) -> tuple[str | None, str]:
+    """Een worktree-kopie van ref; de map staat in kopieen, ook als `worktree add` faalt."""
     kopie = tempfile.mkdtemp(prefix="aftekenen-")
+    kopieen.append(kopie)
     code, uit = run(["git", "worktree", "add", "--detach", kopie, ref])
     if code != 0:
         return None, uit
-    kopieen.append(kopie)
     return kopie, ""
+
+
+def ruim_kopieen_op(kopieen: list[str], run: Runner) -> None:
+    """Verwijder elke kopie, ook een half aangemaakte, en ruim de worktree-administratie op."""
+    for kopie in kopieen:
+        run(["git", "worktree", "remove", "--force", kopie])
+        shutil.rmtree(kopie, ignore_errors=True)
+    run(["git", "worktree", "prune"])
 
 
 def aftekenen(poortwijziging: bool, run: Runner, schrijf: Callable[[str], None]) -> int:
@@ -340,8 +350,7 @@ def aftekenen(poortwijziging: bool, run: Runner, schrijf: Callable[[str], None])
             poortscript = pathlib.Path(basiskopie) / POORTSCRIPT
         gefaald = draai_set(basis, kopie, issues, poortscript, run, schrijf)
     finally:
-        for kopie_ in kopieen:
-            run(["git", "worktree", "remove", "--force", kopie_])
+        ruim_kopieen_op(kopieen, run)
     if gefaald is None:
         return 1
     if gefaald:
@@ -358,7 +367,8 @@ def aftekenen(poortwijziging: bool, run: Runner, schrijf: Callable[[str], None])
         "-f", f"description={beschrijving}",
     ])
     if code != 0:
-        schrijf(f"Controles geslaagd, maar de status kon niet gezet worden: {uit}")
+        schrijf(f"Controles geslaagd, maar de status kon niet gezet worden: {uit}. Draai de aftekening "
+                f"opnieuw zodra GitHub weer antwoordt.")
         return 1
     schrijf(f"Afgetekend: status {CONTEXT} op {head[:12]}.")
     schrijf_verloop(issues, True, None, head, pr_url, run, schrijf)
@@ -366,7 +376,7 @@ def aftekenen(poortwijziging: bool, run: Runner, schrijf: Callable[[str], None])
 
 
 def main(argv: list[str] | None = None, run: Runner = run, schrijf: Callable[[str], None] = print) -> int:
-    parser = argparse.ArgumentParser(description="Lokale aftekening van een commit.")
+    parser = argparse.ArgumentParser(description="Lokale aftekening van een commit.", allow_abbrev=False)
     parser.add_argument("--tegen", default=None,
                         help=f"bij --droog: ref waartegen gewijzigde bestanden en koppen tellen (standaard {STANDAARD_TEGEN})")
     parser.add_argument("--droog", action="store_true", help="alleen de controles draaien in de werkmap, geen status zetten")

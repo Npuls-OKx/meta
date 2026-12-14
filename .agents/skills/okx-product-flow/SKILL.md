@@ -106,7 +106,7 @@ Daarna de **onafhankelijke review, eigen sporen, verse contexten**. Geef elke re
 
 Voor de pull request opent, tekent de maker de gepushte commit lokaal af met `python3 tools/scripts/aftekenen.py`; zie [Controles](../../README.md#controles).
 
-De agent tekent alleen af via die route. De hook `.agents/hooks/aftekening-poort.py` weigert de omwegen: `--no-verify`, een eigen status of check run, een ander `core.hooksPath` en `aftekenen.py --poortwijziging`. Blokkeert de poort onterecht, of wijzigt het werk een poortbestand, dan draait een teamlid in zijn eigen terminal `python3 tools/scripts/aftekenen.py --poortwijziging` en meldt hij dat met de reden in het issue.
+De agent tekent alleen af via die route. Het controlescript (hook) `.agents/hooks/aftekening-poort.py` weigert de omwegen: `--no-verify`, een eigen status of controleresultaat (check run), een ander `core.hooksPath` en `aftekenen.py --poortwijziging`. Blokkeert de poort onterecht, of wijzigt het werk een poortbestand, dan draait een teamlid in zijn eigen terminal `python3 tools/scripts/aftekenen.py --poortwijziging` en meldt hij dat met de reden in het issue.
 
 ### 6. Waardevalidatie na oplevering
 

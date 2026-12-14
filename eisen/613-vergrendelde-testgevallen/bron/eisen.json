@@ -1100,6 +1100,16 @@
         "FE-19"
       ],
       "maker": "test engineer"
+    },
+    {
+      "id": "TE-45",
+      "laag": "technisch",
+      "herleid": [
+        "FE-16",
+        "FE-30"
+      ],
+      "maker": "test engineer",
+      "tekst": "`aftekenen.py` en `testgevallen.py` zullen geen afgekorte lange vlag aannemen (argparse met `allow_abbrev=False`): een afkorting als `--poort`, `--p` of `--akk` eindigt met een fout of een exitcode ongelijk aan 0, zonder status en zonder comment. Zo komt een afkorting die de hook niet herkent, niet alsnog als `--poortwijziging` of `--akkoord` binnen."
     }
   ],
   "testgevallen": [

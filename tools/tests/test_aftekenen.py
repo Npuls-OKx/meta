@@ -501,6 +501,22 @@ class Poortwijziging(unittest.TestCase):
                 self.assertEqual(runner.status_gezet(), [])
 
 
+class AfgekorteVlag(unittest.TestCase):
+
+    def test_given_abbreviated_long_flag_when_run_then_refused_without_status_or_comment(self):
+        """TE-45: een afgekorte lange vlag zoals `--poort` of `--p` wordt niet aangenomen."""
+        # given
+        for argv in (["--poort"], ["--p"], ["--poortwijz"], ["--dro"], ["--vinger"]):
+            runner = NepRunner(gewijzigd_sinds_afsplitsing="tools/scripts/testgevallen.py")
+            # when
+            code, _ = teken(runner, *argv)
+            # then
+            with self.subTest(argv=argv):
+                self.assertNotEqual(code, 0)
+                self.assertEqual(runner.status_gezet(), [])
+                self.assertEqual(runner.verloopregels(), {})
+
+
 class VingerafdrukVlag(unittest.TestCase):
 
     def test_given_fingerprint_flag_when_run_then_output_of_the_check_and_nothing_written(self):

@@ -318,15 +318,17 @@ def beoordeel_akkoord(comments: list[dict], vingerafdruk: str, makers: Iterable[
             if m:
                 goedkeuring = (index, m["hash"])
     if goedkeuring is None:
-        return ["geen goedkeuring: geen geldige regel `Testgevallen goedgekeurd: <hash>` in de comments"]
+        return ["geen goedkeuring: geen geldige regel `Testgevallen goedgekeurd: <hash>` in de comments. "
+                "Plaats die met --akkoord, na twee tegenlezingen."]
     index, goedgekeurd = goedkeuring
     meldingen = []
     rollen = geldige_tegenlezingen(comments, goedgekeurd, makers, schrijvers, tot=index)
     if len(rollen) < 2:
         meldingen.append(f"te weinig geldige tegenlezingen voor de goedkeuring: {len(rollen)} van 2 rollen "
-                         f"({', '.join(sorted(rollen)) or 'geen'})")
+                         f"({', '.join(sorted(rollen)) or 'geen'}). Laat een tweede rol tegenlezen met --tegenlezing <rol>.")
     if goedgekeurd != vingerafdruk:
-        meldingen.append(f"testgevallen gewijzigd na akkoord: goedgekeurd {goedgekeurd[:12]}, nu {vingerafdruk[:12]}")
+        meldingen.append(f"testgevallen gewijzigd na akkoord: goedgekeurd {goedgekeurd[:12]}, nu {vingerafdruk[:12]}. "
+                         f"Vraag twee nieuwe tegenlezingen en plaats daarna een nieuw akkoord met --akkoord.")
     return meldingen
 
 
@@ -334,7 +336,12 @@ def beoordeel_akkoord(comments: list[dict], vingerafdruk: str, makers: Iterable[
 
 
 def draai_testbestand(map_: pathlib.Path | str, pad: str, run: Runner = run) -> list[str]:
-    """Draai een testbestand in een eigen, geisoleerd proces en geef een melding per afwijking."""
+    """Draai een testbestand in een eigen, geisoleerd proces en geef een melding per afwijking.
+
+    De uitslag staat op de regel `TESTGEVALLEN-UITSLAG` in de stdout van de runner. De runner
+    vangt de stderr van het testbestand op en geeft die terug als regels met `stderr: ` ervoor, zodat
+    een markering op stderr nooit aan het begin van een regel staat en niet telt.
+    """
     code, uit = run([sys.executable, "-I", str(SCRIPT), "--draai-testbestand", pad], cwd=str(map_))
     uitslag = None
     for regel in uit.splitlines():
@@ -365,7 +372,8 @@ def draai_testbestand(map_: pathlib.Path | str, pad: str, run: Runner = run) -> 
         genoemd = {}
     for naam in genoemd:
         if naam not in geslaagd:
-            meldingen.append(f"{pad}: testgeval {naam} is niet bij naam als geslaagd gedraaid")
+            meldingen.append(f"{pad}: testgeval {naam} uit het eisenbestand staat niet tussen de geslaagde tests. "
+                             f"Controleer de naam in het eisenbestand of laat de test slagen.")
     if code != 0 and not meldingen:
         meldingen.append(f"{pad}: proces eindigde met code {code}")
     return meldingen
@@ -382,7 +390,15 @@ def draai_als_runner(pad: str) -> int:
         print(f"unittest komt niet uit de standaardbibliotheek: {unittest.__file__}")
         return 1
 
+    import os
+    import tempfile
+
     bestand = pathlib.Path(pad).resolve()
+    # De stderr van het testbestand gaat naar een eigen bestand; alleen stdout draagt de uitslag.
+    sys.stdout.flush()
+    sys.stderr.flush()
+    opgevangen = tempfile.TemporaryFile()
+    os.dup2(opgevangen.fileno(), 2)
     uitslag: dict = {"gedraaid": 0, "geslaagd": [], "mislukt": [], "fout": [], "overgeslagen": [],
                      "verwacht_mislukt": [], "onverwacht_geslaagd": [], "fout_bij_laden": ""}
 
@@ -441,6 +457,13 @@ def draai_als_runner(pad: str) -> int:
                            and not resultaat.expectedFailures)
     except BaseException as fout:  # noqa: BLE001  ook SystemExit bij het laden telt als niet geladen
         uitslag["fout_bij_laden"] = f"{type(fout).__name__}: {fout}"
+    try:
+        sys.stderr.flush()
+    except Exception:  # noqa: BLE001  een kapotte stderr van het testbestand telt niet mee
+        pass
+    opgevangen.seek(0)
+    for regel in opgevangen.read().decode("utf-8", "replace").splitlines():
+        print(f"stderr: {regel}")
     sys.stdout.flush()
     print("\n" + UITSLAG_MARKERING + json.dumps(uitslag), flush=True)
     return 0 if geslaagd_proces else 1
@@ -648,7 +671,7 @@ def overzicht(nummer: int, map_: pathlib.Path, run: Runner, schrijf: Callable[[s
 
 
 def main(argv: list[str] | None = None, run: Runner = run, schrijf: Callable[[str], None] = print) -> int:
-    parser = argparse.ArgumentParser(description="Poort op vergrendelde testgevallen (issue #613).")
+    parser = argparse.ArgumentParser(description="Poort op vergrendelde testgevallen (issue #613).", allow_abbrev=False)
     parser.add_argument("--issue", type=int, action="append", default=[], help="issuenummer, herhaalbaar")
     parser.add_argument("--map", default=".", help="de kopie van de commit (standaard de werkmap)")
     parser.add_argument("--vingerafdruk", action="store_true", help="hash en leesoverzicht tonen")
@@ -670,7 +693,7 @@ def main(argv: list[str] | None = None, run: Runner = run, schrijf: Callable[[st
     if args.tegenlezing is not None:
         rol = args.tegenlezing.strip()
         if args.oordeel not in ("akkoord", "afgekeurd"):
-            schrijf(f"Niets geplaatst: het oordeel is akkoord of afgekeurd, niet {args.oordeel!r}.")
+            schrijf(f"Niets geplaatst: kies als oordeel akkoord of afgekeurd. Gegeven was {args.oordeel!r}.")
             return 1
         if not rol or ":" in rol or "\n" in rol:
             schrijf("Niets geplaatst: de rol is een niet-lege naam zonder dubbele punt.")
