@@ -33,13 +33,14 @@ class NepRunner:
 
     def __init__(self, falend=(), status="", op_github="  origin/700-x", gewijzigd="doc.md", gh=0,
                  branch="700-x", pr=True, pr_beschrijving="See also #613", gewijzigd_sinds_afsplitsing="doc.md",
-                 status_gh=0, login="teamlid-4821", uitvoer_testgevallen="", issueteksten=None, verloop=None):
+                 status_gh=0, login="teamlid-4821", uitvoer_testgevallen="", issueteksten=None, verloop=None, rollen=None):
         self.falend, self.status, self.op_github, self.gewijzigd, self.gh = set(falend), status, op_github, gewijzigd, gh
         self.branch, self.pr, self.pr_beschrijving = branch, pr, pr_beschrijving
         self.sinds = gewijzigd_sinds_afsplitsing
         self.status_gh, self.login, self.uitvoer_testgevallen = status_gh, login, uitvoer_testgevallen
         self.issueteksten = dict(issueteksten or {})
         self.verloop = dict(verloop or {})
+        self.rollen = dict(rollen or {})
         self.gevraagd: list[list[str]] = []
         self.mappen: list[tuple[list[str], object]] = []
 
@@ -97,9 +98,20 @@ class NepRunner:
         if "issue" in cmd and "comment" in cmd:
             return 0, "https://github.com/Npuls-OKx/meta/issues/700#issuecomment-1"
         regel = " ".join(cmd)
+        m = re.search(r"collaborators/([^/\s]+)/permission", regel)
+        if m:
+            rol = self.rollen.get(m.group(1), "write")
+            if rol == "none":
+                return 1, "HTTP 404: Not Found"
+            return 0, json.dumps({"permission": {"maintain": "write"}.get(rol, rol), "role_name": rol})
         m = re.search(r"issues/(\d+)/comments", regel)
         if m:
-            return 0, json.dumps(self.verloop.get(int(m.group(1)), []))
+            # Pagina's van twee: zonder --paginate alleen de eerste.
+            alles = self.verloop.get(int(m.group(1)), [])
+            paginas = [alles[i:i + 2] for i in range(0, len(alles), 2)] or [[]]
+            if "--paginate" not in cmd:
+                return 0, json.dumps(paginas[0])
+            return 0, json.dumps(paginas) if "--slurp" in cmd else "".join(json.dumps(p) for p in paginas)
         nummer = None
         if "issue" in cmd and "view" in cmd:
             nummer = int(next(t for t in cmd[cmd.index("view") + 1:] if t.isdigit()))
@@ -508,9 +520,10 @@ class VingerafdrukVlag(unittest.TestCase):
         self.assertEqual(runner.verloopregels(), {})
 
 
-def verloopcomment(uitslag, minuut=1):
-    return {"body": f"## Aftekening\n\nUitslag: {uitslag}\n", "user": {"login": "teamlid"},
-            "created_at": f"2026-12-14T10:{minuut:02d}:00Z", "updated_at": f"2026-12-14T10:{minuut:02d}:00Z"}
+def verloopcomment(uitslag, minuut=1, login="teamlid", bewerkt=False):
+    gemaakt = f"2026-12-14T10:{minuut:02d}:00Z"
+    return {"body": f"## Aftekening\n\nUitslag: {uitslag}\n", "user": {"login": login}, "created_at": gemaakt,
+            "updated_at": f"2026-12-14T11:{minuut:02d}:00Z" if bewerkt else gemaakt}
 
 
 class Verloopregel(unittest.TestCase):
@@ -616,6 +629,51 @@ class Verloopregel(unittest.TestCase):
         teken(runner)
         # then
         self.assertEqual(runner.verloopregels(), {})
+
+    def test_given_each_check_outside_testgevallen_fails_first_when_finished_then_step_five(self):
+        """TE-36: `validate-docs`, `kopcontrole` en `unittest` horen bij `stap 5`."""
+        # given
+        for controle in ("validate-docs", "kopcontrole", "unittest"):
+            runner = NepRunner(falend={controle})
+            # when
+            teken(runner)
+            # then
+            with self.subTest(controle=controle):
+                tekst = runner.verloopregels()[700]
+                self.assertIn(controle, tekst)
+                self.assertIn("stap 5", tekst)
+
+    def test_given_last_green_line_beyond_the_first_page_when_green_again_then_no_new_line(self):
+        """TE-36: de vorige verloopregel komt over alle pagina's, met `--paginate`."""
+        # given
+        gewoon = [{"body": f"Opmerking {i}.", "user": {"login": "lezer"}, "created_at": f"2026-12-14T10:0{i}:00Z",
+                   "updated_at": f"2026-12-14T10:0{i}:00Z"} for i in range(2, 5)]
+        runner = NepRunner(verloop={700: [verloopcomment("gefaald", 1)] + gewoon + [verloopcomment("geslaagd", 9)]})
+        # when
+        teken(runner)
+        # then
+        self.assertEqual(runner.verloopregels(), {})
+        ophalen = [c for c in runner.gevraagd if any("issues/700/comments" in t for t in c)]
+        self.assertTrue(ophalen)
+        self.assertTrue(all("--paginate" in c for c in ophalen), ophalen)
+
+    def test_given_last_line_from_outsider_or_edited_when_green_then_it_does_not_count(self):
+        """TE-36: een verloopregel van een login zonder schrijfrechten of in een bewerkte comment telt niet als vorige."""
+        # given
+        gevallen = {
+            "zonder schrijfrechten": ([verloopcomment("gefaald", 1), verloopcomment("geslaagd", 2, login="vreemde")],
+                                      {"vreemde": "read"}),
+            "geen medewerker": ([verloopcomment("gefaald", 1), verloopcomment("geslaagd", 2, login="vreemde")],
+                                {"vreemde": "none"}),
+            "bewerkt": ([verloopcomment("gefaald", 1), verloopcomment("geslaagd", 2, bewerkt=True)], {}),
+        }
+        for naam, (verloop, rollen) in gevallen.items():
+            runner = NepRunner(verloop={700: verloop}, rollen=rollen)
+            # when
+            teken(runner)
+            # then
+            with self.subTest(geval=naam):
+                self.assertIn("Uitslag: geslaagd", runner.verloopregels().get(700, ""))
 
     def test_given_dry_run_when_finished_then_no_line_written(self):
         """TE-36: de droge aftekening schrijft niets in een issue."""

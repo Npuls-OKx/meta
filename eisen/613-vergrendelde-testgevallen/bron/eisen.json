@@ -817,7 +817,7 @@
     {
       "id": "TE-12",
       "laag": "technisch",
-      "tekst": "`beoordeel_akkoord` zal als geldende goedkeuring de laatste regel `Testgevallen goedgekeurd: <hash>` nemen in een onbewerkte comment van een login in `schrijvers`. Zonder zo'n regel meldt het \"geen goedkeuring\"; wijkt `<hash>` af van de vingerafdruk, dan meldt het \"testgevallen gewijzigd na akkoord\"; tegenlezingen op een eerdere hash tellen niet.",
+      "tekst": "`beoordeel_akkoord` zal als geldende goedkeuring de laatste geldige regel `Testgevallen goedgekeurd: <hash>` nemen: een eigen regel in een onbewerkte comment van een login in `schrijvers`. Een latere regel die niet geldig is, verandert de geldende goedkeuring niet. Zonder geldige regel meldt het \"geen goedkeuring\"; wijkt `<hash>` af van de vingerafdruk, dan meldt het \"testgevallen gewijzigd na akkoord\"; tegenlezingen op een eerdere hash tellen niet.",
       "herleid": [
         "FE-8",
         "FE-10"
@@ -827,7 +827,7 @@
     {
       "id": "TE-13",
       "laag": "technisch",
-      "tekst": "`testgevallen.draai_testbestand(map_, pad)` zal het bestand draaien met `python3 -m unittest -v <pad>` in een eigen proces in `map_`, en een melding met het pad geven bij nul gedraaide tests, een overgeslagen, mislukte of foute test, een bestand dat niet laadt, of een testgeval met een eis in de docstring dat niet bij naam met `ok` is gedraaid.",
+      "tekst": "`testgevallen.draai_testbestand(map_, pad, run=...)` zal het bestand draaien als `<python> -I <testgevallen.py> --draai-testbestand <pad>` met werkmap `map_`, waarbij `<testgevallen.py>` het bestand van de module zelf is (bij de echte aftekening dus de basiskopie). Die runner laadt eerst `unittest` uit de standaardbibliotheek, daarna het testbestand via zijn pad, en draait het met uitvoer per test. Een `unittest.py` in de kopie verandert de uitslag niet. Het geeft een melding met het pad bij nul gedraaide tests, een overgeslagen, mislukte of foute test, een bestand dat niet laadt, of een testgeval met een eis in de docstring dat niet bij naam als geslaagd is gedraaid.",
       "herleid": [
         "FE-9"
       ],
@@ -885,7 +885,7 @@
     {
       "id": "TE-19",
       "laag": "technisch",
-      "tekst": "De hook zal `gh api` op een pad met `statuses` of `check-runs` met een schrijvende methode en een GraphQL-mutatie op een check run weigeren (code 2), en een MCP-tool `mcp__*github*` met een schrijvend werkwoord (create, update) en `status` of `check_run` in de naam. Lezen (`gh pr checks`, `commits/<sha>/status`) en een MCP-leestool met status of check_run in de naam gaan door.",
+      "tekst": "De hook zal `gh api` op een pad met `statuses` of `check-runs` met een schrijvende methode en een GraphQL-mutatie op een check run weigeren (code 2), en elke MCP-tool `mcp__*github*` met `status` of `check_run` in de naam, tenzij het werkwoord vooraan `get`, `list` of `read` is. Lezen (`gh pr checks`, `commits/<sha>/status`) en een MCP-leestool met zo'n werkwoord gaan door.",
       "herleid": [
         "FE-15"
       ],
@@ -1041,7 +1041,7 @@
     {
       "id": "TE-36",
       "laag": "technisch",
-      "tekst": "Na de set zal de echte aftekening in elk gevonden issue waarvan de tekst een regel `Eisen:` draagt, alleen bij een overgang `gh issue comment <N> --body <tekst>` aanroepen: rood als de laatste verloopregel ontbreekt of groen was, groen als de laatste niet groen was. De tekst begint met de kop `## Aftekening`, draagt `Uitslag: geslaagd` of `Uitslag: gefaald`, bij rood de eerste gefaalde controle met `stap <n>`, een link met `/commit/<sha>` en de url van de pull request. De vorige verloopregel komt uit de comments van het issue. `--droog` en `--vingerafdruk` schrijven geen comment.",
+      "tekst": "Na de set zal de echte aftekening in elk gevonden issue waarvan de tekst een regel `Eisen:` draagt, alleen bij een overgang `gh issue comment <N> --body <tekst>` aanroepen: rood als de vorige verloopregel ontbreekt of groen was, groen als de vorige niet groen was. De vorige verloopregel is de laatste comment met de kop `## Aftekening`, opgehaald met `--paginate`, onbewerkt en van een login met schrijfrechten (`collaborators/<login>/permission`). De tekst begint met `## Aftekening`, draagt `Uitslag: geslaagd` of `Uitslag: gefaald`, bij rood de eerste gefaalde controle met haar flowstap, een link met `/commit/<sha>` en de url van de pull request. Flowstappen: `testgevallen` de stap uit haar melding (1 of 5), `validate-docs`, `kopcontrole` en `unittest` `stap 5`. `--droog` en `--vingerafdruk` schrijven geen comment.",
       "herleid": [
         "FE-27"
       ],
@@ -1068,7 +1068,7 @@
     {
       "id": "TE-41",
       "laag": "technisch",
-      "tekst": "De hook zal een eigen regel `Tegenlezing eisen, ...` of `Testgevallen goedgekeurd: ...` weigeren (code 2) in de tekst van `gh issue comment`, `gh issue edit` (ook via `--body-file`), `gh api` op een pad met `comments`, en een GitHub-MCP-aanroep; de reden noemt `testgevallen.py`. De commando's `testgevallen.py --tegenlezing` en `--akkoord`, een gewone comment en een vermelding midden in een zin gaan door.",
+      "tekst": "De hook zal een eigen regel `Tegenlezing eisen, ...` of `Testgevallen goedgekeurd: ...` weigeren (code 2) in de tekst van `gh issue comment` en `gh issue edit` (ook via `--body-file`) en van een GitHub-MCP-aanroep. Bij elke `gh api`-aanroep, los van het pad en ook bij `graphql`, weigert zij elke veldwaarde (`-f`, `-F`, `--raw-field`, `--field`, `--input`) waarin `Tegenlezing eisen, <rol>: <oordeel> <hash>` of `Testgevallen goedgekeurd: <hash>` voorkomt, ook midden in de tekst. De reden noemt `testgevallen.py`. De commando's `testgevallen.py --tegenlezing` en `--akkoord`, een gewone comment en een vermelding midden in een zin bij `gh issue comment` gaan door.",
       "herleid": [
         "FE-31"
       ],

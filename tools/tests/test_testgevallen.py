@@ -9,9 +9,12 @@ Interface die deze tests vastleggen:
   vingerafdruk(map_, eisenmap) -> str                      sha256, 64 kleine hexadecimale tekens
   testgevallen_in(bron) -> dict["Klasse.test_x", list[id]]
   controleer_keten(eisen, testgevallen) -> list[str]       een melding per gat
-  beoordeel_akkoord(comments, vingerafdruk, makers) -> list[str]
-  draai_testbestand(map_, pad) -> list[str]
-  main(argv, run=..., schrijf=...) -> int                  --issue N (herhaalbaar), --map, --vingerafdruk
+  criteria_uit(issuetekst) -> list[str]                   eerste regel per criterium, zonder markdown
+  beoordeel_akkoord(comments, vingerafdruk, makers, schrijvers) -> list[str]
+  draai_testbestand(map_, pad, run=...) -> list[str]       via `<python> -I testgevallen.py --draai-testbestand`
+  main(argv, run=..., schrijf=...) -> int
+    --issue N (herhaalbaar), --map, --vingerafdruk, --tegenlezing <rol> --oordeel <oordeel>, --akkoord,
+    --draai-testbestand <pad>
 
 GitHub zit achter een ingespoten `run`: gh-commando's krijgen een nep-antwoord, al het andere
 draait echt. De suite gebruikt geen netwerk.
@@ -742,6 +745,21 @@ class Akkoord(unittest.TestCase):
         # then
         self.assertTrue(heeft_melding(meldingen, "testgevallen gewijzigd na akkoord"), meldingen)
 
+    def test_given_later_invalid_approval_on_other_hash_when_judged_then_the_latest_valid_one_counts(self):
+        """TE-12: een latere goedkeuring van een login zonder schrijfrechten of in een bewerkte comment telt niet."""
+        # given
+        geldig = akkoord(H1)
+        gevallen = {
+            "buiten schrijvers": comment(f"Testgevallen goedgekeurd: {H2}", 30, login="buitenstaander"),
+            "bewerkt": comment(f"Testgevallen goedgekeurd: {H2}", 30, login="teamlid", bewerkt=True),
+        }
+        for naam, later in gevallen.items():
+            # when
+            meldingen = self.beoordeel(geldig + [later], huidig=H1)
+            # then
+            with self.subTest(geval=naam):
+                self.assertEqual(meldingen, [])
+
     def test_given_later_approval_on_old_hash_when_judged_then_the_latest_counts(self):
         """TE-12: de laatste goedkeuring telt; een latere op een oude hash laat de aftekening falen."""
         # given
@@ -839,6 +857,46 @@ class TestbestandDraaien(unittest.TestCase):
     def draai(self, inhoud, pad="tools/tests/test_voorbeeld700.py"):
         repo = Repo(self, bestanden={pad: inhoud})
         return tg().draai_testbestand(repo.map, pad)
+
+    def test_given_any_test_file_when_run_then_isolated_python_runs_the_module_as_runner(self):
+        """TE-13: het testbestand draait via `-I` met de module zelf als runner, in de kopie."""
+        # given
+        repo = Repo(self)
+        gevraagd = []
+
+        def spion(cmd, cwd=None):
+            gevraagd.append(([str(c) for c in cmd], cwd))
+            return echt(cmd, cwd)
+        # when
+        meldingen = tg().draai_testbestand(repo.map, "tools/tests/test_voorbeeld700.py", run=spion)
+        # then
+        self.assertEqual(meldingen, [])
+        [(cmd, cwd)] = gevraagd
+        self.assertIn("-I", cmd)
+        self.assertTrue(any(pathlib.Path(t).resolve() == SCRIPT.resolve() for t in cmd if t.endswith(".py")), cmd)
+        self.assertEqual(cmd[cmd.index("--draai-testbestand") + 1], "tools/tests/test_voorbeeld700.py")
+        self.assertEqual(pathlib.Path(cwd).resolve(), repo.map.resolve())
+
+    def test_given_fake_unittest_module_in_the_copy_when_run_then_red_test_stays_red(self):
+        """TE-13: een `unittest.py` in de kopie kan een rode test niet groen maken."""
+        # given
+        nep = ('import sys\n'
+               'class TestCase:\n    pass\n'
+               'def main(*a, **k):\n'
+               '    print("test_rood (tools.tests.test_voorbeeld700.Voorbeeld.test_rood) ... ok")\n'
+               '    print("Ran 1 test in 0.001s\\n\\nOK")\n    sys.exit(0)\n'
+               'if __name__ == "__main__":\n    main()\n')
+        inhoud = bestand_met('''
+            def test_rood(self):
+                """TE-1: a."""
+                self.assertEqual(1, 2)
+            ''')
+        repo = Repo(self, bestanden={"tools/tests/test_voorbeeld700.py": inhoud, "unittest.py": nep,
+                                     "tools/tests/unittest.py": nep, "tools/unittest.py": nep})
+        # when
+        meldingen = tg().draai_testbestand(repo.map, "tools/tests/test_voorbeeld700.py")
+        # then
+        self.assertTrue(heeft_melding(meldingen, "tools/tests/test_voorbeeld700.py"), meldingen)
 
     def test_given_all_named_tests_pass_when_run_then_no_message(self):
         """TE-13: elk testgeval gedraaid en geslaagd geeft geen melding."""
@@ -1345,6 +1403,18 @@ class OphalenVanGitHub(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertTrue(heeft_regel(uit, "#700", "tegenlezing"), uit)
         self.assertTrue(any(re.search(r"collaborators/agent1/permission", t) for c in gh.gevraagd for t in c))
+
+    def test_given_runner_mode_when_called_then_verbose_result_per_test(self):
+        """TE-13: `--draai-testbestand <pad>` draait het bestand en meldt per test de uitslag."""
+        # given
+        repo = Repo(self)
+        # when
+        code, uit = echt([sys.executable, "-I", str(SCRIPT), "--draai-testbestand", "tools/tests/test_voorbeeld700.py"],
+                         repo.map)
+        # then
+        self.assertEqual(code, 0, uit)
+        self.assertIn("test_given_two_when_added_then_four", uit)
+        self.assertRegex(uit, r"Ran 1 test")
 
     def test_given_approver_without_access_when_checked_then_no_approval(self):
         """TE-14: een goedkeurder die GitHub niet als medewerker kent, telt niet."""

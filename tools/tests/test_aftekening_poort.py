@@ -220,6 +220,18 @@ class StatusZetten(Weigering):
             with self.subTest(tool=tool):
                 self.assertEqual(code, 2)
 
+    def test_given_mcp_status_or_check_run_tool_without_read_verb_when_hooked_then_refused(self):
+        """TE-19: bij status of check_run in de toolnaam gaan alleen get, list en read door."""
+        # given
+        for tool in ("mcp__github__set_commit_status", "mcp__github__rerun_check_run",
+                     "mcp__claude_ai_github__post_status", "mcp__github__delete_check_run"):
+            invoer = mcp(tool, owner="o", repo="r", sha="abc", state="success")
+            # when
+            code, _ = hook().beoordeel_hook(invoer)
+            # then
+            with self.subTest(tool=tool):
+                self.assertEqual(code, 2)
+
     def test_given_other_github_mcp_calls_when_hooked_then_passes(self):
         """TE-19: een gewone GitHub-MCP-aanroep en een leestool met status of check_run in de naam gaan door."""
         # given
@@ -257,6 +269,41 @@ class RegelsRechtstreeksPlaatsen(Weigering):
                      f"gh api -X PATCH repos/o/r/issues/comments/99 -f body='{TEGENLEZING}'"]
         # when / then
         self.assert_geweigerd(commandos, "testgevallen.py")
+
+    def test_given_line_in_any_gh_api_field_when_judged_then_refused_regardless_of_path(self):
+        """TE-41: elke veldwaarde van `gh api` wordt getoetst, los van het pad, ook in een GraphQL-mutatie."""
+        # given
+        (self.map / "invoer.json").write_text(json.dumps({"body": f"Klaar.\n{GOEDKEURING}"}), encoding="utf-8")
+        (self.map / "query.graphql").write_text(
+            'mutation { addComment(input: {subjectId: "I_1", body: "' + TEGENLEZING + '"}) { clientMutationId } }',
+            encoding="utf-8")
+        commandos = [
+            "gh api graphql -f query='mutation { addComment(input: {subjectId: \"I_1\", body: \"" + GOEDKEURING
+            + "\"}) { clientMutationId } }'",
+            "gh api graphql -F query=@query.graphql",
+            f"gh api -X PATCH repos/o/r/issues/613 -f body='Tekst. {GOEDKEURING}'",
+            "gh api repos/o/r/issues/613/comments --input invoer.json",
+            f"gh api repos/o/r/pulls/5/reviews --raw-field body='{TEGENLEZING}'",
+            f"gh api repos/o/r/issues/613/comments --field 'body=Eerder: {TEGENLEZING}'",
+        ]
+        for commando in commandos:
+            # when
+            code, reden = oordeel(commando, self.map)
+            # then
+            with self.subTest(commando=commando):
+                self.assertEqual(code, 2)
+                self.assertIn("testgevallen.py", reden)
+
+    def test_given_gh_api_fields_without_the_lines_when_judged_then_passes(self):
+        """TE-41: een `gh api`-aanroep zonder de regels gaat door."""
+        # given
+        commandos = ["gh api graphql -f query='query { repository(owner: \"o\", name: \"r\") { id } }'",
+                     "gh api repos/o/r/issues/613/comments -f body='Ziet er goed uit.'",
+                     "gh api repos/o/r/issues/613/comments --paginate"]
+        # when / then
+        for commando in commandos:
+            with self.subTest(commando=commando):
+                self.assertEqual(oordeel(commando, self.map), (0, ""))
 
     def test_given_review_line_in_body_file_when_judged_then_refused(self):
         """TE-41: ook via `--body-file` wordt de regel geweigerd."""
