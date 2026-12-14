@@ -38,6 +38,7 @@ Persoonsgegevens van studenten en medewerkers vragen we evenmin.
 1. Zet het antwoord nooit in een repository, ook niet tijdelijk. Bewaar het op een afgeschermde plek buiten GitHub die alleen het OKx-team kan openen.
 2. Wat als "alleen voor OKx" is gemarkeerd, blijft binnen het OKx-team. Dat geldt ook voor werkgroepen, want daarin zitten ook andere leveranciers.
 3. Verwerk het antwoord per hoofdstuk, zoals in de tabel onder Verwerking. In de repository komt alleen een samenvatting zonder de naam van de leverancier, gemaakt uit de delen die als openbaar zijn gemarkeerd. Voeg zo mogelijk eerst de antwoorden van meer leveranciers samen. Dan is een bevinding niet naar één leverancier te herleiden.
+4. De diagrammen in het antwoord staan in LikeC4. Bekijk ze buiten de repository. Zet de twee bestanden uit het LikeC4-sjabloon van de prompt in een lege map, zet de code uit het antwoord ernaast in een eigen bestand, en start `npx likec4 start <map>`.
 
 Elke prompt bevat onder "Onze belofte" een toezegging van OKx aan de leverancier. Die toezegging gaat altijd voor, ook als het werk daardoor langer duurt.
 
@@ -61,13 +62,16 @@ Een overeenkomst met OKx is ook een bevinding. Die laat zien dat dat deel van on
 
 Deel elk verschil met OKx in als een van twee soorten. Een **variant** is een eigen keuze van deze leverancier. Een **gat** is iets wat de OKx-specificatie mist. Een gat krijgt altijd een vervolg: een vraag aan de kerngroep, een ADR-voorstel of een signalering richting OEAPI.
 
-Een voorbeeld van zo'n analyse staat in issue #522. Daar zijn vier exportbestanden van RijnIJssel naast het OKx-model gelegd. Die bestanden leverde de instelling zelf aan.
+Een voorbeeld van zo'n analyse staat in [issue #522](https://github.com/Npuls-OKx/meta/issues/522). Daar zijn vier exportbestanden van RijnIJssel naast het OKx-model gelegd. Die bestanden leverde de instelling zelf aan.
 
 ## Onderhoud
 
 De prompts verwijzen met volledige GitHub-links. De linkcontrole van deze repository ziet die links niet.
 
-- De drie prompts delen vijf stukken tekst: Aanleiding, Onze belofte, Spelregels, het begin van de Leeslijst en het hoofdstuk Bijzonderheden. Alleen de zin met het nummer en het doel van de vraag verschilt. Wijzig je een gedeeld stuk, wijzig het dan in alle drie.
-- De ketens student-instroom en bijsturen staan nog op werkbranches: `386-interactieketen-aanmelden-tot-start` (pull request 387) en `389-interactieketen-bijsturen`. Zet de links op `dev` zodra die zijn gemerged. Onderwijsaanbod staat al op `dev`.
-- De herindeling van Public verplaatst vier mappen en bestanden uit de leeslijsten. `Applicatiecomponenten`, `Interactiepatronen` en `uitgangspunten.md` gaan van `Koppelvlakspecificaties/` naar `Algemeen/`. De JSON-schema's gaan naar `Informatie-en-gegevensmodellen/schemas/`. Pas die links aan zodra de herindeling op `dev` staat.
+Elk onderdeel van OKx dat een prompt noemt, krijgt een link. De prompts vragen hetzelfde van het antwoord: een link bij elk onderdeel waarmee het product wordt vergeleken. Voeg je een verwijzing toe, zet de link er dan bij.
+
+- De drie prompts delen zeven stukken tekst: Aanleiding, Onze belofte, Spelregels, het begin van de Leeslijst, het LikeC4-sjabloon, de laatste stap van de Werkwijze en het hoofdstuk Bijzonderheden. Alleen de zin met het nummer en het doel van de vraag verschilt. Wijzig je een gedeeld stuk, wijzig het dan in alle drie.
+- De ketens student-instroom en bijsturen staan nog op werkbranches: [`386-interactieketen-aanmelden-tot-start`](https://github.com/Npuls-OKx/meta/tree/386-interactieketen-aanmelden-tot-start) ([pull request 387](https://github.com/Npuls-OKx/meta/pull/387)) en [`389-interactieketen-bijsturen`](https://github.com/Npuls-OKx/meta/tree/389-interactieketen-bijsturen). Zet de links op `dev` zodra die zijn gemerged. Onderwijsaanbod staat al op `dev`.
+- De herindeling van Public ([pull request 100](https://github.com/Npuls-OKx/Public/pull/100)) verplaatst vijf mappen en bestanden uit de leeslijsten. `Applicatiecomponenten`, `Interactiepatronen`, `uitgangspunten.md` en `auth-standaard.md` gaan van `Koppelvlakspecificaties/` naar `Algemeen/`. De JSON-schema's gaan naar `Informatie-en-gegevensmodellen/schemas/`. Pas die links aan zodra de herindeling op `dev` staat.
+- Het LikeC4-sjabloon in de prompts volgt `spec.c4` en `likec4.config.json` uit [het LikeC4-model van Public](https://github.com/Npuls-OKx/Public/tree/feature/restructure-and-versioning/Algemeen/src/likec4-model). Het neemt daaruit de kleuren, de soorten elementen en pijlen en de zeven componenten over, zonder iconen; de soorten `objecttype` en `relatie` zijn er voor de prompts bij gekomen. Wijzigt de stijl in Public, pas het sjabloon dan aan in alle drie. Het model staat nog op de branch van pull request 100. Zet de links op `dev` zodra die is gemerged.
 - Verhuist of verdwijnt een ander bestand uit een leeslijst, pas de link dan aan in elke prompt die het noemt.
