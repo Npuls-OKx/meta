@@ -645,7 +645,7 @@ Van criterium naar testgeval, nagerekend uit het eisenbestand. De telling omvat 
 
 Een testgeval kan meer dan een criterium dekken. De som van de laatste kolom, 256, ligt daarom boven het totaal van 190.
 
-De Won't-eisen liggen bij #612 (gedeelde `gh`-sleutel, beheerders die de beveiligingsregels (ruleset) omzeilen), #611 (workflowcontroles), #614 (rollen, dekkingsplaat, flowtekst) en het meetscript (nulmeting als hulpscript, uitkomst in het issue).
+De Won't-eisen liggen bij #612 (gedeelde `gh`-sleutel; beheerders die de beveiligingsregels, de ruleset, omzeilen), #611 (workflowcontroles), #614 (rollen, dekkingsplaat, flowtekst) en het meetscript (nulmeting als hulpscript, uitkomst in het issue).
 
 ## Werking
 

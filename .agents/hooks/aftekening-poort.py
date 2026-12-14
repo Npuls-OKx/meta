@@ -92,7 +92,7 @@ REDENEN = {
         "dan aan een teamlid."
     ),
     "regel": (
-        "Een regel `Tegenlezing eisen, ...` of `Testgevallen goedgekeurd: ...` zet testgevallen.py. Gebruik "
+        "Alleen `tools/scripts/testgevallen.py` zet een regel `Tegenlezing eisen, ...` of `Testgevallen goedgekeurd: ...`. Gebruik "
         "`python3 tools/scripts/testgevallen.py --tegenlezing <rol> --oordeel <akkoord|afgekeurd> --issue <nr>` "
         "of `python3 tools/scripts/testgevallen.py --akkoord --issue <nr>`; " + AFTEKENEN + " leest die regels."
     ),
