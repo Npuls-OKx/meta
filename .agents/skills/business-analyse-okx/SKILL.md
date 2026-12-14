@@ -15,7 +15,7 @@ Wrapper om de externe skills [`business-analysis`](../business-analysis/SKILL.md
 
 ## OKx-kaders (gaan voor)
 
-1. **Taal en stijl.** Nederlands, conform `.cursor/rules/schrijfstijl.mdc`. IT-vaktermen tussen haakjes achter het Nederlandse begrip.
+1. **Taal en stijl.** Nederlands, conform `.agents/rules/schrijfstijl.md`. IT-vaktermen tussen haakjes achter het Nederlandse begrip.
 2. **Opslag.** Volg de OKx-repostructuur (zie `AGENTS.md`, "Waar vind ik wat"). De externe regel "alles in `docs/`" geldt **niet**.
 3. **Semantisch kader.** Gebruik de begrippen van OKx (onderwijsspecificatie, leeruitkomst, koppeling versus koppelvlak, ankertabel); verzin geen parallelle termen. Bij twijfel: `okx-semantiek-review` raadplegen.
 4. **Requirements-vorm.** Elke eis: genummerd (R1, R2, ...), toetsbaar, met een concreet voorbeeld uit de leerroutes, en waar het kan een figuur (show don't tell, mermaid). EARS-notatie uit `requirements-engineering` is welkom als verscherping, geen vervanging van deze vorm.

@@ -122,4 +122,4 @@ Loop dit af voordat je een document ter review aanbiedt.
 - [ ] Uitgangspunten zijn aangehaald met een link, niet overgeschreven.
 - [ ] `json-tree.py --check` en de linkcontrole zijn schoon.
 
-Bredere schrijfstijl staat in [`docs-style`](../../../.cursor/rules/docs-style.mdc).
+Bredere schrijfstijl staat in [`docs-style`](../../../.agents/rules/docs-style.md).

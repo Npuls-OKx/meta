@@ -31,7 +31,7 @@ Workflow regels:
   in het Nederlands.
 - Elk issue opent met een story: als `<gebruiker>` wil ik `<X>` met als doel dat
   `<waarde>`. Zonder benoemde gebruiker en benoemde waarde begint het werk niet; de
-  volledige keten staat in `.cursor/rules/product-flow.mdc`.
+  volledige keten staat in `.agents/rules/product-flow.md`.
 - Elk issue hangt onder een milestone; een grotere klus krijgt een eigen milestone.
   Milestones zijn herleidbaar naar de requirementsboom (Npuls-OKx/Public,
   Referentiemateriaal/requirementsboom: doel, epic of feature).

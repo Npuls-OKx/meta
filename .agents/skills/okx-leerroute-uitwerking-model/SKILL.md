@@ -227,4 +227,4 @@ Waar de bron de tredes openlaat, zoals bij de stadia van aanbod, hoort dat als v
 
 De kop van de regeltabel (fasen, rollen, toestanden, scope) en de inhoud per fase gaan langs de gebruiker voordat ze definitief zijn; de reviews in verse contexten (tester, semantiek, schrijfstijl) komen daarna, met een herbeoordeling op de blokkerende punten. Een nieuwe vorm van een beeld gaat eerst als een of twee voorbeelden langs de gebruiker, en pas daarna door alle fasen. Details en beelden per iteratie horen in agent-artifacts, de issue-comment blijft kort met een link. Een pull request volgt het sjabloon, met een `Closes` voor elk issue dat zij afrondt.
 
-Schrijfstijl: [`.cursor/rules/schrijfstijl.mdc`](../../../.cursor/rules/schrijfstijl.mdc); modelregels: [`architecture/model/README.md`](../../../architecture/model/README.md).
+Schrijfstijl: [`.agents/rules/schrijfstijl.md`](../../../.agents/rules/schrijfstijl.md); modelregels: [`architecture/model/README.md`](../../../architecture/model/README.md).

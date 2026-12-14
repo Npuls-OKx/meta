@@ -61,7 +61,7 @@ git checkout <model_commit> -- architecture/model/model.archimate   # alleen het
 git restore architecture/model/model.archimate                      # en terug
 ```
 
-De `model_commit` staat in het manifest. Of gebruik het commando [`modelversie`](../../../.cursor/commands/modelversie.md), dat de stappen en de valkuilen uitschrijft.
+De `model_commit` staat in het manifest. Of gebruik het commando [`modelversie`](../../../.agents/commands/modelversie.md), dat de stappen en de valkuilen uitschrijft.
 
 Dat de verwijzing klopt is na te meten: haal het model van die commit en bereken de hash van de genoemde view met `maak-versiemanifest-plaat.py`. Voor 1.3.0, 1.4.0, 1.6.1, 1.6.2 en 1.7.0 komt dan precies de hash uit het manifest terug.
 

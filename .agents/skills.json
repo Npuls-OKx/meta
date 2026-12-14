@@ -124,7 +124,7 @@
     {
       "naam": "okx-schrijfstijl-review",
       "type": "okx-specifiek",
-      "doel": "Onafhankelijke schrijfstijl-reviewer: toetst teksten tegen schrijfstijl.mdc en de stijl-lessen (leestekens, kern, aard-niet-stand); eigen spoor in stap 3 van de product-flow."
+      "doel": "Onafhankelijke schrijfstijl-reviewer: toetst teksten tegen de rule schrijfstijl en de stijl-lessen (leestekens, kern, aard-niet-stand); eigen spoor in stap 3 van de product-flow."
     },
     {
       "naam": "okx-semantiek-review",

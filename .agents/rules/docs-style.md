@@ -1,6 +1,6 @@
 ---
 description: Stijl en consistentie voor markdown docs
-globs: "**/*.md"
+paths: "**/*.md"
 alwaysApply: false
 ---
 

@@ -96,7 +96,7 @@ Omdat de **spec wordt gebouwd op basis van meta**, zijn er **twee versielijnen**
 | **meta** (kaderstelling) | [`Npuls-OKx/meta`](https://github.com/Npuls-OKx/meta) | **Kernteam OKx** ([GitHub-team `kernteam-okx`](https://github.com/orgs/Npuls-OKx/teams/kernteam-okx)) | Referentiekader, business architectuur en OEAPI-profiel op businesslaag; richting, samenhang en releases. |
 | **OEAPI-profiel** (technisch) | Een eigen repository met de OEAPI-specificatie als submodule | **Kerngroep Techniek OKx** | Overlay op een vastgezette OEAPI-versie; de plek wordt bepaald bij het opzetten. |
 
-Uitgangspunt: **iedereen** mag issues en PR's indienen; **alleen het verantwoordelijke team merget** in de betreffende repo (zie [`CONTRIBUTING.md`](../CONTRIBUTING.md) en [`.cursor/rules/okx-governance.mdc`](../.cursor/rules/okx-governance.mdc)). Het kernteam bewaakt het kader; de technische werkgroep bewaakt de bouwbare standaard. Beide werken met dezelfde branchstrategie (§9): feature → `dev`. Het release-label hangt aan de release in Npuls-OKx/Public (§4).
+Uitgangspunt: **iedereen** mag issues en PR's indienen; **alleen het verantwoordelijke team merget** in de betreffende repo (zie [`CONTRIBUTING.md`](../CONTRIBUTING.md) en [`.agents/rules/okx-governance.md`](../.agents/rules/okx-governance.md)). Het kernteam bewaakt het kader; de technische werkgroep bewaakt de bouwbare standaard. Beide werken met dezelfde branchstrategie (§9): feature → `dev`. Het release-label hangt aan de release in Npuls-OKx/Public (§4).
 
 ```mermaid
 flowchart LR

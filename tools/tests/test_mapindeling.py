@@ -4,7 +4,7 @@ Waarom dit een testgeval is en geen losse controle: de werkstroom in CI draait d
 dus een los bronbestand naast een document laat de pull request falen. Zonder die poort erodeert
 de indeling binnen een maand, want niemand ziet een enkel JSON-bestand erbij komen.
 
-De regel staat in .cursor/rules/mapindeling.mdc en in AGENTS.md onder Waar vind ik wat.
+De regel staat in .agents/rules/mapindeling.md en in AGENTS.md onder Waar vind ik wat.
 
 Twee controles:
 
@@ -58,7 +58,7 @@ WACHT = {
     "project/img/visueel": (543, 17),
 }
 
-HULP = ("zie .cursor/rules/mapindeling.mdc: de hoofdmap draagt wat een mens leest, bron/ wat een "
+HULP = ("zie .agents/rules/mapindeling.md: de hoofdmap draagt wat een mens leest, bron/ wat een "
         "mens bewerkt, gegenereerd/ wat een script schrijft")
 
 

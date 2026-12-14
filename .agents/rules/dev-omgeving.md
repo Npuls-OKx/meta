@@ -6,7 +6,7 @@ alwaysApply: true
 Alle pakket-installaties en script-uitvoer gebeuren in de Dev Container, NOOIT op de host.
 
 - Installeer NOOIT iets op de host: geen `pip install`, `npm install`/`npx`, `apt`, `brew`, `choco`, `winget`, enz. buiten de container.
-- Werk binnen de Dev Container in `.devcontainer/`. In Cursor/VS Code: "Reopen in Container".
+- Werk binnen de Dev Container in `.devcontainer/`. In VS Code: "Reopen in Container".
 - Extra tooling nodig?
   - Python: voeg het pakket (met versie) toe aan `.devcontainer/requirements.txt`.
   - Systeem/CLI: voeg het toe aan `.devcontainer/Dockerfile`.
