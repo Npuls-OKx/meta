@@ -19,7 +19,7 @@ flowchart LR
   subgraph SAC1["AC-1 Koppeling"]
     direction TB
     BE1["<b>BE-1</b> Must<br/>Elk issue legt op een vaste, voor mens<br/>en agent vindbare plek vast waar zijn<br/>eisen en testbestanden staan.<br/><i>1 FE, 2 TE, 27 tests</i>"]:::must
-    BE2["<b>BE-2</b> Must<br/>De aftekening bepaalt zelf bij welke<br/>issues het werk hoort, uit de branch en<br/>uit elk sluitwoord in de pull request,<br/>zonder opgave door de maker; elk<br/>gevonden issue moet slagen.<br/><i>1 FE, 3 TE, 24 tests</i>"]:::must
+    BE2["<b>BE-2</b> Must<br/>De aftekening bepaalt zelf bij welke<br/>issues het werk hoort, uit de branch en<br/>uit elk sluitwoord in de pull request,<br/>zonder opgave door de maker<br/>elk gevonden issue moet slagen.<br/><i>1 FE, 3 TE, 24 tests</i>"]:::must
     BE1 ~~~ BE2
     BE3["<b>BE-3</b> Must<br/>De aftekening faalt zolang de koppeling,<br/>het eisenbestand of een genoemd<br/>testbestand ontbreekt.<br/><i>1 FE, 2 TE, 23 tests</i>"]:::must
     BE2 ~~~ BE3
@@ -35,13 +35,13 @@ flowchart LR
     BE6 ~~~ BE7
     BE8["<b>BE-8</b> Must<br/>De maker van de eisen of de testgevallen<br/>keurt zijn eigen werk niet goed: een<br/>goedkeuring telt alleen met twee<br/>tegenlezingen op dezelfde vingerafdruk.<br/><i>2 FE, 4 TE, 37 tests</i>"]:::must
     BE7 ~~~ BE8
-    BE9["<b>BE-9</b> Must<br/>De aftekening slaagt alleen wanneer de<br/>goedgekeurde set ongewijzigd is en<br/>precies die testgevallen slagen; een<br/>wijziging na het akkoord laat haar falen<br/>met #quot;testgevallen gewijzigd na<br/>akkoord#quot;.<br/><i>2 FE, 4 TE, 37 tests</i>"]:::must
+    BE9["<b>BE-9</b> Must<br/>De aftekening slaagt alleen wanneer de<br/>goedgekeurde set ongewijzigd is en<br/>precies die testgevallen slagen<br/>een wijziging na het akkoord laat haar<br/>falen met 'testgevallen gewijzigd na<br/>akkoord'.<br/><i>2 FE, 4 TE, 37 tests</i>"]:::must
     BE8 ~~~ BE9
     BE10["<b>BE-10</b> Should<br/>Een set die na het akkoord moet<br/>veranderen, krijgt een nieuw akkoord via<br/>dezelfde route als het eerste.<br/><i>2 FE, 3 TE, 13 tests</i>"]:::should
     BE9 ~~~ BE10
-    BE34["<b>BE-34</b> Must<br/>Een tegenlezing of goedkeuring telt<br/>alleen van iemand met schrijfrechten op<br/>de repository, onbewerkt en in de juiste<br/>volgorde; een buitenstaander kan in de<br/>publieke repository de poort niet groen<br/>krijgen.<br/><i>2 FE, 4 TE, 37 tests</i>"]:::must
+    BE34["<b>BE-34</b> Must<br/>Een tegenlezing of goedkeuring telt<br/>alleen van iemand met schrijfrechten op<br/>de repository, onbewerkt en in de juiste<br/>volgorde<br/>een buitenstaander kan in de publieke<br/>repository de poort niet groen krijgen.<br/><i>2 FE, 4 TE, 37 tests</i>"]:::must
     BE10 ~~~ BE34
-    BE35["<b>BE-35</b> Must<br/>Een tegenlezing en een goedkeuring<br/>ontstaan alleen via een commando van de<br/>poort, als bewuste en controleerbare<br/>handeling; het rechtstreeks plaatsen van<br/>die regels door een agent wordt<br/>geweigerd.<br/><i>3 FE, 4 TE, 12 tests</i>"]:::must
+    BE35["<b>BE-35</b> Must<br/>Een tegenlezing en een goedkeuring<br/>ontstaan alleen via een commando van de<br/>poort, als bewuste en controleerbare<br/>handeling<br/>het rechtstreeks plaatsen van die regels<br/>door een agent wordt geweigerd.<br/><i>3 FE, 4 TE, 12 tests</i>"]:::must
     BE34 ~~~ BE35
   end
   subgraph SAC3["AC-3 Geen vrijstelling"]
@@ -65,15 +65,15 @@ flowchart LR
     BE17 ~~~ BE18
     BE19["<b>BE-19</b> Could<br/>Blokkeert de poort onterecht, dan kan<br/>een teamlid in zijn eigen terminal de<br/>aftekening zetten en meldt hij dat in<br/>het issue.<br/><i>1 FE, 2 TE, 4 tests</i>"]:::could
     BE18 ~~~ BE19
-    BE29["<b>BE-29</b> Won't<br/>Een agent die via een eigen script of<br/>subproces met de gh-sleutel van een mens<br/>een status of goedkeuring plaatst,<br/>blijft in dit issue een restrisico; een<br/>eigen identiteit per agent volgt in<br/>#612.<br/><i>buiten dit issue</i>"]:::wont
+    BE29["<b>BE-29</b> Won't<br/>Een agent die via een eigen script of<br/>subproces met de gh-sleutel van een mens<br/>een status of goedkeuring plaatst,<br/>blijft in dit issue een restrisico<br/>een eigen identiteit per agent volgt in<br/>#612.<br/><i>buiten dit issue</i>"]:::wont
     BE19 ~~~ BE29
     BE30["<b>BE-30</b> Won't<br/>Een beheerder die de ruleset omzeilt,<br/>valt buiten dit issue en volgt in #612.<br/><i>buiten dit issue</i>"]:::wont
     BE29 ~~~ BE30
-    BE31["<b>BE-31</b> Won't<br/>De controles uit de GitHub-workflows<br/>draaien in dit issue nog niet lokaal mee<br/>in de aftekening; dat volgt in #611.<br/><i>buiten dit issue</i>"]:::wont
+    BE31["<b>BE-31</b> Won't<br/>De controles uit de GitHub-workflows<br/>draaien in dit issue nog niet lokaal mee<br/>in de aftekening<br/>dat volgt in #611.<br/><i>buiten dit issue</i>"]:::wont
     BE30 ~~~ BE31
-    BE35AC4["<b>BE-35</b> Must<br/>Een tegenlezing en een goedkeuring<br/>ontstaan alleen via een commando van de<br/>poort, als bewuste en controleerbare<br/>handeling; het rechtstreeks plaatsen van<br/>die regels door een agent wordt<br/>geweigerd.<br/><i>3 FE, 4 TE, 12 tests</i>"]:::must
+    BE35AC4["<b>BE-35</b> Must<br/>Een tegenlezing en een goedkeuring<br/>ontstaan alleen via een commando van de<br/>poort, als bewuste en controleerbare<br/>handeling<br/>het rechtstreeks plaatsen van die regels<br/>door een agent wordt geweigerd.<br/><i>3 FE, 4 TE, 12 tests</i>"]:::must
     BE31 ~~~ BE35AC4
-    BE37["<b>BE-37</b> Won't<br/>Een agent die het commando voor<br/>tegenlezing of akkoord expres misbruikt,<br/>blijft in dit issue een restrisico; een<br/>eigen identiteit per agent volgt in<br/>#612.<br/><i>buiten dit issue</i>"]:::wont
+    BE37["<b>BE-37</b> Won't<br/>Een agent die het commando voor<br/>tegenlezing of akkoord expres misbruikt,<br/>blijft in dit issue een restrisico<br/>een eigen identiteit per agent volgt in<br/>#612.<br/><i>buiten dit issue</i>"]:::wont
     BE35AC4 ~~~ BE37
   end
   subgraph SAC5["AC-5 Herleiding"]
@@ -89,19 +89,19 @@ flowchart LR
     BE23 ~~~ BE24
     BE25["<b>BE-25</b> Should<br/>Een gat in de keten noemt in de melding<br/>de eis of het criterium waar het gat<br/>zit.<br/><i>1 FE, 1 TE, 1 tests</i>"]:::should
     BE24 ~~~ BE25
-    BE32["<b>BE-32</b> Won't<br/>De rollen van de persona's, de<br/>dekkingsplaat en de flowtekst voor de<br/>eisenketen levert dit issue niet; die<br/>staan in #614.<br/><i>buiten dit issue</i>"]:::wont
+    BE32["<b>BE-32</b> Won't<br/>De rollen van de persona's, de<br/>dekkingsplaat en de flowtekst voor de<br/>eisenketen levert dit issue niet<br/>die staan in #614.<br/><i>buiten dit issue</i>"]:::wont
     BE25 ~~~ BE32
     BE36["<b>BE-36</b> Must<br/>De criteria in het eisenbestand zijn<br/>dezelfde als de genummerde criteria in<br/>het issue, zodat de keten precies de<br/>criteria dekt waarop de opdrachtgever<br/>akkoord gaf.<br/><i>1 FE, 1 TE, 7 tests</i>"]:::must
     BE32 ~~~ BE36
   end
   subgraph SAC6["AC-6 Bewijs"]
     direction TB
-    BE26["<b>BE-26</b> Must<br/>De opdrachtgever ziet in een lopend<br/>issue uit milestone #quot;Leerroute-<br/>uitwerking v0.1.0#quot; hoe dat issue de<br/>poort doorloopt van rood naar groen, met<br/>links naar de stappen.<br/><i>1 FE, 1 TE, 14 tests</i>"]:::must
+    BE26["<b>BE-26</b> Must<br/>De opdrachtgever ziet in een lopend<br/>issue uit milestone 'Leerroute-<br/>uitwerking v0.1.0' hoe dat issue de<br/>poort doorloopt van rood naar groen, met<br/>links naar de stappen.<br/><i>1 FE, 1 TE, 14 tests</i>"]:::must
   end
   subgraph SAC7["AC-7 Meting"]
     direction TB
-    BE27["<b>BE-27</b> Won't<br/>De opdrachtgever krijgt in dit issue een<br/>nulmeting over de laatste twintig<br/>gemergde pull requests: het aandeel met<br/>een testgeval per criterium en het<br/>aantal reviewbevindingen dat een<br/>testgeval had kunnen vangen. Won't in<br/>dit issue: de nulmeting draait als<br/>hulpscript in de scratchpad en de<br/>uitkomst komt als comment in dit issue;<br/>de meting valt buiten de poort.<br/><i>buiten dit issue</i>"]:::wont
-    BE28["<b>BE-28</b> Won't<br/>Na twintig pull requests onder de poort<br/>krijgt de opdrachtgever in dit issue<br/>dezelfde meting, zodat het verschil met<br/>de nulmeting de waarde van de poort laat<br/>zien. Won't in dit issue: de nulmeting<br/>draait als hulpscript in de scratchpad<br/>en de uitkomst komt als comment in dit<br/>issue; de meting valt buiten de poort.<br/><i>buiten dit issue</i>"]:::wont
+    BE27["<b>BE-27</b> Won't<br/>De opdrachtgever krijgt in dit issue een<br/>nulmeting over de laatste twintig<br/>gemergde pull requests: het aandeel met<br/>een testgeval per criterium en het<br/>aantal reviewbevindingen dat een<br/>testgeval had kunnen vangen. Won't in<br/>dit issue: de nulmeting draait als<br/>hulpscript in de scratchpad en de<br/>uitkomst komt als comment in dit issue<br/>de meting valt buiten de poort.<br/><i>buiten dit issue</i>"]:::wont
+    BE28["<b>BE-28</b> Won't<br/>Na twintig pull requests onder de poort<br/>krijgt de opdrachtgever in dit issue<br/>dezelfde meting, zodat het verschil met<br/>de nulmeting de waarde van de poort laat<br/>zien. Won't in dit issue: de nulmeting<br/>draait als hulpscript in de scratchpad<br/>en de uitkomst komt als comment in dit<br/>issue<br/>de meting valt buiten de poort.<br/><i>buiten dit issue</i>"]:::wont
     BE27 ~~~ BE28
     BE33["<b>BE-33</b> Must<br/>Voor elke pull request onder de poort is<br/>per criterium af te lezen welke<br/>testgevallen het dekken, zodat de<br/>nameting telt zonder oordeel achteraf.<br/><i>1 FE, 2 TE, 4 tests</i>"]:::must
     BE28 ~~~ BE33
@@ -125,37 +125,37 @@ flowchart LR
   classDef wont fill:#eeeeee,stroke:#999999,stroke-dasharray:4 3,color:#555555,font-size:11px
   classDef fe fill:#d9ead3,stroke:#38761d,color:#1a1a1a,font-size:11px
   classDef te fill:#cfe2f3,stroke:#0b5394,color:#1a1a1a,font-size:11px
-  AC1["<b>AC-1</b><br/>Koppeling. Een issue verwijst op een<br/>vaste regel naar zijn eisenmap:<br/>Eisen:<br/>eisen/#lt;nr#gt;-#lt;naam#gt;/. Het<br/>eisenbestand bron/eisen.json in die<br/>map noemt de eisen en de<br/>testbestanden. aftekenen.py leidt<br/>het issue af uit de branchnaam en<br/>uit elk sluitwoord in de pull<br/>request. De aftekening faalt als de<br/>regel, het eisenbestand of een<br/>genoemd testbestand ontbreekt. De<br/>melding noemt het issue en de stap<br/>uit de product-flow."]:::ac
+  AC1["<b>AC-1</b><br/>Koppeling. Een issue verwijst op een<br/>vaste regel naar zijn eisenmap:<br/>Eisen: eisen/‹nr›-‹naam›/. Het<br/>eisenbestand bron/eisen.json in die<br/>map noemt de eisen en de<br/>testbestanden. aftekenen.py leidt<br/>het issue af uit de branchnaam en<br/>uit elk sluitwoord in de pull<br/>request. De aftekening faalt als de<br/>regel, het eisenbestand of een<br/>genoemd testbestand ontbreekt. De<br/>melding noemt het issue en de stap<br/>uit de product-flow."]:::ac
   BE1["<b>BE-1</b> Must<br/>Elk issue legt op een vaste, voor mens<br/>en agent vindbare plek vast waar zijn<br/>eisen en testbestanden staan."]:::must
   AC1 --> BE1
-  FE1["<b>FE-1</b><br/>De issuetekst draagt de vaste regel die naar de<br/>eisenmap onder eisen/ wijst. In die map staat<br/>onder bron/ het eisenbestand met criteria, eisen<br/>en testgevallen; elk testgeval noemt het<br/>testbestand waarin het staat. Het issuesjabloon<br/>bevat de regel, zodat een nieuw issue haar vanaf<br/>het begin heeft."]:::fe
+  FE1["<b>FE-1</b><br/>De issuetekst draagt de vaste regel die naar de<br/>eisenmap onder eisen/ wijst. In die map staat<br/>onder bron/ het eisenbestand met criteria, eisen<br/>en testgevallen<br/>elk testgeval noemt het testbestand waarin het<br/>staat. Het issuesjabloon bevat de regel, zodat<br/>een nieuw issue haar vanaf het begin heeft."]:::fe
   BE1 --> FE1
-  TE1["<b>TE-1</b>, 21 tests<br/>testgevallen.eisenmap_uit(issuetekst) geeft het pad uit de<br/>eerste regel die in haar geheel Eisen:<br/>eisen/#lt;nr#gt;-#lt;naam#gt;/ is, met #lt;nr#gt; cijfers en<br/>#lt;naam#gt; letters, cijfers en streepjes. Staat de regel<br/>er niet, staat zij midden in een zin, of wijst het pad<br/>buiten eisen/, dan geeft de functie None."]:::te
+  TE1["<b>TE-1</b>, 21 tests<br/>testgevallen.eisenmap_uit(issuetekst) geeft het pad uit de<br/>eerste regel die in haar geheel Eisen: eisen/‹nr›-‹naam›/<br/>is, met ‹nr› cijfers en ‹naam› letters, cijfers en<br/>streepjes. Staat de regel er niet, staat zij midden in een<br/>zin, of wijst het pad buiten eisen/, dan geeft de functie<br/>None."]:::te
   FE1 --> TE1
   TE2["<b>TE-2</b>, 6 tests<br/>Het issuesjabloon .github/ISSUE_TEMPLATE/okx-issue.md zal<br/>precies een regel bevatten die begint met Eisen: eisen/."]:::te
   FE1 --> TE2
-  BE2["<b>BE-2</b> Must<br/>De aftekening bepaalt zelf bij welke<br/>issues het werk hoort, uit de branch en<br/>uit elk sluitwoord in de pull request,<br/>zonder opgave door de maker; elk<br/>gevonden issue moet slagen."]:::must
+  BE2["<b>BE-2</b> Must<br/>De aftekening bepaalt zelf bij welke<br/>issues het werk hoort, uit de branch en<br/>uit elk sluitwoord in de pull request,<br/>zonder opgave door de maker<br/>elk gevonden issue moet slagen."]:::must
   AC1 --> BE2
-  FE2["<b>FE-2</b><br/>De aftekening stelt de set issues samen als<br/>vereniging van het nummer aan het begin van de<br/>branchnaam en elk issue achter een sluitwoord in<br/>de beschrijving van de pull request. Zonder pull<br/>request telt alleen de branch. Elk issue<br/>doorloopt de controle apart; de aftekening<br/>slaagt alleen als elk issue slaagt, en een lege<br/>set faalt."]:::fe
+  FE2["<b>FE-2</b><br/>De aftekening stelt de set issues samen als<br/>vereniging van het nummer aan het begin van de<br/>branchnaam en elk issue achter een sluitwoord in<br/>de beschrijving van de pull request. Zonder pull<br/>request telt alleen de branch. Elk issue<br/>doorloopt de controle apart<br/>de aftekening slaagt alleen als elk issue<br/>slaagt, en een lege set faalt."]:::fe
   BE2 --> FE2
-  TE3["<b>TE-3</b>, 6 tests<br/>testgevallen.issues_uit(branch, pr_beschrijving) geeft de<br/>gesorteerde vereniging zonder dubbelen van het nummer<br/>^#lt;N#gt;- uit de branchnaam en elk nummer achter een<br/>sluitwoord van GitHub (close, closes, closed, fix, fixes,<br/>fixed, resolve, resolves, resolved; hoofdletterongevoelig,<br/>als heel woord, gevolgd door ##lt;N#gt;). Met<br/>pr_beschrijving None telt alleen de branch."]:::te
+  TE3["<b>TE-3</b>, 6 tests<br/>testgevallen.issues_uit(branch, pr_beschrijving) geeft de<br/>gesorteerde vereniging zonder dubbelen van het nummer ^‹N›-<br/>uit de branchnaam en elk nummer achter een sluitwoord van<br/>GitHub (close, closes, closed, fix, fixes, fixed, resolve,<br/>resolves, resolved<br/>hoofdletterongevoelig, als heel woord, gevolgd door #‹N›).<br/>Met pr_beschrijving None telt alleen de branch."]:::te
   FE2 --> TE3
-  TE4["<b>TE-4</b>, 4 tests<br/>Wanneer aftekenen.py draait, zal het elk issue uit<br/>issues_uit als --issue #lt;N#gt; doorgeven aan de controle<br/>testgevallen. Zonder pull request (gh pr view geeft code 1)<br/>telt bij --droog alleen de branch en meldt de uitvoer<br/>#quot;geen pull request#quot;. Is de set leeg, dan eindigt<br/>de aftekening met exitcode 1, zonder status, en met een<br/>melding die #quot;geen issue#quot; bevat."]:::te
+  TE4["<b>TE-4</b>, 4 tests<br/>Wanneer aftekenen.py draait, zal het elk issue uit<br/>issues_uit als --issue ‹N› doorgeven aan de controle<br/>testgevallen. Zonder pull request (gh pr view geeft code 1)<br/>telt bij --droog alleen de branch en meldt de uitvoer 'geen<br/>pull request'. Is de set leeg, dan eindigt de aftekening met<br/>exitcode 1, zonder status, en met een melding die 'geen<br/>issue' bevat."]:::te
   FE2 --> TE4
-  TE14["<b>TE-14</b>, 14 tests<br/>testgevallen.py --issue #lt;N#gt; ... zal de comments<br/>ophalen met gh api<br/>repos/{owner}/{repo}/issues/#lt;N#gt;/comments --paginate<br/>(met of zonder --slurp), de schrijvers bepalen met gh api<br/>repos/{owner}/{repo}/collaborators/#lt;login#gt;/permission<br/>(schrijfrechten bij permission admin of write, of role_name<br/>admin, maintain of write), per issue koppeling, criteria,<br/>keten, akkoord en testuitslag toetsen en alleen met exitcode<br/>0 eindigen als elk issue slaagt; anders exitcode 1 met een<br/>melding per gefaald issue. Zonder --issue eindigt het niet<br/>met exitcode 0."]:::te
+  TE14["<b>TE-14</b>, 14 tests<br/>testgevallen.py --issue ‹N› ... zal de comments ophalen met<br/>gh api repos/{owner}/{repo}/issues/‹N›/comments --paginate<br/>(met of zonder --slurp), de schrijvers bepalen met gh api<br/>repos/{owner}/{repo}/collaborators/‹login›/permission<br/>(schrijfrechten bij permission admin of write, of role_name<br/>admin, maintain of write), per issue koppeling, criteria,<br/>keten, akkoord en testuitslag toetsen en alleen met exitcode<br/>0 eindigen als elk issue slaagt<br/>anders exitcode 1 met een melding per gefaald issue. Zonder<br/>--issue eindigt het niet met exitcode 0."]:::te
   FE2 --> TE14
   BE3["<b>BE-3</b> Must<br/>De aftekening faalt zolang de koppeling,<br/>het eisenbestand of een genoemd<br/>testbestand ontbreekt."]:::must
   AC1 --> BE3
   FE3["<b>FE-3</b><br/>Per issue haalt de aftekening de issuetekst van<br/>GitHub, leest de regel met de eisenmap en<br/>controleert in de commit-kopie dat eisenmap,<br/>eisenbestand en elk genoemd testbestand bestaan,<br/>met ten minste een testbestand. Ontbreekt een<br/>onderdeel, of is GitHub niet bereikbaar, dan<br/>faalt de controle met de reden."]:::fe
   BE3 --> FE3
-  TE5["<b>TE-5</b>, 9 tests<br/>Wanneer testgevallen.py --issue #lt;N#gt; --map<br/>#lt;kopie#gt; draait, zal het de issuetekst ophalen met gh<br/>en eindigen met exitcode 1 en een melding met het<br/>ontbrekende pad als de regel Eisen: ontbreekt, de eisenmap<br/>of bron/eisen.json niet in de kopie staat, testgevallen leeg<br/>is, een genoemd bestand ontbreekt, of een genoemd pad niet<br/>past op ^tools/tests/test_\w+\.py$. Geeft gh een fout, dan<br/>bevat de melding de uitvoer van gh."]:::te
+  TE5["<b>TE-5</b>, 9 tests<br/>Wanneer testgevallen.py --issue ‹N› --map ‹kopie› draait,<br/>zal het de issuetekst ophalen met gh en eindigen met<br/>exitcode 1 en een melding met het ontbrekende pad als de<br/>regel Eisen: ontbreekt, de eisenmap of bron/eisen.json niet<br/>in de kopie staat, testgevallen leeg is, een genoemd bestand<br/>ontbreekt, of een genoemd pad niet past op<br/>^tools/tests/test_\w+\.py$. Geeft gh een fout, dan bevat de<br/>melding de uitvoer van gh."]:::te
   FE3 --> TE5
   FE3 --> TE14
   BE4["<b>BE-4</b> Should<br/>Een mislukte aftekening noemt het issue<br/>en de stap uit de product-flow, zodat de<br/>maker zonder navraag weet wat hij eerst<br/>moet doen."]:::should
   AC1 --> BE4
   FE4["<b>FE-4</b><br/>Elke melding van de controle noemt het<br/>issuenummer, het onderdeel dat ontbreekt of<br/>afwijkt (pad, eis of criterium) en de stap uit<br/>okx-product-flow waarin dat onderdeel ontstaat."]:::fe
   BE4 --> FE4
-  TE6["<b>TE-6</b>, 9 tests<br/>Elke foutregel van testgevallen.py zal ##lt;N#gt; van het<br/>issue bevatten en stap #lt;n#gt; van okx-product-flow: stap<br/>1 voor koppeling, criteria, eisenbestand, keten, akkoord en<br/>een GitHub die niet antwoordt, stap 5 voor een testbestand<br/>dat niet slaagt."]:::te
+  TE6["<b>TE-6</b>, 9 tests<br/>Elke foutregel van testgevallen.py zal #‹N› van het issue<br/>bevatten en stap ‹n› van okx-product-flow: stap 1 voor<br/>koppeling, criteria, eisenbestand, keten, akkoord en een<br/>GitHub die niet antwoordt, stap 5 voor een testbestand dat<br/>niet slaagt."]:::te
   FE4 --> TE6
 ```
 
@@ -171,31 +171,31 @@ flowchart LR
   classDef wont fill:#eeeeee,stroke:#999999,stroke-dasharray:4 3,color:#555555,font-size:11px
   classDef fe fill:#d9ead3,stroke:#38761d,color:#1a1a1a,font-size:11px
   classDef te fill:#cfe2f3,stroke:#0b5394,color:#1a1a1a,font-size:11px
-  AC2["<b>AC-2</b><br/>Vingerafdruk en akkoord.<br/>aftekenen.py --vingerafdruk berekent<br/>een hash over het eisenbestand en de<br/>testbestanden. Twee tegenlezers, los<br/>van de makers, plaatsen elk<br/>Tegenlezing eisen, #lt;rol#gt;:<br/>akkoord #lt;hash#gt;. Daarna volgt<br/>Testgevallen goedgekeurd:<br/>#lt;hash#gt;. De aftekening faalt<br/>als de goedkeuring ontbreekt, als de<br/>hash afwijkt, of als er geen twee<br/>tegenlezingen met dezelfde hash<br/>zijn."]:::ac
+  AC2["<b>AC-2</b><br/>Vingerafdruk en akkoord.<br/>aftekenen.py --vingerafdruk berekent<br/>een hash over het eisenbestand en de<br/>testbestanden. Twee tegenlezers, los<br/>van de makers, plaatsen elk<br/>Tegenlezing eisen, ‹rol›: akkoord<br/>‹hash›. Daarna volgt Testgevallen<br/>goedgekeurd: ‹hash›. De aftekening<br/>faalt als de goedkeuring ontbreekt,<br/>als de hash afwijkt, of als er geen<br/>twee tegenlezingen met dezelfde hash<br/>zijn."]:::ac
   BE5["<b>BE-5</b> Must<br/>De opdrachtgever geeft akkoord op doelen<br/>en criteria en hoeft daarvoor geen<br/>testcode te lezen."]:::must
   AC2 --> BE5
-  FE6["<b>FE-6</b><br/>aftekenen.py --vingerafdruk toont naast de hash<br/>een leesoverzicht: per criterium de business-<br/>eisen met hun MoSCoW, het aantal testgevallen<br/>dat de keten bereikt, en de uitslag van de<br/>testbestanden. De opdrachtgever beoordeelt<br/>daarmee criteria en dekking zonder testcode;<br/>zijn akkoord op de criteria blijft het<br/>stopmoment in het issue."]:::fe
+  FE6["<b>FE-6</b><br/>aftekenen.py --vingerafdruk toont naast de hash<br/>een leesoverzicht: per criterium de business-<br/>eisen met hun MoSCoW, het aantal testgevallen<br/>dat de keten bereikt, en de uitslag van de<br/>testbestanden. De opdrachtgever beoordeelt<br/>daarmee criteria en dekking zonder testcode<br/>zijn akkoord op de criteria blijft het<br/>stopmoment in het issue."]:::fe
   BE5 --> FE6
-  TE8["<b>TE-8</b>, 3 tests<br/>Wanneer testgevallen.py --vingerafdruk --issue #lt;N#gt;<br/>draait met een volledige koppeling, zal het met exitcode 0<br/>de regel Testgevallen goedgekeurd: #lt;hash#gt; tonen, per<br/>criterium een regel met #lt;BE-id#gt; (#lt;MoSCoW#gt;) en<br/>#lt;k#gt; testgevallen die de keten bereiken, en per<br/>testbestand een regel met het pad en geslaagd of gefaald.<br/>Zonder koppeling eindigt het met exitcode 1 en de melding<br/>uit TE-6."]:::te
+  TE8["<b>TE-8</b>, 3 tests<br/>Wanneer testgevallen.py --vingerafdruk --issue ‹N› draait<br/>met een volledige koppeling, zal het met exitcode 0 de regel<br/>Testgevallen goedgekeurd: ‹hash› tonen, per criterium een<br/>regel met ‹BE-id› (‹MoSCoW›) en ‹k› testgevallen die de<br/>keten bereiken, en per testbestand een regel met het pad en<br/>geslaagd of gefaald. Zonder koppeling eindigt het met<br/>exitcode 1 en de melding uit TE-6."]:::te
   FE6 --> TE8
-  TE9["<b>TE-9</b>, 1 tests<br/>Wanneer aftekenen.py --vingerafdruk draait, zal het<br/>testgevallen.py --vingerafdruk aanroepen met elk issue als<br/>--issue #lt;N#gt;, de uitvoer tonen en geen status of<br/>comment schrijven."]:::te
+  TE9["<b>TE-9</b>, 1 tests<br/>Wanneer aftekenen.py --vingerafdruk draait, zal het<br/>testgevallen.py --vingerafdruk aanroepen met elk issue als<br/>--issue ‹N›, de uitvoer tonen en geen status of comment<br/>schrijven."]:::te
   FE6 --> TE9
   BE6["<b>BE-6</b> Must<br/>Voor het akkoord is de goed te keuren<br/>set eisen en testgevallen zichtbaar als<br/>een vingerafdruk die verandert zodra<br/>iets in de set verandert."]:::must
   AC2 --> BE6
   FE5["<b>FE-5</b><br/>aftekenen.py --vingerafdruk berekent in de<br/>commit-kopie een hash over het eisenbestand en<br/>de testbestanden die het noemt, op pad en inhoud<br/>en los van regeleinden. Elke wijziging in een<br/>eis, een herleiding, een testgeval of een<br/>testbestand geeft een andere hash. De aftekening<br/>gebruikt dezelfde berekening."]:::fe
   BE6 --> FE5
-  TE7["<b>TE-7</b>, 7 tests<br/>testgevallen.vingerafdruk(map_, eisenmap) zal een sha256 van<br/>64 kleine hexadecimale tekens geven over bron/eisen.json en<br/>elk testbestand dat het eisenbestand noemt, op pad en<br/>inhoud, met CRLF gelijkgesteld aan LF. Elke gewijzigde byte<br/>in die bestanden, een verwisseling van inhoud tussen paden<br/>en een verschoven grens tussen twee bestanden geven een<br/>andere waarde; een niet genoemd bestand telt niet mee."]:::te
+  TE7["<b>TE-7</b>, 7 tests<br/>testgevallen.vingerafdruk(map_, eisenmap) zal een sha256 van<br/>64 kleine hexadecimale tekens geven over bron/eisen.json en<br/>elk testbestand dat het eisenbestand noemt, op pad en<br/>inhoud, met CRLF gelijkgesteld aan LF. Elke gewijzigde byte<br/>in die bestanden, een verwisseling van inhoud tussen paden<br/>en een verschoven grens tussen twee bestanden geven een<br/>andere waarde<br/>een niet genoemd bestand telt niet mee."]:::te
   FE5 --> TE7
   FE5 --> TE9
   BE7["<b>BE-7</b> Must<br/>Twee tegenlezers, agents (persona's) in<br/>een verse context en los van de makers<br/>van de eisen en de testgevallen, geven<br/>elk akkoord op dezelfde vingerafdruk."]:::must
   AC2 --> BE7
   FE7["<b>FE-7</b><br/>Het eisenbestand legt per eis en per testgeval<br/>de rol van de maker vast. Een tegenlezing staat<br/>als comment in het issue met de rol van de<br/>tegenlezer, het oordeel en de hash. De<br/>aftekening haalt de comments over alle pagina's<br/>op en telt een tegenlezing alleen bij oordeel<br/>akkoord, een hash gelijk aan de goedkeuring, een<br/>rol die niet bij de makers staat, een comment<br/>die na plaatsing niet is bewerkt, een plaats<br/>voor de goedkeuring en een schrijver met<br/>schrijfrechten op de repository (admin, maintain<br/>of write). Zij eist twee geldige tegenlezingen<br/>van verschillende rollen."]:::fe
   BE7 --> FE7
-  TE10["<b>TE-10</b>, 2 tests<br/>Het eisenbestand zal per eis en per item in testgevallen een<br/>niet-leeg veld maker dragen met de rol van de maker;<br/>controleer_keten meldt een ontbrekend of leeg veld met de id<br/>of het pad en het woord maker. De makers voor TE-11 zijn<br/>alle waarden van maker in het eisenbestand."]:::te
+  TE10["<b>TE-10</b>, 2 tests<br/>Het eisenbestand zal per eis en per item in testgevallen een<br/>niet-leeg veld maker dragen met de rol van de maker<br/>controleer_keten meldt een ontbrekend of leeg veld met de id<br/>of het pad en het woord maker. De makers voor TE-11 zijn<br/>alle waarden van maker in het eisenbestand."]:::te
   FE7 --> TE10
-  TE11["<b>TE-11</b>, 12 tests<br/>testgevallen.beoordeel_akkoord(comments, vingerafdruk,<br/>makers, schrijvers) zal een tegenlezing alleen tellen als<br/>eigen regel Tegenlezing eisen, #lt;rol#gt;: akkoord<br/>#lt;hash#gt; met #lt;hash#gt; gelijk aan de geldende<br/>goedkeuring, in een onbewerkte comment (updated_at gelijk<br/>aan created_at) van een login in schrijvers, geplaatst voor<br/>de goedkeuring, en met een rol buiten makers. Rollen worden<br/>genormaliseerd: kleine letters, streepjes en liggende<br/>streepjes als spatie, witruimte samengevoegd. Zonder twee<br/>geldige tegenlezingen van verschillende genormaliseerde<br/>rollen geeft het een melding met tegenlezing."]:::te
+  TE11["<b>TE-11</b>, 12 tests<br/>testgevallen.beoordeel_akkoord(comments, vingerafdruk,<br/>makers, schrijvers) zal een tegenlezing alleen tellen als<br/>eigen regel Tegenlezing eisen, ‹rol›: akkoord ‹hash› met<br/>‹hash› gelijk aan de geldende goedkeuring, in een onbewerkte<br/>comment (updated_at gelijk aan created_at) van een login in<br/>schrijvers, geplaatst voor de goedkeuring, en met een rol<br/>buiten makers. Rollen worden genormaliseerd: kleine letters,<br/>streepjes en liggende streepjes als spatie, witruimte<br/>samengevoegd. Zonder twee geldige tegenlezingen van<br/>verschillende genormaliseerde rollen geeft het een melding<br/>met tegenlezing."]:::te
   FE7 --> TE11
-  TE14["<b>TE-14</b>, 14 tests<br/>testgevallen.py --issue #lt;N#gt; ... zal de comments<br/>ophalen met gh api<br/>repos/{owner}/{repo}/issues/#lt;N#gt;/comments --paginate<br/>(met of zonder --slurp), de schrijvers bepalen met gh api<br/>repos/{owner}/{repo}/collaborators/#lt;login#gt;/permission<br/>(schrijfrechten bij permission admin of write, of role_name<br/>admin, maintain of write), per issue koppeling, criteria,<br/>keten, akkoord en testuitslag toetsen en alleen met exitcode<br/>0 eindigen als elk issue slaagt; anders exitcode 1 met een<br/>melding per gefaald issue. Zonder --issue eindigt het niet<br/>met exitcode 0."]:::te
+  TE14["<b>TE-14</b>, 14 tests<br/>testgevallen.py --issue ‹N› ... zal de comments ophalen met<br/>gh api repos/{owner}/{repo}/issues/‹N›/comments --paginate<br/>(met of zonder --slurp), de schrijvers bepalen met gh api<br/>repos/{owner}/{repo}/collaborators/‹login›/permission<br/>(schrijfrechten bij permission admin of write, of role_name<br/>admin, maintain of write), per issue koppeling, criteria,<br/>keten, akkoord en testuitslag toetsen en alleen met exitcode<br/>0 eindigen als elk issue slaagt<br/>anders exitcode 1 met een melding per gefaald issue. Zonder<br/>--issue eindigt het niet met exitcode 0."]:::te
   FE7 --> TE14
   BE8["<b>BE-8</b> Must<br/>De maker van de eisen of de testgevallen<br/>keurt zijn eigen werk niet goed: een<br/>goedkeuring telt alleen met twee<br/>tegenlezingen op dezelfde vingerafdruk."]:::must
   AC2 --> BE8
@@ -203,22 +203,22 @@ flowchart LR
   FE7 --> TE10
   FE7 --> TE11
   FE7 --> TE14
-  FE8["<b>FE-8</b><br/>De aftekening zoekt in de comments van het<br/>issue, over alle pagina's, de laatste regel<br/>Testgevallen goedgekeurd: #lt;hash#gt; die niet<br/>is bewerkt en geschreven is door iemand met<br/>schrijfrechten (admin, maintain of write). Zij<br/>faalt zonder zo'n regel, zonder twee geldige<br/>tegenlezingen op die hash ervoor, en bij een<br/>hash die afwijkt van de vingerafdruk van de<br/>commit-kopie; dan met de melding<br/>#quot;testgevallen gewijzigd na akkoord#quot;."]:::fe
+  FE8["<b>FE-8</b><br/>De aftekening zoekt in de comments van het<br/>issue, over alle pagina's, de laatste regel<br/>Testgevallen goedgekeurd: ‹hash› die niet is<br/>bewerkt en geschreven is door iemand met<br/>schrijfrechten (admin, maintain of write). Zij<br/>faalt zonder zo'n regel, zonder twee geldige<br/>tegenlezingen op die hash ervoor, en bij een<br/>hash die afwijkt van de vingerafdruk van de<br/>commit-kopie<br/>dan met de melding 'testgevallen gewijzigd na<br/>akkoord'."]:::fe
   BE8 --> FE8
-  TE12["<b>TE-12</b>, 9 tests<br/>beoordeel_akkoord zal als geldende goedkeuring de laatste<br/>geldige regel Testgevallen goedgekeurd: #lt;hash#gt; nemen:<br/>een eigen regel in een onbewerkte comment van een login in<br/>schrijvers. Een latere regel die niet geldig is, verandert<br/>de geldende goedkeuring niet. Zonder geldige regel meldt het<br/>#quot;geen goedkeuring#quot;; wijkt #lt;hash#gt; af van de<br/>vingerafdruk, dan meldt het #quot;testgevallen gewijzigd na<br/>akkoord#quot;; tegenlezingen op een eerdere hash tellen<br/>niet."]:::te
+  TE12["<b>TE-12</b>, 9 tests<br/>beoordeel_akkoord zal als geldende goedkeuring de laatste<br/>geldige regel Testgevallen goedgekeurd: ‹hash› nemen: een<br/>eigen regel in een onbewerkte comment van een login in<br/>schrijvers. Een latere regel die niet geldig is, verandert<br/>de geldende goedkeuring niet. Zonder geldige regel meldt het<br/>'geen goedkeuring'<br/>wijkt ‹hash› af van de vingerafdruk, dan meldt het<br/>'testgevallen gewijzigd na akkoord'<br/>tegenlezingen op een eerdere hash tellen niet."]:::te
   FE8 --> TE12
   FE8 --> TE14
-  BE9["<b>BE-9</b> Must<br/>De aftekening slaagt alleen wanneer de<br/>goedgekeurde set ongewijzigd is en<br/>precies die testgevallen slagen; een<br/>wijziging na het akkoord laat haar falen<br/>met #quot;testgevallen gewijzigd na<br/>akkoord#quot;."]:::must
+  BE9["<b>BE-9</b> Must<br/>De aftekening slaagt alleen wanneer de<br/>goedgekeurde set ongewijzigd is en<br/>precies die testgevallen slagen<br/>een wijziging na het akkoord laat haar<br/>falen met 'testgevallen gewijzigd na<br/>akkoord'."]:::must
   AC2 --> BE9
   BE9 --> FE8
   FE8 --> TE12
   FE8 --> TE14
   FE9["<b>FE-9</b><br/>De aftekening draait elk goedgekeurd testbestand<br/>in een eigen proces uit de commit-kopie en telt<br/>de gedraaide, overgeslagen, mislukte en foute<br/>tests. Zij eist per bestand ten minste een<br/>gedraaide test en nul overgeslagen, mislukt en<br/>fout, en dat elk testgeval uit het eisenbestand<br/>bij naam is gedraaid en geslaagd."]:::fe
   BE9 --> FE9
-  TE13["<b>TE-13</b>, 13 tests<br/>testgevallen.draai_testbestand(map_, pad, run=...) zal het<br/>bestand draaien als #lt;python#gt; -I<br/>#lt;testgevallen.py#gt; --draai-testbestand #lt;pad#gt; met<br/>werkmap map_, waarbij #lt;testgevallen.py#gt; het bestand<br/>van de module zelf is (bij de echte aftekening dus de<br/>basiskopie). Die runner laadt eerst unittest uit de<br/>standaardbibliotheek, daarna het testbestand via zijn pad,<br/>en draait het met uitvoer per test. Een unittest.py in de<br/>kopie verandert de uitslag niet. Het geeft een melding met<br/>het pad bij nul gedraaide tests, een overgeslagen, mislukte<br/>of foute test, een bestand dat niet laadt, of een testgeval<br/>met een eis in de docstring dat niet bij naam als geslaagd<br/>is gedraaid."]:::te
+  TE13["<b>TE-13</b>, 13 tests<br/>testgevallen.draai_testbestand(map_, pad, run=...) zal het<br/>bestand draaien als ‹python› -I ‹testgevallen.py› --draai-<br/>testbestand ‹pad› met werkmap map_, waarbij<br/>‹testgevallen.py› het bestand van de module zelf is (bij de<br/>echte aftekening dus de basiskopie). Die runner laadt eerst<br/>unittest uit de standaardbibliotheek, daarna het testbestand<br/>via zijn pad, en draait het met uitvoer per test. Een<br/>unittest.py in de kopie verandert de uitslag niet. Het geeft<br/>een melding met het pad bij nul gedraaide tests, een<br/>overgeslagen, mislukte of foute test, een bestand dat niet<br/>laadt, of een testgeval met een eis in de docstring dat niet<br/>bij naam als geslaagd is gedraaid."]:::te
   FE9 --> TE13
   FE9 --> TE14
-  TE35["<b>TE-35</b>, 1 tests<br/>testgevallen.testgevallen_in(bron) zal per testmethode<br/>test_* in een klasse de sleutel<br/>#lt;Klasse#gt;.#lt;methode#gt; geven met de ids die de<br/>docstring vooraan noemt, voor de eerste dubbele punt,<br/>gescheiden door komma's. Methoden zonder ids, hulpmethoden<br/>en losse functies vallen erbuiten."]:::te
+  TE35["<b>TE-35</b>, 1 tests<br/>testgevallen.testgevallen_in(bron) zal per testmethode<br/>test_* in een klasse de sleutel ‹Klasse›.‹methode› geven met<br/>de ids die de docstring vooraan noemt, voor de eerste<br/>dubbele punt, gescheiden door komma's. Methoden zonder ids,<br/>hulpmethoden en losse functies vallen erbuiten."]:::te
   FE9 --> TE35
   BE10["<b>BE-10</b> Should<br/>Een set die na het akkoord moet<br/>veranderen, krijgt een nieuw akkoord via<br/>dezelfde route als het eerste."]:::should
   AC2 --> BE10
@@ -227,11 +227,11 @@ flowchart LR
   FE10 --> TE12
   FE30["<b>FE-30</b><br/>De poort heeft een commando om een tegenlezing<br/>te plaatsen, met rol en oordeel, en een commando<br/>voor het akkoord. Beide berekenen de hash zelf<br/>uit de commit-kopie en schrijven de vaste regel<br/>in het issue. Het akkoordcommando weigert zonder<br/>twee geldige tegenlezingen op de huidige hash."]:::fe
   BE10 --> FE30
-  TE39["<b>TE-39</b>, 2 tests<br/>testgevallen.py --tegenlezing #lt;rol#gt; --oordeel<br/>#lt;akkoord|afgekeurd#gt; --issue #lt;N#gt; --map<br/>#lt;kopie#gt; zal de vingerafdruk zelf berekenen en gh issue<br/>comment #lt;N#gt; --body aanroepen met de regel Tegenlezing<br/>eisen, #lt;rol#gt;: #lt;oordeel#gt; #lt;hash#gt;. Een ander<br/>oordeel geeft een exitcode ongelijk aan 0 zonder comment."]:::te
+  TE39["<b>TE-39</b>, 2 tests<br/>testgevallen.py --tegenlezing ‹rol› --oordeel<br/>‹akkoord|afgekeurd› --issue ‹N› --map ‹kopie› zal de<br/>vingerafdruk zelf berekenen en gh issue comment ‹N› --body<br/>aanroepen met de regel Tegenlezing eisen, ‹rol›: ‹oordeel›<br/>‹hash›. Een ander oordeel geeft een exitcode ongelijk aan 0<br/>zonder comment."]:::te
   FE30 --> TE39
-  TE40["<b>TE-40</b>, 2 tests<br/>testgevallen.py --akkoord --issue #lt;N#gt; --map<br/>#lt;kopie#gt; zal de vingerafdruk zelf berekenen en alleen<br/>bij twee geldige tegenlezingen op die hash (TE-11, zonder<br/>eis van een goedkeuring) gh issue comment #lt;N#gt; --body<br/>aanroepen met de regel Testgevallen goedgekeurd:<br/>#lt;hash#gt;; anders eindigt het met exitcode 1, een melding<br/>met tegenlezing en zonder comment."]:::te
+  TE40["<b>TE-40</b>, 2 tests<br/>testgevallen.py --akkoord --issue ‹N› --map ‹kopie› zal de<br/>vingerafdruk zelf berekenen en alleen bij twee geldige<br/>tegenlezingen op die hash (TE-11, zonder eis van een<br/>goedkeuring) gh issue comment ‹N› --body aanroepen met de<br/>regel Testgevallen goedgekeurd: ‹hash›<br/>anders eindigt het met exitcode 1, een melding met<br/>tegenlezing en zonder comment."]:::te
   FE30 --> TE40
-  BE34["<b>BE-34</b> Must<br/>Een tegenlezing of goedkeuring telt<br/>alleen van iemand met schrijfrechten op<br/>de repository, onbewerkt en in de juiste<br/>volgorde; een buitenstaander kan in de<br/>publieke repository de poort niet groen<br/>krijgen."]:::must
+  BE34["<b>BE-34</b> Must<br/>Een tegenlezing of goedkeuring telt<br/>alleen van iemand met schrijfrechten op<br/>de repository, onbewerkt en in de juiste<br/>volgorde<br/>een buitenstaander kan in de publieke<br/>repository de poort niet groen krijgen."]:::must
   AC2 --> BE34
   BE34 --> FE7
   FE7 --> TE10
@@ -240,18 +240,18 @@ flowchart LR
   BE34 --> FE8
   FE8 --> TE12
   FE8 --> TE14
-  BE35["<b>BE-35</b> Must<br/>Een tegenlezing en een goedkeuring<br/>ontstaan alleen via een commando van de<br/>poort, als bewuste en controleerbare<br/>handeling; het rechtstreeks plaatsen van<br/>die regels door een agent wordt<br/>geweigerd."]:::must
+  BE35["<b>BE-35</b> Must<br/>Een tegenlezing en een goedkeuring<br/>ontstaan alleen via een commando van de<br/>poort, als bewuste en controleerbare<br/>handeling<br/>het rechtstreeks plaatsen van die regels<br/>door een agent wordt geweigerd."]:::must
   AC2 --> BE35
   BE35 --> FE30
   FE30 --> TE39
   FE30 --> TE40
   FE31["<b>FE-31</b><br/>De hook weigert het rechtstreeks plaatsen van<br/>een tegenlezingsregel of goedkeuringsregel: via<br/>gh issue comment, gh issue edit, gh api op een<br/>comments-pad en via een GitHub-MCP-aanroep. De<br/>weigering wijst naar het commando van de poort."]:::fe
   BE35 --> FE31
-  TE41["<b>TE-41</b>, 6 tests<br/>De hook zal een eigen regel Tegenlezing eisen, ... of<br/>Testgevallen goedgekeurd: ... weigeren (code 2) in de tekst<br/>van gh issue comment en gh issue edit (ook via --body-file)<br/>en van een GitHub-MCP-aanroep. Bij elke gh api-aanroep, los<br/>van het pad en ook bij graphql, weigert zij elke veldwaarde<br/>(-f, -F, --raw-field, --field, --input) waarin Tegenlezing<br/>eisen, #lt;rol#gt;: #lt;oordeel#gt; #lt;hash#gt; of<br/>Testgevallen goedgekeurd: #lt;hash#gt; voorkomt, ook midden<br/>in de tekst. De reden noemt testgevallen.py. De commando's<br/>testgevallen.py --tegenlezing en --akkoord, een gewone<br/>comment en een vermelding midden in een zin bij gh issue<br/>comment gaan door."]:::te
+  TE41["<b>TE-41</b>, 6 tests<br/>De hook zal een eigen regel Tegenlezing eisen, ... of<br/>Testgevallen goedgekeurd: ... weigeren (code 2) in de tekst<br/>van gh issue comment en gh issue edit (ook via --body-file)<br/>en van een GitHub-MCP-aanroep. Bij elke gh api-aanroep, los<br/>van het pad en ook bij graphql, weigert zij elke veldwaarde<br/>(-f, -F, --raw-field, --field, --input) waarin Tegenlezing<br/>eisen, ‹rol›: ‹oordeel› ‹hash› of Testgevallen goedgekeurd:<br/>‹hash› voorkomt, ook midden in de tekst. De reden noemt<br/>testgevallen.py. De commando's testgevallen.py --tegenlezing<br/>en --akkoord, een gewone comment en een vermelding midden in<br/>een zin bij gh issue comment gaan door."]:::te
   FE31 --> TE41
   FE32["<b>FE-32</b><br/>De hook beoordeelt ook een commando binnen bash<br/>-c, sh -c en eval, en weigert het geheel wanneer<br/>het ingesloten commando geweigerd zou worden."]:::fe
   BE35 --> FE32
-  TE42["<b>TE-42</b>, 2 tests<br/>De hook zal het commando binnen bash -c, sh -c en eval<br/>beoordelen, ook genest, en het geheel weigeren (code 2)<br/>wanneer het ingesloten commando geweigerd zou worden; een<br/>onschuldig ingesloten commando gaat door."]:::te
+  TE42["<b>TE-42</b>, 2 tests<br/>De hook zal het commando binnen bash -c, sh -c en eval<br/>beoordelen, ook genest, en het geheel weigeren (code 2)<br/>wanneer het ingesloten commando geweigerd zou worden<br/>een onschuldig ingesloten commando gaat door."]:::te
   FE32 --> TE42
 ```
 
@@ -272,9 +272,9 @@ flowchart LR
   AC3 --> BE11
   FE3["<b>FE-3</b><br/>Per issue haalt de aftekening de issuetekst van<br/>GitHub, leest de regel met de eisenmap en<br/>controleert in de commit-kopie dat eisenmap,<br/>eisenbestand en elk genoemd testbestand bestaan,<br/>met ten minste een testbestand. Ontbreekt een<br/>onderdeel, of is GitHub niet bereikbaar, dan<br/>faalt de controle met de reden."]:::fe
   BE11 --> FE3
-  TE5["<b>TE-5</b>, 9 tests<br/>Wanneer testgevallen.py --issue #lt;N#gt; --map<br/>#lt;kopie#gt; draait, zal het de issuetekst ophalen met gh<br/>en eindigen met exitcode 1 en een melding met het<br/>ontbrekende pad als de regel Eisen: ontbreekt, de eisenmap<br/>of bron/eisen.json niet in de kopie staat, testgevallen leeg<br/>is, een genoemd bestand ontbreekt, of een genoemd pad niet<br/>past op ^tools/tests/test_\w+\.py$. Geeft gh een fout, dan<br/>bevat de melding de uitvoer van gh."]:::te
+  TE5["<b>TE-5</b>, 9 tests<br/>Wanneer testgevallen.py --issue ‹N› --map ‹kopie› draait,<br/>zal het de issuetekst ophalen met gh en eindigen met<br/>exitcode 1 en een melding met het ontbrekende pad als de<br/>regel Eisen: ontbreekt, de eisenmap of bron/eisen.json niet<br/>in de kopie staat, testgevallen leeg is, een genoemd bestand<br/>ontbreekt, of een genoemd pad niet past op<br/>^tools/tests/test_\w+\.py$. Geeft gh een fout, dan bevat de<br/>melding de uitvoer van gh."]:::te
   FE3 --> TE5
-  TE14["<b>TE-14</b>, 14 tests<br/>testgevallen.py --issue #lt;N#gt; ... zal de comments<br/>ophalen met gh api<br/>repos/{owner}/{repo}/issues/#lt;N#gt;/comments --paginate<br/>(met of zonder --slurp), de schrijvers bepalen met gh api<br/>repos/{owner}/{repo}/collaborators/#lt;login#gt;/permission<br/>(schrijfrechten bij permission admin of write, of role_name<br/>admin, maintain of write), per issue koppeling, criteria,<br/>keten, akkoord en testuitslag toetsen en alleen met exitcode<br/>0 eindigen als elk issue slaagt; anders exitcode 1 met een<br/>melding per gefaald issue. Zonder --issue eindigt het niet<br/>met exitcode 0."]:::te
+  TE14["<b>TE-14</b>, 14 tests<br/>testgevallen.py --issue ‹N› ... zal de comments ophalen met<br/>gh api repos/{owner}/{repo}/issues/‹N›/comments --paginate<br/>(met of zonder --slurp), de schrijvers bepalen met gh api<br/>repos/{owner}/{repo}/collaborators/‹login›/permission<br/>(schrijfrechten bij permission admin of write, of role_name<br/>admin, maintain of write), per issue koppeling, criteria,<br/>keten, akkoord en testuitslag toetsen en alleen met exitcode<br/>0 eindigen als elk issue slaagt<br/>anders exitcode 1 met een melding per gefaald issue. Zonder<br/>--issue eindigt het niet met exitcode 0."]:::te
   FE3 --> TE14
   FE11["<b>FE-11</b><br/>De controle kent geen vrijstelling: geen lichte<br/>vorm, geen datum of issuenummer waaronder een<br/>issue wordt overgeslagen en geen markering in<br/>het issue die haar uitzet. Een open issue zonder<br/>regel met de eisenmap faalt bij zijn<br/>eerstvolgende aftekening."]:::fe
   BE11 --> FE11
@@ -303,13 +303,13 @@ flowchart LR
   AC4 --> BE13
   FE12["<b>FE-12</b><br/>De controle op de testgevallen en de<br/>ketencontrole zijn de eerste stap van de set in<br/>elke aftekening, ook de droge, en geen vlag van<br/>aftekenen.py slaat ze over. Bij de echte<br/>aftekening komt de basis uit de pull request, en<br/>de poortcode draait uit een kopie van die basis,<br/>zodat code op de branch de controle niet<br/>verandert."]:::fe
   BE13 --> FE12
-  TE16["<b>TE-16</b>, 7 tests<br/>De controle testgevallen zal bij elke combinatie van<br/>--droog, --tegen en --poortwijziging het eerste commando van<br/>de set zijn, en haar falen laat de aftekening falen met haar<br/>uitvoer. Bij de echte aftekening komt de basis uit<br/>baseRefOid van gh pr view, telt --tegen niet, faalt de<br/>aftekening zonder pull request, en draait testgevallen.py<br/>uit een worktree-kopie van de basis met als werkmap de kopie<br/>van de commit; beide kopieen worden opgeruimd. Bij --droog<br/>telt --tegen."]:::te
+  TE16["<b>TE-16</b>, 7 tests<br/>De controle testgevallen zal bij elke combinatie van<br/>--droog, --tegen en --poortwijziging het eerste commando van<br/>de set zijn, en haar falen laat de aftekening falen met haar<br/>uitvoer. Bij de echte aftekening komt de basis uit<br/>baseRefOid van gh pr view, telt --tegen niet, faalt de<br/>aftekening zonder pull request, en draait testgevallen.py<br/>uit een worktree-kopie van de basis met als werkmap de kopie<br/>van de commit<br/>beide kopieen worden opgeruimd. Bij --droog telt --tegen."]:::te
   FE12 --> TE16
-  TE20["<b>TE-20</b>, 12 tests<br/>De echte aftekening zal alleen bij een schone, gepushte<br/>commit de set draaien in een worktree-kopie van die commit,<br/>en alleen als elke controle slaagt de status lokale-<br/>aftekening zetten met gh api<br/>repos/{owner}/{repo}/statuses/#lt;sha#gt;. --droog zet nooit<br/>een status. Geen workflow in .github/workflows/ draait<br/>aftekenen.py, kopcontrole of testgevallen.py."]:::te
+  TE20["<b>TE-20</b>, 12 tests<br/>De echte aftekening zal alleen bij een schone, gepushte<br/>commit de set draaien in een worktree-kopie van die commit,<br/>en alleen als elke controle slaagt de status lokale-<br/>aftekening zetten met gh api<br/>repos/{owner}/{repo}/statuses/‹sha›. --droog zet nooit een<br/>status. Geen workflow in .github/workflows/ draait<br/>aftekenen.py, kopcontrole of testgevallen.py."]:::te
   FE12 --> TE20
   FE13["<b>FE-13</b><br/>De aftekening faalt wanneer de branch sinds het<br/>afsplitspunt met de basis een poortbestand<br/>wijzigt: de aftekening, de controle op de<br/>testgevallen, de hooks onder .agents/hooks/ en<br/>.agents/githooks/, de adapter in<br/>.claude/settings.json, CODEOWNERS en de dev-<br/>containerconfiguratie. De melding wijst naar de<br/>afteken-route voor een poortwijziging."]:::fe
   BE13 --> FE13
-  TE17["<b>TE-17</b>, 3 tests<br/>Wanneer de echte aftekening draait zonder --poortwijziging,<br/>zal zij eindigen met exitcode 1 en een melding met<br/>#quot;poortbestanden gewijzigd#quot;, het pad en<br/>--poortwijziging als git diff vanaf git merge-base<br/>#lt;basis#gt; HEAD een poortbestand noemt:<br/>tools/scripts/aftekenen.py, tools/scripts/testgevallen.py,<br/>.agents/hooks/*, .agents/githooks/*, .claude/settings.json,<br/>.github/CODEOWNERS of .devcontainer/devcontainer.json."]:::te
+  TE17["<b>TE-17</b>, 3 tests<br/>Wanneer de echte aftekening draait zonder --poortwijziging,<br/>zal zij eindigen met exitcode 1 en een melding met<br/>'poortbestanden gewijzigd', het pad en --poortwijziging als<br/>git diff vanaf git merge-base ‹basis› HEAD een poortbestand<br/>noemt: tools/scripts/aftekenen.py,<br/>tools/scripts/testgevallen.py, .agents/hooks/*,<br/>.agents/githooks/*, .claude/settings.json,<br/>.github/CODEOWNERS of .devcontainer/devcontainer.json."]:::te
   FE13 --> TE17
   FE14["<b>FE-14</b><br/>Een hook onder .agents/hooks/ weigert op een<br/>commandopositie van de agent het overslaan van<br/>git-hooks bij commit of push (--no-verify en<br/>elke afkorting) en elke wijziging van<br/>core.hooksPath, via git config, via git -c of<br/>via een omgevingsvariabele. Een uitzondering is<br/>de reparatie git config core.hooksPath<br/>.agents/githooks, met precies die waarde."]:::fe
   BE13 --> FE14
@@ -317,13 +317,13 @@ flowchart LR
   FE14 --> TE18
   FE32["<b>FE-32</b><br/>De hook beoordeelt ook een commando binnen bash<br/>-c, sh -c en eval, en weigert het geheel wanneer<br/>het ingesloten commando geweigerd zou worden."]:::fe
   BE13 --> FE32
-  TE42["<b>TE-42</b>, 2 tests<br/>De hook zal het commando binnen bash -c, sh -c en eval<br/>beoordelen, ook genest, en het geheel weigeren (code 2)<br/>wanneer het ingesloten commando geweigerd zou worden; een<br/>onschuldig ingesloten commando gaat door."]:::te
+  TE42["<b>TE-42</b>, 2 tests<br/>De hook zal het commando binnen bash -c, sh -c en eval<br/>beoordelen, ook genest, en het geheel weigeren (code 2)<br/>wanneer het ingesloten commando geweigerd zou worden<br/>een onschuldig ingesloten commando gaat door."]:::te
   FE32 --> TE42
   BE14["<b>BE-14</b> Must<br/>Een agent kan zelf geen status of check<br/>run zetten die een reviewer als<br/>geslaagde aftekening leest."]:::must
   AC4 --> BE14
   FE15["<b>FE-15</b><br/>De hook weigert elk gh-commando dat een commit-<br/>status of check run schrijft, en elke GitHub-<br/>MCP-aanroep met een schrijvend werkwoord (zoals<br/>create of update) op een status of check run.<br/>Een leestool met status in de naam gaat door. De<br/>ruleset op dev eist de status lokale-aftekening,<br/>en alleen een geslaagde aftekening zet die."]:::fe
   BE14 --> FE15
-  TE19["<b>TE-19</b>, 6 tests<br/>De hook zal gh api op een pad met statuses of check-runs met<br/>een schrijvende methode en een GraphQL-mutatie op een check<br/>run weigeren (code 2), en elke MCP-tool mcp__*github* met<br/>status of check_run in de naam, tenzij het werkwoord vooraan<br/>get, list of read is. Lezen (gh pr checks,<br/>commits/#lt;sha#gt;/status) en een MCP-leestool met zo'n<br/>werkwoord gaan door."]:::te
+  TE19["<b>TE-19</b>, 6 tests<br/>De hook zal gh api op een pad met statuses of check-runs met<br/>een schrijvende methode en een GraphQL-mutatie op een check<br/>run weigeren (code 2), en elke MCP-tool mcp__*github* met<br/>status of check_run in de naam, tenzij het werkwoord vooraan<br/>get, list of read is. Lezen (gh pr checks,<br/>commits/‹sha›/status) en een MCP-leestool met zo'n werkwoord<br/>gaan door."]:::te
   FE15 --> TE19
   FE15 --> TE20
   BE14 --> FE32
@@ -332,11 +332,11 @@ flowchart LR
   AC4 --> BE15
   BE15 --> FE13
   FE13 --> TE17
-  FE16["<b>FE-16</b><br/>aftekenen.py --poortwijziging draait de<br/>volledige set met de versie van de branch en zet<br/>de status met een beschrijving die de<br/>poortwijziging en de login van het teamlid<br/>noemt; de hook weigert die vlag voor de agent.<br/>CODEOWNERS wijst de poortbestanden toe aan een<br/>team met schrijfrechten."]:::fe
+  FE16["<b>FE-16</b><br/>aftekenen.py --poortwijziging draait de<br/>volledige set met de versie van de branch en zet<br/>de status met een beschrijving die de<br/>poortwijziging en de login van het teamlid noemt<br/>de hook weigert die vlag voor de agent.<br/>CODEOWNERS wijst de poortbestanden toe aan een<br/>team met schrijfrechten."]:::fe
   BE15 --> FE16
   TE21["<b>TE-21</b>, 3 tests<br/>Wanneer een teamlid aftekenen.py --poortwijziging draait,<br/>zal de aftekening de poortbestanden niet weigeren, de hele<br/>set met de versie van de branch draaien uit de kopie van de<br/>commit, en bij succes de status zetten met een description<br/>die poortwijziging en de login uit gh api user noemt. Faalt<br/>een controle, dan geen status."]:::te
   FE16 --> TE21
-  TE22["<b>TE-22</b>, 2 tests<br/>De hook zal aftekenen.py met --poortwijziging of een<br/>afkorting vanaf --poortw weigeren (code 2), ongeacht pad of<br/>andere vlaggen; de gewone, droge en vingerafdruk-aftekening<br/>gaan door."]:::te
+  TE22["<b>TE-22</b>, 2 tests<br/>De hook zal aftekenen.py met --poortwijziging of een<br/>afkorting vanaf --poortw weigeren (code 2), ongeacht pad of<br/>andere vlaggen<br/>de gewone, droge en vingerafdruk-aftekening gaan door."]:::te
   FE16 --> TE22
   TE23["<b>TE-23</b>, 3 tests<br/>.github/CODEOWNERS zal elk poortbestand uit TE-17, ook<br/>.agents/hooks/kopcontrole-github.py en<br/>.agents/hooks/commandopositie.py, toewijzen aan @Npuls-<br/>OKx/systeem-informatie-si, en geen testbestand, script<br/>buiten de poort of document."]:::te
   FE16 --> TE23
@@ -350,17 +350,17 @@ flowchart LR
   FE17 --> TE25
   BE17["<b>BE-17</b> Should<br/>Een geweigerde omweg verwijst de agent<br/>naar de aftekening als de route die wel<br/>werkt."]:::should
   AC4 --> BE17
-  FE18["<b>FE-18</b><br/>Elke weigering van de hook noemt de geweigerde<br/>omweg en wijst aftekenen.py aan als de route die<br/>werkt; bij --poortwijziging wijst zij naar een<br/>teamlid."]:::fe
+  FE18["<b>FE-18</b><br/>Elke weigering van de hook noemt de geweigerde<br/>omweg en wijst aftekenen.py aan als de route die<br/>werkt<br/>bij --poortwijziging wijst zij naar een teamlid."]:::fe
   BE17 --> FE18
-  TE26["<b>TE-26</b>, 2 tests<br/>Elke weigering van de hook zal aftekenen.py noemen en de<br/>omweg: --no-verify, core.hooksPath, status, check run of<br/>--poortwijziging; bij --poortwijziging noemt zij ook<br/>teamlid."]:::te
+  TE26["<b>TE-26</b>, 2 tests<br/>Elke weigering van de hook zal aftekenen.py noemen en de<br/>omweg: --no-verify, core.hooksPath, status, check run of<br/>--poortwijziging<br/>bij --poortwijziging noemt zij ook teamlid."]:::te
   FE18 --> TE26
   BE18["<b>BE-18</b> Must<br/>De bescherming werkt tool-onafhankelijk:<br/>de bron staat onder .agents/hooks/, met<br/>een dunne adapter per agent-gereedschap."]:::must
   AC4 --> BE18
   FE19["<b>FE-19</b><br/>De beslislogica van de hooks staat onder<br/>.agents/hooks/. Er is een parser: de gedeelde<br/>herkenning van commandoposities levert per<br/>deelcommando de tokens met de voorvoegsels, en<br/>een gedeelde module haalt de tekst uit een gh-<br/>schrijfcommando of MCP-aanroep, gebruikt door de<br/>kopcontrole en de poorthook. Een agent-<br/>gereedschap koppelt via een dunne adapter die<br/>alleen doorgeeft, voor Claude Code<br/>.claude/settings.json op Bash en de GitHub-MCP-<br/>aanroepen. De git-hook geldt voor elk<br/>gereedschap. Een nieuw gereedschap vraagt alleen<br/>een nieuwe adapter."]:::fe
   BE18 --> FE19
-  TE27["<b>TE-27</b>, 5 tests<br/>De hook zal beoordeel_commando(command, cwd=None) en<br/>beoordeel_hook(raw) aanbieden, als proces hook-invoer op<br/>stdin of --commando lezen, en bij weigering eindigen met<br/>code 2 en de reden op stderr; onleesbare invoer gaat door.<br/>.claude/settings.json zal de hook voor Bash en voor elke<br/>mcp__*github*-tool aanroepen met alleen python3<br/>#quot;${CLAUDE_PROJECT_DIR}/.agents/hooks/aftekening-<br/>poort.py#quot;."]:::te
+  TE27["<b>TE-27</b>, 5 tests<br/>De hook zal beoordeel_commando(command, cwd=None) en<br/>beoordeel_hook(raw) aanbieden, als proces hook-invoer op<br/>stdin of --commando lezen, en bij weigering eindigen met<br/>code 2 en de reden op stderr<br/>onleesbare invoer gaat door. .claude/settings.json zal de<br/>hook voor Bash en voor elke mcp__*github*-tool aanroepen met<br/>alleen python3<br/>'${CLAUDE_PROJECT_DIR}/.agents/hooks/aftekening-poort.py'."]:::te
   FE19 --> TE27
-  TE44["<b>TE-44</b>, 3 tests<br/>.agents/hooks/commandopositie.py zal<br/>tokens_per_deelcommando(command) -#gt; list[list[str]]<br/>aanbieden: per deelcommando de tokens na shell-ontleding,<br/>met voorvoegsels als VAR=waarde erbij en zonder de inhoud<br/>van een heredoc. .agents/hooks/githubtekst.py zal<br/>teksten_uit_commando(command, cwd) -#gt; list[tuple[str,<br/>str]] aanbieden voor de tekst van een gh-schrijfcommando.<br/>aftekening-poort.py gebruikt beide en ontleedt niet zelf met<br/>shlex; kopcontrole-github.py gebruikt githubtekst."]:::te
+  TE44["<b>TE-44</b>, 3 tests<br/>.agents/hooks/commandopositie.py zal<br/>tokens_per_deelcommando(command) -› list[list[str]]<br/>aanbieden: per deelcommando de tokens na shell-ontleding,<br/>met voorvoegsels als VAR=waarde erbij en zonder de inhoud<br/>van een heredoc. .agents/hooks/githubtekst.py zal<br/>teksten_uit_commando(command, cwd) -› list[tuple[str, str]]<br/>aanbieden voor de tekst van een gh-schrijfcommando.<br/>aftekening-poort.py gebruikt beide en ontleedt niet zelf met<br/>shlex<br/>kopcontrole-github.py gebruikt githubtekst."]:::te
   FE19 --> TE44
   BE19["<b>BE-19</b> Could<br/>Blokkeert de poort onterecht, dan kan<br/>een teamlid in zijn eigen terminal de<br/>aftekening zetten en meldt hij dat in<br/>het issue."]:::could
   AC4 --> BE19
@@ -369,27 +369,27 @@ flowchart LR
   FE20 --> TE21
   TE28["<b>TE-28</b>, 1 tests<br/>.agents/skills/okx-product-flow/SKILL.md zal een alinea<br/>bevatten die --poortwijziging noemt en zegt dat een teamlid<br/>dat draait en met reden meldt in het issue."]:::te
   FE20 --> TE28
-  BE29["<b>BE-29</b> Won't<br/>Een agent die via een eigen script of<br/>subproces met de gh-sleutel van een mens<br/>een status of goedkeuring plaatst,<br/>blijft in dit issue een restrisico; een<br/>eigen identiteit per agent volgt in<br/>#612."]:::wont
+  BE29["<b>BE-29</b> Won't<br/>Een agent die via een eigen script of<br/>subproces met de gh-sleutel van een mens<br/>een status of goedkeuring plaatst,<br/>blijft in dit issue een restrisico<br/>een eigen identiteit per agent volgt in<br/>#612."]:::wont
   AC4 --> BE29
   BE30["<b>BE-30</b> Won't<br/>Een beheerder die de ruleset omzeilt,<br/>valt buiten dit issue en volgt in #612."]:::wont
   AC4 --> BE30
-  BE31["<b>BE-31</b> Won't<br/>De controles uit de GitHub-workflows<br/>draaien in dit issue nog niet lokaal mee<br/>in de aftekening; dat volgt in #611."]:::wont
+  BE31["<b>BE-31</b> Won't<br/>De controles uit de GitHub-workflows<br/>draaien in dit issue nog niet lokaal mee<br/>in de aftekening<br/>dat volgt in #611."]:::wont
   AC4 --> BE31
-  BE35["<b>BE-35</b> Must<br/>Een tegenlezing en een goedkeuring<br/>ontstaan alleen via een commando van de<br/>poort, als bewuste en controleerbare<br/>handeling; het rechtstreeks plaatsen van<br/>die regels door een agent wordt<br/>geweigerd."]:::must
+  BE35["<b>BE-35</b> Must<br/>Een tegenlezing en een goedkeuring<br/>ontstaan alleen via een commando van de<br/>poort, als bewuste en controleerbare<br/>handeling<br/>het rechtstreeks plaatsen van die regels<br/>door een agent wordt geweigerd."]:::must
   AC4 --> BE35
   FE30["<b>FE-30</b><br/>De poort heeft een commando om een tegenlezing<br/>te plaatsen, met rol en oordeel, en een commando<br/>voor het akkoord. Beide berekenen de hash zelf<br/>uit de commit-kopie en schrijven de vaste regel<br/>in het issue. Het akkoordcommando weigert zonder<br/>twee geldige tegenlezingen op de huidige hash."]:::fe
   BE35 --> FE30
-  TE39["<b>TE-39</b>, 2 tests<br/>testgevallen.py --tegenlezing #lt;rol#gt; --oordeel<br/>#lt;akkoord|afgekeurd#gt; --issue #lt;N#gt; --map<br/>#lt;kopie#gt; zal de vingerafdruk zelf berekenen en gh issue<br/>comment #lt;N#gt; --body aanroepen met de regel Tegenlezing<br/>eisen, #lt;rol#gt;: #lt;oordeel#gt; #lt;hash#gt;. Een ander<br/>oordeel geeft een exitcode ongelijk aan 0 zonder comment."]:::te
+  TE39["<b>TE-39</b>, 2 tests<br/>testgevallen.py --tegenlezing ‹rol› --oordeel<br/>‹akkoord|afgekeurd› --issue ‹N› --map ‹kopie› zal de<br/>vingerafdruk zelf berekenen en gh issue comment ‹N› --body<br/>aanroepen met de regel Tegenlezing eisen, ‹rol›: ‹oordeel›<br/>‹hash›. Een ander oordeel geeft een exitcode ongelijk aan 0<br/>zonder comment."]:::te
   FE30 --> TE39
-  TE40["<b>TE-40</b>, 2 tests<br/>testgevallen.py --akkoord --issue #lt;N#gt; --map<br/>#lt;kopie#gt; zal de vingerafdruk zelf berekenen en alleen<br/>bij twee geldige tegenlezingen op die hash (TE-11, zonder<br/>eis van een goedkeuring) gh issue comment #lt;N#gt; --body<br/>aanroepen met de regel Testgevallen goedgekeurd:<br/>#lt;hash#gt;; anders eindigt het met exitcode 1, een melding<br/>met tegenlezing en zonder comment."]:::te
+  TE40["<b>TE-40</b>, 2 tests<br/>testgevallen.py --akkoord --issue ‹N› --map ‹kopie› zal de<br/>vingerafdruk zelf berekenen en alleen bij twee geldige<br/>tegenlezingen op die hash (TE-11, zonder eis van een<br/>goedkeuring) gh issue comment ‹N› --body aanroepen met de<br/>regel Testgevallen goedgekeurd: ‹hash›<br/>anders eindigt het met exitcode 1, een melding met<br/>tegenlezing en zonder comment."]:::te
   FE30 --> TE40
   FE31["<b>FE-31</b><br/>De hook weigert het rechtstreeks plaatsen van<br/>een tegenlezingsregel of goedkeuringsregel: via<br/>gh issue comment, gh issue edit, gh api op een<br/>comments-pad en via een GitHub-MCP-aanroep. De<br/>weigering wijst naar het commando van de poort."]:::fe
   BE35 --> FE31
-  TE41["<b>TE-41</b>, 6 tests<br/>De hook zal een eigen regel Tegenlezing eisen, ... of<br/>Testgevallen goedgekeurd: ... weigeren (code 2) in de tekst<br/>van gh issue comment en gh issue edit (ook via --body-file)<br/>en van een GitHub-MCP-aanroep. Bij elke gh api-aanroep, los<br/>van het pad en ook bij graphql, weigert zij elke veldwaarde<br/>(-f, -F, --raw-field, --field, --input) waarin Tegenlezing<br/>eisen, #lt;rol#gt;: #lt;oordeel#gt; #lt;hash#gt; of<br/>Testgevallen goedgekeurd: #lt;hash#gt; voorkomt, ook midden<br/>in de tekst. De reden noemt testgevallen.py. De commando's<br/>testgevallen.py --tegenlezing en --akkoord, een gewone<br/>comment en een vermelding midden in een zin bij gh issue<br/>comment gaan door."]:::te
+  TE41["<b>TE-41</b>, 6 tests<br/>De hook zal een eigen regel Tegenlezing eisen, ... of<br/>Testgevallen goedgekeurd: ... weigeren (code 2) in de tekst<br/>van gh issue comment en gh issue edit (ook via --body-file)<br/>en van een GitHub-MCP-aanroep. Bij elke gh api-aanroep, los<br/>van het pad en ook bij graphql, weigert zij elke veldwaarde<br/>(-f, -F, --raw-field, --field, --input) waarin Tegenlezing<br/>eisen, ‹rol›: ‹oordeel› ‹hash› of Testgevallen goedgekeurd:<br/>‹hash› voorkomt, ook midden in de tekst. De reden noemt<br/>testgevallen.py. De commando's testgevallen.py --tegenlezing<br/>en --akkoord, een gewone comment en een vermelding midden in<br/>een zin bij gh issue comment gaan door."]:::te
   FE31 --> TE41
   BE35 --> FE32
   FE32 --> TE42
-  BE37["<b>BE-37</b> Won't<br/>Een agent die het commando voor<br/>tegenlezing of akkoord expres misbruikt,<br/>blijft in dit issue een restrisico; een<br/>eigen identiteit per agent volgt in<br/>#612."]:::wont
+  BE37["<b>BE-37</b> Won't<br/>Een agent die het commando voor<br/>tegenlezing of akkoord expres misbruikt,<br/>blijft in dit issue een restrisico<br/>een eigen identiteit per agent volgt in<br/>#612."]:::wont
   AC4 --> BE37
 ```
 
@@ -416,9 +416,9 @@ flowchart LR
   AC5 --> BE21
   FE22["<b>FE-22</b><br/>De ketencontrole faalt bij een Must- of Should-<br/>business-eis zonder functionele eis, een<br/>functionele eis die herleidt naar zo'n business-<br/>eis maar geen technische eis heeft, en een<br/>technische eis zonder testgeval."]:::fe
   BE21 --> FE22
-  TE30["<b>TE-30</b>, 6 tests<br/>controleer_keten zal een melding geven bij een Must- of<br/>Should-business-eis zonder functionele eis (met<br/>functioneel), een functionele eis naar zo'n business-eis<br/>zonder technische eis (met technisch), en een technische eis<br/>zonder testgeval (met testgeval), telkens met de id. Een<br/>Could-eis zonder functionele eis geeft geen melding; een<br/>volledige keten, ook die van #613 zelf, geeft er geen."]:::te
+  TE30["<b>TE-30</b>, 6 tests<br/>controleer_keten zal een melding geven bij een Must- of<br/>Should-business-eis zonder functionele eis (met<br/>functioneel), een functionele eis naar zo'n business-eis<br/>zonder technische eis (met technisch), en een technische eis<br/>zonder testgeval (met testgeval), telkens met de id. Een<br/>Could-eis zonder functionele eis geeft geen melding<br/>een volledige keten, ook die van #613 zelf, geeft er geen."]:::te
   FE22 --> TE30
-  TE35["<b>TE-35</b>, 1 tests<br/>testgevallen.testgevallen_in(bron) zal per testmethode<br/>test_* in een klasse de sleutel<br/>#lt;Klasse#gt;.#lt;methode#gt; geven met de ids die de<br/>docstring vooraan noemt, voor de eerste dubbele punt,<br/>gescheiden door komma's. Methoden zonder ids, hulpmethoden<br/>en losse functies vallen erbuiten."]:::te
+  TE35["<b>TE-35</b>, 1 tests<br/>testgevallen.testgevallen_in(bron) zal per testmethode<br/>test_* in een klasse de sleutel ‹Klasse›.‹methode› geven met<br/>de ids die de docstring vooraan noemt, voor de eerste<br/>dubbele punt, gescheiden door komma's. Methoden zonder ids,<br/>hulpmethoden en losse functies vallen erbuiten."]:::te
   FE22 --> TE35
   BE22["<b>BE-22</b> Must<br/>De aftekening faalt wanneer een<br/>testgeval of eis verwijst naar een eis<br/>die niet bestaat."]:::must
   AC5 --> BE22
@@ -444,13 +444,13 @@ flowchart LR
   BE25 --> FE26
   TE34["<b>TE-34</b>, 1 tests<br/>controleer_keten zal alle gaten van een run in een lijst<br/>geven, een melding per gat, elk met de id waar de keten<br/>breekt en de naam van de laag die ontbreekt."]:::te
   FE26 --> TE34
-  BE32["<b>BE-32</b> Won't<br/>De rollen van de persona's, de<br/>dekkingsplaat en de flowtekst voor de<br/>eisenketen levert dit issue niet; die<br/>staan in #614."]:::wont
+  BE32["<b>BE-32</b> Won't<br/>De rollen van de persona's, de<br/>dekkingsplaat en de flowtekst voor de<br/>eisenketen levert dit issue niet<br/>die staan in #614."]:::wont
   AC5 --> BE32
   BE36["<b>BE-36</b> Must<br/>De criteria in het eisenbestand zijn<br/>dezelfde als de genummerde criteria in<br/>het issue, zodat de keten precies de<br/>criteria dekt waarop de opdrachtgever<br/>akkoord gaf."]:::must
   AC5 --> BE36
   FE33["<b>FE-33</b><br/>De aftekening haalt de genummerde criteria onder<br/>## Acceptatiecriteria uit de issuetekst en<br/>vergelijkt ze met de criteria in het<br/>eisenbestand. Bij een verschil in aantal of<br/>tekst faalt zij met #N en stap 1."]:::fe
   BE36 --> FE33
-  TE43["<b>TE-43</b>, 7 tests<br/>testgevallen.criteria_uit(issuetekst) -#gt; list[str] zal<br/>per genummerd punt onder ## Acceptatiecriteria in de<br/>issuetekst alleen de eerste regel nemen, met **, * en<br/>backticks eruit en de witruimte samengevoegd.<br/>testgevallen.py zal die lijst op volgorde vergelijken met de<br/>tekst van criteria in het eisenbestand, na dezelfde<br/>bewerking. De volgende regels van een punt, zoals<br/>#quot;Gegeven ...#quot;, tellen niet mee. Bij een verschil<br/>in aantal of tekst eindigt het met exitcode 1 en een melding<br/>met ##lt;N#gt; en stap 1."]:::te
+  TE43["<b>TE-43</b>, 7 tests<br/>testgevallen.criteria_uit(issuetekst) -› list[str] zal per<br/>genummerd punt onder ## Acceptatiecriteria in de issuetekst<br/>alleen de eerste regel nemen, met **, * en backticks eruit<br/>en de witruimte samengevoegd. testgevallen.py zal die lijst<br/>op volgorde vergelijken met de tekst van criteria in het<br/>eisenbestand, na dezelfde bewerking. De volgende regels van<br/>een punt, zoals 'Gegeven ...', tellen niet mee. Bij een<br/>verschil in aantal of tekst eindigt het met exitcode 1 en<br/>een melding met #‹N› en stap 1."]:::te
   FE33 --> TE43
 ```
 
@@ -466,12 +466,12 @@ flowchart LR
   classDef wont fill:#eeeeee,stroke:#999999,stroke-dasharray:4 3,color:#555555,font-size:11px
   classDef fe fill:#d9ead3,stroke:#38761d,color:#1a1a1a,font-size:11px
   classDef te fill:#cfe2f3,stroke:#0b5394,color:#1a1a1a,font-size:11px
-  AC6["<b>AC-6</b><br/>Bewijs. Een lopend issue uit<br/>milestone #quot;Leerroute-uitwerking<br/>v0.1.0#quot; doorloopt de poort van<br/>rood naar groen; het verloop staat<br/>in dat issue."]:::ac
-  BE26["<b>BE-26</b> Must<br/>De opdrachtgever ziet in een lopend<br/>issue uit milestone #quot;Leerroute-<br/>uitwerking v0.1.0#quot; hoe dat issue de<br/>poort doorloopt van rood naar groen, met<br/>links naar de stappen."]:::must
+  AC6["<b>AC-6</b><br/>Bewijs. Een lopend issue uit<br/>milestone 'Leerroute-uitwerking<br/>v0.1.0' doorloopt de poort van rood<br/>naar groen<br/>het verloop staat in dat issue."]:::ac
+  BE26["<b>BE-26</b> Must<br/>De opdrachtgever ziet in een lopend<br/>issue uit milestone 'Leerroute-<br/>uitwerking v0.1.0' hoe dat issue de<br/>poort doorloopt van rood naar groen, met<br/>links naar de stappen."]:::must
   AC6 --> BE26
-  FE27["<b>FE-27</b><br/>De echte aftekening schrijft een verloopregel<br/>met een vaste kop in een gevonden issue met een<br/>Eisen:-regel, alleen bij een overgang: de eerste<br/>rode uitslag en de groene uitslag. De regel<br/>noemt de uitslag, bij rood de eerste gefaalde<br/>controle met haar flowstap, en links naar de<br/>commit en de pull request. De droge aftekening<br/>schrijft niets. Zo staat het verloop van rood<br/>naar groen van elk issue, ook een issue uit<br/>milestone #quot;Leerroute-uitwerking<br/>v0.1.0#quot;, in dat issue zonder handwerk."]:::fe
+  FE27["<b>FE-27</b><br/>De echte aftekening schrijft een verloopregel<br/>met een vaste kop in een gevonden issue met een<br/>Eisen:-regel, alleen bij een overgang: de eerste<br/>rode uitslag en de groene uitslag. De regel<br/>noemt de uitslag, bij rood de eerste gefaalde<br/>controle met haar flowstap, en links naar de<br/>commit en de pull request. De droge aftekening<br/>schrijft niets. Zo staat het verloop van rood<br/>naar groen van elk issue, ook een issue uit<br/>milestone 'Leerroute-uitwerking v0.1.0', in dat<br/>issue zonder handwerk."]:::fe
   BE26 --> FE27
-  TE36["<b>TE-36</b>, 14 tests<br/>Na de set zal de echte aftekening in elk gevonden issue<br/>waarvan de tekst een regel Eisen: draagt, alleen bij een<br/>overgang gh issue comment #lt;N#gt; --body #lt;tekst#gt;<br/>aanroepen: rood als de vorige verloopregel ontbreekt of<br/>groen was, groen als de vorige niet groen was. De vorige<br/>verloopregel is de laatste comment met de kop ## Aftekening,<br/>opgehaald met --paginate, onbewerkt en van een login met<br/>schrijfrechten (collaborators/#lt;login#gt;/permission). De<br/>tekst begint met ## Aftekening, draagt Uitslag: geslaagd of<br/>Uitslag: gefaald, bij rood de eerste gefaalde controle met<br/>haar flowstap, een link met /commit/#lt;sha#gt; en de url<br/>van de pull request. Flowstappen: testgevallen de stap uit<br/>haar melding (1 of 5), validate-docs, kopcontrole en<br/>unittest stap 5. --droog en --vingerafdruk schrijven geen<br/>comment."]:::te
+  TE36["<b>TE-36</b>, 14 tests<br/>Na de set zal de echte aftekening in elk gevonden issue<br/>waarvan de tekst een regel Eisen: draagt, alleen bij een<br/>overgang gh issue comment ‹N› --body ‹tekst› aanroepen: rood<br/>als de vorige verloopregel ontbreekt of groen was, groen als<br/>de vorige niet groen was. De vorige verloopregel is de<br/>laatste comment met de kop ## Aftekening, opgehaald met<br/>--paginate, onbewerkt en van een login met schrijfrechten<br/>(collaborators/‹login›/permission). De tekst begint met ##<br/>Aftekening, draagt Uitslag: geslaagd of Uitslag: gefaald,<br/>bij rood de eerste gefaalde controle met haar flowstap, een<br/>link met /commit/‹sha› en de url van de pull request.<br/>Flowstappen: testgevallen de stap uit haar melding (1 of 5),<br/>validate-docs, kopcontrole en unittest stap 5. --droog en<br/>--vingerafdruk schrijven geen comment."]:::te
   FE27 --> TE36
 ```
 
@@ -488,17 +488,17 @@ flowchart LR
   classDef fe fill:#d9ead3,stroke:#38761d,color:#1a1a1a,font-size:11px
   classDef te fill:#cfe2f3,stroke:#0b5394,color:#1a1a1a,font-size:11px
   AC7["<b>AC-7</b><br/>Meting. Een nulmeting over de<br/>laatste twintig pull requests: het<br/>aandeel met een testgeval per<br/>criterium, en het aantal<br/>reviewbevindingen dat een testgeval<br/>had kunnen vangen. Na twintig pull<br/>requests onder de poort dezelfde<br/>meting. Beide staan in dit issue,<br/>als waardevalidatie."]:::ac
-  BE27["<b>BE-27</b> Won't<br/>De opdrachtgever krijgt in dit issue een<br/>nulmeting over de laatste twintig<br/>gemergde pull requests: het aandeel met<br/>een testgeval per criterium en het<br/>aantal reviewbevindingen dat een<br/>testgeval had kunnen vangen. Won't in<br/>dit issue: de nulmeting draait als<br/>hulpscript in de scratchpad en de<br/>uitkomst komt als comment in dit issue;<br/>de meting valt buiten de poort."]:::wont
+  BE27["<b>BE-27</b> Won't<br/>De opdrachtgever krijgt in dit issue een<br/>nulmeting over de laatste twintig<br/>gemergde pull requests: het aandeel met<br/>een testgeval per criterium en het<br/>aantal reviewbevindingen dat een<br/>testgeval had kunnen vangen. Won't in<br/>dit issue: de nulmeting draait als<br/>hulpscript in de scratchpad en de<br/>uitkomst komt als comment in dit issue<br/>de meting valt buiten de poort."]:::wont
   AC7 --> BE27
-  BE28["<b>BE-28</b> Won't<br/>Na twintig pull requests onder de poort<br/>krijgt de opdrachtgever in dit issue<br/>dezelfde meting, zodat het verschil met<br/>de nulmeting de waarde van de poort laat<br/>zien. Won't in dit issue: de nulmeting<br/>draait als hulpscript in de scratchpad<br/>en de uitkomst komt als comment in dit<br/>issue; de meting valt buiten de poort."]:::wont
+  BE28["<b>BE-28</b> Won't<br/>Na twintig pull requests onder de poort<br/>krijgt de opdrachtgever in dit issue<br/>dezelfde meting, zodat het verschil met<br/>de nulmeting de waarde van de poort laat<br/>zien. Won't in dit issue: de nulmeting<br/>draait als hulpscript in de scratchpad<br/>en de uitkomst komt als comment in dit<br/>issue<br/>de meting valt buiten de poort."]:::wont
   AC7 --> BE28
   BE33["<b>BE-33</b> Must<br/>Voor elke pull request onder de poort is<br/>per criterium af te lezen welke<br/>testgevallen het dekken, zodat de<br/>nameting telt zonder oordeel achteraf."]:::must
   AC7 --> BE33
-  FE6["<b>FE-6</b><br/>aftekenen.py --vingerafdruk toont naast de hash<br/>een leesoverzicht: per criterium de business-<br/>eisen met hun MoSCoW, het aantal testgevallen<br/>dat de keten bereikt, en de uitslag van de<br/>testbestanden. De opdrachtgever beoordeelt<br/>daarmee criteria en dekking zonder testcode;<br/>zijn akkoord op de criteria blijft het<br/>stopmoment in het issue."]:::fe
+  FE6["<b>FE-6</b><br/>aftekenen.py --vingerafdruk toont naast de hash<br/>een leesoverzicht: per criterium de business-<br/>eisen met hun MoSCoW, het aantal testgevallen<br/>dat de keten bereikt, en de uitslag van de<br/>testbestanden. De opdrachtgever beoordeelt<br/>daarmee criteria en dekking zonder testcode<br/>zijn akkoord op de criteria blijft het<br/>stopmoment in het issue."]:::fe
   BE33 --> FE6
-  TE8["<b>TE-8</b>, 3 tests<br/>Wanneer testgevallen.py --vingerafdruk --issue #lt;N#gt;<br/>draait met een volledige koppeling, zal het met exitcode 0<br/>de regel Testgevallen goedgekeurd: #lt;hash#gt; tonen, per<br/>criterium een regel met #lt;BE-id#gt; (#lt;MoSCoW#gt;) en<br/>#lt;k#gt; testgevallen die de keten bereiken, en per<br/>testbestand een regel met het pad en geslaagd of gefaald.<br/>Zonder koppeling eindigt het met exitcode 1 en de melding<br/>uit TE-6."]:::te
+  TE8["<b>TE-8</b>, 3 tests<br/>Wanneer testgevallen.py --vingerafdruk --issue ‹N› draait<br/>met een volledige koppeling, zal het met exitcode 0 de regel<br/>Testgevallen goedgekeurd: ‹hash› tonen, per criterium een<br/>regel met ‹BE-id› (‹MoSCoW›) en ‹k› testgevallen die de<br/>keten bereiken, en per testbestand een regel met het pad en<br/>geslaagd of gefaald. Zonder koppeling eindigt het met<br/>exitcode 1 en de melding uit TE-6."]:::te
   FE6 --> TE8
-  TE9["<b>TE-9</b>, 1 tests<br/>Wanneer aftekenen.py --vingerafdruk draait, zal het<br/>testgevallen.py --vingerafdruk aanroepen met elk issue als<br/>--issue #lt;N#gt;, de uitvoer tonen en geen status of<br/>comment schrijven."]:::te
+  TE9["<b>TE-9</b>, 1 tests<br/>Wanneer aftekenen.py --vingerafdruk draait, zal het<br/>testgevallen.py --vingerafdruk aanroepen met elk issue als<br/>--issue ‹N›, de uitvoer tonen en geen status of comment<br/>schrijven."]:::te
   FE6 --> TE9
 ```
 
