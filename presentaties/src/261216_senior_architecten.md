@@ -536,7 +536,39 @@ Bron: img/diensten-is-si-01.svg (branch 386), gekopieerd als presentaties/src/pu
 
 ---
 
-<!-- 12. BOUWBLOKKEN: BERICHT EN INFORMATIEMODEL -->
+<!-- 12. VAN BEGRIP TOT BERICHT -->
+<div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
+
+<img src="/platen/product-breakdown-bouwblokken-overzicht.svg" class="pb-overzicht" />
+
+<div class="fill pb-slide">
+
+<h1 class="pb-titel">Van begrip tot bericht</h1>
+
+<div style="margin-top: 4.2rem;">
+<img src="/platen/mim-van-begrip-tot-bericht.svg" style="width:100%;" />
+</div>
+
+<div class="np-bottomline pb-kern">Elk veld in het bericht is terug te voeren op een begrip</div>
+
+</div>
+
+<!--
+Kernzin: Elk veld in het bericht is terug te voeren op een begrip
+Sleutelwoorden: MIM, begrip, informatieobject, dataobject, gegevensmodel, JSON
+### Pitch (Hans)
+Hoe komt een woord uit de sector in een bericht tussen twee systemen? Van links naar rechts: eerst het begrip, dan wat de sector erover wil weten, dan welke gegevens erbij horen, dan de velden, en tot slot wat er echt over de lijn gaat. Elke stap is herleidbaar naar de vorige.
+### Inhoud (Niek)
+De vier niveaus van MIM (Metamodel Informatiemodellering): 1 begrippen, 2 conceptueel informatiemodel, 3 logisch gegevensmodel, 4 technisch gegevensmodel. Het informatieobject (ArchiMate business object, geel) wordt gerealiseerd door een dataobject (ArchiMate data object, blauw) met de gegevenssettypes persoonsgegevens en instellingsregistratiegegevens. Dat dataobject krijgt in het logisch gegevensmodel zijn velden en sleutels, en die gaan als JSON-schema in de OpenAPI-specificatie.
+Het begrip op de slide is Student, met de definitie uit MORA. Persoon zelf staat in de begrippenlijst zonder eigen definitie: een open punt voor de begrippenlijst.
+De gegevenssettypes zijn een voorbeeld; de indeling in gegevenssets ligt nog niet vast.
+Bron: architecture/docs/specificatie/begrippen/begrippenlijst.md
+Bron: architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.md (branch 386), sectie 3
+-->
+
+---
+
+<!-- 13. BOUWBLOKKEN: BERICHT EN INFORMATIEMODEL -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-bouwblokken-overzicht.svg" class="pb-overzicht" />
@@ -615,7 +647,7 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/voorbeeldp
 
 ---
 
-<!-- 13. KOPPELVLAKSPECIFICATIE -->
+<!-- 14. KOPPELVLAKSPECIFICATIE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-koppelvlakspecificatie-overzicht.svg" class="pb-overzicht" />
@@ -666,7 +698,7 @@ Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam koppelvlakspec
 
 ---
 
-<!-- 14. OEAPI-PROFIELEN -->
+<!-- 15. OEAPI-PROFIELEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-oeapi-profielen-overzicht.svg" class="pb-overzicht" />
@@ -723,7 +755,7 @@ Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam oeapi-profiele
 
 ---
 
-<!-- 15. BOTTOM UP (placeholder) -->
+<!-- 16. BOTTOM UP (placeholder) -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -738,7 +770,7 @@ Placeholder. Bedoeling: bottom up, wat er al is. Een hypothetische invulling van
 
 ---
 
-<!-- 16. INTEGRATIE IN HET KOPPELVLAKONTWERP (placeholder) -->
+<!-- 17. INTEGRATIE IN HET KOPPELVLAKONTWERP (placeholder) -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -753,7 +785,7 @@ Placeholder. Bedoeling: de inzichten uit de gap-fit van slide 15 integreren in h
 
 ---
 
-<!-- 17. AGENTISCH WERKEN (placeholder) -->
+<!-- 18. AGENTISCH WERKEN (placeholder) -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -768,7 +800,7 @@ Placeholder. Bedoeling: de werkwijze met harnas, tools en agents. Basis: de lope
 
 ---
 
-<!-- 18. GITHUB (placeholder) -->
+<!-- 19. GITHUB (placeholder) -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -783,7 +815,7 @@ Placeholder. Bedoeling: GitHub als werkplek: versiebeheer, issues, milestones, p
 
 ---
 
-<!-- 19. UITDAGINGEN (placeholder) -->
+<!-- 20. UITDAGINGEN (placeholder) -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
