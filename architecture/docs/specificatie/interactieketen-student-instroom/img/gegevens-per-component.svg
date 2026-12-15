@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2070" height="371" viewBox="0 0 2070 371" role="img">
+<rect width="2070" height="371" fill="#ffffff"/>
+<text x="28" y="30" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1c1c1c" text-anchor="start" font-weight="600">Wie bezit welk gegeven in deze keten</text>
+<rect x="28" y="56" width="236" height="46" rx="3" fill="#b5ffff" stroke="#5aa8a8" stroke-width="1"/>
+<g transform="translate(38,65)" fill="none" stroke="#2a5a5a" stroke-width="1.2"><rect x="4" y="2" width="10" height="12"/><rect x="2" y="4" width="4" height="2.5"/><rect x="2" y="8.5" width="4" height="2.5"/></g>
+<text x="60" y="76" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">Voorziening Centraal</text>
+<text x="60" y="91" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">Aanmelden (CAMBO)</text>
+<text x="32" y="124" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#5b6663" text-anchor="start" font-weight="600">IS-SI-01 aanmelding binnen</text>
+<rect x="28" y="132" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(36,136.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="56" y="147" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Inschrijving</text>
+<rect x="28" y="159" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(36,163.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="56" y="174" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Opleiding aanbod verbintenis</text>
+<rect x="28" y="186" width="236" height="35" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(36,196.5)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="56" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Opleidingsprogramma aanbod</text>
+<text x="56" y="215" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">verbintenis</text>
+<rect x="28" y="226" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(36,230.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="56" y="241" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Persoon</text>
+<rect x="28" y="253" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(36,257.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="56" y="268" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Student</text>
+<rect x="282" y="56" width="236" height="46" rx="3" fill="#b5ffff" stroke="#5aa8a8" stroke-width="1"/>
+<g transform="translate(292,65)" fill="none" stroke="#2a5a5a" stroke-width="1.2"><rect x="4" y="2" width="10" height="12"/><rect x="2" y="4" width="4" height="2.5"/><rect x="2" y="8.5" width="4" height="2.5"/></g>
+<text x="314" y="76" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">Kernregistratie systeem</text>
+<text x="314" y="91" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">studenten (KRS)</text>
+<text x="286" y="124" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#5b6663" text-anchor="start" font-weight="600">IS-SI-02 verbintenis naar SKS</text>
+<rect x="282" y="132" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(290,136.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="310" y="147" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Leeruitkomst</text>
+<rect x="282" y="159" width="236" height="35" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(290,169.5)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="310" y="175" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Opleidingsprogramma aanbod</text>
+<text x="310" y="188" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">verbintenis</text>
+<rect x="282" y="199" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(290,203.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="310" y="214" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Plaatsingsgroep</text>
+<rect x="282" y="226" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(290,230.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="310" y="241" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Student</text>
+<text x="286" y="273" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#5b6663" text-anchor="start" font-weight="600">IS-SI-03 groepen naar planning</text>
+<rect x="282" y="281" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(290,285.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="310" y="296" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Plaatsingsgroep</text>
+<rect x="282" y="308" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(290,312.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="310" y="323" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Student</text>
+<rect x="536" y="56" width="236" height="46" rx="3" fill="#b5ffff" stroke="#5aa8a8" stroke-width="1"/>
+<g transform="translate(546,65)" fill="none" stroke="#2a5a5a" stroke-width="1.2"><rect x="4" y="2" width="10" height="12"/><rect x="2" y="4" width="4" height="2.5"/><rect x="2" y="8.5" width="4" height="2.5"/></g>
+<text x="568" y="76" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">Student Keuze Systeem (SKS)</text>
+<text x="540" y="124" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#5b6663" text-anchor="start">ontvangt, bezit hier niets</text>
+<rect x="790" y="56" width="236" height="46" rx="3" fill="#b5ffff" stroke="#5aa8a8" stroke-width="1"/>
+<g transform="translate(800,65)" fill="none" stroke="#2a5a5a" stroke-width="1.2"><rect x="4" y="2" width="10" height="12"/><rect x="2" y="4" width="4" height="2.5"/><rect x="2" y="8.5" width="4" height="2.5"/></g>
+<text x="822" y="76" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">Planningssysteem</text>
+<text x="794" y="124" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#5b6663" text-anchor="start" font-weight="600">IS-SI-04 roosteren</text>
+<rect x="790" y="132" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(798,136.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="818" y="147" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Leergelegenheid</text>
+<rect x="1044" y="56" width="236" height="46" rx="3" fill="#b5ffff" stroke="#5aa8a8" stroke-width="1"/>
+<g transform="translate(1054,65)" fill="none" stroke="#2a5a5a" stroke-width="1.2"><rect x="4" y="2" width="10" height="12"/><rect x="2" y="4" width="4" height="2.5"/><rect x="2" y="8.5" width="4" height="2.5"/></g>
+<text x="1076" y="76" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">Roostersysteem</text>
+<text x="1048" y="124" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#5b6663" text-anchor="start" font-weight="600">IS-SI-06 verbintenis naar LMS</text>
+<rect x="1044" y="132" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(1052,136.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="1072" y="147" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Leergelegenheid verbintenis</text>
+<rect x="1044" y="159" width="236" height="35" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(1052,169.5)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="1072" y="175" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Onderwijseenheid aanbod</text>
+<text x="1072" y="188" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">verbintenis</text>
+<rect x="1044" y="199" width="236" height="35" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(1052,209.5)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="1072" y="215" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Opleidingsprogramma aanbod</text>
+<text x="1072" y="228" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">verbintenis</text>
+<rect x="1044" y="239" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(1052,243.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="1072" y="254" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Plaatsingsgroep</text>
+<rect x="1044" y="266" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(1052,270.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="1072" y="281" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Student</text>
+<rect x="1298" y="56" width="236" height="46" rx="3" fill="#b5ffff" stroke="#5aa8a8" stroke-width="1"/>
+<g transform="translate(1308,65)" fill="none" stroke="#2a5a5a" stroke-width="1.2"><rect x="4" y="2" width="10" height="12"/><rect x="2" y="4" width="4" height="2.5"/><rect x="2" y="8.5" width="4" height="2.5"/></g>
+<text x="1330" y="76" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">Leer management systeem</text>
+<text x="1330" y="91" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">(LMS)</text>
+<text x="1302" y="124" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#5b6663" text-anchor="start">ontvangt, bezit hier niets</text>
+<rect x="1552" y="56" width="236" height="46" rx="3" fill="#b5ffff" stroke="#5aa8a8" stroke-width="1"/>
+<g transform="translate(1562,65)" fill="none" stroke="#2a5a5a" stroke-width="1.2"><rect x="4" y="2" width="10" height="12"/><rect x="2" y="4" width="4" height="2.5"/><rect x="2" y="8.5" width="4" height="2.5"/></g>
+<text x="1584" y="76" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">Onderwijscatalogus</text>
+<text x="1556" y="124" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#5b6663" text-anchor="start" font-weight="600">IS-SI-07 resultaatstructuur naar SVS</text>
+<rect x="1552" y="132" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(1560,136.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="1580" y="147" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Examenonderdeel weging</text>
+<rect x="1552" y="159" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(1560,163.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="1580" y="174" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Examenonderdeelspecificatie</text>
+<rect x="1552" y="186" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(1560,190.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="1580" y="201" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Summatief Afrondingscriterium</text>
+<rect x="1552" y="213" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
+<g transform="translate(1560,217.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
+<text x="1580" y="228" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Summatieve resultaat structuur</text>
+<rect x="1806" y="56" width="236" height="46" rx="3" fill="#b5ffff" stroke="#5aa8a8" stroke-width="1"/>
+<g transform="translate(1816,65)" fill="none" stroke="#2a5a5a" stroke-width="1.2"><rect x="4" y="2" width="10" height="12"/><rect x="2" y="4" width="4" height="2.5"/><rect x="2" y="8.5" width="4" height="2.5"/></g>
+<text x="1838" y="76" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">Student volg systeem (SVS)</text>
+<text x="1810" y="124" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#5b6663" text-anchor="start">ontvangt, bezit hier niets</text>
+<text x="28" y="361" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#5b6663" text-anchor="start">Afgeleid uit leerroute-uitwerking-model-lr1.json: een component bezit het objecttype waarvan hij het bronsysteem is.</text>
+</svg>
