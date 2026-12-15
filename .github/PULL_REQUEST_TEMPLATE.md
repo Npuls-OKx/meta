@@ -19,12 +19,13 @@
 
 ## Agent-rapport
 
-<!-- Verplicht bij een deliverable dat de product-flow doorloopt; bij de lichte vorm
-     (typefout, dode verwijzing) mag dit blok vervallen. Zie
+<!-- Verplicht bij een deliverable dat de product-flow doorloopt; bij een correctie zonder
+     keuze in de oplossingsrichting (typefout, dode verwijzing) mag dit blok vervallen. Zie
      .agents/skills/okx-product-flow/SKILL.md voor de keten en het format. -->
 
 - Lezerspersona:
 - Skill-check:
+- Route: licht of zwaar
 - Criteria: akkoord op
 - Plan: ... versies; tegenlezing ... ronden, uitkomst
 - Review van het resultaat: tester, specialist, schrijfstijl; ... iteraties
