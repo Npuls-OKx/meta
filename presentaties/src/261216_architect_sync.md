@@ -625,7 +625,7 @@ Sleutelwoorden: MIM, begrip, informatieobject, dataobject, gegevensmodel, JSON
 ### Pitch (Hans)
 Hoe komt een woord uit de sector in een bericht tussen twee systemen? Van links naar rechts: eerst het begrip, dan wat de sector erover wil weten, dan welke gegevens erbij horen, dan de velden, en tot slot wat er echt over de lijn gaat. Elke stap is herleidbaar naar de vorige.
 ### Inhoud (Niek)
-De vier niveaus van MIM (Metamodel Informatiemodellering): 1 begrippen, 2 conceptueel informatiemodel, 3 logisch gegevensmodel, 4 technisch gegevensmodel. Het informatieobject (ArchiMate business object, geel) wordt gerealiseerd door een dataobject (ArchiMate data object, blauw) met de gegevenssettypes persoonsgegevens en instellingsregistratiegegevens. Dat dataobject krijgt in het logisch gegevensmodel zijn velden en sleutels, en die gaan als JSON-schema in de OpenAPI-specificatie.
+De vier niveaus van MIM (Metamodel Informatiemodellering): 1 begrippen, 2 conceptueel informatiemodel, 3 logisch gegevensmodel, 4 technisch gegevensmodel. Het informatieobject (ArchiMate business object, geel) wordt gerealiseerd door een dataobject (ArchiMate data object, blauw) met de gegevenssettypes persoonsgegevens en instellingsregistratiegegevens; beide horen bij MIM 2. Dat dataobject krijgt in het logisch gegevensmodel (MIM 3) zijn velden en sleutels, en die gaan als JSON-schema in de OpenAPI-specificatie.
 Het begrip op de slide is Student, met de definitie uit MORA. Persoon zelf staat in de begrippenlijst zonder eigen definitie: een open punt voor de begrippenlijst.
 De gegevenssettypes zijn een voorbeeld; de indeling in gegevenssets ligt nog niet vast.
 Bron: architecture/docs/specificatie/begrippen/begrippenlijst.md
@@ -880,23 +880,23 @@ Tot nu toe de route van bovenaf. Nu de andere kant: wat er bij instellingen en l
 </div>
 
 <div style="margin-top:1.1rem;background:#F1F3F5;border-left:6px solid var(--np-orange);padding:0.8rem 1.1rem;">
-<div style="font-size:0.64rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--np-orange);">de vraag van onderop</div>
-<div style="font-size:1.25rem;font-weight:700;color:var(--np-ink);line-height:1.3;margin-top:0.2rem;">"Kijk eerst naar wat er al is. Richt de bestaande koppelingen op OEAPI, en we zijn er."</div>
+<div style="font-size:0.64rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--np-orange);">de dringende wens van onderop</div>
+<div style="font-size:1.25rem;font-weight:700;color:var(--np-ink);line-height:1.3;margin-top:0.2rem;">"Kunnen we niet gewoon de huidige koppelingen op OEAPI richten?"</div>
 </div>
 
-<div style="margin-top:0.9rem;display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;font-weight:600;color:var(--np-ink);"><span style="font-size:1.4rem;color:#0F7A5C;display:flex;"><carbon-help /></span>Hoe nemen we die eis mee, zonder het ontwerp los te laten?</div>
+<div style="margin-top:0.9rem;display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;font-weight:600;color:var(--np-ink);"><span style="font-size:1.4rem;color:#0F7A5C;display:flex;"><carbon-scales /></span>Dat lost niet alles op, maar versnelt adoptie en werkende koppelingen. Wat kies je?</div>
 
-<div class="np-bottomline">Wat er al draait, is ook een eis aan het ontwerp</div>
+<div class="np-bottomline">Snel werkende koppelingen en een goed ontwerp: balans zoeken</div>
 
 </div>
 
 <!--
-Kernzin: Wat er al draait, is ook een eis aan het ontwerp
+Kernzin: Snel werkende koppelingen en een goed ontwerp: balans zoeken
 Sleutelwoorden: stakeholderveld, instellingen, leveranciers, bestaande koppelingen, OEAPI
 ### Pitch (Hans)
-Tot hier liepen we de keten van boven naar beneden. Maar het stakeholderveld is complex. Instellingen en leveranciers bouwen nu al, en ze willen niet eindeloos ontwikkelen en herbouwen. Dus er wordt ook van onderop geduwd: kijk eerst naar wat er al is, richt de huidige koppelingen op OEAPI en klaar. Dat is een terechte eis. De vraag is hoe we hem meenemen zonder het ontwerp los te laten.
+Tot hier liepen we de keten van boven naar beneden. Maar het stakeholderveld is complex. Instellingen en leveranciers bouwen nu al, en ze willen niet eindeloos ontwikkelen en herbouwen. Dus er wordt ook van onderop geduwd, met een dringende wens: kunnen we niet gewoon de huidige koppelingen op OEAPI richten? Dat lost het hele probleem niet op. Maar het versnelt de adoptie, en mensen ervaren dat koppelingen werken. Wat kies je dan? Je zoekt de balans.
 ### Inhoud (Niek)
-De zin in het kader is een samenvatting van wat we horen in werkgroepen en gesprekken, geen citaat van een partij.
+De vraag in het kader is een samenvatting van wat we horen in werkgroepen en gesprekken, geen citaat van een partij. Bestaande koppelingen op OEAPI richten raakt de vorm van de uitwisseling; wat de sector wil (domeinarchitectuur) en hoe systemen elkaars gegevens begrijpen (informatiemodel) blijft dan open.
 Bron: gesprekken werkgroep en kerngroep techniek; architecture/docs/leveranciersinbreng/README.md
 -->
 
@@ -1178,7 +1178,7 @@ Bron: gh issue list --milestone; architecture/model/bron/versiemanifest.json; Np
 # Uitdagingen
 
 <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:0.8rem;margin-top:0.3rem;align-items:start;">
-<img src="/platen/status-nu.svg" style="width:100%;border:1px solid #E5E7EB;" />
+<div><img src="/platen/status-nu.svg" style="width:100%;border:1px solid #E5E7EB;" /><div style="font-size:0.6rem;color:var(--np-dark-gray);margin-top:0.15rem;">Stand 30 oktober 2026, uit project/status.md</div></div>
 <div style="display:flex;flex-direction:column;gap:0.35rem;"><div style="background:#fff;border-left:4px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.3rem 0.6rem;"><div style="display:flex;align-items:center;gap:0.4rem;"><span style="font-size:1.1rem;color:#DD784B;display:flex;"><carbon-stamp /></span><span style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Bekrachtiging</span></div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">nog niets bekrachtigd; het werk beweegt tussen status 1 en 4</div></div><div style="background:#fff;border-left:4px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.3rem 0.6rem;"><div style="display:flex;align-items:center;gap:0.4rem;"><span style="font-size:1.1rem;color:#874B83;display:flex;"><carbon-help /></span><span style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Domeinarchitectuur</span></div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">wat de sector wil is vaak niet gedefinieerd, terwijl alles daarop leunt</div></div><div style="background:#fff;border-left:4px solid #E0A800;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.3rem 0.6rem;"><div style="display:flex;align-items:center;gap:0.4rem;"><span style="font-size:1.1rem;color:#E0A800;display:flex;"><carbon-group /></span><span style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Mobilisatie van het programma</span></div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">veel werk ligt buiten OKx; zonder dat varen we op aannames</div></div><div style="background:#fff;border-left:4px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.3rem 0.6rem;"><div style="display:flex;align-items:center;gap:0.4rem;"><span style="font-size:1.1rem;color:#2D5B8A;display:flex;"><carbon-education /></span><span style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Onboarding</span></div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">een nieuwe werkwijze met agents en GitHub vraagt tijd van iedereen die meedoet</div></div><div style="background:#fff;border-left:4px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.3rem 0.6rem;"><div style="display:flex;align-items:center;gap:0.4rem;"><span style="font-size:1.1rem;color:#0F7A5C;display:flex;"><carbon-locked /></span><span style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Vertrouwelijkheid</span></div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">bottom up werkt alleen als partijen erop vertrouwen dat hun gegevens veilig zijn</div></div></div>
 </div>
 
