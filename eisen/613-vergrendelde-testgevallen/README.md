@@ -46,9 +46,11 @@ flowchart LR
   end
   subgraph SAC3["AC-3 Geen stille vrijstelling"]
     direction TB
-    BE11["<b>BE-11</b> Must, gewijzigd door #614<br/>Een issue waarvan de eisenmap in de<br/>commit staat, doorloopt de poort ook als<br/>de regel Eisen: ontbreekt of afwijkt<br/>de<br/>zware route valt niet stil weg.<br/><i>2 FE, 3 TE, 24 tests</i>"]:::must
+    BE11["<b>BE-11</b> Won't, vervallen door #614<br/>Elk issue doorloopt de poort met een<br/>eisenmap en ten minste een testbestand,<br/>ook een typefout of andere kleine taak."]:::wont
     BE12["<b>BE-12</b> Won't, vervallen door #614<br/>De poort geldt vanaf de merge voor alle<br/>issues: een open issue zonder koppeling<br/>faalt bij zijn volgende aftekening.<br/><i>1 FE, 1 TE, 2 tests</i>"]:::wont
     BE11 ~~~ BE12
+    BE38["<b>BE-38</b> Must, toegevoegd door #614<br/>Een issue waarvan de eisenmap in de<br/>commit staat, doorloopt de poort ook als<br/>de regel Eisen: ontbreekt of afwijkt, zo<br/>blijft de zware route zichtbaar in de<br/>aftekening.<br/><i>1 FE, 1 TE, 2 tests</i>"]:::must
+    BE12 ~~~ BE38
   end
   subgraph SAC4["AC-4 Geen omweg"]
     direction TB
@@ -271,21 +273,15 @@ flowchart LR
   classDef fe fill:#d9ead3,stroke:#38761d,color:#1a1a1a,font-size:11px
   classDef te fill:#cfe2f3,stroke:#0b5394,color:#1a1a1a,font-size:11px
   AC3["<b>AC-3</b><br/>Geen stille vrijstelling. Een issue<br/>op de zware route houdt zijn<br/>eisenmap en testbestand<br/>de lichte<br/>route zonder regel Eisen: komt uit<br/>#614."]:::ac
-  BE11["<b>BE-11</b> Must, gewijzigd door #614<br/>Een issue waarvan de eisenmap in de<br/>commit staat, doorloopt de poort ook als<br/>de regel Eisen: ontbreekt of afwijkt<br/>de<br/>zware route valt niet stil weg."]:::must
+  BE11["<b>BE-11</b> Won't, vervallen door #614<br/>Elk issue doorloopt de poort met een<br/>eisenmap en ten minste een testbestand,<br/>ook een typefout of andere kleine taak."]:::wont
   AC3 --> BE11
-  FE3["<b>FE-3</b><br/>Per issue haalt de aftekening de issuetekst van<br/>GitHub, leest de regel met de eisenmap en<br/>controleert in de commit-kopie dat eisenmap,<br/>eisenbestand en elk genoemd testbestand bestaan,<br/>met ten minste een testbestand. Ontbreekt een<br/>onderdeel, of is GitHub niet bereikbaar, dan<br/>faalt de controle met de reden."]:::fe
-  BE11 --> FE3
-  TE5["<b>TE-5</b>, 8 tests<br/>Wanneer testgevallen.py --issue ‹N› --map ‹kopie› draait,<br/>zal het de issuetekst ophalen met gh en eindigen met<br/>exitcode 1 en een melding met het ontbrekende pad als de<br/>regel Eisen: ontbreekt, de eisenmap of bron/eisen.json niet<br/>in de kopie staat, testgevallen leeg is, een genoemd bestand<br/>ontbreekt, of een genoemd pad niet past op<br/>^tools/tests/test_\w+\.py$. Geeft gh een fout, dan bevat de<br/>melding de uitvoer van gh."]:::te
-  FE3 --> TE5
-  TE14["<b>TE-14</b>, 14 tests<br/>testgevallen.py --issue ‹N› ... zal de comments ophalen met<br/>gh api repos/{owner}/{repo}/issues/‹N›/comments --paginate<br/>(met of zonder --slurp), de schrijvers bepalen met gh api<br/>repos/{owner}/{repo}/collaborators/‹login›/permission<br/>(schrijfrechten bij permission admin of write, of role_name<br/>admin, maintain of write), per issue koppeling, criteria,<br/>keten, akkoord en testuitslag toetsen en alleen met exitcode<br/>0 eindigen als elk issue slaagt<br/>anders exitcode 1 met een melding per gefaald issue. Zonder<br/>--issue eindigt het niet met exitcode 0."]:::te
-  FE3 --> TE14
-  FE11["<b>FE-11</b>, gewijzigd door #614<br/>De controle kent geen markering die haar uitzet:<br/>een regel die met Eisen: begint en niet in het<br/>patroon past, of een eisenmap van het issue<br/>zonder regel, faalt met stap 1. Een issue zonder<br/>regel en zonder eisenmap volgt de lichte route<br/>(#614)."]:::fe
-  BE11 --> FE11
-  TE15["<b>TE-15</b>, 2 tests, gewijzigd door #614<br/>testgevallen.py zal een regel Eisen: geen of een<br/>markering voor de lichte vorm laten falen met stap 1<br/>zolang de eisenmap van het issue in de commit staat<br/>een<br/>oud issue zonder regel en zonder eisenmap volgt de<br/>lichte route."]:::te
-  FE11 --> TE15
   BE12["<b>BE-12</b> Won't, vervallen door #614<br/>De poort geldt vanaf de merge voor alle<br/>issues: een open issue zonder koppeling<br/>faalt bij zijn volgende aftekening."]:::wont
   AC3 --> BE12
-  BE12 --> FE11
+  BE38["<b>BE-38</b> Must, toegevoegd door #614<br/>Een issue waarvan de eisenmap in de<br/>commit staat, doorloopt de poort ook als<br/>de regel Eisen: ontbreekt of afwijkt, zo<br/>blijft de zware route zichtbaar in de<br/>aftekening."]:::must
+  AC3 --> BE38
+  FE11["<b>FE-11</b>, gewijzigd door #614<br/>De controle kent geen markering die haar uitzet:<br/>een regel die met Eisen: begint en niet in het<br/>patroon past, of een eisenmap van het issue<br/>zonder regel, faalt met stap 1. Een issue zonder<br/>regel en zonder eisenmap volgt de lichte route<br/>(#614)."]:::fe
+  BE38 --> FE11
+  TE15["<b>TE-15</b>, 2 tests, gewijzigd door #614<br/>testgevallen.py zal een regel Eisen: geen of een<br/>markering voor de lichte vorm laten falen met stap 1<br/>zolang de eisenmap van het issue in de commit staat<br/>een<br/>oud issue zonder regel en zonder eisenmap volgt de<br/>lichte route."]:::te
   FE11 --> TE15
 ```
 
@@ -523,8 +519,9 @@ flowchart LR
 | BE-8 | Must | De maker van de eisen of de testgevallen keurt zijn eigen werk niet goed: een goedkeuring telt alleen met twee tegenlezingen op dezelfde vingerafdruk. | AC-2 | business-analist |
 | BE-9 | Must | De aftekening slaagt alleen wanneer de goedgekeurde set ongewijzigd is en precies die testgevallen slagen; een wijziging na het akkoord laat haar falen met "testgevallen gewijzigd na akkoord". | AC-2 | business-analist |
 | BE-10 | Should | Een set die na het akkoord moet veranderen, krijgt een nieuw akkoord via dezelfde route als het eerste. | AC-2 | business-analist |
-| BE-11 | Must, gewijzigd door #614 | Een issue waarvan de eisenmap in de commit staat, doorloopt de poort ook als de regel Eisen: ontbreekt of afwijkt; de zware route valt niet stil weg. | AC-3 | business-analist |
-| BE-12 | Won't, vervallen door #614 | De poort geldt vanaf de merge voor alle issues: een open issue zonder koppeling faalt bij zijn volgende aftekening. | AC-3 | business-analist |
+| BE-11 | Won't | Vervallen door #614. Elk issue doorloopt de poort met een eisenmap en ten minste een testbestand, ook een typefout of andere kleine taak. | AC-3 | business-analist |
+| BE-12 | Won't | Vervallen door #614. De poort geldt vanaf de merge voor alle issues: een open issue zonder koppeling faalt bij zijn volgende aftekening. | AC-3 | business-analist |
+| BE-38 | Must | Toegevoegd door #614. Een issue waarvan de eisenmap in de commit staat, doorloopt de poort ook als de regel Eisen: ontbreekt of afwijkt; zo blijft de zware route zichtbaar in de aftekening. | AC-3 | business-analist |
 | BE-13 | Must | Een agent kan de controles van de aftekening niet overslaan of uitschakelen. | AC-4 | business-analist |
 | BE-14 | Must | Een agent kan zelf geen status of check run zetten die een reviewer als geslaagde aftekening leest. | AC-4 | business-analist |
 | BE-15 | Must | Een wijziging aan de poort zelf tekent een teamlid af, nooit een agent, en vraagt een menselijke review. | AC-4 | business-analist |
@@ -560,7 +557,7 @@ flowchart LR
 | FE-8 |  | De aftekening zoekt in de comments van het issue, over alle pagina's, de laatste regel `Testgevallen goedgekeurd: <hash>` die niet is bewerkt en geschreven is door iemand met schrijfrechten (admin, maintain of write). Zij faalt zonder zo'n regel, zonder twee geldige tegenlezingen op die hash ervoor, en bij een hash die afwijkt van de vingerafdruk van de commit-kopie; dan met de melding "testgevallen gewijzigd na akkoord". | BE-8, BE-9, BE-34 | architect |
 | FE-9 |  | De aftekening draait elk goedgekeurd testbestand in een eigen proces uit de commit-kopie en telt de gedraaide, overgeslagen, mislukte en foute tests. Zij eist per bestand ten minste een gedraaide test en nul overgeslagen, mislukt en fout, en dat elk testgeval uit het eisenbestand bij naam is gedraaid en geslaagd. | BE-9 | architect |
 | FE-10 |  | Een nieuwe goedkeuringsregel met een nieuwe hash vervangt de vorige. Tegenlezingen op een oude hash tellen dan niet meer, zodat een gewijzigde set opnieuw twee tegenlezingen en een goedkeuringsregel vraagt, via dezelfde comments in het issue. | BE-10 | architect |
-| FE-11 |  | De controle kent geen markering die haar uitzet: een regel die met Eisen: begint en niet in het patroon past, of een eisenmap van het issue zonder regel, faalt met stap 1. Een issue zonder regel en zonder eisenmap volgt de lichte route (#614). | BE-11, BE-12 | architect |
+| FE-11 |  | De controle kent geen markering die haar uitzet: een regel die met Eisen: begint en niet in het patroon past, of een eisenmap van het issue zonder regel, faalt met stap 1. Een issue zonder regel en zonder eisenmap volgt de lichte route (#614). | BE-38 | architect |
 | FE-12 |  | De controle op de testgevallen en de ketencontrole zijn de eerste stap van de set in elke aftekening, ook de droge, en geen vlag van `aftekenen.py` slaat ze over. Bij de echte aftekening komt de basis uit de pull request, en de poortcode draait uit een kopie van die basis, zodat code op de branch de controle niet verandert. | BE-13 | architect |
 | FE-13 |  | De aftekening faalt wanneer de branch sinds het afsplitspunt met de basis een poortbestand wijzigt: de aftekening, de controle op de testgevallen, de hooks onder `.agents/hooks/` en `.agents/githooks/`, de adapter in `.claude/settings.json`, `CODEOWNERS` en de dev-containerconfiguratie. De melding wijst naar de afteken-route voor een poortwijziging. | BE-13, BE-15 | architect |
 | FE-14 |  | Een hook onder `.agents/hooks/` weigert op een commandopositie van de agent het overslaan van git-hooks bij commit of push (`--no-verify` en elke afkorting) en elke wijziging van `core.hooksPath`, via `git config`, via `git -c` of via een omgevingsvariabele. Een uitzondering is de reparatie `git config core.hooksPath .agents/githooks`, met precies die waarde. | BE-13 | architect |
@@ -637,7 +634,7 @@ Van criterium naar testgeval, nagerekend uit het eisenbestand. De telling omvat 
 |---|---|---|---|---|
 | AC-1 Koppeling | 3 Must, 1 Should | 4 | 7 | 43 |
 | AC-2 Vingerafdruk en akkoord | 7 Must, 1 Should | 9 | 14 | 75 |
-| AC-3 Geen stille vrijstelling | 1 Must, 1 Won't | 2 | 3 | 24 |
+| AC-3 Geen stille vrijstelling | 1 Must, 2 Won't | 1 | 1 | 2 |
 | AC-4 Geen omweg | 5 Must, 2 Should, 1 Could, 4 Won't | 12 | 19 | 76 |
 | AC-5 Herleiding | 6 Must, 1 Should, 1 Won't | 7 | 8 | 20 |
 | AC-6 Bewijs | 1 Must | 1 | 1 | 14 |

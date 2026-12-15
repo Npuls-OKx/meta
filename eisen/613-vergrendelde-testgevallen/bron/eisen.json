@@ -134,13 +134,13 @@
     {
       "id": "BE-11",
       "laag": "business",
-      "moscow": "Must",
-      "tekst": "Een issue waarvan de eisenmap in de commit staat, doorloopt de poort ook als de regel Eisen: ontbreekt of afwijkt; de zware route valt niet stil weg.",
+      "moscow": "Won't",
+      "tekst": "Elk issue doorloopt de poort met een eisenmap en ten minste een testbestand, ook een typefout of andere kleine taak.",
       "herleid": [
         "AC-3"
       ],
       "maker": "business-analist",
-      "gewijzigd": "door #614"
+      "vervallen": "door #614: een issue zonder regel Eisen: volgt de lichte route"
     },
     {
       "id": "BE-12",
@@ -152,6 +152,17 @@
       ],
       "maker": "business-analist",
       "vervallen": "door #614: een issue zonder regel Eisen: volgt de lichte route"
+    },
+    {
+      "id": "BE-38",
+      "laag": "business",
+      "moscow": "Must",
+      "tekst": "Een issue waarvan de eisenmap in de commit staat, doorloopt de poort ook als de regel Eisen: ontbreekt of afwijkt; zo blijft de zware route zichtbaar in de aftekening.",
+      "herleid": [
+        "AC-3"
+      ],
+      "maker": "business-analist",
+      "toegevoegd": "door #614"
     },
     {
       "id": "BE-13",
@@ -505,8 +516,7 @@
       "laag": "functioneel",
       "tekst": "De controle kent geen markering die haar uitzet: een regel die met Eisen: begint en niet in het patroon past, of een eisenmap van het issue zonder regel, faalt met stap 1. Een issue zonder regel en zonder eisenmap volgt de lichte route (#614).",
       "herleid": [
-        "BE-11",
-        "BE-12"
+        "BE-38"
       ],
       "maker": "architect",
       "gewijzigd": "door #614"

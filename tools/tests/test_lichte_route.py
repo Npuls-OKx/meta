@@ -13,7 +13,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from test_testgevallen import NepGitHub, Repo, akkoord, body, draai_main, heeft_regel, poort  # noqa: E402
+from test_testgevallen import NepGitHub, Repo, akkoord, body, comment, draai_main, heeft_regel, poort  # noqa: E402
 from test_aftekenen import NepRunner, teken  # noqa: E402
 
 
@@ -57,7 +57,9 @@ class ZwareRouteBlijft(unittest.TestCase):
     def test_be2_given_malformed_requirements_line_when_checked_then_fails_and_names_the_line(self):
         # given
         repo = Repo(self)
-        for tekst in ("Eisen: geen\n", "Eisen: eisen/701 weg\n", "  Eisen:eisen/701-x/\n"):
+        for tekst in ("Eisen: geen\n", "Eisen: eisen/701 weg\n", "  Eisen:eisen/701-x/\n", "eisen: eisen/701-x/\n",
+                      "**Eisen:** eisen/701-x/\n", "> Eisen: eisen/701-x/\n", "- Eisen: eisen/701-x/\n",
+                      "\u200bEisen: eisen/701-x/\n", "Eisen\uff1a eisen/701-x/\n"):
             gh = NepGitHub(issues={701: f"## Story\n\n{tekst}"}, comments={701: []})
             # when
             code, uit = poort(repo, gh, 701)
@@ -100,6 +102,62 @@ class Issuesjabloon(unittest.TestCase):
         self.assertIn("| ID | MoSCoW | Eis | Criterium |", tekst)
 
 
+class SporenVanDeZwareRoute(unittest.TestCase):
+
+    def test_be2_given_issue_without_line_but_approval_comments_when_checked_then_fails(self):
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={701: "## Story\n\nRegel weggehaald.\n"}, comments={701: akkoord("a" * 64)})
+        # when
+        code, uit = poort(repo, gh, 701)
+        # then
+        self.assertEqual(code, 1)
+        self.assertTrue(heeft_regel(uit, "#701", "stap 1", "spoor van de zware route"), uit)
+
+    def test_be2_given_issue_without_line_but_sign_off_log_when_checked_then_fails(self):
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={701: "## Story\n\nRegel weggehaald.\n"},
+                       comments={701: [comment("## Aftekening\n\nGeslaagd op abc.", 1)]})
+        # when
+        code, uit = poort(repo, gh, 701)
+        # then
+        self.assertEqual(code, 1)
+        self.assertTrue(heeft_regel(uit, "#701", "spoor van de zware route"), uit)
+
+
+class ZichtbareTekst(unittest.TestCase):
+
+    def test_be1_given_requirements_line_only_in_html_comment_when_checked_then_light_route(self):
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={701: "## Story\n\n<!--\nEisen: eisen/701-x/\n-->\n"}, comments={701: []})
+        # when
+        code, uit = poort(repo, gh, 701)
+        # then
+        self.assertEqual(code, 0, uit)
+        self.assertTrue(heeft_regel(uit, "#701", "lichte route"), uit)
+
+    def test_be1_given_example_line_in_code_block_when_checked_then_light_route(self):
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={701: "## Story\n\n```text\nEisen: geen\n```\n"}, comments={701: []})
+        # when
+        code, uit = poort(repo, gh, 701)
+        # then
+        self.assertEqual(code, 0, uit)
+
+    def test_be2_given_valid_line_and_folder_when_checked_then_heavy_route_still_found(self):
+        # given
+        repo = Repo(self)
+        gh = NepGitHub(issues={700: "<!-- toelichting -->\n" + body()}, comments={700: akkoord(repo.hash())})
+        # when
+        code, uit = poort(repo, gh, 700)
+        # then
+        self.assertEqual(code, 0, uit)
+        self.assertTrue(heeft_regel(uit, "#700", "testgevallen geslaagd"), uit)
+
+
 class RouteInDeStatus(unittest.TestCase):
 
     def beschrijving(self, runner, *argv):
@@ -123,6 +181,23 @@ class RouteInDeStatus(unittest.TestCase):
         beschrijving = self.beschrijving(runner)
         # then
         self.assertIn("zware route", beschrijving)
+
+    def test_be1_given_light_route_output_when_dry_run_then_output_names_light_route(self):
+        # given
+        runner = NepRunner(uitvoer_testgevallen="#614: lichte route, geen eisenmap")
+        # when
+        code, regels = teken(runner, "--droog")
+        # then
+        self.assertEqual(code, 0, regels)
+        self.assertIn("testgevallen: geslaagd (lichte route)", regels)
+
+    def test_be2_given_unknown_output_when_signed_off_then_status_says_route_unknown(self):
+        # given
+        runner = NepRunner(uitvoer_testgevallen="")
+        # when
+        beschrijving = self.beschrijving(runner)
+        # then
+        self.assertIn("route onbekend", beschrijving)
 
     def test_be2_given_gate_change_on_light_route_when_signed_off_then_status_names_both(self):
         # given

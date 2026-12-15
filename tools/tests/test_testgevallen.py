@@ -1062,7 +1062,7 @@ class PoortPerIssue(unittest.TestCase):
         self.assertEqual(code, 0, uit)
         self.assertTrue(gh.gevraagd, "de issuetekst en de comments komen van GitHub")
 
-    def test_given_issue_without_requirements_line_when_checked_then_exit_one_with_issue_and_step(self):
+    def test_given_issue_without_line_but_folder_in_commit_when_checked_then_exit_one_with_issue_and_step(self):
         """TE-5, TE-6: een issue zonder regel terwijl zijn eisenmap in de commit staat, faalt met stap 1 (#614)."""
         # given
         repo = Repo(self)
@@ -1271,7 +1271,7 @@ class PoortPerIssue(unittest.TestCase):
 
 class GeenVrijstelling(unittest.TestCase):
 
-    def test_given_light_form_marker_when_checked_then_fails_like_a_missing_line(self):
+    def test_given_light_form_marker_and_folder_in_commit_when_checked_then_fails_at_step_one(self):
         """TE-15: een markering voor de lichte vorm zet de controle niet uit zolang de eisenmap er staat (#614)."""
         # given
         repo = Repo(self)

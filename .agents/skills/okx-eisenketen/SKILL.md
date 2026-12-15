@@ -11,7 +11,7 @@ description: >-
 
 # Eisenketen (zware route)
 
-De lichte route is de standaard van de [product-flow](../okx-product-flow/SKILL.md): story, criteria, business-eisen in het issue en tests bij scripts. Deze skill is de zware route. Zij legt elke eis vast van criterium tot testgeval en vergrendelt de testgevallen, zodat een agent na het akkoord geen test kan bijbuigen.
+De lichte route is de standaard van de [product-flow](../okx-product-flow/SKILL.md): story, criteria, business-eisen in het issue en tests bij scripts. Deze skill is de zware route. Zij legt elke eis vast van criterium tot testgeval en vergrendelt de testgevallen met een vingerafdruk (hash) over eisen en testgevallen, zodat ze na het akkoord vastliggen.
 
 ## Keuze
 
@@ -19,7 +19,7 @@ De agent stelt de route voor bij het akkoord op de criteria (stopmoment 1); de o
 
 | Voorstel | Wanneer |
 |---|---|
-| Zwaar | een wijziging aan de poort of een ander poortbestand, aan beveiliging of rechten, of aan een specificatie die een leverancier of instelling gebruikt |
+| Zwaar | een wijziging aan een poortbestand, aan beveiliging of rechten, of aan een specificatie die een leverancier of instelling gebruikt |
 | Licht | al het andere |
 
 ## Keten
@@ -63,8 +63,8 @@ python3 tools/scripts/testgevallen.py --tegenlezing <rol> --oordeel akkoord --is
 python3 tools/scripts/testgevallen.py --akkoord --issue <nr>
 ```
 
-Twee tegenlezers in een verse context, los van de makers van eisen en testgevallen, lezen op dezelfde vingerafdruk. Wijzigt de set na het akkoord, dan faalt de aftekening tot twee nieuwe tegenlezingen en een nieuw akkoord er zijn.
+Twee tegenlezers in een verse context, los van de makers van eisen en testgevallen, lezen op dezelfde vingerafdruk. Wijzigen eisen of testgevallen na het akkoord, dan faalt de aftekening tot twee nieuwe tegenlezingen en een nieuw akkoord er zijn.
 
 ## Aftekening
 
-`tools/scripts/aftekenen.py` herkent de zware route aan de regel `Eisen:`. Het toetst de koppeling, de criteria, de keten, het akkoord en de testuitslag. Een eisenmap van het issue in de commit zonder de regel laat de aftekening falen; de zware route valt zo niet stil weg.
+`tools/scripts/aftekenen.py` herkent de zware route aan de regel `Eisen:`. Het toetst de koppeling, de criteria, de keten, het akkoord en de testuitslag. Een eisenmap van het issue in de commit zonder de regel laat de aftekening falen; zo blijft de zware route zichtbaar in de aftekening.

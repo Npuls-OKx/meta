@@ -65,7 +65,6 @@ POORTMAPPEN = (".agents/hooks/", ".agents/githooks/")
 FLOWSTAP = {"validate-docs": 5, "kopcontrole": 5, "unittest": 5}
 STAP_IN_MELDING = re.compile(r"^#\d+ \(stap (\d+)\)", re.MULTILINE)
 STAP_TESTGEVALLEN_ONBEKEND = 1
-LICHT_IN_UITVOER = re.compile(r"^#\d+: lichte route", re.MULTILINE)
 ZWAAR_IN_UITVOER = re.compile(r"^#\d+: testgevallen geslaagd", re.MULTILINE)
 VERLOOPKOP = "## Aftekening"
 
@@ -79,6 +78,7 @@ def _laad_testgevallen():
 
 
 tg = _laad_testgevallen()
+LICHT_IN_UITVOER = re.compile(r"^#\d+: " + re.escape(tg.LICHTE_ROUTE), re.MULTILINE)
 
 
 def run(cmd: list[str], cwd: pathlib.Path | str | None = None) -> tuple[int, str]:
@@ -158,11 +158,13 @@ def flowstap(naam: str, uitvoer: str) -> int:
 
 
 def route(uitvoer: str) -> str:
-    """De route uit de uitvoer van testgevallen.py: lichte route, zware route, of beide."""
+    """De route uit de uitvoer van testgevallen.py: lichte route, zware route, beide, of onbekend."""
     licht, zwaar = bool(LICHT_IN_UITVOER.search(uitvoer)), bool(ZWAAR_IN_UITVOER.search(uitvoer))
     if licht and zwaar:
         return "lichte en zware route"
-    return "lichte route" if licht else "zware route"
+    if licht:
+        return "lichte route"
+    return "zware route" if zwaar else "route onbekend"
 
 
 def draai_set(tegen: str, map_: pathlib.Path | str, issues: list[int], poortscript: pathlib.Path | str,
@@ -184,9 +186,13 @@ def draai_set(tegen: str, map_: pathlib.Path | str, issues: list[int], poortscri
     gefaald = []
     for naam, cmd in controles(tegen, markdown, issues, poortscript, map_):
         code, uit = run(cmd, cwd=map_)
-        schrijf(f"{naam}: {'geslaagd' if code == 0 else 'gefaald'}")
-        if naam == "testgevallen" and code == 0 and routes is not None:
-            routes.append(route(uit))
+        if naam == "testgevallen" and code == 0:
+            gekozen = route(uit)
+            schrijf(f"{naam}: geslaagd ({gekozen})")
+            if routes is not None:
+                routes.append(gekozen)
+        else:
+            schrijf(f"{naam}: {'geslaagd' if code == 0 else 'gefaald'}")
         if code != 0:
             schrijf(uit)
             gefaald.append((naam, flowstap(naam, uit)))
@@ -382,7 +388,7 @@ def aftekenen(poortwijziging: bool, run: Runner, schrijf: Callable[[str], None])
         return 1
 
     namen = "testgevallen, validate-docs, kopcontrole, unittest"
-    gekozen = routes[0] if routes else "zware route"
+    gekozen = routes[0] if routes else "route onbekend"
     beschrijving = (f"poortwijziging, afgetekend door {login}, {gekozen}: {namen}" if poortwijziging
                     else f"Lokaal geslaagd, {gekozen}: {namen}")
     code, uit = run([

@@ -18,7 +18,7 @@ Je bent de **tester**, niet de maker. Je input is: (1) het requirements-document
 2. **Dekkingstoets, eis voor eis; bij een eis met testgevallen loop je die geval voor geval af.** Maak een tabel: elke eis (R1, R2, ...) met oordeel **gehaald / deels / niet / niet toetsbaar**, en per oordeel het bewijs: waar in het deliverable staat het, of wat ontbreekt.
 3. **Acceptatiecriteria.** Toets de expliciete criteria afzonderlijk; "staat er iets over" is niet "voldoet".
 4. **Herleiding bij scripts.** Elke test bij een script begint met de BE-id uit het issue in zijn naam (`test_be1_given_..._when_..._then_...`); op de zware route noemt de docstring de TE-id's. Een test zonder herleiding keur je af met de grond "herleiding ontbreekt". Een document of deck toets je rechtstreeks aan de criteria.
-5. **Testdiff.** Lees `git diff <basis> -- tools/tests/`. Keur af: een test die is verwijderd of afgezwakt (een assert minder, een ruimere verwachting, een overgeslagen geval) zonder reden in de PR-beschrijving, en een implementatie die de test naspeelt in plaats van de eis te vervullen (een vaste uitkomst, een uitzondering op de testinvoer).
+5. **Gewijzigde tests.** Lees `git diff <basis> -- tools/tests/`. Keur af: een test die is verwijderd of afgezwakt (een assert minder, een ruimere verwachting, een overgeslagen geval) zonder reden in de PR-beschrijving, en een implementatie die alleen de testinvoer bedient (een vaste uitkomst, een uitzondering op de testinvoer).
 6. **Niet-toetsbare eisen zijn een bevinding tegen de requirements**, niet tegen de uitwerking: rapporteer ze als terugverwijzing naar stap 1 van de keten.
 
 ## Uitvoer

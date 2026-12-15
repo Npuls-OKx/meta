@@ -47,7 +47,10 @@ SCRIPT = pathlib.Path(__file__).resolve()
 Runner = Callable[..., "tuple[int, str]"]
 
 EISENMAP_REGEL = re.compile(r"^Eisen: (eisen/\d+-[A-Za-z0-9-]+/)$")
-EISEN_BEGIN = re.compile(r"^\s*Eisen\s*:")
+# Een regel die op een koppeling lijkt: hoofdletters, markdown en onzichtbare tekens vooraan tellen mee.
+EISEN_BEGIN = re.compile(r"^[\s>*_\-\u200b\u200c\u200d\ufeff]*eisen[\s*_]*[:\uff1a]", re.IGNORECASE)
+HTML_COMMENTAAR = re.compile(r"<!--.*?-->", re.DOTALL)
+CODEBLOK = re.compile(r"^ {0,3}(```|~~~).*?^ {0,3}\1[^\n]*$", re.DOTALL | re.MULTILINE)
 LICHTE_ROUTE = "lichte route, geen eisenmap"
 TESTBESTAND = re.compile(r"^tools/tests/test_\w+\.py$")
 SLUITWOORD = re.compile(r"(?<![\w-])(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+#(\d+)(?!\w)", re.IGNORECASE)
@@ -94,9 +97,14 @@ def issues_uit(branch: str | None, pr_beschrijving: str | None) -> list[int]:
     return sorted(nummers)
 
 
+def zichtbare_tekst(issuetekst: str | None) -> str:
+    """De issuetekst zonder HTML-commentaar en codeblokken: wat een lezer als tekst ziet."""
+    return CODEBLOK.sub("", HTML_COMMENTAAR.sub("", issuetekst or ""))
+
+
 def eisenmap_uit(issuetekst: str | None) -> str | None:
-    """Het pad uit de eerste regel die in haar geheel `Eisen: eisen/<nr>-<naam>/` is, anders None."""
-    for regel in (issuetekst or "").splitlines():
+    """Het pad uit de eerste zichtbare regel die in haar geheel `Eisen: eisen/<nr>-<naam>/` is, anders None."""
+    for regel in zichtbare_tekst(issuetekst).splitlines():
         m = EISENMAP_REGEL.match(regel.rstrip())
         if m:
             return m.group(1)
@@ -105,7 +113,7 @@ def eisenmap_uit(issuetekst: str | None) -> str | None:
 
 def eisenregels_buiten_patroon(issuetekst: str | None) -> list[str]:
     """Regels die met `Eisen:` beginnen en niet in het patroon passen."""
-    return [r.strip() for r in (issuetekst or "").splitlines()
+    return [r.strip() for r in zichtbare_tekst(issuetekst).splitlines()
             if EISEN_BEGIN.match(r) and not EISENMAP_REGEL.match(r.rstrip())]
 
 
@@ -593,10 +601,13 @@ class Koppeling:
                           f"voor de zware route, of haal haar weg voor de lichte route")
             elif mappen:
                 self.fout(f"eisenmap {mappen[0]} staat in de commit, maar het issue heeft geen regel `Eisen:`; "
-                          f"zet de regel terug, de zware route valt niet stil weg")
+                          f"zet de regel terug voor de zware route")
             elif licht_toegestaan:
-                self.licht = True
-                return True
+                spoor = self.spoor_van_zware_route(run)
+                if spoor is None:
+                    self.licht = True
+                    return True
+                self.fout(spoor)
             else:
                 self.fout("geen regel `Eisen: eisen/<nr>-<naam>/` in de issuetekst; een vingerafdruk, "
                           "tegenlezing of goedkeuring hoort bij de zware route")
@@ -629,6 +640,18 @@ class Koppeling:
             elif not (self.map / pad).is_file():
                 self.fout(f"testbestand {pad} staat niet in de commit")
         return not self.meldingen
+
+    def spoor_van_zware_route(self, run: Runner) -> str | None:
+        """Een melding als een comment een tegenlezing, goedkeuring of verloopregel draagt, anders None."""
+        comments, fout = haal_comments(self.nummer, run)
+        if comments is None:
+            return f"comments niet op te halen via gh: {_eenregelig(fout)}"
+        for c in comments:
+            for r in _regels(c):
+                if TEGENLEZING.match(r) or GOEDKEURING.match(r) or r.strip() == "## Aftekening":
+                    return (f"het issue heeft geen regel `Eisen:`, maar een comment draagt een spoor van de zware "
+                            f"route ({r.strip()[:40]}); zet de regel terug voor de zware route")
+        return None
 
     def testgevallen(self) -> dict[str, list[str]]:
         gevonden: dict[str, list[str]] = {}

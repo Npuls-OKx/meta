@@ -57,13 +57,12 @@ Een criterium is toetsbaar: twee mensen komen er los van elkaar tot hetzelfde oo
 
 **Stopmoment 1.** Zonder akkoord op de criteria geen plan en geen uitwerking.
 
-Bij de criteria levert [`business-analyse-okx`](../business-analyse-okx/SKILL.md) de business-eisen `BE-n` met een MoSCoW-prioriteit, elk herleid naar een criterium, in het issue onder de kop `Business-eisen`.
+Bij de criteria levert [`business-analyse-okx`](../business-analyse-okx/SKILL.md) de business-eisen `BE-n` met een prioriteit volgens MoSCoW (Must, Should, Could, Won't), elk herleid naar een criterium, in het issue onder de kop `Business-eisen`.
 
-**Route.** Bij het akkoord op de criteria stelt de agent de route voor en kiest de opdrachtgever.
+**Route.** Bij het akkoord op de criteria stelt de agent de route voor en kiest de opdrachtgever. Wanneer de agent zwaar voorstelt, staat in [`okx-eisenketen`](../okx-eisenketen/SKILL.md#keuze).
 
 | | Licht, de standaard | Zwaar, op keuze |
 |---|---|---|
-| Wanneer | al het werk | een wijziging aan de poort, aan beveiliging of aan een specificatie die buiten OKx wordt gebruikt |
 | Eisen | business-eisen in het issue | business-, functionele en technische eisen in een eisenmap, via [`okx-eisenketen`](../okx-eisenketen/SKILL.md) |
 | Testgevallen | bij een script, per business-eis, met de BE-id in de testnaam; een document of deck toetst de reviewer aan de criteria | per technische eis, vergrendeld met een vingerafdruk en twee tegenlezingen |
 | Koppeling | geen | de regel `Eisen: eisen/<nr>-<naam>/` in het issue |
@@ -114,7 +113,7 @@ De maker kiest vooraf de lezerspersona bij het deliverable; afleiden uit de cont
 
 Daarna de **onafhankelijke review, eigen sporen, verse contexten**. Geef elke reviewer alleen het issue met de criteria, het deliverable en zijn skill; niet de makende conversatie. De opdracht volgt [`samenwerken`](../../rules/samenwerken.md).
 
-- **Tester**: [`okx-requirements-tester`](../okx-requirements-tester/SKILL.md) loopt de testgevallen geval-voor-geval af; bij scripts en valideerbare definities zijn dat de gevallen van [`okx-test-persona`](../okx-test-persona/SKILL.md). Hij toetst ook de diff op `tools/tests/` en keurt een afgezwakte of verwijderde test zonder reden af, net als een implementatie die de test naspeelt.
+- **Tester**: [`okx-requirements-tester`](../okx-requirements-tester/SKILL.md) loopt de testgevallen geval-voor-geval af; bij scripts en valideerbare definities zijn dat de gevallen van [`okx-test-persona`](../okx-test-persona/SKILL.md). Hij toetst ook de gewijzigde tests in `tools/tests/` en keurt een afgezwakte of verwijderde test zonder reden af, net als een implementatie die alleen de testinvoer bedient.
 - **Specialist**: [`okx-semantiek-review`](../okx-semantiek-review/SKILL.md) voor de vakinhoudelijke en semantische toets; bij tooling- of structuurwerk kan [`architecture-review`](../architecture-review/SKILL.md) de specialist zijn.
 - **Schrijfstijl**: [`okx-schrijfstijl-review`](../okx-schrijfstijl-review/SKILL.md) toetst elk tekstueel deliverable op de schrijfstijl-rule en de stijl-lessen; blokkerend op leestekens, kern en aard-niet-stand.
 
@@ -381,7 +380,7 @@ Kort, in de PR-beschrijving. GitHub is de bron; geen extra bestanden.
 ## De vorm van een issue
 
 `.github/ISSUE_TEMPLATE/okx-issue.md` is de enige vorm; daarnaast staat een blanco issue open.
-Acht koppen, elk een label, en elke kop die niet van toepassing is vervalt.
+Elke kop is een label; een kop die niet van toepassing is vervalt.
 
 | Kop | Wanneer hij vervalt |
 |---|---|
