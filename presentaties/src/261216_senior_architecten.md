@@ -35,14 +35,44 @@ Sleutelwoorden: top down, bottom up, koppelvlakontwerp
 ### Pitch (Hans)
 OKx levert koppelvlakspecificaties voor de onderwijslogistiek in het mbo. In een kwartier laten we zien wat daarvoor nodig is. Van boven komt wat de sector wil, van onder wat instellingen en leveranciers al hebben. Die twee komen samen in het koppelvlakontwerp, de solutionarchitectuur.
 ### Inhoud (Niek)
-De drie pillen zijn de verhaallijn van het deck: eerst top down de route door de product breakdown (slide 4 tot en met 15), dan bottom up de druk van onderop, de werkwijze, een gap-fit en de terugkoppeling (slide 17 tot en met 20) en de opbrengst (slide 21). Daarna de werkwijze en de uitdagingen.
+De drie pillen zijn de verhaallijn van het deck: eerst top down de route door de product breakdown (slide 5 tot en met 16), dan bottom up de druk van onderop, de werkwijze, een gap-fit en de terugkoppeling (slide 18 tot en met 21) en de opbrengst (slide 22). Daarna de werkwijze en de uitdagingen.
 Bron: architecture/product-breakdown/README.md
 Bron: project/sectorketen-viewpoint.md
 -->
 
 ---
 
-<!-- 2. CONTEXT -->
+<!-- 2. KERNPUNTEN -->
+<div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
+
+<div class="fill">
+
+# Kernpunten
+
+<div style="display:flex;flex-direction:column;gap:0.55rem;margin-top:0.5rem;">
+<div style="display:flex;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.55rem 0.9rem;"><span style="font-size:1.7rem;color:#874B83;display:flex;flex:none;"><carbon-link /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#874B83;">onze aanpak</div><div style="font-size:0.98rem;font-weight:700;color:var(--np-ink);line-height:1.25;">Van sectorwens tot koppelvlak, en elke stap blijft traceerbaar</div></div></div>
+<div style="display:flex;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.55rem 0.9rem;"><span style="font-size:1.7rem;color:#2D5B8A;display:flex;flex:none;"><carbon-arrows-vertical /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#2D5B8A;">zo zien wij het</div><div style="font-size:0.98rem;font-weight:700;color:var(--np-ink);line-height:1.25;">Top down wat de sector wil, bottom up wat er al draait, samen in het koppelvlakontwerp</div></div></div>
+<div style="display:flex;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.55rem 0.9rem;"><span style="font-size:1.7rem;color:#0F7A5C;display:flex;flex:none;"><carbon-code /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0F7A5C;">zo werken wij</div><div style="font-size:0.98rem;font-weight:700;color:var(--np-ink);line-height:1.25;">Architecture as code: open in GitHub, uitgewerkt met agents, getoetst door mensen</div></div></div>
+<div style="display:flex;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.55rem 0.9rem;"><span style="font-size:1.7rem;color:#DD784B;display:flex;flex:none;"><carbon-growth /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DD784B;">kansen</div><div style="font-size:0.98rem;font-weight:700;color:var(--np-ink);line-height:1.25;">Dezelfde werkwijze kan het bredere programma dragen</div></div></div>
+</div>
+
+<div class="np-bottomline">Een aanpak die van sectorwens tot koppelvlak traceerbaar blijft</div>
+
+</div>
+
+<!--
+Kernzin: Een aanpak die van sectorwens tot koppelvlak traceerbaar blijft
+Sleutelwoorden: aanpak, top down, bottom up, architecture as code, kansen
+### Pitch (Hans)
+Vier dingen om mee te nemen. Wij hebben een aanpak die van sectorwens tot koppelvlak loopt, en waarin elke stap traceerbaar blijft. Zo zien wij het: van boven wat de sector wil, van onder wat er al draait, en die twee komen samen in het koppelvlakontwerp. Zo werken wij: alles open in GitHub, uitgewerkt met agents en getoetst door mensen. En we zien kansen voor het bredere programma, want deze werkwijze is niet aan OKx gebonden.
+### Inhoud (Niek)
+De vier punten volgen de delen van het deck: de route door de product breakdown (slide 5 tot en met 16), bottom up (slide 17 tot en met 22), de werkwijze (slide 24 tot en met 26) en de afsluitende vraag.
+Bron: dit deck
+-->
+
+---
+
+<!-- 3. CONTEXT -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill" style="padding: 1rem 2.4rem;">
@@ -83,7 +113,7 @@ Bron: https://mbodigitaal.nl/mosa/
 
 ---
 
-<!-- 3. DOMEINARCHITECTUUR -->
+<!-- 4. DOMEINARCHITECTUUR -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -116,7 +146,7 @@ Sleutelwoorden: domeinarchitectuur, wat wil de sector, complexe wensen
 ### Pitch (Hans)
 Tussen sectorarchitectuur en solutionarchitectuur hoort een architectuur die zegt wat het onderwijsdomein precies wil. Die is er vandaag niet, of niemand heeft haar geregeld. De sector heeft ambitie en referentie, de instellingen hebben systemen, maar de vraag "wat wil de sector?" staat nergens zo precies dat een leverancier ertegen kan bouwen. En de wensen zijn complex en vaak ongedefinieerd: onderwijsflexibilisering met negen leerroutes, de visie en missie van elke instelling, leven lang ontwikkelen.
 ### Inhoud (Niek)
-De trap volgt dezelfde indeling als slide 2. De domeinarchitectuur is gestippeld: zij ontbreekt in de sector, of is niet belegd. Zonder haar vult elke koppeling haar zelf in, met maatwerk als gevolg. OKx vult haar in zover de koppelvlakspecificaties dat nodig hebben; het beheer erna is een vraag aan de sector (zie het besluit in project/sectorketen-viewpoint.md).
+De trap volgt dezelfde indeling als slide 3. De domeinarchitectuur is gestippeld: zij ontbreekt in de sector, of is niet belegd. Zonder haar vult elke koppeling haar zelf in, met maatwerk als gevolg. OKx vult haar in zover de koppelvlakspecificaties dat nodig hebben; het beheer erna is een vraag aan de sector (zie het besluit in project/sectorketen-viewpoint.md).
 Onderwijsflexibilisering: de negen Npuls-leerroutes in drie groepen, standaard route (regulier, temporiseren, versnellen), personaliseren diplomaroute (binnen de instelling, buiten de instelling binnen de sector, over sectoren heen) en modulair studeren (vrije keuze, bundelen, stapelen).
 Elke wens brengt eisen mee die regulier onderwijs niet kent: een student bij meer dan een instelling, een resultaat per leeruitkomst, een rooster dat met de keuze meebeweegt.
 Bron: presentaties/src/public/platen/leerroutes.png (Npuls)
@@ -125,7 +155,7 @@ Bron: architecture/product-breakdown/README.md, sectie Overzicht
 
 ---
 
-<!-- 4. PRODUCT BREAKDOWN -->
+<!-- 5. PRODUCT BREAKDOWN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div style="position: absolute; inset: 0; display: flex; gap: 0.8rem; padding: 0.6rem 1rem 0.6rem 0.8rem;">
@@ -145,14 +175,14 @@ Sleutelwoorden: product breakdown, eindproduct, route
 Dit is de kaart van alles wat OKx maakt. Onderaan in het groen staat wat OKx oplevert: de koppelvlakspecificaties, met de OEAPI-profielen, de adoptiedocumenten en de conformiteitstesten. Alles erboven is nodig om daar te komen. We lopen de route nu van boven naar beneden af, in zeven stappen.
 ### Inhoud (Niek)
 Vlakken: domeinarchitectuur (paars) beschrijft het onderwijsdomein zelf, solutionarchitectuur (blauw) is het koppelvlakontwerp, het eindproduct (groen) is wat leveranciers en instellingen krijgen. Bovenaan los van de vlakken de kaders: PoC-inbreng, leerroutes, persona's, MORA en de bestaande maatwerkkoppelingen van leveranciers. Links projectmanagement. Doorgetrokken pijlen tonen welk product de inhoud levert voor een ander; het getal rechtsboven in een vak is de prioriteit.
-De route in zeven stappen, slide 5 tot en met 13: leerroutes en persona's, leerroute scenario, leerroute scenario uitwerking, informatiemodel met begrippenlijst, interactieketens, bouwblokken, koppelvlakspecificatie.
+De route in zeven stappen, slide 6 tot en met 14: leerroutes en persona's, leerroute scenario, leerroute scenario uitwerking, informatiemodel met begrippenlijst, interactieketens, bouwblokken, koppelvlakspecificatie.
 Plaat: presentaties/src/public/platen/product-breakdown.svg, versie 0.2.0 (gelijk aan architecture/product-breakdown/img/product-breakdown-v0.2.0.svg).
 Bron: architecture/product-breakdown/README.md
 -->
 
 ---
 
-<!-- 5. LEERROUTES EN PERSONA'S -->
+<!-- 6. LEERROUTES EN PERSONA'S -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-leerroutes-personas-overzicht.svg" class="pb-overzicht" />
@@ -206,7 +236,7 @@ De verdieping rechts komt uit de studentjourney van de persona (elf stappen). Dr
 - Aanmelden: Jochem meldt zich aan met de juiste vooropleiding.
 - Inschrijven: Jochem voert een intakegesprek en krijgt een bewijs van inschrijving.
 - Kiezen keuzedelen: Jochem kiest keuzedelen die passen binnen zijn traject.
-De instelling komt terug op slide 6, bij het leerroute scenario, met de detaillering van de intake.
+De instelling komt terug op slide 7, bij het leerroute scenario, met de detaillering van de intake.
 Bron: architecture/docs/specificatie/leerroute-uitwerking/doc/persona_jochem.md
 Bron: presentaties/src/public/platen/leerroutes.png, jochem.png (Npuls)
 Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam leerroutes-personas "Leerroutes+Persona's" --rand 70 50 --verhouding 4.6
@@ -215,7 +245,7 @@ Uitvoer: presentaties/src/public/platen/product-breakdown-leerroutes-personas.sv
 
 ---
 
-<!-- 6. LEERROUTE SCENARIO -->
+<!-- 7. LEERROUTE SCENARIO -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-leerroute-scenario-overzicht.svg" class="pb-overzicht" />
@@ -253,7 +283,7 @@ De onderste rij is de BOPSI-detaillering (beleid, organisatie, proces, systeem, 
 - Beleid: het instellingsbeleid bepaalt wanneer een student zijn keuzedeel aanmeldt: bij de intake, definitief of voorlopig, of pas als de keuzedeelruimte nadert (procesbeeld, beslissing 8).
 - Organisatie: de SLB'er uit het team onderwijsbegeleiding voert de intake met Jochem.
 - Proces: oriënteren, aanmelden, intake en plaatsen (fase 3, student journey stap 1 tot en met 4).
-- Systeem: de voorziening voor centraal aanmelden, de intake en de kernregistratie (KRS); de KRS wordt bron voor persoon en plaatsing. De leerroute-uitwerking noemt hier nog het intakesysteem; in de interactieketen student-instroom (slide 9) is de intake een toestandswijziging binnen de KRS.
+- Systeem: de voorziening voor centraal aanmelden, de intake en de kernregistratie (KRS); de KRS wordt bron voor persoon en plaatsing. De leerroute-uitwerking noemt hier nog het intakesysteem; in de interactieketen student-instroom (slide 10) is de intake een toestandswijziging binnen de KRS.
 - Informatie: Persoon, opleidingsverbintenis en opleidingsprogramma-verbintenis, en een eerste plaatsingsgroep.
 In de leerroute-uitwerking van leerroute 2 staat dezelfde indeling als tabel "Randvoorwaarden, negen concern-dimensies"; voor leerroute 1 is ze verdeeld over de fasen.
 Bron: presentaties/src/261113_meekijksessie.md, slide "Jochem: één opleiding"
@@ -262,7 +292,7 @@ Bron: architecture/docs/specificatie/leerroute-uitwerking/doc/leerroute-uitwerki
 
 ---
 
-<!-- 7. LEERROUTE SCENARIO UITWERKING -->
+<!-- 8. LEERROUTE SCENARIO UITWERKING -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-scenario-uitwerking-overzicht.svg" class="pb-overzicht" />
@@ -295,7 +325,7 @@ Sleutelwoorden: uitwerking, processtap, objecttype, toestand, uitwisseling
 Daarna gaan we per stap in detail. Links een processtap: de onderwijsontwerper maakt de opleiding van Jochem planbaar, en we zien welke gegevens er ontstaan en in welke toestand. Rechts een uitwisseling: na de intake stuurt de voorziening voor centraal aanmelden Jochem en zijn verbintenissen naar de kernregistratie van de school. Zo'n uitwisseling is precies waar een koppelvlak nodig is. Dat is de brug naar de interactieketens.
 ### Inhoud (Niek)
 Links regel F2-01 uit de voorbeelduitwerking van Jochem: rol onderwijsontwerper, processtap "specificatie aanvullen tot planbare specificatie", drie lagen specificatie (opleidingsprogramma, onderwijseenheid, leeronderdeel), alle in de toestand planbaar.
-Rechts regel F3-07, een uitwisselingsstap: van de Voorziening Centraal Aanmelden (CAMBO) naar het Kernregistratie systeem studenten (KRS) gaan de inschrijving, de persoon Jochem (met de rol student) en zijn verbintenissen op opleiding en opleidingsprogramma, in de toestand ingeschreven. De stroom staat op hoofdplaat 1.7.2 zonder koppelingspecificatie. In de interactieketen student-instroom wordt dit IS-SI-01 (slide 9 en 11).
+Rechts regel F3-07, een uitwisselingsstap: van de Voorziening Centraal Aanmelden (CAMBO) naar het Kernregistratie systeem studenten (KRS) gaan de inschrijving, de persoon Jochem (met de rol student) en zijn verbintenissen op opleiding en opleidingsprogramma, in de toestand ingeschreven. De stroom staat op hoofdplaat 1.7.2 zonder koppelingspecificatie. In de interactieketen student-instroom wordt dit IS-SI-01 (slide 10 en 12).
 Op het beeld is de toelichting onder de regel weggesneden; die staat in de bron.
 De uitwerking levert de functionele eisen per uitwisseling. Ze wordt getoetst tegen de informatiemodelplaat en de hoofdplaat (skill okx-leerroute-uitwerking-model).
 Bron: presentaties/src/public/platen/jochem-f2-01-planbaar.png
@@ -304,7 +334,7 @@ Bron: architecture/model/informatiemodel/img/regels/f3-07-cambo-stuurt-inschrijv
 
 ---
 
-<!-- 8. INFORMATIEMODEL EN BEGRIPPENLIJST -->
+<!-- 9. INFORMATIEMODEL EN BEGRIPPENLIJST -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-informatiemodel-overzicht.svg" class="pb-overzicht" />
@@ -355,7 +385,7 @@ Bron: presentaties/src/public/platen/informatiemodel-v0.2.jpg
 
 ---
 
-<!-- 9. INTERACTIEKETENS: DE PLAAT -->
+<!-- 10. INTERACTIEKETENS: DE PLAAT -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-interactieketens-overzicht.svg" class="pb-overzicht" />
@@ -393,7 +423,7 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/README.md,
 
 ---
 
-<!-- 10. INTERACTIEKETENS: DE VOLGORDE -->
+<!-- 11. INTERACTIEKETENS: DE VOLGORDE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-interactieketens-overzicht.svg" class="pb-overzicht" />
@@ -474,7 +504,7 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/README.md,
 
 ---
 
-<!-- 11. BOUWBLOKKEN: INTERACTIE, DIENST, OPERATIE -->
+<!-- 12. BOUWBLOKKEN: INTERACTIE, DIENST, OPERATIE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-bouwblokken-overzicht.svg" class="pb-overzicht" />
@@ -536,7 +566,7 @@ Bron: img/diensten-is-si-01.svg (branch 386), gekopieerd als presentaties/src/pu
 
 ---
 
-<!-- 12. VAN BEGRIP TOT BERICHT -->
+<!-- 13. VAN BEGRIP TOT BERICHT -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-bouwblokken-overzicht.svg" class="pb-overzicht" />
@@ -568,7 +598,7 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.m
 
 ---
 
-<!-- 13. BOUWBLOKKEN: BERICHT EN INFORMATIEMODEL -->
+<!-- 14. BOUWBLOKKEN: BERICHT EN INFORMATIEMODEL -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-bouwblokken-overzicht.svg" class="pb-overzicht" />
@@ -659,7 +689,7 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/voorbeeldp
 
 ---
 
-<!-- 14. KOPPELVLAKSPECIFICATIE -->
+<!-- 15. KOPPELVLAKSPECIFICATIE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-koppelvlakspecificatie-overzicht.svg" class="pb-overzicht" />
@@ -719,7 +749,7 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/README.md,
 
 ---
 
-<!-- 15. OEAPI-PROFIELEN -->
+<!-- 16. OEAPI-PROFIELEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-oeapi-profielen-overzicht.svg" class="pb-overzicht" />
@@ -783,7 +813,7 @@ Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam oeapi-profiele
 
 ---
 
-<!-- 16. TUSSENBLAD BOTTOM UP -->
+<!-- 17. TUSSENBLAD BOTTOM UP -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide6.PNG);"></div>
 
 <div style="position:absolute;left:38%;right:5%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:1;color:#fff;">
@@ -800,7 +830,7 @@ Tot nu toe de route van bovenaf. Nu de andere kant: wat er bij instellingen en l
 
 ---
 
-<!-- 17. DRUK VAN ONDEROP -->
+<!-- 18. DRUK VAN ONDEROP -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -836,7 +866,7 @@ Bron: gesprekken werkgroep en kerngroep techniek; architecture/docs/leveranciers
 
 ---
 
-<!-- 18. BOTTOM UP IN DE WERKWIJZE -->
+<!-- 19. BOTTOM UP IN DE WERKWIJZE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -867,7 +897,7 @@ Bron: architecture/docs/leveranciersinbreng/README.md en prompt-1/2/3
 
 ---
 
-<!-- 19. GAP-FIT VOORBEELD -->
+<!-- 20. GAP-FIT VOORBEELD -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -939,7 +969,7 @@ Bron: architecture/docs/leveranciersinbreng/prompt-1/2/3; architecture/docs/spec
 
 ---
 
-<!-- 20. TERUGKOPPELING -->
+<!-- 21. TERUGKOPPELING -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -976,13 +1006,13 @@ Sleutelwoorden: terugkoppeling, domeinarchitectuur, solutionarchitectuur, scenar
 ### Pitch (Hans)
 Wat doen we met de uitkomst? Elke signalering gaat terug de keten in. Soms ligt het antwoord in de domeinarchitectuur: dan passen we een scenario aan, en dat werkt door naar beneden. Soms passen we een interactieketen of een interactie direct aan. En soms ligt het bij de standaard, en geven we een signaal aan OEAPI. De uitdaging is de balans: te dicht bij wat er draait en je legt het verleden vast, te ver ervan af en niemand bouwt het.
 ### Inhoud (Niek)
-Een eis sneuvelt niet omdat een standaard hem niet toestaat: zo een verschil is een signalering richting de standaard (AGENTS.md, principes). Een scenario-aanpassing loopt via de leerroute-uitwerking en de interactieketens weer naar de koppelvlakspecificatie; dankzij de traceerbaarheid van slide 13 is te zien welke specificaties een wijziging raakt.
+Een eis sneuvelt niet omdat een standaard hem niet toestaat: zo een verschil is een signalering richting de standaard (AGENTS.md, principes). Een scenario-aanpassing loopt via de leerroute-uitwerking en de interactieketens weer naar de koppelvlakspecificatie; dankzij de traceerbaarheid van slide 14 is te zien welke specificaties een wijziging raakt.
 Bron: AGENTS.md; architecture/docs/specificatie/leerroute-uitwerking/README.md
 -->
 
 ---
 
-<!-- 21. OPBRENGST -->
+<!-- 22. OPBRENGST -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -1007,12 +1037,12 @@ Sleutelwoorden: traceerbaar, consistente taal, top down en bottom up, versie, he
 ### Pitch (Hans)
 Wat levert dit op? Het is veel werk: elke stap vastleggen en elke naam bewaken. Maar je krijgt er een ontwerp voor terug dat traceerbaar is van sectorwens tot veld, met een taal, waarin wat er al is een plek krijgt, met een versie per product, herbruikbaar per keten, en open en toetsbaar voor iedereen. Dat zijn precies de eisen aan een project van deze omvang.
 ### Inhoud (Niek)
-De zes kaarten vatten slide 4 tot en met 20 samen: traceerbaar (slide 12 en 13), consistente taal (begrippenlijst en informatiemodel, slide 8 en 12), top down en bottom up (slide 17 tot en met 20), versie per product (slide 14), herbruikbaar (de mal, slide 15), open en toetsbaar (GitHub en conformiteitstest).
+De zes kaarten vatten slide 5 tot en met 21 samen: traceerbaar (slide 13 en 14), consistente taal (begrippenlijst en informatiemodel, slide 9 en 13), top down en bottom up (slide 18 tot en met 21), versie per product (slide 15), herbruikbaar (de mal, slide 16), open en toetsbaar (GitHub en conformiteitstest).
 -->
 
 ---
 
-<!-- 22. TUSSENBLAD REALISATIE -->
+<!-- 23. TUSSENBLAD REALISATIE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide6.PNG);"></div>
 
 <div style="position:absolute;left:38%;right:5%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:1;color:#fff;">
@@ -1029,7 +1059,7 @@ Hoe realiseer je dit, voor alle projecten tegelijk? Wij noemen OKx een architect
 
 ---
 
-<!-- 23. AGENTISCH WERKEN -->
+<!-- 24. AGENTISCH WERKEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -1064,57 +1094,56 @@ Bron: presentaties/src/261113_meekijksessie.md; .agents/README.md; AGENTS.md
 
 ---
 
-<!-- 24. GITHUB -->
+<!-- 25. GITHUB -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
 
 # GitHub
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:0.4rem;">
-<div style="background:#fff;border-top:4px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#874B83;display:flex;"><carbon-book /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">meta: de kennisbank</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">concepten, model, eisen, werkwijze en het harnas van de agents</div></div>
-<div style="background:#fff;border-top:4px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#0F7A5C;display:flex;"><carbon-document /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Public: de artefacten</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">koppelvlakspecificaties, begrippen en besluiten, met releases</div></div>
+<div style="display:flex;align-items:center;gap:0.35rem;margin-top:0.4rem;">
+<div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-task /></div><div style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Issues</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">elke vraag of wens een issue</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-flag /></div><div style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Milestone</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">gegroepeerd naar een release</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-edit /></div><div style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Uitwerken</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">branch en pull request</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-view /></div><div style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Reviewen</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">mens en agent toetsen</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-tag /></div><div style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Releasen</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">product met versie</div></div>
 </div>
 
-<div style="display:flex;align-items:center;gap:0.35rem;margin-top:0.9rem;">
-<div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-flag /></div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);">Milestone</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">herleidbaar naar het doel</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-task /></div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);">Issue</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">story en criteria</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-branch /></div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);">Branch</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">een per issue</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-pull-request /></div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);">Pull request</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">review en aftekening</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-tag /></div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);">Release</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">versie per product</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:0.8rem;">
+<div style="background:#FBE5D8;border-left:5px solid #DD784B;padding:0.5rem 0.8rem;">
+<div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DD784B;">voorbeeld: milestone</div>
+<div style="font-weight:700;font-size:0.95rem;color:var(--np-ink);">Leerroute-uitwerking v0.1.0</div>
+<div style="font-size:0.72rem;color:var(--np-dark-gray);margin-top:0.15rem;">de issues die samen deze release opleveren; 11 van 30 gesloten</div>
+<div style="display:flex;align-items:center;gap:0.4rem;margin-top:0.5rem;font-size:0.76rem;font-weight:700;color:var(--np-ink);"><span style="color:#0F7A5C;display:flex;font-size:1.1rem;"><carbon-link /></span>Elke wijziging herleidbaar, opvraagbaar en traceerbaar</div>
+</div>
+<div>
+<div class="eyebrow" style="margin:0 0 0.2rem;font-size:0.64rem;">Producten en versies</div>
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5E7EB;padding:0.18rem 0;"><span style="font-size:0.72rem;font-weight:600;color:var(--np-ink);">Product breakdown</span><span style="font-family:monospace;font-size:0.68rem;padding:0 0.45rem;border-radius:999px;background:#0F7A5C1F;color:#0F7A5C;font-weight:700;">v0.2.0</span></div><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5E7EB;padding:0.18rem 0;"><span style="font-size:0.72rem;font-weight:600;color:var(--np-ink);">Hoofdplaat informatiestromen</span><span style="font-family:monospace;font-size:0.68rem;padding:0 0.45rem;border-radius:999px;background:#0F7A5C1F;color:#0F7A5C;font-weight:700;">v1.7.2</span></div><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5E7EB;padding:0.18rem 0;"><span style="font-size:0.72rem;font-weight:600;color:var(--np-ink);">Informatiemodel</span><span style="font-family:monospace;font-size:0.68rem;padding:0 0.45rem;border-radius:999px;background:#0F7A5C1F;color:#0F7A5C;font-weight:700;">v0.3.0</span></div><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5E7EB;padding:0.18rem 0;"><span style="font-size:0.72rem;font-weight:600;color:var(--np-ink);">Mapping op OEAPI</span><span style="font-family:monospace;font-size:0.68rem;padding:0 0.45rem;border-radius:999px;background:#0F7A5C1F;color:#0F7A5C;font-weight:700;">v0.3.0</span></div><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5E7EB;padding:0.18rem 0;"><span style="font-size:0.72rem;font-weight:600;color:var(--np-ink);">Koppelvlakspecificatie</span><span style="font-family:monospace;font-size:0.68rem;padding:0 0.45rem;border-radius:999px;background:#0F7A5C1F;color:#0F7A5C;font-weight:700;">v0.0.1</span></div><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5E7EB;padding:0.18rem 0;"><span style="font-size:0.72rem;font-weight:600;color:var(--np-ink);">Leerroute-uitwerking</span><span style="font-family:monospace;font-size:0.68rem;padding:0 0.45rem;border-radius:999px;background:#DD784B1F;color:#DD784B;font-weight:700;">v0.1.0 in uitwerking</span></div>
+</div>
 </div>
 
-<div style="display:flex;gap:0.4rem;margin-top:0.9rem;">
-<div style="flex:1;background:#874B831A;padding:0.35rem 0.6rem;text-align:center;"><span style="font-size:1.25rem;font-weight:700;color:#874B83;">518</span> <span style="font-size:0.74rem;font-weight:600;color:var(--np-ink);">issues</span></div>
-<div style="flex:1;background:#2D5B8A1A;padding:0.35rem 0.6rem;text-align:center;"><span style="font-size:1.25rem;font-weight:700;color:#2D5B8A;">177</span> <span style="font-size:0.74rem;font-weight:600;color:var(--np-ink);">pull requests gemerged</span></div>
-<div style="flex:1;background:#0F7A5C1A;padding:0.35rem 0.6rem;text-align:center;"><span style="font-size:1.25rem;font-weight:700;color:#0F7A5C;">34</span> <span style="font-size:0.74rem;font-weight:600;color:var(--np-ink);">milestones</span></div>
-</div>
-
-<div class="np-bottomline">Alles ligt vast in GitHub, open voor instellingen en leveranciers</div>
+<div class="np-bottomline">Van issue tot release, en elke wijziging blijft terug te vinden</div>
 
 </div>
 
 <!--
-Kernzin: Alles ligt vast in GitHub, open voor instellingen en leveranciers
-Sleutelwoorden: meta, Public, milestone, issue, pull request, release, versiebeheer
+Kernzin: Van issue tot release, en elke wijziging blijft terug te vinden
+Sleutelwoorden: issue, milestone, release, review, versie, traceerbaar
 ### Pitch (Hans)
-Waar ligt dit allemaal? In GitHub, open voor iedereen. In meta de kennisbank, in Public de artefacten waar leveranciers tegen bouwen. Elk stuk werk loopt dezelfde weg: een milestone, een issue met story en criteria, een branch, een pull request met review, en een release met een versie. Een leverancier kan elke wijziging terugvinden, en zijn eigen agent kan alles lezen.
+Hoe ziet dat er in GitHub uit? We beginnen met issues: elke vraag, wens of bevinding wordt er een. Die groeperen we tot milestones, meestal rond de release van een van onze producten. Het doel nu is de leerroute-uitwerking versie 0.1.0. Die werken we uit, we reviewen, en we brengen hem uit. Elke wijziging is daardoor herleidbaar, op te vragen en traceerbaar. Rechts de producten die al een versie hebben.
 ### Inhoud (Niek)
-Cijfers op 15 december 2026 uit GitHub: meta 428 issues, 141 gemergde pull requests, 25 milestones; Public 90 issues, 36 gemergde pull requests, 9 milestones. Opgeteld 518, 177 en 34. Releases in Public per product, bijvoorbeeld Koppelvlakspecificatie v0.0.1 en v0.0.2. Versiebeleid: alles blijft 0.0.x tot de eerste beta.
-De vastlegging is overdraagbaar: dezelfde inrichting werkt voor een ander programma.
-Bron: gh issue list en gh pr list op Npuls-OKx/meta en Npuls-OKx/Public, 15 december 2026
+Milestone "Leerroute-uitwerking v0.1.0" in Npuls-OKx/meta: 30 issues, 11 gesloten op 15 december 2026. Versies: product breakdown v0.2.0 (architecture/product-breakdown), hoofdplaat v1.7.2, informatiemodel v0.3.0 en mapping op OEAPI v0.3.0 (architecture/model/bron/versiemanifest.json), koppelvlakspecificatie v0.0.1 in Public (augustus 2026; v0.0.2 staat als concept). Versiebeleid: alles blijft 0.0.x of 0.x tot de eerste beta.
+Bron: gh issue list --milestone; architecture/model/bron/versiemanifest.json; Npuls-OKx/Public releases
 -->
 
 ---
 
-<!-- 25. UITDAGINGEN -->
+<!-- 26. UITDAGINGEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
 
 # Uitdagingen
 
-<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.7rem;margin-top:0.5rem;">
-<div style="background:#fff;border-top:4px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#874B83;display:flex;"><carbon-help /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Domeinarchitectuur</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">wat de sector wil is vaak niet gedefinieerd, terwijl alles daarop leunt</div></div>
-<div style="background:#fff;border-top:4px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#DD784B;display:flex;"><carbon-calendar /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Planning en roadmap</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">nodig 4,9 tot 6,9 fte voor leerroute 1 en 2 in Q1 2027, beschikbaar 2,8 fte</div></div>
-<div style="background:#fff;border-top:4px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#2D5B8A;display:flex;"><carbon-education /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Onboarding</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">een nieuwe werkwijze met agents en GitHub vraagt tijd van iedereen die meedoet</div></div>
-<div style="background:#fff;border-top:4px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#0F7A5C;display:flex;"><carbon-locked /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Vertrouwelijkheid</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">bottom up werkt alleen als partijen erop vertrouwen dat hun gegevens veilig zijn</div></div>
+<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:0.8rem;margin-top:0.3rem;align-items:start;">
+<img src="/platen/status-nu.svg" style="width:100%;border:1px solid #E5E7EB;" />
+<div style="display:flex;flex-direction:column;gap:0.35rem;"><div style="background:#fff;border-left:4px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.3rem 0.6rem;"><div style="display:flex;align-items:center;gap:0.4rem;"><span style="font-size:1.1rem;color:#DD784B;display:flex;"><carbon-stamp /></span><span style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Bekrachtiging</span></div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">nog niets bekrachtigd; het werk beweegt tussen status 1 en 4</div></div><div style="background:#fff;border-left:4px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.3rem 0.6rem;"><div style="display:flex;align-items:center;gap:0.4rem;"><span style="font-size:1.1rem;color:#874B83;display:flex;"><carbon-help /></span><span style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Domeinarchitectuur</span></div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">wat de sector wil is vaak niet gedefinieerd, terwijl alles daarop leunt</div></div><div style="background:#fff;border-left:4px solid #E0A800;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.3rem 0.6rem;"><div style="display:flex;align-items:center;gap:0.4rem;"><span style="font-size:1.1rem;color:#E0A800;display:flex;"><carbon-calendar /></span><span style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Planning en roadmap</span></div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">nodig 4,9 tot 6,9 fte voor leerroute 1 en 2 in Q1 2027, beschikbaar 2,8 fte</div></div><div style="background:#fff;border-left:4px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.3rem 0.6rem;"><div style="display:flex;align-items:center;gap:0.4rem;"><span style="font-size:1.1rem;color:#2D5B8A;display:flex;"><carbon-education /></span><span style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Onboarding</span></div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">een nieuwe werkwijze met agents en GitHub vraagt tijd van iedereen die meedoet</div></div><div style="background:#fff;border-left:4px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.3rem 0.6rem;"><div style="display:flex;align-items:center;gap:0.4rem;"><span style="font-size:1.1rem;color:#0F7A5C;display:flex;"><carbon-locked /></span><span style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Vertrouwelijkheid</span></div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">bottom up werkt alleen als partijen erop vertrouwen dat hun gegevens veilig zijn</div></div></div>
 </div>
 
 <div class="np-bottomline">Zo doen wij het, en hier lopen we tegenaan</div>
@@ -1123,11 +1152,31 @@ Bron: gh issue list en gh pr list op Npuls-OKx/meta en Npuls-OKx/Public, 15 dece
 
 <!--
 Kernzin: Zo doen wij het, en hier lopen we tegenaan
-Sleutelwoorden: domeinarchitectuur, planning, onboarding, vertrouwelijkheid
+Sleutelwoorden: bekrachtiging, statusladder, domeinarchitectuur, planning, onboarding, vertrouwelijkheid
 ### Pitch (Hans)
-Zo doen wij het. Vier dingen waar we tegenaan lopen. De domeinarchitectuur: wat de sector wil is vaak niet vastgelegd, en alles leunt erop. De planning: er is meer werk dan mensen. Onboarding: deze manier van werken is nieuw, en iedereen die meedoet moet hem leren. En vertrouwelijkheid: bottom up werkt alleen als partijen ons vertrouwen.
+Zo doen wij het. Vijf dingen waar we tegenaan lopen. Bekrachtiging: links staat waar onze producten staan, en niets is nog door de sector bekrachtigd. De domeinarchitectuur: wat de sector wil is vaak niet vastgelegd, en alles leunt erop. De planning: er is meer werk dan mensen. Onboarding: deze manier van werken is nieuw, en iedereen die meedoet moet hem leren. En vertrouwelijkheid: bottom up werkt alleen als partijen ons vertrouwen.
 ### Inhoud (Niek)
 Capaciteit uit het deck van 8 november: nodig technisch 4,9 tot 6,9 fte, zonder het werk van de projectleider; beschikbaar hoogstens 2,8 fte. Een schatting, geen besluit.
-De slide sluit af met de stand van zaken. De vraag naar andere programma's stelt de projectleider zelf.
-Bron: presentaties/src/261108_product_breakdown_en_projectopzet.md, slide capaciteit
+De slide sluit af met de stand van zaken. Bekrachtiging: de statusladder uit project/status.md, stand 30 oktober 2026. Status 7, bekrachtigd, is leeg; release 0.0.1 kreeg geen review en is uit gebruik.
+Bron: presentaties/src/261108_product_breakdown_en_projectopzet.md, slide capaciteit; project/status.md
+-->
+
+---
+
+<!-- 27. AFSLUITER -->
+<div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide6.PNG);"></div>
+
+<div style="position:absolute;left:38%;right:5%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:1;color:#fff;">
+<div style="font-size:2.3rem;font-weight:700;line-height:1.15;color:#fff;">Hoe kan deze werkwijze jouw dagelijkse werk ondersteunen?</div>
+<div style="display:flex;align-items:center;gap:0.9rem;margin-top:1.4rem;">
+<img src="/platen/qr-github-public.png" style="width:96px;height:96px;background:#fff;padding:4px;" />
+<div style="font-size:1rem;font-weight:600;color:#fff;">github.com/Npuls-OKx/Public</div>
+</div>
+</div>
+
+<!--
+Kernzin: Hoe kan deze werkwijze jouw dagelijkse werk ondersteunen?
+Sleutelwoorden: vraag aan de zaal
+### Pitch (Hans)
+Tot slot de vraag aan jullie. Dit is hoe wij werken. Hoe kan deze werkwijze jouw dagelijkse werk ondersteunen? Alles staat open in GitHub; de QR-code brengt je erheen.
 -->
