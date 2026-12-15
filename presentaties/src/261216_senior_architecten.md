@@ -35,7 +35,7 @@ Sleutelwoorden: top down, bottom up, koppelvlakontwerp
 ### Pitch (Hans)
 OKx levert koppelvlakspecificaties voor de onderwijslogistiek in het mbo. In een kwartier laten we zien wat daarvoor nodig is. Van boven komt wat de sector wil, van onder wat instellingen en leveranciers al hebben. Die twee komen samen in het koppelvlakontwerp, de solutionarchitectuur.
 ### Inhoud (Niek)
-De drie pillen zijn de verhaallijn van het deck: eerst top down de route door de product breakdown (slide 4 tot en met 14), dan bottom up de bestaande praktijk (slide 15), dan de integratie in het koppelvlakontwerp (slide 16). Daarna de werkwijze en de uitdagingen.
+De drie pillen zijn de verhaallijn van het deck: eerst top down de route door de product breakdown (slide 4 tot en met 15), dan bottom up de bestaande praktijk (slide 17), dan de integratie in het koppelvlakontwerp (slide 18) en de opbrengst (slide 19). Daarna de werkwijze en de uitdagingen.
 Bron: architecture/product-breakdown/README.md
 Bron: project/sectorketen-viewpoint.md
 -->
@@ -627,6 +627,17 @@ erDiagram
 </div>
 </div>
 
+<div style="margin-top:0.9rem;display:grid;grid-template-columns:1.35fr 1fr;gap:0.7rem;">
+<div style="background:#E1F5EE;border-left:5px solid #0F7A5C;padding:0.45rem 0.8rem;">
+<div style="display:flex;align-items:center;gap:0.4rem;font-weight:700;font-size:0.84rem;color:var(--np-ink);"><span style="color:#0F7A5C;display:flex;font-size:1.1rem;"><carbon-link /></span>Sleutel: de hele keten blijft traceerbaar</div>
+<div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.15rem;">Student, Persoon, <code>person</code>: dezelfde naam van begrip tot bericht, en relateerbaar aan MORA en de bredere architectuur</div>
+</div>
+<div style="background:#FBE5D8;border-left:5px solid #DD784B;padding:0.45rem 0.8rem;">
+<div style="display:flex;align-items:center;gap:0.4rem;font-weight:700;font-size:0.84rem;color:var(--np-ink);"><span style="color:#DD784B;display:flex;font-size:1.1rem;"><carbon-help /></span>Open vraag: de binding</div>
+<div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.15rem;">MIM 1 en 2 vast aan MIM 3 en 4: harde controle met scripts in de pijplijn (CI/CD)</div>
+</div>
+</div>
+
 <div class="np-bottomline pb-kern">Het logisch gegevensmodel wordt het JSON-schema van het bericht</div>
 
 </div>
@@ -635,6 +646,7 @@ erDiagram
 Kernzin: Het logisch gegevensmodel wordt het JSON-schema van het bericht
 Sleutelwoorden: MIM 3, logisch gegevensmodel, MIM 4, technisch gegevensmodel, JSON-schema
 ### Pitch (Hans)
+De sleutel: de hele keten blijft traceerbaar. Een naam die in de begrippenlijst begint, komt ongewijzigd terug in het model, het gegevensmodel en het bericht, en blijft te relateren aan de referentiearchitectuur. Dat is precies wat OKx met deze werkwijze doet. De open vraag is hoe je de bovenste twee niveaus hard aan de onderste twee bindt; waarschijnlijk met controles die bij elke wijziging draaien.
 Wat gaat er over de lijn? Rechts het bericht zelf: de aanmelding van Jochem, met zijn persoonsgegevens en het aanbod waarop hij zich meldt. Links waar elk veld vandaan komt: uit het informatiemodel van de vorige slides. Persoon, aanmelding, aanbod en verbintenis. Zo blijft het bericht in de taal van de sector.
 ### Inhoud (Niek)
 Links een ingekorte ERD (entiteit-relatiediagram) uit is-si-01.md: de vier objecttypen die het bericht raakt, met de veldnamen en hun kardinaliteit in dit bericht. De relatienamen komen uit het informatiemodel: een aanmelding gaat "Op basis van" aanbod en loopt "middels" een verbintenis. In de bron staat de volledige ERD, met de onderliggende lagen (onderwijseenheid, leergelegenheid, lesgelegenheid).
@@ -771,7 +783,24 @@ Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam oeapi-profiele
 
 ---
 
-<!-- 16. BESTAANDE PRAKTIJK -->
+<!-- 16. TUSSENBLAD BOTTOM UP -->
+<div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide6.PNG);"></div>
+
+<div style="position:absolute;left:38%;right:5%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:1;color:#fff;">
+<div style="font-size:2.6rem;font-weight:700;line-height:1.1;color:#fff;">Bottom up</div>
+<div style="font-size:1.15rem;font-weight:600;margin-top:0.7rem;color:#fff;">Wat er al is bij instellingen en leveranciers</div>
+</div>
+
+<!--
+Kernzin: Bottom up: wat er al is
+Sleutelwoorden: tussenblad
+### Pitch (Hans)
+Tot nu toe de route van bovenaf. Nu de andere kant: wat er bij instellingen en leveranciers al draait.
+-->
+
+---
+
+<!-- 17. BESTAANDE PRAKTIJK -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -803,7 +832,7 @@ Bron: architecture/docs/leveranciersinbreng/README.md
 
 ---
 
-<!-- 17. INTEGRATIE IN HET KOPPELVLAKONTWERP -->
+<!-- 18. INTEGRATIE IN HET KOPPELVLAKONTWERP -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -850,7 +879,54 @@ Bron: architecture/docs/leveranciersinbreng/README.md, AGENTS.md
 
 ---
 
-<!-- 18. AGENTISCH WERKEN -->
+<!-- 19. OPBRENGST -->
+<div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
+
+<div class="fill">
+
+# Opbrengst
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin-top:0.5rem;"><div style="background:#fff;border-top:4px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#874B83;display:flex;"><carbon-link /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Traceerbaar</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">van sectorwens tot veld in het bericht, elke stap herleidbaar</div></div><div style="background:#fff;border-top:4px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#2D5B8A;display:flex;"><carbon-text-link /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Consistente taal</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">een begrip, een naam, van begrippenlijst tot JSON</div></div><div style="background:#fff;border-top:4px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#0F7A5C;display:flex;"><carbon-arrows-vertical /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Top down en bottom up</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">sectorwens en bestaande praktijk in een ontwerp</div></div><div style="background:#fff;border-top:4px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#DD784B;display:flex;"><carbon-version /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Versie per product</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">elke specificatie een release, wijzigingen terug te vinden</div></div><div style="background:#fff;border-top:4px solid #3D68EC;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#3D68EC;display:flex;"><carbon-template /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Herbruikbaar</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">dezelfde mal voor elke keten, instelling en leverancier</div></div><div style="background:#fff;border-top:4px solid #4A5560;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#4A5560;display:flex;"><carbon-view /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Open en toetsbaar</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">alles in GitHub, een conformiteitstest per koppeling</div></div></div>
+
+<div style="display:flex;align-items:center;gap:0.8rem;margin-top:0.9rem;">
+<div style="flex:1;background:#F1F3F5;padding:0.45rem 0.8rem;"><div style="font-size:0.64rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DD784B;">prijs</div><div style="font-size:0.8rem;font-weight:600;color:var(--np-ink);">veel werk: elke stap vastleggen, elke naam bewaken</div></div>
+<div style="font-size:1.5rem;color:var(--np-orange);"><carbon-arrow-right /></div>
+<div style="flex:1;background:#E1F5EE;padding:0.45rem 0.8rem;"><div style="font-size:0.64rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0F7A5C;">opbrengst</div><div style="font-size:0.8rem;font-weight:600;color:var(--np-ink);">een ontwerp dat de eisen van een sectorbreed programma aankan</div></div>
+</div>
+
+<div class="np-bottomline">Veel werk, en het tikt alle eisen van een kolossaal project aan</div>
+
+</div>
+
+<!--
+Kernzin: Veel werk, en het tikt alle eisen van een kolossaal project aan
+Sleutelwoorden: traceerbaar, consistente taal, top down en bottom up, versie, herbruikbaar, open
+### Pitch (Hans)
+Wat levert dit op? Het is veel werk: elke stap vastleggen en elke naam bewaken. Maar je krijgt er een ontwerp voor terug dat traceerbaar is van sectorwens tot veld, met een taal, waarin wat er al is een plek krijgt, met een versie per product, herbruikbaar per keten, en open en toetsbaar voor iedereen. Dat zijn precies de eisen aan een project van deze omvang.
+### Inhoud (Niek)
+De zes kaarten vatten slide 4 tot en met 18 samen: traceerbaar (slide 12 en 13), consistente taal (begrippenlijst en informatiemodel, slide 8 en 12), top down en bottom up (slide 17 en 18), versie per product (slide 14), herbruikbaar (de mal, slide 15), open en toetsbaar (GitHub en conformiteitstest).
+-->
+
+---
+
+<!-- 20. TUSSENBLAD REALISATIE -->
+<div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide6.PNG);"></div>
+
+<div style="position:absolute;left:38%;right:5%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:1;color:#fff;">
+<div style="font-size:2.6rem;font-weight:700;line-height:1.1;color:#fff;">Hoe realiseer je dit?</div>
+<div style="font-size:1.15rem;font-weight:600;margin-top:0.7rem;color:#fff;">OKx als architecture as code platform, in ontwikkeling, voor alle projecten</div>
+</div>
+
+<!--
+Kernzin: OKx als architecture as code platform
+Sleutelwoorden: tussenblad
+### Pitch (Hans)
+Hoe realiseer je dit, voor alle projecten tegelijk? Wij noemen OKx een architecture as code platform. Het is in ontwikkeling, en dit is hoe het werkt.
+-->
+
+---
+
+<!-- 21. AGENTISCH WERKEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -885,7 +961,7 @@ Bron: presentaties/src/261113_meekijksessie.md; .agents/README.md; AGENTS.md
 
 ---
 
-<!-- 19. GITHUB -->
+<!-- 22. GITHUB -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -924,7 +1000,7 @@ Bron: gh issue list en gh pr list op Npuls-OKx/meta en Npuls-OKx/Public, 15 dece
 
 ---
 
-<!-- 20. UITDAGINGEN -->
+<!-- 23. UITDAGINGEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
