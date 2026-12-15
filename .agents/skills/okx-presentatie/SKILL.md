@@ -9,6 +9,18 @@ Adaptatie-wrapper rond de externe skills [`clidev`](../clidev/SKILL.md) (Slidev-
 
 Wat deze skill toevoegt: waar het project staat, hoe je de inhoud uit twee repositories haalt, en voor wie je schrijft.
 
+## Werkwijze: samen itereren
+
+Een deck maakt de agent rechtstreeks met de opdrachtgever, in hetzelfde gesprek. Er komt geen eisenketen met personas, tegenlezers en vergrendelde testgevallen bij, en geen aparte bouwagent: de feedback wordt in hetzelfde gesprek verwerkt.
+
+1. **Vraag.** Lees de vraag van de opdrachtgever, en waar die verwijst naar een gesprek ook dat gesprek. Leg de verhaallijn als tabel voor: per slide de kop, de kernzin en het beeld.
+2. **Akkoord op de lijn.** Daarna bouwt de agent zelf, de eerste slides eerst, als ijkpunt voor de vorm.
+3. **Live meekijken.** Start Slidev op poort 3030 met `NODE_OPTIONS=--dns-result-order=ipv4first npx --no-install slidev src/<deck>.md --port 3030`. Zonder die optie luistert Node alleen op `[::1]` en komt de doorsturing van VS Code er niet bij. Gebruik nooit `--remote` zonder echt wachtwoord. `--remote false` zet de server open met het wachtwoord "false".
+4. **Itereren.** Verwerk per ronde de punten van de opdrachtgever, render het resultaat en bekijk het zelf. Commit na elke ronde.
+5. **Export.** Exporteer pas als de opdrachtgever het deck goed vindt.
+
+Waarom: bij #620 kostten de personas, twee tegenlezingen en 51 tests op de markup een dag. Het eerste deck werd toch losgelaten, omdat het verhaal niet aansloot op de bedoeling van de vrager. Bij een deck zit de waarde in het verhaal, en dat toetst de opdrachtgever het snelst zelf (#614).
+
 ## Het project
 
 De presentaties leven in [`presentaties/`](../../../presentaties/) in `Npuls-OKx/meta`. Daar staan `style.css`, `_template.md` en de achtergronden onder `public/npuls/`.
