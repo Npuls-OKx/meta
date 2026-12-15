@@ -1,7 +1,7 @@
 ---
 theme: default
 title: "OKx: van sectorwens tot koppelvlak"
-info: "Deck voor de senior architecten van Npuls: wat OKx integreert, de route door de product breakdown van leerroute tot koppelvlakspecificatie, de bestaande praktijk bij instellingen en de werkwijze met agents."
+info: "Deck voor de Npuls ArchitectSync: wat OKx integreert, de route door de product breakdown van leerroute tot koppelvlakspecificatie, de bestaande praktijk bij instellingen en de werkwijze met agents."
 author: Niek Derksen
 colorSchema: light
 highlighter: shiki
@@ -23,17 +23,17 @@ fonts:
   <div style="font-size: 1.3rem; font-weight: 600; color: var(--np-orange); margin-bottom: 1.4rem;">Top down en bottom up samen in de solutionlaag</div>
   <div style="display: flex; gap: 0.6rem; font-size: 0.9rem; font-weight: 700; margin-bottom: 1.4rem;">
     <div style="display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.9rem; border-radius: 999px; color: white; background: #874B83;"><carbon-arrow-down />top down</div>
-    <div style="display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.9rem; border-radius: 999px; color: white; background: var(--np-orange);"><carbon-flow-connection />solutionlaag</div>
-    <div style="display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.9rem; border-radius: 999px; color: white; background: #2D5B8A;"><carbon-arrow-up />bottom up</div>
+    <div style="display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.9rem; border-radius: 999px; color: white; background: #2D5B8A;"><carbon-flow-connection />solutionlaag</div>
+    <div style="display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.9rem; border-radius: 999px; color: white; background: #4A5560;"><carbon-arrow-up />bottom up</div>
   </div>
-  <div style="font-size: 0.95rem; color: var(--np-mid-gray);">OKx &middot; senior architecten Npuls &middot; 16 december 2026</div>
+  <div style="font-size: 0.95rem; color: var(--np-mid-gray);">OKx &middot; Npuls ArchitectSync &middot; 16 december 2026</div>
 </div>
 
 <!--
 Kernzin: Top down en bottom up samen in de solutionlaag
-Sleutelwoorden: top down, bottom up, solutionlaag
+Sleutelwoorden: top down, bottom up, solutionlaag, koppelvlakontwerp
 ### Pitch (Hans)
-OKx maakt de afspraken voor gegevensuitwisseling in de onderwijslogistiek van het mbo. In een kwartier laten we zien waar die afspraken vandaan komen: van boven uit wat de sector wil, van onder uit wat instellingen en leveranciers al hebben. Die twee komen samen in de solutionlaag, en daar ligt de oplossing.
+OKx levert koppelvlakspecificaties voor de onderwijslogistiek in het mbo. In een kwartier laten we zien wat daarvoor nodig is. Van boven komt wat de sector wil, van onder wat instellingen en leveranciers al hebben. Die twee komen samen in de solutionlaag, het koppelvlakontwerp.
 ### Inhoud (Niek)
 De drie pillen zijn de verhaallijn van het deck: eerst top down de route door de product breakdown (slide 4 tot en met 11), dan bottom up de bestaande praktijk (slide 12), dan de integratie in de solutionlaag (slide 13). Daarna de werkwijze en de uitdagingen.
 Bron: architecture/product-breakdown/README.md
@@ -45,67 +45,54 @@ Bron: project/sectorketen-viewpoint.md
 <!-- 2. CONTEXT -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
-<div class="fill">
+<div class="fill" style="padding: 1rem 2.4rem;">
 
-# Opgave OKx
+<h1 style="margin: 0 0 0.5rem;">Opgave OKx</h1>
 
-<div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem; margin-top: 0.3rem;">
-  <div style="width: 78%; display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 1.1rem; background: white; border: 1px solid var(--np-light-gray); border-left: 6px solid #874B83;">
-    <carbon-earth style="font-size: 2rem; color: #874B83; flex: none;" />
-    <div style="font-weight: 700; color: var(--np-ink); font-size: 1.05rem; width: 12rem;">Sector</div>
-    <div style="display: flex; gap: 0.4rem; font-size: 0.8rem;">
-      <span style="padding: 0.15rem 0.6rem; border-radius: 999px; background: #F3E6F2;">leerroutes</span>
-      <span style="padding: 0.15rem 0.6rem; border-radius: 999px; background: #F3E6F2;">MORA</span>
-      <span style="padding: 0.15rem 0.6rem; border-radius: 999px; background: #F3E6F2;">ambitie Npuls</span>
-    </div>
+<div style="display: grid; grid-template-columns: 7.5rem 1fr 7.5rem; gap: 0.7rem; align-items: stretch;">
+  <div style="display: flex; flex-direction: column; align-items: center; color: #874B83; font-weight: 700; font-size: 0.85rem; text-align: center;">top down<div style="flex: 1; width: 4px; background: #874B83; margin-top: 0.3rem;"></div><carbon-caret-down style="font-size: 1.8rem; margin-top: -0.6rem;" /><span style="font-weight: 600; font-size: 0.78rem;">wat de sector wil</span></div>
+  <div style="display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.95rem;">
+    <div style="display: flex; align-items: center; gap: 0.7rem; padding: 0.45rem 0.9rem; background: #ECEEF5;"><carbon-earth style="font-size: 1.5rem; color: var(--np-dark-gray);" /><strong style="width: 10.5rem;">Sector</strong><span style="font-size: 0.8rem; color: var(--np-dark-gray);">kader, leerroutes, persona's, MORA</span></div>
+    <div style="display: flex; align-items: center; gap: 0.7rem; padding: 0.45rem 0.9rem; background: #F3E6F2; border-left: 6px solid #874B83;"><carbon-data-structured style="font-size: 1.5rem; color: #874B83;" /><strong style="width: 10.5rem;">Domein</strong><span style="font-size: 0.8rem; color: var(--np-dark-gray);">wat de sector wil</span></div>
+    <div style="display: flex; align-items: center; gap: 0.7rem; padding: 0.45rem 0.9rem; background: #E2EBF5; border-left: 6px solid #2D5B8A;"><carbon-flow-connection style="font-size: 1.5rem; color: #2D5B8A;" /><strong style="width: 10.5rem;">Solutionlaag</strong><span style="font-size: 0.8rem; color: var(--np-dark-gray);">koppelvlakontwerp, integrale oplossing</span></div>
+    <div style="display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.9rem; background: #E4F2E8; border: 3px solid #1C6464;"><carbon-document style="font-size: 1.7rem; color: #1C6464;" /><strong style="width: 10.5rem;">Koppelvlak&shy;specificaties</strong><span style="padding: 0.15rem 0.7rem; border-radius: 999px; background: #1C6464; color: white; font-size: 0.8rem; font-weight: 700;">doel OKx</span></div>
+    <div style="display: flex; align-items: center; gap: 0.7rem; padding: 0.45rem 0.9rem; background: white; border: 1px dashed var(--np-mid-gray);"><carbon-tool-box style="font-size: 1.5rem; color: var(--np-dark-gray);" /><strong style="width: 10.5rem;">Implementatie</strong><span style="font-size: 0.8rem; color: var(--np-dark-gray);">koppelvlakken</span></div>
   </div>
-  <div style="display: flex; align-items: center; gap: 0.5rem; color: #874B83; font-weight: 700; font-size: 0.9rem;"><carbon-arrow-down style="font-size: 1.6rem;" />top down &middot; wat de sector wil</div>
-  <div style="width: 78%; display: flex; align-items: center; gap: 0.9rem; padding: 0.8rem 1.1rem; background: var(--np-orange); color: white;">
-    <carbon-flow-connection style="font-size: 2.2rem; flex: none;" />
-    <div style="font-weight: 700; font-size: 1.2rem; width: 12rem;">Solutionlaag</div>
-    <div style="font-size: 1rem; font-weight: 600;">integrale oplossing</div>
-  </div>
-  <div style="display: flex; align-items: center; gap: 0.5rem; color: #2D5B8A; font-weight: 700; font-size: 0.9rem;"><carbon-arrow-up style="font-size: 1.6rem;" />bottom up &middot; wat er al is</div>
-  <div style="width: 78%; display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 1.1rem; background: white; border: 1px solid var(--np-light-gray); border-left: 6px solid #2D5B8A;">
-    <carbon-building style="font-size: 2rem; color: #2D5B8A; flex: none;" />
-    <div style="font-weight: 700; color: var(--np-ink); font-size: 1.05rem; width: 12rem;">Instellingen en leveranciers</div>
-    <div style="display: flex; gap: 0.4rem; font-size: 0.8rem;">
-      <span style="padding: 0.15rem 0.6rem; border-radius: 999px; background: #E2EBF5;">onderwijscatalogus</span>
-      <span style="padding: 0.15rem 0.6rem; border-radius: 999px; background: #E2EBF5;">rooster</span>
-      <span style="padding: 0.15rem 0.6rem; border-radius: 999px; background: #E2EBF5;">SIS</span>
-    </div>
-  </div>
+  <div style="display: flex; flex-direction: column; align-items: center; color: #4A5560; font-weight: 700; font-size: 0.85rem; text-align: center;"><span style="font-weight: 600; font-size: 0.78rem;">wat er al is</span><carbon-caret-up style="font-size: 1.8rem; margin-bottom: -0.6rem;" /><div style="flex: 1; width: 4px; background: #4A5560; margin-bottom: 0.3rem;"></div>bottom up</div>
 </div>
 
-<div class="np-bottomline" style="width: 78%; margin-left: auto; margin-right: auto;">OKx integreert beide richtingen in de solutionlaag</div>
+<div class="np-bottomline" style="margin-top: 0.7rem;">OKx levert koppelvlakspecificaties, ontworpen van twee kanten</div>
 
 </div>
 
 <!--
-Kernzin: OKx integreert beide richtingen in de solutionlaag
-Sleutelwoorden: sector, top down, bottom up, instellingen en leveranciers, solutionlaag
+Kernzin: OKx levert koppelvlakspecificaties, ontworpen van twee kanten
+Sleutelwoorden: sector, domein, solutionlaag, koppelvlakspecificaties, implementatie
 ### Pitch (Hans)
-OKx moet twee dingen bij elkaar brengen. Van boven komt wat de sector wil: de leerroutes van Npuls, de referentiearchitectuur MORA, de ambitie van flexibel onderwijs. Dat vertalen we naar beneden. Van onder komt wat er al is: elke instelling en elke leverancier heeft systemen en koppelingen die vandaag draaien. Die twee komen samen in de solutionlaag. Daar ligt de integrale oplossing, en daar werkt OKx.
+Het doel van OKx is de groene laag: koppelvlakspecificaties waar leveranciers tegen bouwen. Om daar te komen moet OKx twee dingen bij elkaar brengen. Van boven komt wat de sector wil: het kader, de leerroutes, de persona's, MORA. Van onder komt wat er al is: elke instelling heeft koppelvlakken die vandaag draaien. In de solutionlaag, het koppelvlakontwerp, komen die twee samen.
 ### Inhoud (Niek)
-Top down: de sector ontwerpt van bovenaf. In de sectorketen zijn dat laag 2 tot en met 4 (Npuls, ROSA en AMIGO, MORA en MOSA). Bottom up: instellingen en leveranciers hebben implementaties in laag 7, zoals onderwijscatalogus, roosterapplicatie en studentinformatiesysteem (SIS, dat is KRS plus SVS). De solutionlaag is laag 6. Een solution kiest zijn standaarden op grond van wat de oplossing vraagt; OEAPI is de voorkeur, met een signalering naar de standaard waar een eis niet past.
+De lagen volgen de vlakken van de product breakdown, zonder projectmanagement: de kaders bovenaan (leerroutes, persona's, MORA), de domeinarchitectuur, de solutionarchitectuur (de solutionlaag: koppelvlakontwerp) en het eindproduct (groen). De implementatie onderaan staat buiten de product breakdown: daar liggen de koppelvlakken van instellingen en leveranciers.
+In de sectorketen is de solutionlaag laag 6 en de implementatie laag 7. Top down loopt vanaf de sector naar beneden, bottom up vanaf de implementatie naar boven.
+Bron: architecture/product-breakdown/README.md, sectie Overzicht
 Bron: project/sectorketen-viewpoint.md, sectie De ordening
 -->
 
 ---
 
-<!-- 3. WAT ONTBREEKT -->
+<!-- 3. DOMEINLAAG -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
 
 # Domeinlaag
 
-<div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.6rem; align-items: center; margin-top: 0.3rem;">
-<div style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.95rem;">
-  <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.8rem; border: 1px dashed var(--np-mid-gray); background: white; color: var(--np-dark-gray);"><carbon-earth style="font-size: 1.4rem;" /><strong>Sector</strong><span class="muted" style="margin-left: auto; font-size: 0.8rem;">leerroutes, MORA</span></div>
-  <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.8rem; margin-left: 1.4rem; border: 3px solid var(--np-orange); background: #FFF6F0; color: var(--np-ink);"><carbon-data-structured style="font-size: 1.7rem; color: var(--np-orange);" /><div><strong style="font-size: 1.1rem;">Domein</strong><div style="font-size: 0.8rem; color: var(--np-dark-gray);">wat de sector wil, eenduidig</div></div><span style="margin-left: auto; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--np-orange); color: white; font-size: 0.75rem; font-weight: 700;">OKx bouwt</span></div>
-  <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.8rem; margin-left: 2.8rem; border: 1px solid var(--np-light-gray); background: white; color: var(--np-dark-gray);"><carbon-flow-connection style="font-size: 1.4rem;" /><strong>Solution</strong><span class="muted" style="margin-left: auto; font-size: 0.8rem;">koppelvlakken</span></div>
-  <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.8rem; margin-left: 4.2rem; border: 1px dashed var(--np-mid-gray); background: white; color: var(--np-dark-gray);"><carbon-tool-box style="font-size: 1.4rem;" /><strong>Implementatie</strong><span class="muted" style="margin-left: auto; font-size: 0.8rem;">systemen</span></div>
+<div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: center; margin-top: 0.3rem;">
+<div style="display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem;">
+  <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.8rem; background: #ECEEF5; color: var(--np-dark-gray);"><carbon-earth style="font-size: 1.3rem;" /><strong>Sector</strong></div>
+  <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.8rem; margin-left: 1rem; border: 3px dashed var(--np-orange); background: #FFF6F0; color: var(--np-ink);"><carbon-data-structured style="font-size: 1.7rem; color: var(--np-orange);" /><strong style="font-size: 1.1rem;">Domein</strong><span style="margin-left: auto; display: flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--np-orange); color: white; font-size: 0.82rem; font-weight: 700;"><carbon-help />wat wil de sector?</span></div>
+  <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.8rem; margin-left: 2rem; background: #E2EBF5; color: var(--np-dark-gray);"><carbon-flow-connection style="font-size: 1.3rem;" /><strong>Solutionlaag: koppelvlakontwerp</strong></div>
+  <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.8rem; margin-left: 3rem; background: #E4F2E8; color: var(--np-dark-gray);"><carbon-document style="font-size: 1.3rem;" /><strong>Koppelvlakspecificaties</strong></div>
+  <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.8rem; margin-left: 4rem; border: 1px dashed var(--np-mid-gray); background: white; color: var(--np-dark-gray);"><carbon-tool-box style="font-size: 1.3rem;" /><strong>Implementatie</strong></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 0.55rem;">
   <div class="eyebrow" style="margin: 0;">Complexe wensen</div>
@@ -115,59 +102,47 @@ Bron: project/sectorketen-viewpoint.md, sectie De ordening
 </div>
 </div>
 
-<div class="np-bottomline">De domeinlaag legt vast wat de sector wil, voor iedereen gelijk</div>
+<div class="np-bottomline">De domeinlaag is een open plek, met complexe wensen erin</div>
 
 </div>
 
 <!--
-Kernzin: De domeinlaag legt vast wat de sector wil, voor iedereen gelijk
-Sleutelwoorden: domeinlaag, complexe wensen, leerroutes
+Kernzin: De domeinlaag is een open plek, met complexe wensen erin
+Sleutelwoorden: domeinlaag, wat wil de sector, complexe wensen
 ### Pitch (Hans)
-Tussen sector en oplossing zit een laag die nog niemand gemaakt heeft: het domein. Daar staat wat de sector wil, zo precies dat een leverancier ertegen kan bouwen. Die laag bouwt OKx nu. En de wensen zijn niet klein: negen leerroutes, van regulier tot stapelen, binnen en buiten de eigen instelling.
+Tussen sector en solutionlaag hoort een laag die zegt wat de sector precies wil: het domein. Die laag is er vandaag niet, of niemand heeft haar geregeld. De sector heeft ambitie en referentie, de instellingen hebben systemen, maar de vraag "wat wil de sector?" staat nergens zo precies dat een leverancier ertegen kan bouwen. En de wensen zijn niet klein: negen leerroutes, van regulier tot stapelen, binnen en buiten de eigen instelling.
 ### Inhoud (Niek)
-De sector levert ambitie en referentie, de implementatie levert systemen. Wat ertussen hoort is de domeinlaag: de begrippen, het informatiemodel, de processtappen per leerroute en de diensten per systeem, onafhankelijk van een standaard of een leverancier. Zonder die laag vult elke koppeling haar zelf in, met maatwerk als gevolg.
-De drie kaarten zijn de drie groepen van de negen Npuls-leerroutes, met de namen uit de bron: standaard route (1 regulier, 2 temporiseren, 3 versnellen), personaliseren diplomaroute (4 binnen de instelling, 5 buiten de instelling binnen de sector, 6 over sectoren heen) en modulair studeren (7 vrije keuze, 8 bundelen, 9 stapelen). "Eigen diplomaroute" op de slide is een inkorting van "personaliseren diplomaroute".
+De trap volgt dezelfde lagen als slide 2. De domeinlaag is gestippeld: zij ontbreekt in de sector, of is niet belegd. Zonder die laag vult elke koppeling haar zelf in, met maatwerk als gevolg. OKx vult haar in zover het de koppelvlakspecificaties nodig heeft; het beheer erna is een vraag aan de sector (zie het besluit in project/sectorketen-viewpoint.md).
+De drie kaarten zijn de drie groepen van de negen Npuls-leerroutes: standaard route (1 regulier, 2 temporiseren, 3 versnellen), personaliseren diplomaroute (4 binnen de instelling, 5 buiten de instelling binnen de sector, 6 over sectoren heen) en modulair studeren (7 vrije keuze, 8 bundelen, 9 stapelen). "Eigen diplomaroute" is een inkorting van "personaliseren diplomaroute".
 Elke groep brengt eisen mee die regulier onderwijs niet kent: een student bij meer dan een instelling, een resultaat per leeruitkomst, een rooster dat met de keuze meebeweegt.
 Bron: presentaties/src/public/platen/leerroutes.png (Npuls)
-Bron: architecture/product-breakdown/README.md, sectie Overzicht (vlak domeinarchitectuur)
+Bron: architecture/product-breakdown/README.md, sectie Overzicht
 -->
 
 ---
 
-<!-- 4. PRODUCT BREAKDOWN ALS ROUTE -->
+<!-- 4. PRODUCT BREAKDOWN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
-<div class="fill" style="padding: 0.9rem 1.4rem;">
-
-<h1 style="font-size: 1.75rem !important; margin: 0 0 0.3rem;">Product breakdown</h1>
-
-<div style="flex: 1; min-height: 0; display: flex; gap: 0.9rem; align-items: stretch;">
-  <img src="/platen/product-breakdown-route.svg" style="height: 100%; width: auto; object-fit: contain; min-width: 0; background: white;" />
-  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.38rem; font-size: 0.78rem; font-weight: 600; color: var(--np-ink);">
-    <div class="eyebrow" style="margin: 0 0 0.2rem; display: flex; align-items: center; gap: 0.3rem;"><carbon-arrow-down />Route top down</div>
-    <div style="display: flex; align-items: center; gap: 0.5rem;"><span class="np-num" style="width: 26px; height: 26px; font-size: 0.8rem; background: var(--np-orange);">5</span>Leerroutes en persona's</div>
-    <div style="display: flex; align-items: center; gap: 0.5rem;"><span class="np-num" style="width: 26px; height: 26px; font-size: 0.8rem; background: var(--np-orange);">6</span>Leerroute scenario</div>
-    <div style="display: flex; align-items: center; gap: 0.5rem;"><span class="np-num" style="width: 26px; height: 26px; font-size: 0.8rem; background: var(--np-orange);">7</span>Scenario uitwerking</div>
-    <div style="display: flex; align-items: center; gap: 0.5rem;"><span class="np-num" style="width: 26px; height: 26px; font-size: 0.8rem; background: var(--np-orange);">8</span>Informatiemodel</div>
-    <div style="display: flex; align-items: center; gap: 0.5rem;"><span class="np-num" style="width: 26px; height: 26px; font-size: 0.8rem; background: var(--np-orange);">9</span>Interactieketens</div>
-    <div style="display: flex; align-items: center; gap: 0.5rem;"><span class="np-num" style="width: 26px; height: 26px; font-size: 0.8rem; background: var(--np-orange);">10</span>Bouwblokken</div>
-    <div style="display: flex; align-items: center; gap: 0.5rem;"><span class="np-num" style="width: 26px; height: 26px; font-size: 0.8rem; background: var(--np-orange);">11</span>Koppelvlak&shy;specificatie</div>
+<div style="position: absolute; inset: 0; display: flex; gap: 0.8rem; padding: 0.6rem 1rem 0.6rem 0.8rem;">
+  <img src="/platen/product-breakdown.svg" style="height: 100%; width: auto; min-width: 0; object-fit: contain; background: white;" />
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.6rem;">
+    <h1 style="font-size: 1.6rem !important; line-height: 1.15; margin: 0;">Product breakdown</h1>
+    <div style="padding: 0.5rem 0.7rem; background: #E4F2E8; border-left: 5px solid #1C6464; font-size: 0.8rem;"><strong style="color: #1C6464;">Eindproduct</strong><br/>wat OKx oplevert</div>
+    <div style="padding: 0.5rem 0.7rem; background: white; border: 1px solid var(--np-light-gray); border-left: 5px solid #874B83; font-size: 0.8rem;"><strong style="color: #874B83;">Alles erboven</strong><br/>nodig om er te komen</div>
+    <div style="font-size: 0.68rem; color: var(--np-dark-gray); line-height: 1.5;"><div class="eyebrow" style="font-size: 0.66rem; margin: 0;">Route</div>1 leerroutes, persona's<br/>2 leerroute scenario<br/>3 uitwerking<br/>4 informatiemodel<br/>5 interactieketens<br/>6 bouwblokken<br/>7 koppelvlakspecificatie</div>
   </div>
 </div>
 
-</div>
-
 <!--
-Kernzin: De product breakdown is de route van leerroute naar koppelvlakspecificatie
-Sleutelwoorden: product breakdown, route, top down
+Kernzin: OKx levert de groene eindproducten; alles erboven is nodig om er te komen
+Sleutelwoorden: product breakdown, eindproduct, route
 ### Pitch (Hans)
-Dit is de kaart van alles wat OKx maakt: bijna dertig producten, van leerroute tot koppelvlakspecificatie. We lopen hem van boven naar beneden af. De oranje vakken zijn de route; de nummers zijn de slides die volgen. Bovenaan begint het bij de student, onderaan eindigt het bij een specificatie waar een leverancier tegen bouwt.
+Dit is de kaart van alles wat OKx maakt. Onderaan in het groen staat wat OKx oplevert: de koppelvlakspecificaties, met de OEAPI-profielen, de adoptiedocumenten en de conformiteitstesten. Alles erboven is nodig om daar te komen. We lopen de route nu van boven naar beneden af, in zeven stappen.
 ### Inhoud (Niek)
-Vlakken: domeinarchitectuur (paars) beschrijft het onderwijsdomein zelf, solutionarchitectuur (blauw) hoe OKx de uitwisseling oplost, het eindproduct (groen) is wat leveranciers en instellingen krijgen. Projectmanagement staat links. Doorgetrokken pijlen tonen welk product de inhoud levert voor een ander.
-De route top down: leerroutes en persona's (5), leerroute scenario (6), leerroute scenario uitwerking in het informatiemodel (7), informatiemodel OKx met de begrippenlijst (8), interactieketens (9), de bouwblokken interacties, koppelvlakdiensten, operaties, JSON-schema's en applicatiecomponenten (10), en de koppelvlakspecificaties (11).
-De plaat is versie 0.2.0. De uitsneden op deze en de volgende slides maakt tools/scripts/snijd-product-breakdown.py uit presentaties/src/public/platen/product-breakdown.svg, zonder de bron te wijzigen:
-python3 tools/scripts/snijd-product-breakdown.py --route --naam route --vanaf 5 "Leerroutes+Persona's" "Leerroute scenario" "Leerroute scenario uitwerking" "Informatiemodel+Begrippenlijst" "Interactieketens" "Interacties+Koppelvlakdiensten+Operaties+JSON+Applicatiecomponenten" "Koppelvlakspecificaties"
-Uitvoer: presentaties/src/public/platen/product-breakdown-route.svg
+Vlakken: domeinarchitectuur (paars) beschrijft het onderwijsdomein zelf, solutionarchitectuur (blauw) is de solutionlaag: koppelvlakontwerp, het eindproduct (groen) is wat leveranciers en instellingen krijgen. Bovenaan los van de vlakken de kaders: PoC-inbreng, leerroutes, persona's, MORA en de bestaande maatwerkkoppelingen van leveranciers. Links projectmanagement. Doorgetrokken pijlen tonen welk product de inhoud levert voor een ander; het getal rechtsboven in een vak is de prioriteit.
+De route in zeven stappen, slide 5 tot en met 11: leerroutes en persona's, leerroute scenario, leerroute scenario uitwerking, informatiemodel met begrippenlijst, interactieketens, bouwblokken, koppelvlakspecificatie.
+Plaat: presentaties/src/public/platen/product-breakdown.svg, versie 0.2.0 (gelijk aan architecture/product-breakdown/img/product-breakdown-v0.2.0.svg).
 Bron: architecture/product-breakdown/README.md
 -->
 
@@ -176,146 +151,313 @@ Bron: architecture/product-breakdown/README.md
 <!-- 5. LEERROUTES EN PERSONA'S -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
-<img src="/platen/product-breakdown-leerroutes-personas-overzicht.svg" style="position: absolute; top: 0.9rem; right: 1.4rem; width: 150px; background: white; border: 1px solid var(--np-light-gray); z-index: 2;" />
+<img src="/platen/product-breakdown-leerroutes-personas-overzicht.svg" class="pb-overzicht" />
 
-<div class="fill" style="padding: 0.9rem 1.4rem; justify-content: flex-start;">
+<div class="fill pb-slide">
 
-<h1 style="font-size: 1.75rem !important; margin: 0 0 0.5rem;">Leerroutes en persona's</h1>
+<h1 class="pb-titel">Leerroutes en persona's</h1>
 
-<img src="/platen/product-breakdown-leerroutes-personas.svg" style="width: calc(100% - 170px); height: 165px; object-fit: contain; background: white; border: 1px solid var(--np-light-gray);" />
+<img src="/platen/product-breakdown-leerroutes-personas.svg" class="pb-uitsnede" />
 
-<div style="display: flex; gap: 0.9rem; margin-top: 0.6rem; align-items: flex-end;">
-  <div style="display: flex; flex-direction: column; gap: 0.25rem;">
-    <div style="position: relative; height: 190px; width: 400px;">
-      <img src="/platen/leerroutes.png" style="height: 190px; width: 400px; display: block;" />
+<div class="pb-voorbeeld">
+  <div>
+    <div style="position: relative; height: 170px; width: 358px;">
+      <img src="/platen/leerroutes.png" style="height: 170px; width: 358px;" />
       <div style="position: absolute; left: 1.2%; top: 44.5%; width: 31.4%; height: 14.6%; border: 3px solid var(--np-orange); border-radius: 999px;"></div>
     </div>
-    <div style="font-size: 0.78rem; font-weight: 600; color: var(--np-dark-gray);">Negen leerroutes van Npuls</div>
+    <div class="pb-bijschrift">Negen leerroutes van Npuls</div>
   </div>
-  <div style="display: flex; flex-direction: column; gap: 0.25rem;">
-    <div style="height: 190px; width: 164px; background: url(/platen/jochem.png) right center / auto 190px no-repeat; border: 1px solid var(--np-light-gray);"></div>
-    <div style="font-size: 0.78rem; font-weight: 600; color: var(--np-dark-gray);">Persona Jochem, leerroute 1</div>
+  <div>
+    <div style="height: 170px; width: 147px; background: white url(/platen/jochem.png) right center / auto 170px no-repeat; border: 1px solid var(--np-light-gray);"></div>
+    <div class="pb-bijschrift">Jochem, leerroute 1</div>
   </div>
-  <div class="np-card accent-orange" style="flex: 1; padding: 0.6rem 0.8rem; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; font-size: 0.82rem;">
-    <div style="display: flex; align-items: center; gap: 0.5rem;"><carbon-map style="font-size: 1.4rem; color: var(--np-orange); flex: none;" /><span><strong>Leerroute</strong><br/>route door het onderwijs</span></div>
-    <div style="display: flex; align-items: center; gap: 0.5rem;"><carbon-user style="font-size: 1.4rem; color: var(--np-orange); flex: none;" /><span><strong>Persona</strong><br/>student met een situatie</span></div>
+  <div style="flex: 1; align-self: stretch; display: grid; grid-template-columns: 1.6rem repeat(3, 1fr); grid-template-rows: auto auto auto; align-content: center; gap: 0.25rem; font-size: 0.72rem; line-height: 1.25;">
+    <div></div>
+    <div style="font-weight: 700; color: var(--np-ink); font-size: 0.76rem;">Aanmelden</div>
+    <div style="font-weight: 700; color: var(--np-ink); font-size: 0.76rem;">Inschrijven</div>
+    <div style="font-weight: 700; color: var(--np-ink); font-size: 0.76rem;">Keuzedelen</div>
+    <div style="display: flex; align-items: center; color: var(--np-orange); font-size: 1.3rem;"><carbon-user /></div>
+    <div style="background: #FFF6F0; border-top: 3px solid var(--np-orange); padding: 0.3rem;">meldt zich aan</div>
+    <div style="background: #FFF6F0; border-top: 3px solid var(--np-orange); padding: 0.3rem;">intakegesprek</div>
+    <div style="background: #FFF6F0; border-top: 3px solid var(--np-orange); padding: 0.3rem;">kiest een keuzedeel</div>
+    <div style="display: flex; align-items: center; color: #2D5B8A; font-size: 1.3rem;"><carbon-building /></div>
+    <div style="background: #E2EBF5; border-top: 3px solid #2D5B8A; padding: 0.3rem;">controleert toelatingseisen</div>
+    <div style="background: #E2EBF5; border-top: 3px solid #2D5B8A; padding: 0.3rem;">plaatst en schrijft in</div>
+    <div style="background: #E2EBF5; border-top: 3px solid #2D5B8A; padding: 0.3rem;">verwerkt keuze in planning en LMS</div>
   </div>
 </div>
 
-<div class="np-bottomline" style="margin-top: 0.6rem; padding: 0.5rem 1rem;">Leerroute en persona maken de wens van de sector concreet</div>
+<div class="np-bottomline pb-kern">Leerroute en persona maken de wens van de sector concreet</div>
 
 </div>
 
 <!--
 Kernzin: Leerroute en persona maken de wens van de sector concreet
-Sleutelwoorden: leerroutes, persona, Jochem, begin top down
+Sleutelwoorden: leerroutes, persona, Jochem, studentjourney, instellingsjourney
 ### Pitch (Hans)
-Hier begint top down. Npuls heeft negen leerroutes benoemd, van regulier tot stapelen. Bij elke leerroute hoort een persona: een fictieve student met een eigen situatie. Jochem is de eerste: hij wil apothekersassistent worden en volgt een voltijd mbo-4-opleiding van drie jaar. Geen maatwerk, de gewone route. Met hem beginnen we, omdat alles wat voor Jochem moet werken ook voor de andere routes de basis is.
+Hier begint top down. Npuls heeft negen leerroutes benoemd. Bij elke leerroute hoort een persona: een fictieve student met een eigen situatie. Jochem is de eerste: hij wil apothekersassistent worden en volgt een voltijd mbo-4-opleiding van drie jaar. Per stap staat wat Jochem meemaakt, en wat de instelling daarvoor moet doen.
 ### Inhoud (Niek)
-Rechtsboven het overzicht: de oranje vakken zijn de producten van deze slide, het kader is de uitsnede. De uitsnede toont de buren: de PoC-inbreng en de bestaande maatwerkkoppelingen ernaast, het leerroute scenario eronder.
-Leerroutes zijn van Npuls; OKx draagt alleen bij (bijdrage, prioriteit 6). Persona's maakt OKx per leerroute, met naam, situatie en drijfveer. Een persona levert de user stories; zie de tabel Eisen bij de producten in de README van de product breakdown.
-Het beeld van Jochem is de persona-kaart van Npuls, uitgesneden op de persona. Volledige persona: architecture/docs/specificatie/leerroute-uitwerking/doc/persona_jochem.md.
-Uitsnede gemaakt met:
-python3 tools/scripts/snijd-product-breakdown.py --naam leerroutes-personas "Leerroutes+Persona's" --rand 70 50 --verhouding 4.6
-Uitvoer: presentaties/src/public/platen/product-breakdown-leerroutes-personas.svg en product-breakdown-leerroutes-personas-overzicht.svg
+Rechtsboven het overzicht: de oranje vakken zijn de producten van deze slide, het kader is de uitsnede. De uitsnede toont de buren: de PoC-inbreng en de bestaande maatwerkkoppelingen.
+Leerroutes zijn van Npuls; OKx draagt bij (prioriteit 6). Persona's maakt OKx per leerroute. Een persona levert de user stories.
+De verdieping rechts komt uit de persona: elf stappen in de studentjourney (oranje, de student) en dezelfde elf in de instellingsjourney (blauw, de instelling). Drie stappen, ingekort:
+- Aanmelden: Jochem meldt zich aan met de juiste vooropleiding; de instelling controleert de toelatingseisen en vraagt naar een ondersteuningsbehoefte.
+- Inschrijven: Jochem voert een intakegesprek en krijgt een bewijs van inschrijving; de instelling plaatst hem en schrijft hem in in de kernregistratie (KRS).
+- Kiezen keuzedelen: Jochem kiest uit het voorgesorteerde aanbod; de instelling verwerkt de keuze in KRS, studentvolgsysteem, planning en LMS.
+Bron: architecture/docs/specificatie/leerroute-uitwerking/doc/persona_jochem.md
 Bron: presentaties/src/public/platen/leerroutes.png, jochem.png (Npuls)
-Bron: architecture/product-breakdown/README.md
+Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam leerroutes-personas "Leerroutes+Persona's" --rand 70 50 --verhouding 4.6
+Uitvoer: presentaties/src/public/platen/product-breakdown-leerroutes-personas.svg en -overzicht.svg
 -->
 
 ---
 
-<!-- 6. LEERROUTE SCENARIO (placeholder) -->
+<!-- 6. LEERROUTE SCENARIO -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
-<div class="fill">
+<img src="/platen/product-breakdown-leerroute-scenario-overzicht.svg" class="pb-overzicht" />
 
-# Leerroute scenario
+<div class="fill pb-slide">
+
+<h1 class="pb-titel">Leerroute scenario</h1>
+
+<img src="/platen/product-breakdown-leerroute-scenario.svg" class="pb-uitsnede" />
+
+<div class="pb-voorbeeld">
+  <div style="flex: 1; min-width: 0;">
+    <img src="/platen/leerroute-1-procesbeeld.svg" style="width: 100%; height: 196px; object-fit: cover; object-position: 0% 50%;" />
+    <div class="pb-bijschrift">Procesbeeld leerroute 1: ontwerpen, plannen, aanmelden, plaatsen, roosteren</div>
+  </div>
+  <div style="width: 150px; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.78rem; font-weight: 600; color: var(--np-ink); align-self: center;">
+    <div style="display: flex; align-items: center; gap: 0.4rem;"><carbon-user style="font-size: 1.2rem; color: var(--np-orange);" />studentreis</div>
+    <div style="display: flex; align-items: center; gap: 0.4rem;"><carbon-building style="font-size: 1.2rem; color: #2D5B8A;" />instellingsreis</div>
+    <div style="display: flex; align-items: center; gap: 0.4rem;"><carbon-flow style="font-size: 1.2rem; color: var(--np-green);" />processtappen</div>
+  </div>
+</div>
+
+<div class="np-bottomline pb-kern">Het scenario zet de reis van student en instelling in processtappen</div>
 
 </div>
 
 <!--
-Placeholder. Bedoeling: het leerroute scenario als volgende stap top down. Studentreis, instellingsreis en processtappen per leerroute, met de instellingseisen en functionele eisen die het oplevert. Zelfde vorm als slide 5: overzicht rechtsboven, uitsnede uit de product breakdown, voorbeeld uit het scenario van leerroute 1.
-Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam leerroute-scenario "Leerroute scenario" --verhouding 4.6
+Kernzin: Het scenario zet de reis van student en instelling in processtappen
+Sleutelwoorden: leerroute scenario, studentreis, instellingsreis, processtappen
+### Pitch (Hans)
+Uit de persona volgt het leerroute scenario. Daarin staat per rol wie wat doet, van het ontwerpen van de opleiding tot het moment dat Jochem in de les zit. Elke pijl tussen twee banen is een moment waarop informatie van de een naar de ander moet.
+### Inhoud (Niek)
+Het beeld is het procesbeeld van leerroute 1 in BPMN, met banen voor onderwijsontwerper, planner, student, KRS-beheer, roosteraar, docent en onderwijsontwikkelaar. Op de slide staat het linkerdeel; de volledige plaat loopt door tot "onderwijs uitvoeren".
+Het scenario levert de instellingseisen en de functionele eisen (README product breakdown, tabel Eisen bij de producten). Het leerroute scenario van leerroute 1 staat in Public onder Referentiemateriaal/kaderscenario's/leerroute-1-regulier.md.
+Bron: presentaties/src/public/platen/leerroute-1-procesbeeld.svg
+Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam leerroute-scenario "Leerroute scenario" --rand 70 50 --verhouding 4.6
 -->
 
 ---
 
-<!-- 7. LEERROUTE SCENARIO UITWERKING (placeholder) -->
+<!-- 7. LEERROUTE SCENARIO UITWERKING -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
-<div class="fill">
+<img src="/platen/product-breakdown-scenario-uitwerking-overzicht.svg" class="pb-overzicht" />
 
-# Leerroute scenario uitwerking
+<div class="fill pb-slide">
+
+<h1 class="pb-titel">Leerroute scenario uitwerking</h1>
+
+<img src="/platen/product-breakdown-scenario-uitwerking.svg" class="pb-uitsnede" />
+
+<div class="pb-voorbeeld">
+  <div>
+    <img src="/platen/jochem-f2-01-planbaar.png" style="height: 196px; width: auto;" />
+    <div class="pb-bijschrift">Jochem, fase 2, stap 1</div>
+  </div>
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem; align-self: center;">
+    <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem;"><carbon-flow style="font-size: 1.5rem; color: var(--np-green); flex: none;" /><span><strong>processtap</strong> uit het scenario</span></div>
+    <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem;"><carbon-data-structured style="font-size: 1.5rem; color: #874B83; flex: none;" /><span><strong>objecttype</strong> uit het informatiemodel</span></div>
+    <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem;"><carbon-checkmark-outline style="font-size: 1.5rem; color: var(--np-orange); flex: none;" /><span><strong>toestand</strong> met voorbeeld</span></div>
+  </div>
+</div>
+
+<div class="np-bottomline pb-kern">De uitwerking legt elke processtap naast het informatiemodel</div>
 
 </div>
 
 <!--
-Placeholder. Bedoeling: de leerroute scenario uitwerking in het informatiemodel. Per processtap de objecttypen, relaties en een ingevuld voorbeeld voor Jochem, met de functionele eisen per uitwisseling. Voorbeeld: een fase uit de voorbeelduitwerking van Jochem, zoals jochem-f2-01-planbaar.png. Zelfde vorm als slide 5.
-Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam scenario-uitwerking "Leerroute scenario uitwerking" --verhouding 4.6
+Kernzin: De uitwerking legt elke processtap naast het informatiemodel
+Sleutelwoorden: uitwerking, processtap, objecttype, toestand
+### Pitch (Hans)
+Daarna gaan we per stap in detail. Wie doet wat, welk gegeven ontstaat er, en in welke staat is het? Hier maakt de onderwijsontwerper de opleiding van Jochem planbaar: tijdvensters en capaciteit erbij. Zo zien we precies welke informatie in welke stap nodig is.
+### Inhoud (Niek)
+Het beeld is regel F2-01 uit de voorbeelduitwerking van Jochem: rol onderwijsontwerper, processtap "specificatie aanvullen tot planbare specificatie", en drie lagen specificatie (opleidingsprogramma, onderwijseenheid, leeronderdeel), alle in de toestand planbaar. De specificatie rijpt per trede; de toestand staat in het vak.
+De uitwerking levert de functionele eisen per uitwisseling. Ze wordt getoetst tegen de informatiemodelplaat en de hoofdplaat (skill okx-leerroute-uitwerking-model).
+Bron: presentaties/src/public/platen/jochem-f2-01-planbaar.png
+Bron: architecture/docs/specificatie/leerroute-uitwerking/doc/scenario-uitwerkingen/
+Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam scenario-uitwerking "Leerroute scenario uitwerking" --rand 70 50 --verhouding 4.6
 -->
 
 ---
 
-<!-- 8. INFORMATIEMODEL EN BEGRIPPENLIJST (placeholder) -->
+<!-- 8. INFORMATIEMODEL EN BEGRIPPENLIJST -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
-<div class="fill">
+<img src="/platen/product-breakdown-informatiemodel-overzicht.svg" class="pb-overzicht" />
 
-# Informatiemodel en begrippenlijst
+<div class="fill pb-slide">
+
+<h1 class="pb-titel">Informatiemodel en begrippenlijst</h1>
+
+<img src="/platen/product-breakdown-informatiemodel.svg" class="pb-uitsnede" />
+
+<div class="pb-voorbeeld">
+  <div style="flex: 1; min-width: 0;">
+    <div style="height: 196px; background: white url(/platen/informatiemodel-v0.2.jpg) 100% 20% / 150% auto no-repeat; border: 1px solid var(--np-light-gray);"></div>
+    <div class="pb-bijschrift">Informatiemodel OKx v0.2: specificatie, aanbod, verbintenis, resultaat</div>
+  </div>
+  <div style="width: 150px; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.78rem; font-weight: 600; color: var(--np-ink); align-self: center;">
+    <div style="display: flex; align-items: center; gap: 0.4rem;"><mdi-key-variant style="font-size: 1.2rem; color: var(--np-orange);" />leeruitkomst als sleutel</div>
+    <div style="display: flex; align-items: center; gap: 0.4rem;"><carbon-book style="font-size: 1.2rem; color: #874B83;" />begrip met definitie</div>
+  </div>
+</div>
+
+<div class="np-bottomline pb-kern">Een taal voor alle systemen: begrippen en objecttypen</div>
 
 </div>
 
 <!--
-Placeholder. Bedoeling: het informatiemodel OKx met de zeven begrippenfamilies, en de begrippenlijst die elk begrip eenduidig definieert. De leeruitkomst als sleutel. Voorbeeld: informatiemodel-v0.2.jpg of een uitsnede ervan. Zelfde vorm als slide 5.
-Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam informatiemodel "Informatiemodel+Begrippenlijst" --verhouding 4.6
+Kernzin: Een taal voor alle systemen: begrippen en objecttypen
+Sleutelwoorden: informatiemodel, begrippenlijst, begrippenfamilies, leeruitkomst
+### Pitch (Hans)
+Alle stappen samen leveren een gedeelde taal op. Wat is een opleiding, wat is een aanbod, wanneer is een student ingeschreven? Het informatiemodel legt dat vast, de begrippenlijst geeft elk begrip een definitie. Elk systeem spreekt dan dezelfde taal.
+### Inhoud (Niek)
+Het beeld toont het middendeel van het informatiemodel v0.2: de kolommen onderwijsspecificatie, onderwijsaanbod, onderwijsverbintenis en onderwijsresultaat, telkens van opleiding naar onderwijseenheid. Daarnaast kent het model het kwalificatiekader, het onderwijskundig kader van de instelling en de resultaatstructuur: zeven begrippenfamilies.
+De leeruitkomst is de sleutel: specificaties en de resultaatstructuur verwijzen ernaar; resultaten ontstaan op de verbintenis.
+Bron: presentaties/src/public/platen/informatiemodel-v0.2.jpg
+Bron: architecture/model/informatiemodel/informatiemodel.md, architecture/docs/specificatie/begrippen/begrippenlijst.md
+Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam informatiemodel "Informatiemodel+Begrippenlijst" --rand 70 30 --verhouding 4.6
 -->
 
 ---
 
-<!-- 9. INTERACTIEKETENS (placeholder) -->
+<!-- 9. INTERACTIEKETENS -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
-<div class="fill">
+<img src="/platen/product-breakdown-interactieketens-overzicht.svg" class="pb-overzicht" />
 
-# Interactieketens
+<div class="fill pb-slide">
+
+<h1 class="pb-titel">Interactieketens</h1>
+
+<img src="/platen/product-breakdown-interactieketens.svg" class="pb-uitsnede" />
+
+<div class="pb-voorbeeld">
+  <div>
+    <img src="/platen/lr1-informatiestromen.jpg" style="height: 196px; width: auto;" />
+    <div class="pb-bijschrift">Informatiestromen leerroute 1</div>
+  </div>
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 0.4rem; align-self: center; font-size: 0.8rem; font-weight: 600; color: var(--np-ink);">
+    <div class="eyebrow" style="margin: 0; font-size: 0.7rem;">Ketens leerroute 1</div>
+    <div style="display: flex; align-items: center; gap: 0.4rem;"><carbon-catalog style="font-size: 1.2rem; color: #2D5B8A;" />onderwijsaanbod</div>
+    <div style="display: flex; align-items: center; gap: 0.4rem;"><carbon-user-follow style="font-size: 1.2rem; color: #2D5B8A;" />student-instroom</div>
+    <div style="display: flex; align-items: center; gap: 0.4rem;"><carbon-settings-adjust style="font-size: 1.2rem; color: #2D5B8A;" />bijsturen</div>
+  </div>
+</div>
+
+<div class="np-bottomline pb-kern">Een interactieketen verbindt systemen tot een stuk onderwijsproces</div>
 
 </div>
 
 <!--
-Placeholder. Bedoeling: de interactieketen als de reeks interacties die samen een stuk van het onderwijsproces afmaken, zoals onderwijsaanbod, student-instroom en bijsturen. Elke keten krijgt een eigen koppelvlakspecificatie. Zelfde vorm als slide 5.
-Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam interactieketens "Interactieketens" --verhouding 4.6
+Kernzin: Een interactieketen verbindt systemen tot een stuk onderwijsproces
+Sleutelwoorden: interactieketen, informatiestromen, onderwijsaanbod, student-instroom, bijsturen
+### Pitch (Hans)
+Uit de uitwerking volgt welke systemen wat aan elkaar moeten doorgeven. Dat zijn de informatiestromen van leerroute 1. We knippen ze in ketens: een reeks uitwisselingen die samen een stuk van het onderwijsproces afmaakt. Voor leerroute 1 zijn dat er drie.
+### Inhoud (Niek)
+Het beeld is de plaat informatiestromen leerroute 1 (scenario 1, Jochem, op basis van hoofdplaat 1.6b): links de inrichting van nominaal en keuzeaanbod, rechts de student die studeert en kiest. Elke pijl is een informatiestroom tussen twee applicatiecomponenten.
+Een interactieketen bestaat uit de betrokken applicatiecomponenten en interacties en krijgt een eigen koppelvlakspecificatie met eigen versie. Leerroute 1 kent de ketens onderwijsaanbod, student-instroom en bijsturen (README product breakdown, sectie Opbouw).
+Bron: presentaties/src/public/platen/lr1-informatiestromen.jpg
+Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam interactieketens "Interactieketens" --rand 70 50 --verhouding 4.6
 -->
 
 ---
 
-<!-- 10. BOUWBLOKKEN (placeholder) -->
+<!-- 10. BOUWBLOKKEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
-<div class="fill">
+<img src="/platen/product-breakdown-bouwblokken-overzicht.svg" class="pb-overzicht" />
 
-# Bouwblokken
+<div class="fill pb-slide">
+
+<h1 class="pb-titel">Bouwblokken</h1>
+
+<img src="/platen/product-breakdown-bouwblokken.svg" class="pb-uitsnede" style="height: 240px;" />
+
+<div class="pb-voorbeeld" style="height: 175px;">
+  <div>
+    <img src="/platen/koppelvlak-specificatie-breakdown.png" style="height: 150px; width: auto;" />
+    <div class="pb-bijschrift">Eerdere opbouw</div>
+  </div>
+  <div style="flex: 1; display: flex; flex-wrap: wrap; gap: 0.4rem; align-self: center; font-size: 0.8rem; font-weight: 600;">
+    <span style="padding: 0.2rem 0.7rem; border-radius: 999px; background: #E2EBF5;">applicatiecomponenten</span>
+    <span style="padding: 0.2rem 0.7rem; border-radius: 999px; background: #E2EBF5;">interacties</span>
+    <span style="padding: 0.2rem 0.7rem; border-radius: 999px; background: #E2EBF5;">koppelvlakdiensten</span>
+    <span style="padding: 0.2rem 0.7rem; border-radius: 999px; background: #E2EBF5;">operaties</span>
+    <span style="padding: 0.2rem 0.7rem; border-radius: 999px; background: #E2EBF5;">JSON-schema's</span>
+  </div>
+</div>
+
+<div class="np-bottomline pb-kern">Vaste bouwblokken maken elke keten op dezelfde manier</div>
 
 </div>
 
 <!--
-Placeholder. Bedoeling: de generieke bouwblokken van een koppelvlakspecificatie: interacties, koppelvlakdiensten, operaties, JSON-schema's en applicatiecomponenten. Een keten is opgebouwd uit deze blokken. Zelfde vorm als slide 5.
-Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam bouwblokken "Interacties+Koppelvlakdiensten+Operaties+JSON+Applicatiecomponenten" --verhouding 4.6
+Kernzin: Vaste bouwblokken maken elke keten op dezelfde manier
+Sleutelwoorden: interacties, koppelvlakdiensten, operaties, JSON-schema's, applicatiecomponenten
+### Pitch (Hans)
+Elke keten bouwen we uit dezelfde vijf blokken: de applicatiecomponenten die meedoen, de interacties tussen hen, de koppelvlakdiensten die een systeem aanbiedt of afneemt, de operaties per dienst en de JSON-schema's van de berichten. Een leverancier herkent zo in elke specificatie dezelfde opbouw.
+### Inhoud (Niek)
+De uitsnede toont het kader "Bouwblokken koppelvlakspecificatie" uit de product breakdown, met de lijnen ertussen: een interactie zet het doel van een berichtstroom vast, wordt opgeteld per systeem en zet een koppelvlakdienst in; een operatie hoort bij een dienst en gebruikt de JSON-schema's voor request en response.
+Onder de uitsnede de eerdere breakdown van de koppelvlakspecificatie (datamodelschema's, referentiesystemen, endpoints, functionele eisen, interactiepatronen, auth-standaard). Die is de voorloper; de product breakdown v0.2.0 vervangt haar.
+Bron: presentaties/src/public/platen/koppelvlak-specificatie-breakdown.png
+Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam bouwblokken "Interacties+Koppelvlakdiensten+Operaties+JSON+Applicatiecomponenten" --rand 30 20 --verhouding 3.2
 -->
 
 ---
 
-<!-- 11. KOPPELVLAKSPECIFICATIE (placeholder) -->
+<!-- 11. KOPPELVLAKSPECIFICATIE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
-<div class="fill">
+<img src="/platen/product-breakdown-koppelvlakspecificatie-overzicht.svg" class="pb-overzicht" />
 
-# Koppelvlakspecificatie
+<div class="fill pb-slide">
+
+<h1 class="pb-titel">Koppelvlakspecificatie</h1>
+
+<img src="/platen/product-breakdown-koppelvlakspecificatie.svg" class="pb-uitsnede" />
+
+<div class="pb-voorbeeld">
+  <div>
+    <img src="/platen/koppelvlak-oc.jpg" style="height: 196px; width: auto;" />
+    <div class="pb-bijschrift">Koppelvlak onderwijscatalogus</div>
+  </div>
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 0.4rem; align-self: center; font-size: 0.8rem; font-weight: 600; color: var(--np-ink);">
+    <div class="eyebrow" style="margin: 0; font-size: 0.7rem;">Per keten een release</div>
+    <div style="display: flex; align-items: center; gap: 0.4rem;"><carbon-document style="font-size: 1.2rem; color: #1C6464;" />specificatie</div>
+    <div style="display: flex; align-items: center; gap: 0.4rem;"><carbon-map style="font-size: 1.2rem; color: #1C6464;" />adoptie</div>
+    <div style="display: flex; align-items: center; gap: 0.4rem;"><carbon-task-complete style="font-size: 1.2rem; color: #1C6464;" />conformiteit</div>
+  </div>
+</div>
+
+<div class="np-bottomline pb-kern">Tegen de koppelvlakspecificatie bouwt de leverancier</div>
 
 </div>
 
 <!--
-Placeholder. Bedoeling: de koppelvlakspecificatie per interactieketen als release voor leveranciers, met de eindproducten ernaast: OEAPI-profielen, adoptiedocumenten en conformiteitstesten. Zelfde vorm als slide 5.
-Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam koppelvlakspecificatie "Koppelvlakspecificaties" --verhouding 4.6
+Kernzin: Tegen de koppelvlakspecificatie bouwt de leverancier
+Sleutelwoorden: koppelvlakspecificatie, release per keten, adoptie, conformiteit
+### Pitch (Hans)
+Hier komt de route uit. Per interactieketen een koppelvlakspecificatie, met een eigen versie en een eigen release. Daar bouwt een leverancier tegen. Ernaast komen adoptiedocumenten voor instellingen en conformiteitstesten voor leveranciers.
+### Inhoud (Niek)
+Het beeld is het koppelvlak van de onderwijscatalogus: de stromen tussen de onderwijscatalogus en planningssysteem, studentinformatiesysteem (KRS en SVS), LMS en studentkeuzesysteem, en een stroom naar een federatieve voorziening.
+De koppelvlakspecificatie bundelt de uitgangspunten, de auth-standaard, de interactiepatronen, de interacties, de koppelvlakdiensten en de applicatiecomponenten. Per interactie komt er een OEAPI-profiel. De specificaties staan in Npuls-OKx/Public onder Koppelvlakspecificaties.
+Bron: presentaties/src/public/platen/koppelvlak-oc.jpg
+Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam koppelvlakspecificatie "Koppelvlakspecificaties" --rand 40 30 --verhouding 4.6
 -->
 
 ---

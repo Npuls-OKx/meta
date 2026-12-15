@@ -368,3 +368,13 @@ html.dark .slidev-layout code {
   vertical-align: top;
 }
 .slidev-layout tbody tr:last-child td { border-bottom: none; }
+
+/* ---- Uitsnede uit de product breakdown (tools/scripts/snijd-product-breakdown.py) ---- */
+.pb-overzicht { position: absolute; top: 0.9rem; right: 1.4rem; width: 150px; background: white; border: 1px solid var(--np-light-gray); z-index: 2; }
+.fill.pb-slide { padding: 0.9rem 1.4rem; justify-content: flex-start; }
+.pb-slide h1.pb-titel { font-size: 1.75rem !important; margin: 0 0 0.5rem; }
+.pb-uitsnede { width: calc(100% - 170px); height: 165px; object-fit: contain; background: white; border: 1px solid var(--np-light-gray); }
+.pb-voorbeeld { display: flex; gap: 0.9rem; margin-top: 0.6rem; align-items: flex-end; height: 222px; }
+.pb-voorbeeld img { display: block; background: white; border: 1px solid var(--np-light-gray); }
+.pb-bijschrift { font-size: 0.78rem; font-weight: 600; color: var(--np-dark-gray); margin-top: 0.25rem; }
+.pb-slide .np-bottomline.pb-kern { margin-top: auto; margin-bottom: 0.3rem; padding: 0.5rem 1rem; }
