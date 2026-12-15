@@ -20,6 +20,7 @@ Het harnas werkt opdrachtgericht ([samenwerken](rules/samenwerken.md)): het doel
 | Plaatversie | versie op de export, regel in het manifest | [`test_maak_versiemanifest_plaat.py`](../tools/tests/test_maak_versiemanifest_plaat.py) |
 | Installaties | alleen in de dev-container | de hook [`guard-install.py`](hooks/guard-install.py) |
 | Tool-onafhankelijk | bron onder `.agents/`, een dunne adapter per tool | [`test_harnas_tool_onafhankelijk.py`](../tools/tests/test_harnas_tool_onafhankelijk.py) |
+| Route | licht zonder regel `Eisen:`; zwaar met eisenmap, keten en akkoord op de vingerafdruk ([`okx-eisenketen`](skills/okx-eisenketen/SKILL.md)); een eisenmap zonder regel faalt | [`testgevallen.py`](../tools/scripts/testgevallen.py) in de aftekening, met [`test_lichte_route.py`](../tools/tests/test_lichte_route.py) |
 | Stopmomenten | akkoord op de criteria, groen licht op het plan | mensenwerk: de opdrachtgever |
 
 Een nieuwe rule of skill noemt zijn eindstand en zijn controle. Kan geen script de eindstand toetsen, dan staat er "mensenwerk" bij, met wie aftekent.

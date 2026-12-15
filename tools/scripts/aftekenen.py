@@ -6,7 +6,8 @@ status staat er alleen als de vaste set controles op die commit slaagde. De cont
 de dev-container (besluit opdrachtgever, 9 december 2026, issue #602).
 
 De set, in deze volgorde:
-1. testgevallen.py: de poort op de vergrendelde testgevallen van elk issue van het werk (#613);
+1. testgevallen.py: per issue van het werk de lichte route, of op de zware route de poort op de
+   vergrendelde testgevallen (#613, #614);
 2. validate-docs.py op de markdown die sinds het afsplitspunt (merge-base) is gewijzigd;
 3. kopcontrole.py --tegen <basis>: de koppen die op deze branch nieuw zijn;
 4. python3 -m unittest discover -s tools/tests.
@@ -20,7 +21,7 @@ commit (git worktree). De controle testgevallen draait met de code uit een kopie
 zodat een branch de poort niet kan bijsturen. Wijzigt de branch een poortbestand, dan weigert de
 aftekening; een teamlid tekent zo'n wijziging af met `--poortwijziging`, en dan draait de hele set
 met de versie van de branch. Na de set zet de aftekening bij een overgang van uitslag een
-verloopregel in elk issue met een regel `Eisen:`.
+verloopregel in elk issue met een regel `Eisen:`. De status noemt de route: licht, zwaar, of beide.
 
 Gebruik:
   python3 tools/scripts/aftekenen.py                  controles draaien en aftekenen
@@ -64,6 +65,8 @@ POORTMAPPEN = (".agents/hooks/", ".agents/githooks/")
 FLOWSTAP = {"validate-docs": 5, "kopcontrole": 5, "unittest": 5}
 STAP_IN_MELDING = re.compile(r"^#\d+ \(stap (\d+)\)", re.MULTILINE)
 STAP_TESTGEVALLEN_ONBEKEND = 1
+LICHT_IN_UITVOER = re.compile(r"^#\d+: lichte route", re.MULTILINE)
+ZWAAR_IN_UITVOER = re.compile(r"^#\d+: testgevallen geslaagd", re.MULTILINE)
 VERLOOPKOP = "## Aftekening"
 
 
@@ -154,9 +157,20 @@ def flowstap(naam: str, uitvoer: str) -> int:
     return FLOWSTAP.get(naam, 5)
 
 
+def route(uitvoer: str) -> str:
+    """De route uit de uitvoer van testgevallen.py: lichte route, zware route, of beide."""
+    licht, zwaar = bool(LICHT_IN_UITVOER.search(uitvoer)), bool(ZWAAR_IN_UITVOER.search(uitvoer))
+    if licht and zwaar:
+        return "lichte en zware route"
+    return "lichte route" if licht else "zware route"
+
+
 def draai_set(tegen: str, map_: pathlib.Path | str, issues: list[int], poortscript: pathlib.Path | str,
-              run: Runner, schrijf: Callable[[str], None]) -> list[tuple[str, int]] | None:
-    """Draai de set in map_; geef per gefaalde controle naam en flowstap, of None als de set niet kon starten."""
+              run: Runner, schrijf: Callable[[str], None],
+              routes: list[str] | None = None) -> list[tuple[str, int]] | None:
+    """Draai de set in map_; geef per gefaalde controle naam en flowstap, of None als de set niet kon starten.
+
+    Met routes erbij komt daarin de route uit de uitvoer van de controle testgevallen."""
     code, basis = run(["git", "merge-base", tegen, "HEAD"], cwd=map_)
     if code != 0:
         schrijf(f"Niet afgetekend: geen afsplitspunt met {tegen} gevonden. {basis}")
@@ -171,6 +185,8 @@ def draai_set(tegen: str, map_: pathlib.Path | str, issues: list[int], poortscri
     for naam, cmd in controles(tegen, markdown, issues, poortscript, map_):
         code, uit = run(cmd, cwd=map_)
         schrijf(f"{naam}: {'geslaagd' if code == 0 else 'gefaald'}")
+        if naam == "testgevallen" and code == 0 and routes is not None:
+            routes.append(route(uit))
         if code != 0:
             schrijf(uit)
             gefaald.append((naam, flowstap(naam, uit)))
@@ -354,7 +370,8 @@ def aftekenen(poortwijziging: bool, run: Runner, schrijf: Callable[[str], None])
                 schrijf(f"Niet afgetekend: de kopie van de basis is niet te maken. {fout}")
                 return 1
             poortscript = pathlib.Path(basiskopie) / POORTSCRIPT
-        gefaald = draai_set(basis, kopie, issues, poortscript, run, schrijf)
+        routes: list[str] = []
+        gefaald = draai_set(basis, kopie, issues, poortscript, run, schrijf, routes)
     finally:
         ruim_kopieen_op(kopieen, run)
     if gefaald is None:
@@ -365,8 +382,9 @@ def aftekenen(poortwijziging: bool, run: Runner, schrijf: Callable[[str], None])
         return 1
 
     namen = "testgevallen, validate-docs, kopcontrole, unittest"
-    beschrijving = (f"poortwijziging, afgetekend door {login}: {namen}" if poortwijziging
-                    else f"Lokaal geslaagd: {namen}")
+    gekozen = routes[0] if routes else "zware route"
+    beschrijving = (f"poortwijziging, afgetekend door {login}, {gekozen}: {namen}" if poortwijziging
+                    else f"Lokaal geslaagd, {gekozen}: {namen}")
     code, uit = run([
         "gh", "api", "-X", "POST", f"repos/{{owner}}/{{repo}}/statuses/{head}",
         "-f", "state=success", "-f", f"context={CONTEXT}",

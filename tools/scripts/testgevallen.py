@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Poort op vergrendelde testgevallen (issue #613).
+"""Poort op vergrendelde testgevallen (issue #613), met een lichte en een zware route (issue #614).
 
-Per issue toetst dit script vijf onderdelen, in deze volgorde:
+Een issue zonder regel `Eisen:` volgt de lichte route: de poort meldt `#<nr>: lichte route` en
+slaat het issue over. Twee gevallen falen in stap 1, zodat de zware route niet stil wegvalt: een
+regel die met `Eisen:` begint maar niet in het patroon past, en een eisenmap `eisen/<nr>-*/` in de
+commit bij een issue zonder regel. Een vingerafdruk, tegenlezing of goedkeuring hoort bij de zware
+route en vraagt de regel.
+
+Per issue op de zware route toetst dit script vijf onderdelen, in deze volgorde:
 1. de koppeling: de regel `Eisen: eisen/<nr>-<naam>/` in de issuetekst, de eisenmap met
    `bron/eisen.json` in de commit-kopie, en elk testbestand dat het eisenbestand noemt;
 2. de criteria: de genummerde punten onder `## Acceptatiecriteria` zijn dezelfde als de criteria
@@ -13,7 +19,7 @@ Per issue toetst dit script vijf onderdelen, in deze volgorde:
 
 Elke foutregel noemt het issue en de stap uit `okx-product-flow`: `stap 1` voor koppeling,
 criteria, keten, akkoord en een GitHub die niet antwoordt, `stap 5` voor een testbestand dat niet
-slaagt. Er is geen vrijstelling.
+slaagt.
 
 Gebruik:
   python3 tools/scripts/testgevallen.py --issue 613 --map <kopie>         de poort
@@ -41,6 +47,8 @@ SCRIPT = pathlib.Path(__file__).resolve()
 Runner = Callable[..., "tuple[int, str]"]
 
 EISENMAP_REGEL = re.compile(r"^Eisen: (eisen/\d+-[A-Za-z0-9-]+/)$")
+EISEN_BEGIN = re.compile(r"^\s*Eisen\s*:")
+LICHTE_ROUTE = "lichte route, geen eisenmap"
 TESTBESTAND = re.compile(r"^tools/tests/test_\w+\.py$")
 SLUITWOORD = re.compile(r"(?<![\w-])(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+#(\d+)(?!\w)", re.IGNORECASE)
 BRANCHNUMMER = re.compile(r"^(\d+)-")
@@ -93,6 +101,20 @@ def eisenmap_uit(issuetekst: str | None) -> str | None:
         if m:
             return m.group(1)
     return None
+
+
+def eisenregels_buiten_patroon(issuetekst: str | None) -> list[str]:
+    """Regels die met `Eisen:` beginnen en niet in het patroon passen."""
+    return [r.strip() for r in (issuetekst or "").splitlines()
+            if EISEN_BEGIN.match(r) and not EISENMAP_REGEL.match(r.rstrip())]
+
+
+def eisenmappen_van(map_: pathlib.Path, nummer: int) -> list[str]:
+    """De mappen `eisen/<nr>-*/` van dit issue in de commit."""
+    wortel = map_ / "eisen"
+    if not wortel.is_dir():
+        return []
+    return sorted(f"eisen/{p.name}/" for p in wortel.glob(f"{nummer}-*") if p.is_dir())
 
 
 def _schoon(tekst: str) -> str:
@@ -550,11 +572,13 @@ class Koppeling:
         self.eisen: dict = {}
         self.bestanden: list[str] = []
         self.meldingen: list[str] = []
+        self.licht = False
 
     def fout(self, tekst: str, stap: int = STAP_KOPPELING) -> None:
         self.meldingen.append(melding(self.nummer, stap, tekst))
 
-    def toets(self, run: Runner) -> bool:
+    def toets(self, run: Runner, licht_toegestaan: bool = False) -> bool:
+        """De koppeling toetsen; met licht_toegestaan geldt een issue zonder regel als lichte route."""
         ok, uit = haal_issuetekst(self.nummer, run)
         if not ok:
             self.fout(f"issuetekst niet op te halen via gh: {_eenregelig(uit)}")
@@ -562,7 +586,20 @@ class Koppeling:
         self.issuetekst = uit
         self.eisenmap = eisenmap_uit(uit)
         if self.eisenmap is None:
-            self.fout("geen regel `Eisen: eisen/<nr>-<naam>/` in de issuetekst; zet de koppeling naar de eisenmap")
+            afwijkend = eisenregels_buiten_patroon(uit)
+            mappen = eisenmappen_van(self.map, self.nummer)
+            if afwijkend:
+                self.fout(f"regel {afwijkend[0]!r} past niet op `Eisen: eisen/<nr>-<naam>/`; verbeter de regel "
+                          f"voor de zware route, of haal haar weg voor de lichte route")
+            elif mappen:
+                self.fout(f"eisenmap {mappen[0]} staat in de commit, maar het issue heeft geen regel `Eisen:`; "
+                          f"zet de regel terug, de zware route valt niet stil weg")
+            elif licht_toegestaan:
+                self.licht = True
+                return True
+            else:
+                self.fout("geen regel `Eisen: eisen/<nr>-<naam>/` in de issuetekst; een vingerafdruk, "
+                          "tegenlezing of goedkeuring hoort bij de zware route")
             return False
         if not (self.map / self.eisenmap).is_dir():
             self.fout(f"eisenmap {self.eisenmap} staat niet in de commit")
@@ -611,10 +648,13 @@ def melding(nummer: int, stap: int, tekst: str) -> str:
     return f"#{nummer} (stap {stap}): {tekst}"
 
 
-def poort_issue(nummer: int, map_: pathlib.Path, run: Runner, cache: dict[str, bool]) -> list[str]:
-    k = Koppeling(nummer, map_)
-    if not k.toets(run):
+def poort_issue(nummer: int, map_: pathlib.Path, run: Runner, cache: dict[str, bool],
+                k: Koppeling | None = None) -> list[str]:
+    k = k or Koppeling(nummer, map_)
+    if not k.toets(run, licht_toegestaan=True):
         return k.meldingen
+    if k.licht:
+        return []
 
     # criteria
     uit_issue = criteria_uit(k.issuetekst)
@@ -732,10 +772,11 @@ def main(argv: list[str] | None = None, run: Runner = run, schrijf: Callable[[st
     cache = {}
     meldingen = []
     for nummer in issues:
-        per_issue = poort_issue(nummer, map_, run, cache)
+        k = Koppeling(nummer, map_)
+        per_issue = poort_issue(nummer, map_, run, cache, k)
         meldingen.extend(per_issue)
         if not per_issue:
-            schrijf(f"#{nummer}: testgevallen geslaagd")
+            schrijf(f"#{nummer}: {LICHTE_ROUTE}" if k.licht else f"#{nummer}: testgevallen geslaagd")
     for m in meldingen:
         schrijf(m)
     if meldingen:

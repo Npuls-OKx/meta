@@ -13,11 +13,11 @@ labels: []
      Elke kop hieronder is een label van een woord. Laat een kop weg wanneer hij niet van
      toepassing is; laat hem niet leeg staan. -->
 
-Eisen: eisen/<nr>-<naam>/
-
-<!-- De vaste regel naar de eisenmap van dit issue, met in bron/eisen.json de criteria, de eisen en
-     de testbestanden. Vul nummer en naam in, bijvoorbeeld "Eisen: eisen/613-vergrendelde-testgevallen/".
-     Elk issue heeft deze regel, ook een kleine taak; tools/scripts/aftekenen.py leest hem. -->
+<!-- ROUTE: de lichte route is de standaard. Kiest de opdrachtgever bij het akkoord op de criteria
+     de zware route (de eisenketen uit de skill okx-eisenketen), zet dan hier op een eigen regel
+     de koppeling `Eisen: eisen/<nr>-<naam>/`, met nummer en naam ingevuld, bijvoorbeeld
+     `Eisen: eisen/613-vergrendelde-testgevallen/`. Zonder die regel volgt het issue de lichte route;
+     tools/scripts/aftekenen.py leest hem. -->
 
 ## Aanleiding
 
@@ -61,8 +61,8 @@ Als [rol] wil ik [wat] zodat [waarde].
      nog niet scherp.
      Voorbeeld: "Als enterprise architect van een instelling wil ik op de hoofdplaat zien waar
      een leeruitkomst vandaan komt, zodat ik weet welk systeem in mijn landschap haar houdt."
-     Laat deze kop weg bij de lichte vorm: een correctie zonder keuze in de oplossingsrichting,
-     hoogstens een enkel bestand. Dan volstaan aanleiding, observaties en een criterium. -->
+     Laat deze kop weg bij een correctie zonder keuze in de oplossingsrichting, hoogstens een
+     enkel bestand. Dan volstaan aanleiding, observaties, een criterium en een business-eis. -->
 
 ## Acceptatiecriteria
 
@@ -77,6 +77,17 @@ Als [rol] wil ik [wat] zodat [waarde].
      en wie het beheert, zonder productnaam."
      Deze criteria zijn het eerste stopmoment: zonder akkoord erop geen plan en geen uitwerking. -->
 
+## Business-eisen
+
+| ID | MoSCoW | Eis | Criterium |
+|---|---|---|---|
+| BE-1 | Must | | 1 |
+
+<!-- Wat de gebruiker uit de story nodig heeft, per eis een regel, met een MoSCoW-prioriteit en
+     het criterium waar de eis uit volgt. Een test bij een script begint met de BE-id in zijn naam,
+     bijvoorbeeld test_be1_given_..._when_..._then_...
+     Voorbeeld: "BE-1 | Must | Een kleine taak gaat door de aftekening zonder eisenmap | 1". -->
+
 ## Testgevallen
 
 - Bij 1: gegeven [uitgangssituatie], wanneer [handeling], dan [verwacht resultaat].
@@ -88,8 +99,8 @@ Als [rol] wil ik [wat] zodat [waarde].
      gevolg in de keten.
      Voorbeeld: "Bij 1: gegeven de bijgewerkte modellering, wanneer de stromenlijst wordt
      gegenereerd, dan staat er een stroom tussen register en curriculumontwerptool."
-     Voor scripts gelden de conventies uit de skill okx-test-persona.
-     Laat deze kop weg bij de lichte vorm. -->
+     Voor scripts gelden de conventies uit de skill okx-test-persona. Bij een document of deck
+     toetst de reviewer rechtstreeks aan de criteria; laat deze kop dan weg. -->
 
 ## Vragen
 
