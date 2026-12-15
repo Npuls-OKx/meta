@@ -609,7 +609,7 @@ erDiagram
 
 </div>
 <div style="flex: 1; min-width: 0; margin-top: 3.8rem;" class="sis-json">
-<div style="margin-bottom: 0.2rem; display: flex; gap: 0.4rem; align-items: center;"><span style="padding:0.1rem 0.6rem;border-radius:999px;background:#0F7A5C;color:#fff;font-size:0.7rem;font-weight:700;white-space:nowrap;flex:none;">MIM 4</span><span style="font-size: 0.74rem; font-weight: 600; color: var(--np-dark-gray);">technisch gegevensmodel: JSON-schema</span> <code style="font-size: 0.7rem;">application.json</code></div>
+<div style="margin-bottom: 0.2rem; display: flex; gap: 0.4rem; align-items: center;"><span style="padding:0.1rem 0.6rem;border-radius:999px;background:#0F7A5C;color:#fff;font-size:0.7rem;font-weight:700;white-space:nowrap;flex:none;">MIM 4</span><span style="font-size: 0.74rem; font-weight: 600; color: var(--np-dark-gray);">technisch gegevensmodel</span> <code style="font-size: 0.7rem;">application.json</code></div>
 
 ```json
 {
@@ -771,75 +771,184 @@ Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam oeapi-profiele
 
 ---
 
-<!-- 16. BOTTOM UP (placeholder) -->
+<!-- 16. BESTAANDE PRAKTIJK -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
 
 # Bestaande praktijk
 
+<div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0.5rem;margin-top:0.4rem;"><div style="background:#fff;border-top:4px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#2D5B8A;display:flex;"><carbon-chat /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Prompt</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">drie prompts: product en ketens, koppelvlak, datamodel</div></div><div style="font-size:1.4rem;color:var(--np-orange);align-self:center;"><carbon-arrow-right /></div><div style="background:#fff;border-top:4px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#874B83;display:flex;"><carbon-machine-learning-model /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Agent bij de bron</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">de eigen AI-agent leest de eigen data en onze open specificaties</div></div><div style="font-size:1.4rem;color:var(--np-orange);align-self:center;"><carbon-arrow-right /></div><div style="background:#fff;border-top:4px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#0F7A5C;display:flex;"><carbon-locked /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Antwoord buiten GitHub</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">alleen een samenvatting zonder naam komt in de kennisbank</div></div></div>
+
+<div class="eyebrow" style="margin:0.9rem 0 0.3rem;font-size:0.66rem;">Voorbeeld, hypothetisch: wat er terugkomt van een instelling</div>
+<table style="width:100%;font-size:0.74rem;border-collapse:collapse;">
+<tr style="color:var(--np-dark-gray);font-size:0.64rem;text-transform:uppercase;letter-spacing:0.05em;"><td>proces</td><td>vandaag</td><td>hoe</td><td>gap-fit</td><td>naast het ontwerp</td></tr>
+<tr><td style="font-weight:700;padding:0.25rem 0;">Curriculumontwerp</td><td><span style="padding:0.05rem 0.5rem;border-radius:999px;background:#F1F3F5;font-size:0.66rem;">met de hand</span></td><td style="color:var(--np-dark-gray);">in documenten en spreadsheets, buiten de onderwijscatalogus</td><td><span style="padding:0.05rem 0.5rem;border-radius:999px;background:#DD784B;color:#fff;font-weight:700;font-size:0.66rem;">gat</span></td><td style="color:var(--np-dark-gray);">geen gestandaardiseerde specificatie</td></tr><tr><td style="font-weight:700;padding:0.25rem 0;">Roosteren</td><td><span style="padding:0.05rem 0.5rem;border-radius:999px;background:#F1F3F5;font-size:0.66rem;">applicatie</span></td><td style="color:var(--np-dark-gray);">roosterapplicatie met eigen import</td><td><span style="padding:0.05rem 0.5rem;border-radius:999px;background:#00AF81;color:#fff;font-weight:700;font-size:0.66rem;">past</span></td><td style="color:var(--np-dark-gray);">interacties planning en rooster</td></tr><tr><td style="font-weight:700;padding:0.25rem 0;">Keuze van studenten</td><td><span style="padding:0.05rem 0.5rem;border-radius:999px;background:#F1F3F5;font-size:0.66rem;">omweg</span></td><td style="color:var(--np-dark-gray);">handmatige import in het studentinformatiesysteem</td><td><span style="padding:0.05rem 0.5rem;border-radius:999px;background:#E0A800;color:#fff;font-weight:700;font-size:0.66rem;">deels</span></td><td style="color:var(--np-dark-gray);">keuze bestaat, de koppeling ontbreekt</td></tr>
+</table>
+
+<div class="np-bottomline">Wat er al is, leggen we naast ons ontwerp: wat past, wat ontbreekt</div>
+
 </div>
 
 <!--
-Placeholder. Bedoeling: bottom up, wat er al is. Een hypothetische invulling van de leveranciersprompts (architecture/docs/leveranciersinbreng/README.md), zonder naam van een echte leverancier of instelling. Voorbeeld: een instelling legt het curriculumontwerp ongestandaardiseerd vast in de onderwijscatalogus, gebruikt wel roosterapplicaties, en zet de keuze van studenten via omwegen en handmatige imports in het studentinformatiesysteem. OKx legt dat naast het ontwerp en de kennisbank en analyseert wat past en wat ontbreekt (gap-fit).
+Kernzin: Wat er al is, leggen we naast ons ontwerp: wat past, wat ontbreekt
+Sleutelwoorden: bottom up, leveranciersprompts, vertrouwelijkheid, gap-fit
+### Pitch (Hans)
+Tot nu toe kwamen we van bovenaf. Maar er draait al van alles. Daarom vragen we instellingen en leveranciers wat ze vandaag doen, met prompts die hun eigen AI-agent uitvoert. Wat terugkomt leggen we naast ons ontwerp. Een voorbeeld, verzonnen maar herkenbaar: het curriculum staat in documenten, het rooster in een applicatie, en de keuze van studenten gaat met een handmatige import het studentinformatiesysteem in.
+### Inhoud (Niek)
+Drie prompts uit PR 616: product en ketens, koppelvlak, datamodel. De leverancier of instelling draait ze in de eigen omgeving; de agent leest de eigen documentatie en data en onze openbare repositories. Het antwoord gaat nooit een repository in; wat als "alleen voor OKx" is gemarkeerd blijft in het team. In de kennisbank komt alleen een samenvatting zonder naam, bij voorkeur samengevoegd over meer partijen, zodat een bevinding niet herleidbaar is.
+De tabel is hypothetisch en staat voor geen bestaande instelling. Eerste echte antwoorden zijn binnen en worden verwerkt.
+Bron: architecture/docs/leveranciersinbreng/README.md
 -->
 
 ---
 
-<!-- 17. INTEGRATIE IN HET KOPPELVLAKONTWERP (placeholder) -->
+<!-- 17. INTEGRATIE IN HET KOPPELVLAKONTWERP -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
 
 # Integratie in het koppelvlakontwerp
 
+<div style="display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:0.8rem;align-items:center;margin-top:0.6rem;">
+<div style="display:flex;flex-direction:column;gap:0.5rem;">
+<div style="background:#fff;border-top:4px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#874B83;display:flex;"><carbon-arrow-down /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Top down</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">wat de sector wil: leerroute, scenario, informatiemodel</div></div>
+<div style="background:#fff;border-top:4px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#2D5B8A;display:flex;"><carbon-arrow-up /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Bottom up</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">wat er al is: implementaties en hun gegevens</div></div>
+</div>
+<div style="background:#FBE5D8;border:2px solid #DD784B;padding:0.8rem;text-align:center;">
+<div style="font-size:1.8rem;color:#DD784B;"><carbon-connect /></div>
+<div style="font-weight:700;font-size:1rem;color:var(--np-ink);">Koppelvlakontwerp</div>
+<div style="font-size:0.74rem;color:var(--np-dark-gray);margin-top:0.2rem;">hier komen beide richtingen samen</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:0.5rem;">
+<div style="background:#fff;border-top:4px solid #00AF81;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#00AF81;display:flex;"><carbon-checkmark-outline /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Past</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">overnemen in de interactie</div></div>
+<div style="background:#fff;border-top:4px solid #E0A800;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#E0A800;display:flex;"><carbon-warning-alt /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Deels</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">aanpassen: ontwerp of implementatie</div></div>
+<div style="background:#fff;border-top:4px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#DD784B;display:flex;"><carbon-add-alt /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Gat</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">nieuwe interactie of signaal naar de standaard</div></div>
+</div>
+</div>
+
+<div style="display:flex;gap:0.5rem;margin-top:0.9rem;">
+<div style="flex:1;background:#2D5B8A1A;padding:0.4rem 0.7rem;"><div style="font-size:0.66rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#2D5B8A;">nu</div><div style="font-size:0.76rem;font-weight:600;color:var(--np-ink);">eerste antwoorden binnen, verwerking loopt</div></div>
+<div style="flex:1;background:#874B831A;padding:0.4rem 0.7rem;"><div style="font-size:0.66rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#874B83;">volgende</div><div style="font-size:0.76rem;font-weight:600;color:var(--np-ink);">inzichten in het koppelvlakontwerp brengen</div></div>
+<div style="flex:1;background:#DD784B1A;padding:0.4rem 0.7rem;"><div style="font-size:0.66rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DD784B;">voorwaarde</div><div style="font-size:0.76rem;font-weight:600;color:var(--np-ink);">vertrouwelijk, samengevoegd, zonder naam</div></div>
+</div>
+
+<div class="np-bottomline">Top down en bottom up komen samen in het koppelvlakontwerp</div>
+
 </div>
 
 <!--
-Placeholder. Bedoeling: de inzichten uit de gap-fit van slide 15 integreren in het koppelvlakontwerp, als de volgende uitdaging. Top down en bottom up komen hier samen; de pillen van de titelslide keren terug.
+Kernzin: Top down en bottom up komen samen in het koppelvlakontwerp
+Sleutelwoorden: koppelvlakontwerp, gap-fit, past, deels, gat
+### Pitch (Hans)
+Hier komen de twee richtingen samen. Van boven het ontwerp, van onder wat er draait. Wat past nemen we over. Wat deels past vraagt een keuze. En waar een gat zit, komt er een nieuwe interactie of een signaal naar de standaard. Daar zitten we nu middenin: de eerste antwoorden zijn binnen en we brengen ze in het ontwerp.
+### Inhoud (Niek)
+Gap-fit per interactie: past (de implementatie levert wat de interactie vraagt), deels (verschil in velden, waardelijsten of momenten), gat (geen bron of geen koppeling). Een gat kan leiden tot een nieuwe interactie of tot een signalering richting OEAPI: een eis sneuvelt niet omdat een standaard hem niet toestaat.
+Voorwaarde is vertrouwelijkheid: antwoorden buiten GitHub, samengevoegd over meer partijen voor ze in de kennisbank komen.
+Bron: architecture/docs/leveranciersinbreng/README.md, AGENTS.md
 -->
 
 ---
 
-<!-- 18. AGENTISCH WERKEN (placeholder) -->
+<!-- 18. AGENTISCH WERKEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
 
 # Agentisch werken
 
+<div style="margin-top:0.1rem;position:relative;"><svg viewBox="0 0 800 226" style="width:100%;height:auto;display:block;"><rect x="6" y="140" width="688" height="12" rx="6" fill="#1F2937"/><circle cx="30" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="70" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="110" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="150" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="190" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="230" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="270" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="310" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="350" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="390" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="430" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="470" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="510" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="550" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="590" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="630" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="670" cy="158" r="6" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><polygon points="94,126 106,132 94,138" fill="#DD784B"/><polygon points="194,126 206,132 194,138" fill="#DD784B"/><polygon points="294,126 306,132 294,138" fill="#DD784B"/><polygon points="394,126 406,132 394,138" fill="#DD784B"/><polygon points="494,126 506,132 494,138" fill="#DD784B"/><polygon points="594,126 606,132 594,138" fill="#DD784B"/><circle cx="50" cy="116" r="13" fill="#F4D35E" stroke="#1F2937" stroke-width="2"/><rect x="45" y="130" width="10" height="7" rx="1.5" fill="#1F2937"/><rect x="136" y="106" width="28" height="34" rx="3" fill="#fff" stroke="#1F2937" stroke-width="2" stroke-dasharray="4 3"/><rect x="236" y="106" width="28" height="34" rx="3" fill="#fff" stroke="#1F2937" stroke-width="2" /><line x1="241" y1="113" x2="259" y2="113" stroke="#9AA3AF" stroke-width="2"/><rect x="336" y="106" width="28" height="34" rx="3" fill="#fff" stroke="#1F2937" stroke-width="2" /><line x1="341" y1="113" x2="359" y2="113" stroke="#9AA3AF" stroke-width="2"/><circle cx="360" cy="132" r="8" fill="#3D68EC"/><polyline points="356,132 359,135 364,129" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="436" y="106" width="28" height="34" rx="3" fill="#fff" stroke="#1F2937" stroke-width="2" /><line x1="441" y1="113" x2="459" y2="113" stroke="#9AA3AF" stroke-width="2"/><line x1="441" y1="119" x2="454" y2="119" stroke="#9AA3AF" stroke-width="2"/><line x1="441" y1="125" x2="459" y2="125" stroke="#9AA3AF" stroke-width="2"/><line x1="441" y1="131" x2="454" y2="131" stroke="#9AA3AF" stroke-width="2"/><rect x="451" y="128" width="9" height="8" fill="#3D68EC"/><rect x="536" y="106" width="28" height="34" rx="3" fill="#fff" stroke="#1F2937" stroke-width="2" /><line x1="541" y1="113" x2="559" y2="113" stroke="#9AA3AF" stroke-width="2"/><line x1="541" y1="119" x2="554" y2="119" stroke="#9AA3AF" stroke-width="2"/><line x1="541" y1="125" x2="559" y2="125" stroke="#9AA3AF" stroke-width="2"/><line x1="541" y1="131" x2="554" y2="131" stroke="#9AA3AF" stroke-width="2"/><line x1="541" y1="137" x2="559" y2="137" stroke="#9AA3AF" stroke-width="2"/><rect x="551" y="128" width="9" height="8" fill="#3D68EC"/><rect x="636" y="106" width="28" height="34" rx="3" fill="#00AF81" stroke="#00AF81" stroke-width="2" /><polyline points="643,123 648,129 658,117" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="34" r="8" fill="#3D68EC"/><path d="M 36 60 a 14 14 0 0 1 28 0 z" fill="#3D68EC"/><circle cx="350" cy="34" r="8" fill="#3D68EC"/><path d="M 336 60 a 14 14 0 0 1 28 0 z" fill="#3D68EC"/><circle cx="650" cy="34" r="8" fill="#3D68EC"/><path d="M 636 60 a 14 14 0 0 1 28 0 z" fill="#3D68EC"/><g><rect x="135" y="34" width="30" height="24" rx="5" fill="#DD784B"/><line x1="150" y1="34" x2="150" y2="27" stroke="#DD784B" stroke-width="3"/><circle cx="150" cy="25" r="3.2" fill="#DD784B"/><circle cx="144" cy="45" r="3" fill="#fff"/><circle cx="156" cy="45" r="3" fill="#fff"/><line x1="150" y1="58" x2="150" y2="84" stroke="#DD784B" stroke-width="3" stroke-linecap="round"/><rect x="235" y="34" width="30" height="24" rx="5" fill="#DD784B"/><line x1="250" y1="34" x2="250" y2="27" stroke="#DD784B" stroke-width="3"/><circle cx="250" cy="25" r="3.2" fill="#DD784B"/><circle cx="244" cy="45" r="3" fill="#fff"/><circle cx="256" cy="45" r="3" fill="#fff"/><line x1="250" y1="58" x2="250" y2="84" stroke="#DD784B" stroke-width="3" stroke-linecap="round"/><rect x="435" y="34" width="30" height="24" rx="5" fill="#DD784B"/><line x1="450" y1="34" x2="450" y2="27" stroke="#DD784B" stroke-width="3"/><circle cx="450" cy="25" r="3.2" fill="#DD784B"/><circle cx="444" cy="45" r="3" fill="#fff"/><circle cx="456" cy="45" r="3" fill="#fff"/><line x1="450" y1="58" x2="450" y2="84" stroke="#DD784B" stroke-width="3" stroke-linecap="round"/><rect x="535" y="34" width="30" height="24" rx="5" fill="#DD784B"/><line x1="550" y1="34" x2="550" y2="27" stroke="#DD784B" stroke-width="3"/><circle cx="550" cy="25" r="3.2" fill="#DD784B"/><circle cx="544" cy="45" r="3" fill="#fff"/><circle cx="556" cy="45" r="3" fill="#fff"/><line x1="550" y1="58" x2="550" y2="84" stroke="#DD784B" stroke-width="3" stroke-linecap="round"/><path d="M 174 34 Q 200.0 14 221 32" fill="none" stroke="#1F2937" stroke-width="2.5"/><polygon points="226,35 215,33 221,25" fill="#1F2937"/><path d="M 226 46 Q 200.0 66 179 48" fill="none" stroke="#1F2937" stroke-width="2.5"/><polygon points="174,45 185,47 179,55" fill="#1F2937"/><path d="M 474 34 Q 500.0 14 521 32" fill="none" stroke="#1F2937" stroke-width="2.5"/><polygon points="526,35 515,33 521,25" fill="#1F2937"/><path d="M 526 46 Q 500.0 66 479 48" fill="none" stroke="#1F2937" stroke-width="2.5"/><polygon points="474,45 485,47 479,55" fill="#1F2937"/></g><g><rect x="726" y="100" width="13" height="13" rx="2.5" fill="#DD784B"/><rect x="744" y="100" width="13" height="13" rx="2.5" fill="#DD784B"/><rect x="762" y="100" width="13" height="13" rx="2.5" fill="#DD784B"/><rect x="726" y="118" width="13" height="13" rx="2.5" fill="#DD784B"/><rect x="744" y="118" width="13" height="13" rx="2.5" fill="#DD784B"/><rect x="762" y="118" width="13" height="13" rx="2.5" fill="#DD784B"/><line x1="672" y1="122" x2="710" y2="122" stroke="#3D68EC" stroke-width="2.5"/><polygon points="720,122 709,116 709,128" fill="#3D68EC"/><path d="M 750 142 V 216 H 10 V 116 H 24" fill="none" stroke="#DD784B" stroke-width="2.5" stroke-dasharray="7 5"/><polygon points="33,116 22,110 22,122" fill="#DD784B"/></g></svg><div style="position:absolute;left:93.75%;top:33%;transform:translate(-50%,-50%);font-size:0.74rem;font-weight:700;color:var(--np-ink);white-space:nowrap;">Belanghebbenden</div></div>
+<div style="display:grid;grid-template-columns:repeat(8,1fr);text-align:center;font-size:0.74rem;font-weight:700;color:var(--np-ink);margin-top:-2.05rem;position:relative;"><div>Idee</div><div>Plan</div><div>Tegenlezen</div><div>Akkoord</div><div>Uitwerken</div><div>Review</div><div>Product</div><div></div></div>
+<div style="text-align:center;font-size:0.78rem;font-weight:700;color:var(--np-orange);margin-top:0.75rem;">nieuwe ideeën terug, tot het probleem is opgelost</div>
+
+
+<div style="display:flex;gap:0.4rem;margin-top:0.5rem;">
+<div style="flex:1;background:#3D68EC1A;padding:0.35rem 0.6rem;text-align:center;"><span style="font-size:1.25rem;font-weight:700;color:#3D68EC;">30</span> <span style="font-size:0.74rem;font-weight:600;color:var(--np-ink);">skills met de vakkennis</span></div>
+<div style="flex:1;background:#DD784B1A;padding:0.35rem 0.6rem;text-align:center;"><span style="font-size:1.25rem;font-weight:700;color:#DD784B;">16</span> <span style="font-size:0.74rem;font-weight:600;color:var(--np-ink);">lezers om tegen te toetsen</span></div>
+<div style="flex:1;background:#874B831A;padding:0.35rem 0.6rem;text-align:center;"><span style="font-size:1.25rem;font-weight:700;color:#874B83;">10</span> <span style="font-size:0.74rem;font-weight:600;color:var(--np-ink);">regels voor elke agent</span></div>
+<div style="flex:1;background:#0F7A5C1A;padding:0.35rem 0.6rem;text-align:center;"><span style="font-size:1.25rem;font-weight:700;color:#0F7A5C;">1</span> <span style="font-size:0.74rem;font-weight:600;color:var(--np-ink);">aftekening voor elke pull request</span></div>
+</div>
+
+<div class="np-bottomline">Agents bouwen, mensen geven richting en oordeel</div>
+
 </div>
 
 <!--
-Placeholder. Bedoeling: de werkwijze met harnas, tools en agents. Basis: de lopende band uit presentaties/src/261113_meekijksessie.md, slide "Nou, gewoon... beginnen" (vanaf r. 999), en "Zo zie ik het: van probleem naar oplossing" (r. 621).
+Kernzin: Agents bouwen, mensen geven richting en oordeel
+Sleutelwoorden: harnas, skills, lezers, regels, aftekening
+### Pitch (Hans)
+Hoe doen we dit met zo weinig mensen? Met agents. Een mens heeft een idee, agents maken een plan en lezen het tegen, een mens geeft akkoord, agents werken uit en reviewen, en een mens levert op aan de belanghebbenden. Die geven nieuwe ideeen terug. Alles wat de agents nodig hebben, ligt vast in het harnas: de vakkennis, de lezers, de regels en een aftekening die niet te omzeilen is.
+### Inhoud (Niek)
+De lopende band uit het deck van 13 november (slide Nou, gewoon... beginnen), ongewijzigd. Het harnas staat in .agents/: 30 skills (vakkennis en werkwijze), 16 persona's als lezers om tegen te toetsen, 10 rules die altijd of per pad gelden, hooks die een omweg weigeren, en aftekenen.py die voor elke pull request de controles lokaal draait en de status zet (#613). Werkt in VS Code en is tool-onafhankelijk waar dat kan.
+Bron: presentaties/src/261113_meekijksessie.md; .agents/README.md; AGENTS.md
 -->
 
 ---
 
-<!-- 19. GITHUB (placeholder) -->
+<!-- 19. GITHUB -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
 
 # GitHub
 
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:0.4rem;">
+<div style="background:#fff;border-top:4px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#874B83;display:flex;"><carbon-book /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">meta: de kennisbank</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">concepten, model, eisen, werkwijze en het harnas van de agents</div></div>
+<div style="background:#fff;border-top:4px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#0F7A5C;display:flex;"><carbon-document /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Public: de artefacten</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">koppelvlakspecificaties, begrippen en besluiten, met releases</div></div>
+</div>
+
+<div style="display:flex;align-items:center;gap:0.35rem;margin-top:0.9rem;">
+<div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-flag /></div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);">Milestone</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">herleidbaar naar het doel</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-task /></div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);">Issue</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">story en criteria</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-branch /></div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);">Branch</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">een per issue</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-pull-request /></div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);">Pull request</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">review en aftekening</div></div><div style="color:var(--np-orange);font-size:1.1rem;"><carbon-arrow-right /></div><div style="flex:1;text-align:center;background:#fff;border:1px solid #D1D5DB;padding:0.4rem 0.2rem;"><div style="font-size:1.4rem;color:#2D5B8A;"><carbon-tag /></div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);">Release</div><div style="font-size:0.62rem;color:var(--np-dark-gray);">versie per product</div></div>
+</div>
+
+<div style="display:flex;gap:0.4rem;margin-top:0.9rem;">
+<div style="flex:1;background:#874B831A;padding:0.35rem 0.6rem;text-align:center;"><span style="font-size:1.25rem;font-weight:700;color:#874B83;">518</span> <span style="font-size:0.74rem;font-weight:600;color:var(--np-ink);">issues</span></div>
+<div style="flex:1;background:#2D5B8A1A;padding:0.35rem 0.6rem;text-align:center;"><span style="font-size:1.25rem;font-weight:700;color:#2D5B8A;">177</span> <span style="font-size:0.74rem;font-weight:600;color:var(--np-ink);">pull requests gemerged</span></div>
+<div style="flex:1;background:#0F7A5C1A;padding:0.35rem 0.6rem;text-align:center;"><span style="font-size:1.25rem;font-weight:700;color:#0F7A5C;">34</span> <span style="font-size:0.74rem;font-weight:600;color:var(--np-ink);">milestones</span></div>
+</div>
+
+<div class="np-bottomline">Alles ligt vast in GitHub, open voor instellingen en leveranciers</div>
+
 </div>
 
 <!--
-Placeholder. Bedoeling: GitHub als werkplek: versiebeheer, issues, milestones, pull requests en releases. Mogelijke beelden: repo-inrichting.png, release-branching.png.
+Kernzin: Alles ligt vast in GitHub, open voor instellingen en leveranciers
+Sleutelwoorden: meta, Public, milestone, issue, pull request, release, versiebeheer
+### Pitch (Hans)
+Waar ligt dit allemaal? In GitHub, open voor iedereen. In meta de kennisbank, in Public de artefacten waar leveranciers tegen bouwen. Elk stuk werk loopt dezelfde weg: een milestone, een issue met story en criteria, een branch, een pull request met review, en een release met een versie. Een leverancier kan elke wijziging terugvinden, en zijn eigen agent kan alles lezen.
+### Inhoud (Niek)
+Cijfers op 15 december 2026 uit GitHub: meta 428 issues, 141 gemergde pull requests, 25 milestones; Public 90 issues, 36 gemergde pull requests, 9 milestones. Opgeteld 518, 177 en 34. Releases in Public per product, bijvoorbeeld Koppelvlakspecificatie v0.0.1 en v0.0.2. Versiebeleid: alles blijft 0.0.x tot de eerste beta.
+De vastlegging is overdraagbaar: dezelfde inrichting werkt voor een ander programma.
+Bron: gh issue list en gh pr list op Npuls-OKx/meta en Npuls-OKx/Public, 15 december 2026
 -->
 
 ---
 
-<!-- 20. UITDAGINGEN (placeholder) -->
+<!-- 20. UITDAGINGEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
 
 # Uitdagingen
 
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.7rem;margin-top:0.5rem;">
+<div style="background:#fff;border-top:4px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#874B83;display:flex;"><carbon-help /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Domeinarchitectuur</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">wat de sector wil is vaak niet gedefinieerd, terwijl alles daarop leunt</div></div>
+<div style="background:#fff;border-top:4px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#DD784B;display:flex;"><carbon-calendar /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Planning en roadmap</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">nodig 4,9 tot 6,9 fte voor leerroute 1 en 2 in Q1 2027, beschikbaar 2,8 fte</div></div>
+<div style="background:#fff;border-top:4px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#2D5B8A;display:flex;"><carbon-education /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Onboarding</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">een nieuwe werkwijze met agents en GitHub vraagt tijd van iedereen die meedoet</div></div>
+<div style="background:#fff;border-top:4px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.65rem;"><div style="display:flex;align-items:center;gap:0.45rem;"><span style="font-size:1.3rem;color:#0F7A5C;display:flex;"><carbon-locked /></span><span style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Vertrouwelijkheid</span></div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.2rem;">bottom up werkt alleen als partijen erop vertrouwen dat hun gegevens veilig zijn</div></div>
+</div>
+
+<div class="np-bottomline">Zo doen wij het, en hier lopen we tegenaan</div>
+
 </div>
 
 <!--
-Placeholder. Bedoeling: de uitdagingen voor de komende periode: planning en roadmap, en een nieuwe werkwijze die veel onboarding vraagt. Mogelijk beeld: architecture/product-breakdown/img/roadmap-leerroute-1.svg.
+Kernzin: Zo doen wij het, en hier lopen we tegenaan
+Sleutelwoorden: domeinarchitectuur, planning, onboarding, vertrouwelijkheid
+### Pitch (Hans)
+Zo doen wij het. Vier dingen waar we tegenaan lopen. De domeinarchitectuur: wat de sector wil is vaak niet vastgelegd, en alles leunt erop. De planning: er is meer werk dan mensen. Onboarding: deze manier van werken is nieuw, en iedereen die meedoet moet hem leren. En vertrouwelijkheid: bottom up werkt alleen als partijen ons vertrouwen.
+### Inhoud (Niek)
+Capaciteit uit het deck van 8 november: nodig technisch 4,9 tot 6,9 fte, zonder het werk van de projectleider; beschikbaar hoogstens 2,8 fte. Een schatting, geen besluit.
+De slide sluit af met de stand van zaken. De vraag naar andere programma's stelt de projectleider zelf.
+Bron: presentaties/src/261108_product_breakdown_en_projectopzet.md, slide capaciteit
 -->
