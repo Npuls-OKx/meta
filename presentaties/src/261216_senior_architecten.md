@@ -35,7 +35,7 @@ Sleutelwoorden: top down, bottom up, koppelvlakontwerp
 ### Pitch (Hans)
 OKx levert koppelvlakspecificaties voor de onderwijslogistiek in het mbo. In een kwartier laten we zien wat daarvoor nodig is. Van boven komt wat de sector wil, van onder wat instellingen en leveranciers al hebben. Die twee komen samen in het koppelvlakontwerp, de solutionarchitectuur.
 ### Inhoud (Niek)
-De drie pillen zijn de verhaallijn van het deck: eerst top down de route door de product breakdown (slide 5 tot en met 16), dan bottom up de druk van onderop, de werkwijze, een gap-fit en de terugkoppeling (slide 18 tot en met 21) en de opbrengst (slide 22). Daarna de werkwijze en de uitdagingen.
+De drie pillen zijn de verhaallijn van het deck: eerst top down de route door de product breakdown (slide 6 tot en met 17), dan bottom up de druk van onderop, de werkwijze, een gap-fit en de terugkoppeling (slide 19 tot en met 22) en de opbrengst (slide 23). Daarna de werkwijze en de uitdagingen.
 Bron: architecture/product-breakdown/README.md
 Bron: project/sectorketen-viewpoint.md
 -->
@@ -66,13 +66,42 @@ Sleutelwoorden: aanpak, top down, bottom up, architecture as code, kansen
 ### Pitch (Hans)
 Vier dingen om mee te nemen. Wij hebben een aanpak die van sectorwens tot koppelvlak loopt, en waarin elke stap traceerbaar blijft. Onze aanpak is pragmatisch: van boven wat de sector wil, van onder wat er al draait, en omdat die twee samenkomen in het koppelvlakontwerp kunnen we snel reageren als er iets verandert. Zo werken wij: alles open in GitHub, uitgewerkt met agents en getoetst door mensen. En we zien kansen voor het bredere programma: met deze werkwijze verbind je de architectuurlagen door heel Npuls en over de pijlers heen, want zij is niet aan OKx gebonden.
 ### Inhoud (Niek)
-De vier punten volgen de delen van het deck: de route door de product breakdown (slide 5 tot en met 16), bottom up (slide 17 tot en met 22), de werkwijze (slide 24 tot en met 26) en de afsluitende vraag.
+De vier punten volgen de delen van het deck: de route door de product breakdown (slide 6 tot en met 17), bottom up (slide 18 tot en met 23), de werkwijze (slide 25 tot en met 27) en de afsluitende vraag.
 Bron: dit deck
 -->
 
 ---
 
-<!-- 3. CONTEXT -->
+<!-- 3. AGENDA -->
+<div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
+
+<div class="fill">
+
+# Agenda
+
+<div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:0.5rem;">
+<div style="display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.5rem 0.9rem;"><span style="font-size:1.6rem;color:#874B83;display:flex;"><carbon-link /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#874B83;">ontwerp</div><div style="font-size:1.05rem;font-weight:700;color:var(--np-ink);">De route door de product breakdown</div></div><div style="font-size:0.72rem;color:var(--np-dark-gray);">van leerroute tot OEAPI-profiel</div><div style="font-size:0.9rem;font-weight:700;color:#874B83;min-width:3.2rem;text-align:right;">6 min</div></div>
+<div style="display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.5rem 0.9rem;"><span style="font-size:1.6rem;color:#2D5B8A;display:flex;"><carbon-arrows-vertical /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#2D5B8A;">aanpak</div><div style="font-size:1.05rem;font-weight:700;color:var(--np-ink);">Bottom up en de gap-fit</div></div><div style="font-size:0.72rem;color:var(--np-dark-gray);">wat er al draait, en wat we ermee doen</div><div style="font-size:0.9rem;font-weight:700;color:#2D5B8A;min-width:3.2rem;text-align:right;">4 min</div></div>
+<div style="display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.5rem 0.9rem;"><span style="font-size:1.6rem;color:#0F7A5C;display:flex;"><carbon-code /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0F7A5C;">werkwijze</div><div style="font-size:1.05rem;font-weight:700;color:var(--np-ink);">Agentisch werken in GitHub</div></div><div style="font-size:0.72rem;color:var(--np-dark-gray);">van issue tot release</div><div style="font-size:0.9rem;font-weight:700;color:#0F7A5C;min-width:3.2rem;text-align:right;">3 min</div></div>
+<div style="display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.5rem 0.9rem;"><span style="font-size:1.6rem;color:#DD784B;display:flex;"><carbon-growth /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DD784B;">kansen</div><div style="font-size:1.05rem;font-weight:700;color:var(--np-ink);">Uitdagingen en de vraag aan jullie</div></div><div style="font-size:0.72rem;color:var(--np-dark-gray);"></div><div style="font-size:0.9rem;font-weight:700;color:#DD784B;min-width:3.2rem;text-align:right;">2 min</div></div>
+</div>
+
+<div class="np-bottomline">Een kwartier, in vier delen</div>
+
+</div>
+
+<!--
+Kernzin: Een kwartier, in vier delen
+Sleutelwoorden: agenda, ontwerp, aanpak, werkwijze, kansen
+### Pitch (Hans)
+Zo laten we die vier punten zien. Eerst lopen we de route door, van leerroute tot OEAPI-profiel. Dan de andere kant: wat er al draait, en hoe we dat naast ons ontwerp leggen. Dan hoe we werken, en tot slot waar we tegenaan lopen en een vraag aan jullie.
+### Inhoud (Niek)
+Delen en slides: ontwerp slide 4 tot en met 17, aanpak slide 18 tot en met 23, werkwijze slide 24 tot en met 26, kansen slide 27 en 28. De minuten zijn een richtlijn voor een spreektijd van een kwartier.
+-->
+
+---
+
+<!-- 4. CONTEXT -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill" style="padding: 1rem 2.4rem;">
@@ -113,7 +142,7 @@ Bron: https://mbodigitaal.nl/mosa/
 
 ---
 
-<!-- 4. DOMEINARCHITECTUUR -->
+<!-- 5. DOMEINARCHITECTUUR -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -146,7 +175,7 @@ Sleutelwoorden: domeinarchitectuur, wat wil de sector, complexe wensen
 ### Pitch (Hans)
 Tussen sectorarchitectuur en solutionarchitectuur hoort een architectuur die zegt wat het onderwijsdomein precies wil. Die is er vandaag niet, of niemand heeft haar geregeld. De sector heeft ambitie en referentie, de instellingen hebben systemen, maar de vraag "wat wil de sector?" staat nergens zo precies dat een leverancier ertegen kan bouwen. En de wensen zijn complex en vaak ongedefinieerd: onderwijsflexibilisering met negen leerroutes, de visie en missie van elke instelling, leven lang ontwikkelen.
 ### Inhoud (Niek)
-De trap volgt dezelfde indeling als slide 3. De domeinarchitectuur is gestippeld: zij ontbreekt in de sector, of is niet belegd. Zonder haar vult elke koppeling haar zelf in, met maatwerk als gevolg. OKx vult haar in zover de koppelvlakspecificaties dat nodig hebben; het beheer erna is een vraag aan de sector (zie het besluit in project/sectorketen-viewpoint.md).
+De trap volgt dezelfde indeling als slide 4. De domeinarchitectuur is gestippeld: zij ontbreekt in de sector, of is niet belegd. Zonder haar vult elke koppeling haar zelf in, met maatwerk als gevolg. OKx vult haar in zover de koppelvlakspecificaties dat nodig hebben; het beheer erna is een vraag aan de sector (zie het besluit in project/sectorketen-viewpoint.md).
 Onderwijsflexibilisering: de negen Npuls-leerroutes in drie groepen, standaard route (regulier, temporiseren, versnellen), personaliseren diplomaroute (binnen de instelling, buiten de instelling binnen de sector, over sectoren heen) en modulair studeren (vrije keuze, bundelen, stapelen).
 Elke wens brengt eisen mee die regulier onderwijs niet kent: een student bij meer dan een instelling, een resultaat per leeruitkomst, een rooster dat met de keuze meebeweegt.
 Bron: presentaties/src/public/platen/leerroutes.png (Npuls)
@@ -155,7 +184,7 @@ Bron: architecture/product-breakdown/README.md, sectie Overzicht
 
 ---
 
-<!-- 5. PRODUCT BREAKDOWN -->
+<!-- 6. PRODUCT BREAKDOWN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div style="position: absolute; inset: 0; display: flex; gap: 0.8rem; padding: 0.6rem 1rem 0.6rem 0.8rem;">
@@ -175,14 +204,14 @@ Sleutelwoorden: product breakdown, eindproduct, route
 Dit is de kaart van alles wat OKx maakt. Onderaan in het groen staat wat OKx oplevert: de koppelvlakspecificaties, met de OEAPI-profielen, de adoptiedocumenten en de conformiteitstesten. Alles erboven is nodig om daar te komen. We lopen de route nu van boven naar beneden af, in zeven stappen.
 ### Inhoud (Niek)
 Vlakken: domeinarchitectuur (paars) beschrijft het onderwijsdomein zelf, solutionarchitectuur (blauw) is het koppelvlakontwerp, het eindproduct (groen) is wat leveranciers en instellingen krijgen. Bovenaan los van de vlakken de kaders: PoC-inbreng, leerroutes, persona's, MORA en de bestaande maatwerkkoppelingen van leveranciers. Links projectmanagement. Doorgetrokken pijlen tonen welk product de inhoud levert voor een ander; het getal rechtsboven in een vak is de prioriteit.
-De route in zeven stappen, slide 6 tot en met 14: leerroutes en persona's, leerroute scenario, leerroute scenario uitwerking, informatiemodel met begrippenlijst, interactieketens, bouwblokken, koppelvlakspecificatie.
+De route in zeven stappen, slide 7 tot en met 15: leerroutes en persona's, leerroute scenario, leerroute scenario uitwerking, informatiemodel met begrippenlijst, interactieketens, bouwblokken, koppelvlakspecificatie.
 Plaat: presentaties/src/public/platen/product-breakdown.svg, versie 0.2.0 (gelijk aan architecture/product-breakdown/img/product-breakdown-v0.2.0.svg).
 Bron: architecture/product-breakdown/README.md
 -->
 
 ---
 
-<!-- 6. LEERROUTES EN PERSONA'S -->
+<!-- 7. LEERROUTES EN PERSONA'S -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-leerroutes-personas-overzicht.svg" class="pb-overzicht" />
@@ -236,7 +265,7 @@ De verdieping rechts komt uit de studentjourney van de persona (elf stappen). Dr
 - Aanmelden: Jochem meldt zich aan met de juiste vooropleiding.
 - Inschrijven: Jochem voert een intakegesprek en krijgt een bewijs van inschrijving.
 - Kiezen keuzedelen: Jochem kiest keuzedelen die passen binnen zijn traject.
-De instelling komt terug op slide 7, bij het leerroute scenario, met de detaillering van de intake.
+De instelling komt terug op slide 8, bij het leerroute scenario, met de detaillering van de intake.
 Bron: architecture/docs/specificatie/leerroute-uitwerking/doc/persona_jochem.md
 Bron: presentaties/src/public/platen/leerroutes.png, jochem.png (Npuls)
 Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam leerroutes-personas "Leerroutes+Persona's" --rand 70 50 --verhouding 4.6
@@ -245,7 +274,7 @@ Uitvoer: presentaties/src/public/platen/product-breakdown-leerroutes-personas.sv
 
 ---
 
-<!-- 7. LEERROUTE SCENARIO -->
+<!-- 8. LEERROUTE SCENARIO -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-leerroute-scenario-overzicht.svg" class="pb-overzicht" />
@@ -283,7 +312,7 @@ De onderste rij is de BOPSI-detaillering (beleid, organisatie, proces, systeem, 
 - Beleid: het instellingsbeleid bepaalt wanneer een student zijn keuzedeel aanmeldt: bij de intake, definitief of voorlopig, of pas als de keuzedeelruimte nadert (procesbeeld, beslissing 8).
 - Organisatie: de SLB'er uit het team onderwijsbegeleiding voert de intake met Jochem.
 - Proces: oriënteren, aanmelden, intake en plaatsen (fase 3, student journey stap 1 tot en met 4).
-- Systeem: de voorziening voor centraal aanmelden, de intake en de kernregistratie (KRS); de KRS wordt bron voor persoon en plaatsing. De leerroute-uitwerking noemt hier nog het intakesysteem; in de interactieketen student-instroom (slide 10) is de intake een toestandswijziging binnen de KRS.
+- Systeem: de voorziening voor centraal aanmelden, de intake en de kernregistratie (KRS); de KRS wordt bron voor persoon en plaatsing. De leerroute-uitwerking noemt hier nog het intakesysteem; in de interactieketen student-instroom (slide 11) is de intake een toestandswijziging binnen de KRS.
 - Informatie: Persoon, opleidingsverbintenis en opleidingsprogramma-verbintenis, en een eerste plaatsingsgroep.
 In de leerroute-uitwerking van leerroute 2 staat dezelfde indeling als tabel "Randvoorwaarden, negen concern-dimensies"; voor leerroute 1 is ze verdeeld over de fasen.
 Bron: presentaties/src/261113_meekijksessie.md, slide "Jochem: één opleiding"
@@ -292,7 +321,7 @@ Bron: architecture/docs/specificatie/leerroute-uitwerking/doc/leerroute-uitwerki
 
 ---
 
-<!-- 8. LEERROUTE SCENARIO UITWERKING -->
+<!-- 9. LEERROUTE SCENARIO UITWERKING -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-scenario-uitwerking-overzicht.svg" class="pb-overzicht" />
@@ -325,7 +354,7 @@ Sleutelwoorden: uitwerking, processtap, objecttype, toestand, uitwisseling
 Daarna gaan we per stap in detail. Links een processtap: de onderwijsontwerper maakt de opleiding van Jochem planbaar, en we zien welke gegevens er ontstaan en in welke toestand. Rechts een uitwisseling: na de intake stuurt de voorziening voor centraal aanmelden Jochem en zijn verbintenissen naar de kernregistratie van de school. Zo'n uitwisseling is precies waar een koppelvlak nodig is. Dat is de brug naar de interactieketens.
 ### Inhoud (Niek)
 Links regel F2-01 uit de voorbeelduitwerking van Jochem: rol onderwijsontwerper, processtap "specificatie aanvullen tot planbare specificatie", drie lagen specificatie (opleidingsprogramma, onderwijseenheid, leeronderdeel), alle in de toestand planbaar.
-Rechts regel F3-07, een uitwisselingsstap: van de Voorziening Centraal Aanmelden (CAMBO) naar het Kernregistratie systeem studenten (KRS) gaan de inschrijving, de persoon Jochem (met de rol student) en zijn verbintenissen op opleiding en opleidingsprogramma, in de toestand ingeschreven. De stroom staat op hoofdplaat 1.7.2 zonder koppelingspecificatie. In de interactieketen student-instroom wordt dit IS-SI-01 (slide 10 en 12).
+Rechts regel F3-07, een uitwisselingsstap: van de Voorziening Centraal Aanmelden (CAMBO) naar het Kernregistratie systeem studenten (KRS) gaan de inschrijving, de persoon Jochem (met de rol student) en zijn verbintenissen op opleiding en opleidingsprogramma, in de toestand ingeschreven. De stroom staat op hoofdplaat 1.7.2 zonder koppelingspecificatie. In de interactieketen student-instroom wordt dit IS-SI-01 (slide 11 en 13).
 Op het beeld is de toelichting onder de regel weggesneden; die staat in de bron.
 De uitwerking levert de functionele eisen per uitwisseling. Ze wordt getoetst tegen de informatiemodelplaat en de hoofdplaat (skill okx-leerroute-uitwerking-model).
 Bron: presentaties/src/public/platen/jochem-f2-01-planbaar.png
@@ -334,7 +363,7 @@ Bron: architecture/model/informatiemodel/img/regels/f3-07-cambo-stuurt-inschrijv
 
 ---
 
-<!-- 9. INFORMATIEMODEL EN BEGRIPPENLIJST -->
+<!-- 10. INFORMATIEMODEL EN BEGRIPPENLIJST -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-informatiemodel-overzicht.svg" class="pb-overzicht" />
@@ -385,7 +414,7 @@ Bron: presentaties/src/public/platen/informatiemodel-v0.2.jpg
 
 ---
 
-<!-- 10. INTERACTIEKETENS: DE PLAAT -->
+<!-- 11. INTERACTIEKETENS: DE PLAAT -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-interactieketens-overzicht.svg" class="pb-overzicht" />
@@ -423,7 +452,7 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/README.md,
 
 ---
 
-<!-- 11. INTERACTIEKETENS: DE VOLGORDE -->
+<!-- 12. INTERACTIEKETENS: DE VOLGORDE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-interactieketens-overzicht.svg" class="pb-overzicht" />
@@ -504,7 +533,7 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/README.md,
 
 ---
 
-<!-- 12. BOUWBLOKKEN: INTERACTIE, DIENST, OPERATIE -->
+<!-- 13. BOUWBLOKKEN: INTERACTIE, DIENST, OPERATIE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-bouwblokken-overzicht.svg" class="pb-overzicht" />
@@ -566,7 +595,7 @@ Bron: img/diensten-is-si-01.svg (branch 386), gekopieerd als presentaties/src/pu
 
 ---
 
-<!-- 13. VAN BEGRIP TOT BERICHT -->
+<!-- 14. VAN BEGRIP TOT BERICHT -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-bouwblokken-overzicht.svg" class="pb-overzicht" />
@@ -598,7 +627,7 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.m
 
 ---
 
-<!-- 14. BOUWBLOKKEN: BERICHT EN INFORMATIEMODEL -->
+<!-- 15. BOUWBLOKKEN: BERICHT EN INFORMATIEMODEL -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-bouwblokken-overzicht.svg" class="pb-overzicht" />
@@ -689,7 +718,7 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/voorbeeldp
 
 ---
 
-<!-- 15. KOPPELVLAKSPECIFICATIE -->
+<!-- 16. KOPPELVLAKSPECIFICATIE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-koppelvlakspecificatie-overzicht.svg" class="pb-overzicht" />
@@ -749,7 +778,7 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/README.md,
 
 ---
 
-<!-- 16. OEAPI-PROFIELEN -->
+<!-- 17. OEAPI-PROFIELEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <img src="/platen/product-breakdown-oeapi-profielen-overzicht.svg" class="pb-overzicht" />
@@ -813,7 +842,7 @@ Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam oeapi-profiele
 
 ---
 
-<!-- 17. TUSSENBLAD BOTTOM UP -->
+<!-- 18. TUSSENBLAD BOTTOM UP -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide6.PNG);"></div>
 
 <div style="position:absolute;left:38%;right:5%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:1;color:#fff;">
@@ -830,7 +859,7 @@ Tot nu toe de route van bovenaf. Nu de andere kant: wat er bij instellingen en l
 
 ---
 
-<!-- 18. DRUK VAN ONDEROP -->
+<!-- 19. DRUK VAN ONDEROP -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -866,7 +895,7 @@ Bron: gesprekken werkgroep en kerngroep techniek; architecture/docs/leveranciers
 
 ---
 
-<!-- 19. BOTTOM UP IN DE WERKWIJZE -->
+<!-- 20. BOTTOM UP IN DE WERKWIJZE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -897,7 +926,7 @@ Bron: architecture/docs/leveranciersinbreng/README.md en prompt-1/2/3
 
 ---
 
-<!-- 20. GAP-FIT VOORBEELD -->
+<!-- 21. GAP-FIT VOORBEELD -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -969,7 +998,7 @@ Bron: architecture/docs/leveranciersinbreng/prompt-1/2/3; architecture/docs/spec
 
 ---
 
-<!-- 21. TERUGKOPPELING -->
+<!-- 22. TERUGKOPPELING -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -1006,13 +1035,13 @@ Sleutelwoorden: terugkoppeling, domeinarchitectuur, solutionarchitectuur, scenar
 ### Pitch (Hans)
 Wat doen we met de uitkomst? Elke signalering gaat terug de keten in. Soms ligt het antwoord in de domeinarchitectuur: dan passen we een scenario aan, en dat werkt door naar beneden. Soms passen we een interactieketen of een interactie direct aan. En soms ligt het bij de standaard, en geven we een signaal aan OEAPI. De uitdaging is de balans: te dicht bij wat er draait en je legt het verleden vast, te ver ervan af en niemand bouwt het.
 ### Inhoud (Niek)
-Een eis sneuvelt niet omdat een standaard hem niet toestaat: zo een verschil is een signalering richting de standaard (AGENTS.md, principes). Een scenario-aanpassing loopt via de leerroute-uitwerking en de interactieketens weer naar de koppelvlakspecificatie; dankzij de traceerbaarheid van slide 14 is te zien welke specificaties een wijziging raakt.
+Een eis sneuvelt niet omdat een standaard hem niet toestaat: zo een verschil is een signalering richting de standaard (AGENTS.md, principes). Een scenario-aanpassing loopt via de leerroute-uitwerking en de interactieketens weer naar de koppelvlakspecificatie; dankzij de traceerbaarheid van slide 15 is te zien welke specificaties een wijziging raakt.
 Bron: AGENTS.md; architecture/docs/specificatie/leerroute-uitwerking/README.md
 -->
 
 ---
 
-<!-- 22. OPBRENGST -->
+<!-- 23. OPBRENGST -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -1037,12 +1066,12 @@ Sleutelwoorden: traceerbaar, consistente taal, top down en bottom up, versie, he
 ### Pitch (Hans)
 Wat levert dit op? Het is veel werk: elke stap vastleggen en elke naam bewaken. Maar je krijgt er een ontwerp voor terug dat traceerbaar is van sectorwens tot veld, met een taal, waarin wat er al is een plek krijgt, met een versie per product, herbruikbaar per keten, en open en toetsbaar voor iedereen. Dat zijn precies de eisen aan een project van deze omvang.
 ### Inhoud (Niek)
-De zes kaarten vatten slide 5 tot en met 21 samen: traceerbaar (slide 13 en 14), consistente taal (begrippenlijst en informatiemodel, slide 9 en 13), top down en bottom up (slide 18 tot en met 21), versie per product (slide 15), herbruikbaar (de mal, slide 16), open en toetsbaar (GitHub en conformiteitstest).
+De zes kaarten vatten slide 6 tot en met 22 samen: traceerbaar (slide 14 en 15), consistente taal (begrippenlijst en informatiemodel, slide 10 en 14), top down en bottom up (slide 19 tot en met 22), versie per product (slide 16), herbruikbaar (de mal, slide 17), open en toetsbaar (GitHub en conformiteitstest).
 -->
 
 ---
 
-<!-- 23. TUSSENBLAD REALISATIE -->
+<!-- 24. TUSSENBLAD REALISATIE -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide6.PNG);"></div>
 
 <div style="position:absolute;left:38%;right:5%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:1;color:#fff;">
@@ -1059,7 +1088,7 @@ Hoe realiseer je dit, voor alle projecten tegelijk? Wij noemen OKx een architect
 
 ---
 
-<!-- 24. AGENTISCH WERKEN -->
+<!-- 25. AGENTISCH WERKEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -1094,7 +1123,7 @@ Bron: presentaties/src/261113_meekijksessie.md; .agents/README.md; AGENTS.md
 
 ---
 
-<!-- 25. GITHUB -->
+<!-- 26. GITHUB -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -1134,7 +1163,7 @@ Bron: gh issue list --milestone; architecture/model/bron/versiemanifest.json; Np
 
 ---
 
-<!-- 26. UITDAGINGEN -->
+<!-- 27. UITDAGINGEN -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
 
 <div class="fill">
@@ -1163,7 +1192,7 @@ Bron: project/status.md
 
 ---
 
-<!-- 27. AFSLUITER -->
+<!-- 28. AFSLUITER -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide1.PNG);"></div>
 
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem 3rem;z-index:1;">
