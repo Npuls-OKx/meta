@@ -83,7 +83,7 @@ Bron: dit deck
 <div style="display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.5rem 0.9rem;"><span style="font-size:1.6rem;color:#874B83;display:flex;"><carbon-link /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#874B83;">ontwerp</div><div style="font-size:1.05rem;font-weight:700;color:var(--np-ink);">De route door de product breakdown</div></div><div style="font-size:0.72rem;color:var(--np-dark-gray);">van leerroute tot OEAPI-profiel</div><div style="font-size:0.9rem;font-weight:700;color:#874B83;min-width:3.2rem;text-align:right;">6 min</div></div>
 <div style="display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.5rem 0.9rem;"><span style="font-size:1.6rem;color:#2D5B8A;display:flex;"><carbon-arrows-vertical /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#2D5B8A;">aanpak</div><div style="font-size:1.05rem;font-weight:700;color:var(--np-ink);">Bottom up en de gap-fit</div></div><div style="font-size:0.72rem;color:var(--np-dark-gray);">wat er al draait, en wat we ermee doen</div><div style="font-size:0.9rem;font-weight:700;color:#2D5B8A;min-width:3.2rem;text-align:right;">4 min</div></div>
 <div style="display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.5rem 0.9rem;"><span style="font-size:1.6rem;color:#0F7A5C;display:flex;"><carbon-code /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0F7A5C;">werkwijze</div><div style="font-size:1.05rem;font-weight:700;color:var(--np-ink);">Agentisch werken in GitHub</div></div><div style="font-size:0.72rem;color:var(--np-dark-gray);">van issue tot release</div><div style="font-size:0.9rem;font-weight:700;color:#0F7A5C;min-width:3.2rem;text-align:right;">3 min</div></div>
-<div style="display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.5rem 0.9rem;"><span style="font-size:1.6rem;color:#DD784B;display:flex;"><carbon-growth /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DD784B;">kansen</div><div style="font-size:1.05rem;font-weight:700;color:var(--np-ink);">Uitdagingen en de vraag aan jullie</div></div><div style="font-size:0.72rem;color:var(--np-dark-gray);"></div><div style="font-size:0.9rem;font-weight:700;color:#DD784B;min-width:3.2rem;text-align:right;">2 min</div></div>
+<div style="display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0.9rem;background:#fff;border-left:6px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.5rem 0.9rem;"><span style="font-size:1.6rem;color:#DD784B;display:flex;"><carbon-growth /></span><div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DD784B;">kansen</div><div style="font-size:1.05rem;font-weight:700;color:var(--np-ink);">Uitdagingen, kansen en de vraag aan jullie</div></div><div style="font-size:0.72rem;color:var(--np-dark-gray);"></div><div style="font-size:0.9rem;font-weight:700;color:#DD784B;min-width:3.2rem;text-align:right;">2 min</div></div>
 </div>
 
 <div class="np-bottomline">Een kwartier, in vier delen</div>
@@ -96,7 +96,7 @@ Sleutelwoorden: agenda, ontwerp, aanpak, werkwijze, kansen
 ### Pitch (Hans)
 Zo laten we die vier punten zien. Eerst lopen we de route door, van leerroute tot OEAPI-profiel. Dan de andere kant: wat er al draait, en hoe we dat naast ons ontwerp leggen. Dan hoe we werken, en tot slot waar we tegenaan lopen en een vraag aan jullie.
 ### Inhoud (Niek)
-Delen en slides: ontwerp slide 4 tot en met 17, aanpak slide 18 tot en met 23, werkwijze slide 24 tot en met 26, kansen slide 27 en 28. De minuten zijn een richtlijn voor een spreektijd van een kwartier.
+Delen en slides: ontwerp slide 4 tot en met 17, aanpak slide 18 tot en met 23, werkwijze slide 24 tot en met 26, kansen slide 27 tot en met 29. De minuten zijn een richtlijn voor een spreektijd van een kwartier.
 -->
 
 ---
@@ -1192,7 +1192,39 @@ Bron: project/status.md
 
 ---
 
-<!-- 28. AFSLUITER -->
+<!-- 28. KANSEN -->
+<div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide3.PNG);"></div>
+
+<div class="fill">
+
+# Kansen
+
+<div style="display:grid;grid-template-columns:1fr auto 1.15fr;gap:0.9rem;align-items:center;margin-top:0.4rem;">
+<div style="background:#F3E8F2;border:2px solid #874B83;padding:0.7rem 0.8rem;">
+<div style="display:flex;align-items:center;gap:0.5rem;"><span style="font-size:1.6rem;color:#874B83;display:flex;"><carbon-book /></span><div><div style="font-weight:700;font-size:1rem;color:var(--np-ink);">Kennisbank Npuls</div><div style="font-size:0.68rem;color:var(--np-dark-gray);">architecture as code, open en geversioneerd</div></div></div>
+<div style="display:flex;flex-direction:column;gap:0.3rem;margin-top:0.6rem;"><div style="background:#874B83;color:#fff;padding:0.25rem 0.6rem;font-size:0.76rem;font-weight:700;">Domeinarchitectuur</div><div style="background:#874B83;color:#fff;padding:0.25rem 0.6rem;font-size:0.76rem;font-weight:700;">Informatiemodel en begrippenlijst</div><div style="background:#fff;color:var(--np-ink);border:1px solid #D1D5DB;padding:0.25rem 0.6rem;font-size:0.76rem;font-weight:700;">Leerroutes en scenario's</div><div style="background:#fff;color:var(--np-ink);border:1px solid #D1D5DB;padding:0.25rem 0.6rem;font-size:0.76rem;font-weight:700;">Interactieketens</div><div style="background:#fff;color:var(--np-ink);border:1px solid #D1D5DB;padding:0.25rem 0.6rem;font-size:0.76rem;font-weight:700;">Koppelvlakspecificaties</div></div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:0.2rem;color:var(--np-orange);"><span style="font-size:2rem;display:flex;"><carbon-arrow-right /></span><span style="font-size:0.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">traceerbaar</span></div>
+<div style="display:flex;flex-direction:column;gap:0.4rem;"><div style="background:#fff;border-left:5px solid #874B83;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.4rem 0.75rem;"><div style="display:flex;align-items:center;gap:0.45rem;font-weight:700;font-size:0.88rem;color:var(--np-ink);"><span style="color:#874B83;display:flex;font-size:1.2rem;"><carbon-category /></span>Pijlers</div><div style="font-size:0.68rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">dezelfde begrippen en hetzelfde informatiemodel per pijler</div></div><div style="background:#fff;border-left:5px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.4rem 0.75rem;"><div style="display:flex;align-items:center;gap:0.45rem;font-weight:700;font-size:0.88rem;color:var(--np-ink);"><span style="color:#2D5B8A;display:flex;font-size:1.2rem;"><carbon-application /></span>Solutions</div><div style="font-size:0.68rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">solutionarchitectuur herleidbaar naar het domein</div></div><div style="background:#fff;border-left:5px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.4rem 0.75rem;"><div style="display:flex;align-items:center;gap:0.45rem;font-weight:700;font-size:0.88rem;color:var(--np-ink);"><span style="color:#0F7A5C;display:flex;font-size:1.2rem;"><carbon-folders /></span>Programma's</div><div style="font-size:0.68rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">hergebruik in plaats van opnieuw beginnen</div></div><div style="background:#fff;border-left:5px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.4rem 0.75rem;"><div style="display:flex;align-items:center;gap:0.45rem;font-weight:700;font-size:0.88rem;color:var(--np-ink);"><span style="color:#DD784B;display:flex;font-size:1.2rem;"><carbon-tools /></span>Projecten</div><div style="font-size:0.68rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.1rem;">implementatie traceerbaar tot de sectorwens</div></div></div>
+</div>
+
+<div class="np-bottomline">Een kennisbank voor heel Npuls, traceerbaar tot in elk project</div>
+
+</div>
+
+<!--
+Kernzin: Een kennisbank voor heel Npuls, traceerbaar tot in elk project
+Sleutelwoorden: kennisbank, architecture as code, domeinarchitectuur, informatiemodel, pijlers, solutions, programma's, projecten
+### Pitch (Hans)
+Hier zien wij de kans. De werkwijze met een kennisbank hoeft niet bij OKx te blijven. Als Npuls de producten centraal vastlegt, vooral de domeinarchitectuur en het informatiemodel, dan kan elke pijler, elke solution, elk programma en elk project ze traceerbaar gebruiken. Dezelfde begrippen, hetzelfde model, en van elk project terug te volgen tot de sectorwens.
+### Inhoud (Niek)
+De kennisbank is de vorm van OKx-meta en Public: architecture as code, open in GitHub, met versies per product. Het accent ligt op domeinarchitectuur en informatiemodel met begrippenlijst, omdat die over pijlers heen gelden; leerroutes, interactieketens en koppelvlakspecificaties zijn de OKx-invulling erop. De traceerbaarheid komt uit dezelfde naamgeving door de keten (slide 15) en de releases per product (slide 26).
+Bron: AGENTS.md; project/status.md
+-->
+
+---
+
+<!-- 29. AFSLUITER -->
 <div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide1.PNG);"></div>
 
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem 3rem;z-index:1;">
