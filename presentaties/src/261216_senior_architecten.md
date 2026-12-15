@@ -315,20 +315,20 @@ Bron: architecture/model/informatiemodel/img/regels/f3-07-cambo-stuurt-inschrijv
 
 <div style="display: grid; grid-template-columns: 1fr 9.5rem 400px; gap: 1rem; align-items: start; margin-top: 0.4rem; width: calc(100% - 0px);">
   <div style="margin-top: 3rem;">
-    <div style="display:inline-flex;align-items:center;gap:0.35rem;margin-bottom:0.3rem;"><span style="padding:0.1rem 0.55rem;border-radius:999px;background:#874B83;color:#fff;font-size:0.7rem;font-weight:700;">MIM 1</span><span style="font-size:0.74rem;font-weight:700;color:var(--np-ink);">begrippen</span></div>
+    <div style="display:inline-flex;align-items:center;gap:0.35rem;margin-bottom:0.3rem;"><span style="padding:0.1rem 0.55rem;border-radius:999px;background:#874B83;color:#fff;font-size:0.7rem;font-weight:700;white-space:nowrap;flex:none;">MIM 1</span><span style="font-size:0.74rem;font-weight:700;color:var(--np-ink);">begrippen</span></div>
     <div style="display: flex; flex-direction: column; gap: 0.4rem;">
       <div style="background:#fff;border:1px solid var(--np-light-gray);border-left:4px solid #874B83;padding:0.4rem 0.6rem;"><div style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Onderwijsspecificatie</div><div style="font-size:0.74rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.15rem;">Het herbruikbare ontwerp van een onderwijsonderdeel, los van wanneer het draait en wie eraan meedoet</div></div>
       <div style="background:#fff;border:1px solid var(--np-light-gray);border-left:4px solid #874B83;padding:0.4rem 0.6rem;"><div style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Onderwijsaanbod</div><div style="font-size:0.74rem;color:var(--np-dark-gray);line-height:1.3;margin-top:0.15rem;">Een specificatie die is ingepland: een periode, een capaciteit en waar van toepassing plek, docent en tijd</div></div>
     </div>
   </div>
   <div style="margin-top: 3rem;">
-    <div style="display:inline-flex;align-items:center;gap:0.35rem;margin-bottom:0.3rem;"><span style="padding:0.1rem 0.55rem;border-radius:999px;background:#874B83;color:#fff;font-size:0.7rem;font-weight:700;">MIM 2</span><span style="font-size:0.74rem;font-weight:700;color:var(--np-ink);">relaties</span></div>
+    <div style="display:inline-flex;align-items:center;gap:0.35rem;margin-bottom:0.3rem;"><span style="padding:0.1rem 0.55rem;border-radius:999px;background:#874B83;color:#fff;font-size:0.7rem;font-weight:700;white-space:nowrap;flex:none;">MIM 2</span><span style="font-size:0.74rem;font-weight:700;color:var(--np-ink);">relaties</span></div>
     <div style="display: flex; flex-direction: column;">
       <div style="background:#2D5B8A;color:#fff;font-weight:700;font-size:0.78rem;padding:0.35rem 0.5rem;text-align:center;border-radius:4px;">Specificatie</div><div style="display:flex;flex-direction:column;align-items:center;font-size:0.66rem;color:var(--np-dark-gray);line-height:1.1;padding:0.1rem 0;"><span>ingepland als</span><carbon-arrow-down style="font-size:0.9rem;" /></div><div style="background:#1C6464;color:#fff;font-weight:700;font-size:0.78rem;padding:0.35rem 0.5rem;text-align:center;border-radius:4px;">Aanbod</div><div style="display:flex;flex-direction:column;align-items:center;font-size:0.66rem;color:var(--np-dark-gray);line-height:1.1;padding:0.1rem 0;"><span>ingeschreven op</span><carbon-arrow-down style="font-size:0.9rem;" /></div><div style="background:#DD784B;color:#fff;font-weight:700;font-size:0.78rem;padding:0.35rem 0.5rem;text-align:center;border-radius:4px;">Verbintenis</div><div style="display:flex;flex-direction:column;align-items:center;font-size:0.66rem;color:var(--np-dark-gray);line-height:1.1;padding:0.1rem 0;"><span>levert</span><carbon-arrow-down style="font-size:0.9rem;" /></div><div style="background:#C9A400;color:#fff;font-weight:700;font-size:0.78rem;padding:0.35rem 0.5rem;text-align:center;border-radius:4px;">Resultaat</div>
     </div>
   </div>
   <div style="margin-top: 3rem;">
-    <div style="display:inline-flex;align-items:center;gap:0.35rem;margin-bottom:0.3rem;"><span style="padding:0.1rem 0.55rem;border-radius:999px;background:#874B83;color:#fff;font-size:0.7rem;font-weight:700;">MIM 2</span><span style="font-size:0.74rem;font-weight:700;color:var(--np-ink);">informatiemodel</span></div>
+    <div style="display:inline-flex;align-items:center;gap:0.35rem;margin-bottom:0.3rem;"><span style="padding:0.1rem 0.55rem;border-radius:999px;background:#874B83;color:#fff;font-size:0.7rem;font-weight:700;white-space:nowrap;flex:none;">MIM 2</span><span style="font-size:0.74rem;font-weight:700;color:var(--np-ink);">informatiemodel</span></div>
     <div style="width:400px;height:170px;background:white url(/platen/informatiemodel-v0.2.jpg) -191px -82px / 643px auto no-repeat;border:1px solid var(--np-light-gray);"></div>
     
   </div>
@@ -575,11 +575,11 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/is-si-01.m
 
 <div class="fill pb-slide">
 
-<h1 class="pb-titel">Bouwblokken: het bericht</h1>
+<h1 class="pb-titel">Gegevensmodel en bericht</h1>
 
 <div style="display: flex; gap: 1rem; align-items: flex-start; margin-top: 0.2rem;">
 <div class="sis-mermaid" style="flex: none; width: 590px; --h: 360px;">
-<div style="margin-bottom: 0.2rem; display: flex; gap: 0.4rem; align-items: center;"><span style="padding:0.1rem 0.6rem;border-radius:999px;background:#874B83;color:#fff;font-size:0.7rem;font-weight:700;">informatiemodel</span><span style="font-size: 0.74rem; font-weight: 600; color: var(--np-dark-gray);">objecttypen in de aanmelding</span></div>
+<div style="margin-bottom: 0.2rem; display: flex; gap: 0.4rem; align-items: center;"><span style="padding:0.1rem 0.6rem;border-radius:999px;background:#2D5B8A;color:#fff;font-size:0.7rem;font-weight:700;white-space:nowrap;flex:none;">MIM 3</span><span style="font-size: 0.74rem; font-weight: 600; color: var(--np-dark-gray);">logisch gegevensmodel: entiteiten in de aanmelding</span></div>
 
 ```mermaid
 erDiagram
@@ -609,7 +609,7 @@ erDiagram
 
 </div>
 <div style="flex: 1; min-width: 0; margin-top: 3.8rem;" class="sis-json">
-<div style="margin-bottom: 0.2rem; display: flex; gap: 0.4rem; align-items: center;"><span style="padding:0.1rem 0.6rem;border-radius:999px;background:#2D5B8A;color:#fff;font-size:0.7rem;font-weight:700;">JSON-schema</span><code style="font-size: 0.74rem;">application.json</code></div>
+<div style="margin-bottom: 0.2rem; display: flex; gap: 0.4rem; align-items: center;"><span style="padding:0.1rem 0.6rem;border-radius:999px;background:#0F7A5C;color:#fff;font-size:0.7rem;font-weight:700;white-space:nowrap;flex:none;">MIM 4</span><span style="font-size: 0.74rem; font-weight: 600; color: var(--np-dark-gray);">technisch gegevensmodel: JSON-schema</span> <code style="font-size: 0.7rem;">application.json</code></div>
 
 ```json
 {
@@ -627,13 +627,13 @@ erDiagram
 </div>
 </div>
 
-<div class="np-bottomline pb-kern">Elk veld in het bericht hoort bij een objecttype uit het informatiemodel</div>
+<div class="np-bottomline pb-kern">Het logisch gegevensmodel wordt het JSON-schema van het bericht</div>
 
 </div>
 
 <!--
-Kernzin: Elk veld in het bericht hoort bij een objecttype uit het informatiemodel
-Sleutelwoorden: JSON-schema, voorbeeldbericht, ERD, objecttype, informatiemodel
+Kernzin: Het logisch gegevensmodel wordt het JSON-schema van het bericht
+Sleutelwoorden: MIM 3, logisch gegevensmodel, MIM 4, technisch gegevensmodel, JSON-schema
 ### Pitch (Hans)
 Wat gaat er over de lijn? Rechts het bericht zelf: de aanmelding van Jochem, met zijn persoonsgegevens en het aanbod waarop hij zich meldt. Links waar elk veld vandaan komt: uit het informatiemodel van de vorige slides. Persoon, aanmelding, aanbod en verbintenis. Zo blijft het bericht in de taal van de sector.
 ### Inhoud (Niek)
@@ -656,44 +656,53 @@ Bron: architecture/docs/specificatie/interactieketen-student-instroom/voorbeeldp
 
 <h1 class="pb-titel">Koppelvlakspecificatie</h1>
 
-<img src="/platen/product-breakdown-koppelvlakspecificatie.svg" class="pb-uitsnede" />
-
-<div class="pb-voorbeeld">
-  <div>
-    <img src="/platen/koppelvlak-oc.jpg" style="height: 196px; width: auto;" />
-    <div class="pb-bijschrift">Koppelvlak onderwijscatalogus</div>
-  </div>
-  <div style="flex: 1; display: flex; flex-direction: column; gap: 0.4rem; align-self: center;">
-    <div class="eyebrow" style="margin: 0; font-size: 0.68rem;">Per keten samengevoegd, plus de ketenafspraken</div>
-    <div style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="font-size:1.15rem;color:#1C6464;display:flex;flex:none;"><carbon-locked /></span><div><div style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Authenticatie</div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.2;">OAuth 2.0 client credentials, ook bij een melding</div></div></div>
-    <div style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="font-size:1.15rem;color:#1C6464;display:flex;flex:none;"><carbon-user-access /></span><div><div style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Inrichten van toegang</div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.2;">sleutels vooraf, afleveradres per abonnement</div></div></div>
-    <div style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="font-size:1.15rem;color:#1C6464;display:flex;flex:none;"><carbon-repeat /></span><div><div style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Idempotentie</div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.2;">herhalen geeft geen extra effect</div></div></div>
-    <div style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="font-size:1.15rem;color:#1C6464;display:flex;flex:none;"><carbon-notification /></span><div><div style="font-weight:700;font-size:0.78rem;color:var(--np-ink);">Melden, dan ophalen</div><div style="font-size:0.7rem;color:var(--np-dark-gray);line-height:1.2;">dunne melding, de afnemer haalt op</div></div></div>
-  </div>
+<div style="display:grid;grid-template-columns:1fr auto 1.05fr auto 1.25fr;gap:0.7rem;align-items:center;margin-top:2.6rem;">
+<div style="display:flex;flex-direction:column;gap:0.3rem;">
+<div class="eyebrow" style="margin:0 0 0.1rem;font-size:0.64rem;">Bouwstenen uit de vorige stappen</div>
+<div style="display:flex;align-items:center;gap:0.45rem;background:#fff;border:1px solid #D1D5DB;border-left:4px solid #2D5B8A;padding:0.28rem 0.55rem;"><span style="font-size:1.05rem;color:#2D5B8A;display:flex;flex:none;"><carbon-flow /></span><div><div style="font-weight:700;font-size:0.74rem;color:var(--np-ink);line-height:1.15;">Interactieketen</div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.15;">volgorde van de interacties</div></div></div>
+<div style="display:flex;align-items:center;gap:0.45rem;background:#fff;border:1px solid #D1D5DB;border-left:4px solid #2D5B8A;padding:0.28rem 0.55rem;"><span style="font-size:1.05rem;color:#2D5B8A;display:flex;flex:none;"><carbon-arrows-horizontal /></span><div><div style="font-weight:700;font-size:0.74rem;color:var(--np-ink);line-height:1.15;">Interacties</div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.15;">wie stuurt wat naar wie</div></div></div>
+<div style="display:flex;align-items:center;gap:0.45rem;background:#fff;border:1px solid #D1D5DB;border-left:4px solid #2D5B8A;padding:0.28rem 0.55rem;"><span style="font-size:1.05rem;color:#2D5B8A;display:flex;flex:none;"><carbon-api /></span><div><div style="font-weight:700;font-size:0.74rem;color:var(--np-ink);line-height:1.15;">Koppelvlakdiensten en operaties</div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.15;">POST /aanmeldingen, 202, 409</div></div></div>
+<div style="display:flex;align-items:center;gap:0.45rem;background:#fff;border:1px solid #D1D5DB;border-left:4px solid #2D5B8A;padding:0.28rem 0.55rem;"><span style="font-size:1.05rem;color:#2D5B8A;display:flex;flex:none;"><carbon-data-table /></span><div><div style="font-weight:700;font-size:0.74rem;color:var(--np-ink);line-height:1.15;">Gegevensmodel</div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.15;">MIM 3, entiteiten en sleutels</div></div></div>
+<div style="display:flex;align-items:center;gap:0.45rem;background:#fff;border:1px solid #D1D5DB;border-left:4px solid #2D5B8A;padding:0.28rem 0.55rem;"><span style="font-size:1.05rem;color:#2D5B8A;display:flex;flex:none;"><carbon-code /></span><div><div style="font-weight:700;font-size:0.74rem;color:var(--np-ink);line-height:1.15;">JSON-schema's</div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.15;">MIM 4, het bericht</div></div></div>
+<div style="display:flex;align-items:center;gap:0.45rem;background:#fff;border:1px solid #D1D5DB;border-left:4px solid #2D5B8A;padding:0.28rem 0.55rem;"><span style="font-size:1.05rem;color:#2D5B8A;display:flex;flex:none;"><carbon-application /></span><div><div style="font-weight:700;font-size:0.74rem;color:var(--np-ink);line-height:1.15;">Applicatiecomponenten</div><div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.15;">rol per systeem</div></div></div>
+</div>
+<div style="font-size:1.8rem;color:var(--np-orange);"><carbon-arrow-right /></div>
+<div style="background:#E1F5EE;border:2px solid #0F7A5C;padding:0.8rem 0.9rem;text-align:center;">
+<div style="font-size:2rem;color:#0F7A5C;"><carbon-document /></div>
+<div style="font-weight:700;font-size:1rem;color:var(--np-ink);">Koppelvlakspecificatie</div>
+<div style="font-size:0.74rem;color:var(--np-dark-gray);margin-top:0.2rem;">per interactieketen een release met eigen versie</div>
+<img src="/platen/product-breakdown-koppelvlakspecificatie.svg" style="width:100%;margin-top:0.6rem;border:1px solid #D1D5DB;" />
+</div>
+<div style="font-size:1.8rem;color:var(--np-orange);"><carbon-arrow-left /></div>
+<div style="display:flex;flex-direction:column;gap:0.4rem;border-left:4px solid #0F7A5C;padding-left:0.7rem;">
+<div class="eyebrow" style="margin:0 0 0.1rem;font-size:0.64rem;">Afsprakenstelsel voor de hele keten</div>
+<div style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="font-size:1.1rem;color:#0F7A5C;display:flex;flex:none;"><carbon-locked /></span><div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);line-height:1.15;">Authenticatie</div><div style="font-size:0.66rem;color:var(--np-dark-gray);line-height:1.2;">OAuth 2.0 client credentials, token-endpoint per systeem</div></div></div>
+<div style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="font-size:1.1rem;color:#0F7A5C;display:flex;flex:none;"><carbon-user-access /></span><div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);line-height:1.15;">Provisioning</div><div style="font-size:0.66rem;color:var(--np-dark-gray);line-height:1.2;">sleutels vooraf uitgewisseld, abonnement met afleveradres</div></div></div>
+<div style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="font-size:1.1rem;color:#0F7A5C;display:flex;flex:none;"><carbon-notification /></span><div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);line-height:1.15;">Eventgedreven</div><div style="font-size:0.66rem;color:var(--np-dark-gray);line-height:1.2;">webhook meldt, de afnemer haalt daarna op</div></div></div>
+<div style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="font-size:1.1rem;color:#0F7A5C;display:flex;flex:none;"><carbon-repeat /></span><div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);line-height:1.15;">Idempotentie</div><div style="font-size:0.66rem;color:var(--np-dark-gray);line-height:1.2;">zelfde event twee keer, een keer effect (eventId)</div></div></div>
+<div style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="font-size:1.1rem;color:#0F7A5C;display:flex;flex:none;"><carbon-data-share /></span><div><div style="font-weight:700;font-size:0.76rem;color:var(--np-ink);line-height:1.15;">Volledig of delta</div><div style="font-size:0.66rem;color:var(--np-dark-gray);line-height:1.2;">hele structuur of alleen de wijziging (JSON Patch)</div></div></div>
+</div>
 </div>
 
-<div class="np-bottomline pb-kern">Tegen de koppelvlakspecificatie bouwt de leverancier</div>
+<div class="np-bottomline pb-kern">Bouwstenen plus ketenafspraken vormen samen de koppelvlakspecificatie</div>
 
 </div>
 
 <!--
-Kernzin: Tegen de koppelvlakspecificatie bouwt de leverancier
-Sleutelwoorden: koppelvlakspecificatie, samenvoeging per keten, authenticatie, inrichten van toegang, ketenafspraken
+Kernzin: Bouwstenen plus ketenafspraken vormen samen de koppelvlakspecificatie
+Sleutelwoorden: koppelvlakspecificatie, bouwstenen, afsprakenstelsel, authenticatie, provisioning, idempotentie
 ### Pitch (Hans)
-Hier komt de route uit. Per interactieketen voegen we alles samen: de interacties, de diensten, de operaties en de berichten. Daarbovenop komen de afspraken die voor de hele keten gelden: hoe een systeem zich aanmeldt, hoe toegang wordt ingericht, en hoe berichten zich gedragen. Het resultaat is een koppelvlakspecificatie met een eigen versie, en daar bouwt een leverancier tegen.
+Hier komt alles samen. Links de bouwstenen uit de vorige stappen: de keten, de interacties, de diensten, het gegevensmodel en het bericht. Rechts de afspraken die voor de hele keten gelden: hoe een systeem zich aanmeldt, hoe toegang wordt ingericht, en hoe berichten zich gedragen. Samen is dat de koppelvlakspecificatie, per keten met een eigen versie.
 ### Inhoud (Niek)
-De koppelvlakspecificatie is de samenvoeging van al het voorgaande per interactieketen: applicatiecomponenten, interacties, koppelvlakdiensten, operaties en JSON-schema's, met de uitgangspunten, de auth-standaard en de interactiepatronen. Per keten een release met eigen versie; ernaast adoptiedocumenten voor instellingen en conformiteitstesten voor leveranciers.
-Ketenafspraken:
+De koppelvlakspecificatie is de samenvoeging per interactieketen van applicatiecomponenten, interacties, koppelvlakdiensten, operaties en JSON-schema's, met de uitgangspunten, de auth-standaard en de interactiepatronen. Per keten een release; ernaast adoptiedocumenten voor instellingen en conformiteitstesten voor leveranciers.
+Afsprakenstelsel:
 - Authenticatie: de auth-standaard in Public legt OAuth 2.0 Client Credentials vast; elk systeem met endpoints heeft een eigen token-endpoint, er is geen centrale OKx-autorisatieserver. Bij een webhook authenticeert de afzender zich bij de ontvanger. Scopes, tokenlevensduur en sleutelbeheer zijn nog niet uitgewerkt.
-- Inrichten van toegang (provisioning): client_id en client_secret worden vooraf bilateraal uitgewisseld (onboarding); de afnemer legt zijn afleveradres vast met een abonnement (O4 POST /abonnementen, idempotent op callbackUrl plus event).
+- Provisioning (inrichten van toegang): client_id en client_secret worden vooraf bilateraal uitgewisseld; de afnemer legt zijn afleveradres vast met een abonnement (O4 POST /abonnementen, idempotent op callbackUrl plus event).
+- Eventgedreven, melden dan ophalen (U4, notify-then-pull): een event draagt een verwijzing, de afnemer haalt daarna op.
 - Idempotentie: een GET levert bij herhaling hetzelfde, een webhook delivery is idempotent op eventId.
-- Melden, dan ophalen (U4, notify-then-pull): een event draagt een verwijzing, de afnemer haalt daarna op.
-- Daarnaast U11, volledige structuur en delta (JSON Patch, RFC 6902), en begrensd ophalen van een collectie. In de keten student-instroom is U11 nog niet nagekomen en begrensd ophalen nog niet belegd (README sectie 5).
-Het beeld is het koppelvlak van de onderwijscatalogus: de stromen tussen de onderwijscatalogus en planningssysteem, studentinformatiesysteem (KRS en SVS), LMS en studentkeuzesysteem, en een stroom naar een federatieve voorziening.
-Bron: presentaties/src/public/platen/koppelvlak-oc.jpg
+- Volledig of delta (U11): volledige structuur of een delta als JSON Patch (RFC 6902). In de keten student-instroom is U11 nog niet nagekomen (README sectie 5).
 Bron: Npuls-OKx/Public, Koppelvlakspecificaties/auth-standaard.md en uitgangspunten.md
-Bron: architecture/docs/specificatie/interactieketen-student-instroom/README.md, sectie 5 "Afspraken die elke dienst nakomt" (branch 386)
-Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam koppelvlakspecificatie "Koppelvlakspecificaties" --rand 40 30 --verhouding 4.6
+Bron: architecture/docs/specificatie/interactieketen-student-instroom/README.md, sectie 5 (branch 386)
 -->
 
 ---
@@ -707,14 +716,18 @@ Uitsnede: python3 tools/scripts/snijd-product-breakdown.py --naam koppelvlakspec
 
 <h1 class="pb-titel">OEAPI-profielen</h1>
 
-<div style="display: flex; align-items: center; gap: 0.5rem; width: calc(100% - 170px); margin-top: 0.2rem;">
+<div style="display:flex;align-items:stretch;gap:0.4rem;width:calc(100% - 175px);margin-top:0.3rem;"><div style="flex:1;background:#fff;border-top:4px solid #0F7A5C;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.7rem;display:flex;gap:0.55rem;align-items:center;"><span style="font-size:1.6rem;color:#0F7A5C;display:flex;flex:none;"><carbon-document /></span><div><div style="font-size:0.6rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0F7A5C;">Ontwerp · programma OKx</div><div style="font-weight:700;font-size:0.86rem;color:var(--np-ink);line-height:1.15;">Koppelvlakspecificatie</div><div style="font-size:0.66rem;color:var(--np-dark-gray);line-height:1.2;">wat er per keten moet gebeuren</div></div></div><div style="font-size:1.5rem;color:var(--np-orange);flex:none;"><carbon-arrow-right /></div><div style="flex:1;background:#fff;border-top:4px solid #DD784B;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.7rem;display:flex;gap:0.55rem;align-items:center;"><span style="font-size:1.6rem;color:#DD784B;display:flex;flex:none;"><carbon-template /></span><div><div style="font-size:0.6rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DD784B;">Mal</div><div style="font-weight:700;font-size:0.86rem;color:var(--np-ink);line-height:1.15;">OEAPI-profiel</div><div style="font-size:0.66rem;color:var(--np-dark-gray);line-height:1.2;">dezelfde vorm voor elke koppeling</div></div></div><div style="font-size:1.5rem;color:var(--np-orange);flex:none;"><carbon-arrow-right /></div><div style="flex:1;background:#fff;border-top:4px solid #2D5B8A;box-shadow:0 1px 3px rgba(0,0,0,0.08);padding:0.45rem 0.7rem;display:flex;gap:0.55rem;align-items:center;"><span style="font-size:1.6rem;color:#2D5B8A;display:flex;flex:none;"><carbon-tools /></span><div><div style="font-size:0.6rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#2D5B8A;">Implementatie · project</div><div style="font-weight:700;font-size:0.86rem;color:var(--np-ink);line-height:1.15;">Koppeling</div><div style="font-size:0.66rem;color:var(--np-dark-gray);line-height:1.2;">instelling en leverancier bouwen, de conformiteitstest toetst</div></div></div></div>
+
+<div style="margin-top:0.9rem;border:1px dashed #DD784B;padding:0.5rem 0.7rem 0.4rem;">
+<div class="eyebrow" style="margin:0 0 0.2rem;font-size:0.64rem;">De mal: zo ontstaat een OEAPI-profiel</div>
+<div style="display: flex; align-items: center; gap: 0.5rem; width: 100%; margin-top: 0.4rem;">
   <div style="flex:1;background:#fff;border:2px solid #4A5560;padding:0.4rem 0.5rem;text-align:center;"><div style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">OEAPI basis</div><div style="font-size:0.68rem;color:var(--np-dark-gray);">submodule op versielabel</div></div><div style="font-size:1.4rem;font-weight:700;color:var(--np-dark-gray);flex:none;">+</div><div style="flex:1;background:#fff;border:2px solid #1C6464;padding:0.4rem 0.5rem;text-align:center;"><div style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Profiel-overlay</div><div style="font-size:0.68rem;color:var(--np-dark-gray);">uit de koppelvlakspecificatie</div></div><div style="font-size:1.4rem;font-weight:700;color:var(--np-dark-gray);flex:none;">+</div><div style="flex:1;background:#fff;border:2px solid #2D5B8A;padding:0.4rem 0.5rem;text-align:center;"><div style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">Consumer-overlay</div><div style="font-size:0.68rem;color:var(--np-dark-gray);">per afnemer</div></div><div style="font-size:1.4rem;font-weight:700;color:var(--np-dark-gray);flex:none;">=</div><div style="flex:1;background:#fff;border:2px dashed #DD784B;padding:0.4rem 0.5rem;text-align:center;"><div style="font-weight:700;font-size:0.84rem;color:var(--np-ink);">OpenAPI</div><div style="font-size:0.68rem;color:var(--np-dark-gray);">gegenereerd</div></div>
 </div>
 
-<div style="display: flex; gap: 1rem; align-items: flex-start; margin-top: 2.4rem;">
-  <div style="flex: none; width: 270px;">
+<div style="display: flex; gap: 1rem; align-items: flex-start; margin-top: 0.7rem;">
+  <div style="flex: none; width: 250px;">
     <div class="eyebrow" style="margin: 0 0 0.3rem; font-size: 0.66rem;">Voorbeeld: profiel programma OKE</div>
-    <div style="font-family: monospace; font-size: 0.72rem; line-height: 1.5; background: #fff; border: 1px solid var(--np-light-gray); padding: 0.5rem 0.7rem; color: var(--np-ink);">specification/v5/<br>├── spec.yaml<br>├── paths/ schemas/<br>└── consumers/<br>&nbsp;&nbsp;&nbsp;&nbsp;└── NL-TEST-ADMIN/V1/<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <strong>…-Association.yaml</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── …-Component.yaml<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── …-Offering.yaml<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── …-Person.yaml<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── …-Result.yaml</div>
+    <div style="font-family: monospace; font-size: 0.62rem; line-height: 1.4; background: #fff; border: 1px solid var(--np-light-gray); padding: 0.5rem 0.7rem; color: var(--np-ink);">specification/v5/<br>├── spec.yaml<br>├── paths/ schemas/<br>└── consumers/<br>&nbsp;&nbsp;&nbsp;&nbsp;└── NL-TEST-ADMIN/V1/<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <strong>…-Association.yaml</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── …-Component.yaml<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── …-Offering.yaml<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── …-Person.yaml<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── …-Result.yaml</div>
   </div>
   <div style="flex: 1; min-width: 0;" class="sis-json">
     <div class="eyebrow" style="margin: 0 0 0.3rem; font-size: 0.66rem;">Consumer-overlay op de verbintenis</div>
@@ -735,14 +748,17 @@ properties:
   </div>
 </div>
 
-<div class="np-bottomline pb-kern">De koppelvlakspecificatie is de ontwerpinput voor het OEAPI-profiel</div>
+</div>
+
+<div class="np-bottomline pb-kern">Het OEAPI-profiel is de mal waarmee instellingen en leveranciers de koppeling bouwen</div>
 
 </div>
 
 <!--
-Kernzin: De koppelvlakspecificatie is de ontwerpinput voor het OEAPI-profiel
+Kernzin: Het OEAPI-profiel is de mal waarmee instellingen en leveranciers de koppeling bouwen
 Sleutelwoorden: OEAPI, profiel-overlay, consumer-overlay, submodule, gegenereerde OpenAPI
 ### Pitch (Hans)
+De koppelvlakspecificatie is het ontwerp; het OEAPI-profiel is de mal. Met die mal gaan we straks naar instellingen en leveranciers: implementeer maar. Dat is een project per instelling, en de conformiteitstest laat zien of de koppeling in de mal past.
 De koppelvlakspecificatie is het ontwerp. De echte koppeling bouwen we in de Open Education API, de standaard die het hoger onderwijs en het mbo al gebruiken. Dat gaat in lagen: de standaard zelf blijft onaangeroerd, daar komt een profiel overheen met wat OKx vastlegt, en per afnemer de velden die hij extra nodig heeft. Samen levert dat een specificatie op waar een leverancier direct tegen kan programmeren. Hier een voorbeeld uit het programma voor digitale examinering, dat zo al werkt.
 ### Inhoud (Niek)
 De vorm komt uit oeapi-profile-example van OEAPI zelf: OEAPI base specification plus profile overlay plus consumer overlay geeft de gegenereerde OpenAPI-specificatie. De basis komt binnen als git-submodule op een vastgezet versielabel (bijvoorbeeld v6.0-rc.3); de overlay gaat erover met overlay-merger.js en het resultaat komt in generated/. Een verschil tussen een OKx-eis en wat OEAPI toestaat blijft een signalering richting de standaard (AGENTS.md, Specificeren bovenop OEAPI).
