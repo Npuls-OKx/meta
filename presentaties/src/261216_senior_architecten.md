@@ -1164,19 +1164,19 @@ Bron: project/status.md
 ---
 
 <!-- 27. AFSLUITER -->
-<div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide6.PNG);"></div>
+<div class="np-bg" style="background-image: url(/npuls/powerpoint_slides/Slide1.PNG);"></div>
 
-<div style="position:absolute;left:38%;right:5%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:1;color:#fff;">
-<div style="font-size:2.3rem;font-weight:700;line-height:1.15;color:#fff;">Hoe kan deze werkwijze jouw dagelijkse werk ondersteunen?</div>
-<div style="display:flex;align-items:center;gap:0.9rem;margin-top:1.4rem;">
-<img src="/platen/qr-github-public.png" style="width:96px;height:96px;background:#fff;padding:4px;" />
-<div style="font-size:1rem;font-weight:600;color:#fff;">github.com/Npuls-OKx/Public</div>
-</div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem 3rem;z-index:1;">
+<div style="font-size:2.2rem;font-weight:700;line-height:1.2;color:var(--np-ink);text-align:center;margin-bottom:1.6rem;">Hoe kan deze werkwijze jouw dagelijkse werk ondersteunen?</div>
+<img src="/platen/okx-banner.png" style="width:100%;border-radius:24px;box-shadow:0 2px 10px rgba(0,0,0,0.08);" />
 </div>
 
 <!--
 Kernzin: Hoe kan deze werkwijze jouw dagelijkse werk ondersteunen?
-Sleutelwoorden: vraag aan de zaal
+Sleutelwoorden: vraag aan de zaal, leesroute
 ### Pitch (Hans)
-Tot slot de vraag aan jullie. Dit is hoe wij werken. Hoe kan deze werkwijze jouw dagelijkse werk ondersteunen? Alles staat open in GitHub; de QR-code brengt je erheen.
+Tot slot de vraag aan jullie. Dit is hoe wij werken. Hoe kan deze werkwijze jouw dagelijkse werk ondersteunen? Wil je verder lezen: de QR-code rechts brengt je naar de leesroute van OKx.
+### Inhoud (Niek)
+De banner is de OKx-banner: gestandaardiseerde gegevensuitwisseling in het onderwijs, met de QR-code naar de leesroute (project/leesroute.md). Ook bruikbaar als plaat: presentaties/src/public/platen/okx-banner.png.
+Bron: project/leesroute.md
 -->
