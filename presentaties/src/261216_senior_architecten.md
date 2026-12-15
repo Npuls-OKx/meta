@@ -874,10 +874,67 @@ Bron: architecture/docs/leveranciersinbreng/README.md en prompt-1/2/3
 
 # Gap-fit: voorbeeld
 
+<div style="font-size:0.7rem;color:var(--np-dark-gray);margin-top:-0.2rem;">Verzonnen: studentinformatiesysteem van leverancier A, gelegd tegen de interactieketen student-instroom</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin-top:0.5rem;">
+<div style="background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-top:4px solid #0F7A5C;padding:0.45rem 0.65rem;">
+<div style="font-size:0.6rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0F7A5C;">prompt 1 · product en ketens</div>
+<div style="font-weight:700;font-size:0.8rem;color:var(--np-ink);line-height:1.25;margin:0.2rem 0 0.3rem;">Keuze van de student loopt via CSV buiten elke keten</div>
+<div style="border-top:1px solid #E5E7EB;padding:0.35rem 0;">
+<div style="display:flex;align-items:center;gap:0.35rem;"><span style="padding:0 0.45rem;border-radius:999px;background:#DD784B;color:#fff;font-weight:700;font-size:0.6rem;">gat</span><span style="font-weight:700;font-size:0.7rem;color:var(--np-ink);">IS-SI-02 verbintenis naar keuzesysteem</span></div>
+<div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.15rem;">vandaag: formulier, spreadsheet en CSV-import in het SIS</div>
+<div style="font-size:0.64rem;line-height:1.25;margin-top:0.15rem;color:#874B83;"><span style="font-weight:700;">&rarr; domeinarchitectuur:</span> scenario fase 3 aanpassen aan de keuze zoals die vandaag loopt</div>
+</div><div style="border-top:1px solid #E5E7EB;padding:0.35rem 0;">
+<div style="display:flex;align-items:center;gap:0.35rem;"><span style="padding:0 0.45rem;border-radius:999px;background:#E0A800;color:#fff;font-weight:700;font-size:0.6rem;">deels</span><span style="font-weight:700;font-size:0.7rem;color:var(--np-ink);">IS-SI-01 aanmelding naar kernregistratie</span></div>
+<div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.15rem;">vandaag: nachtelijk bestand uit de aanmeldvoorziening</div>
+<div style="font-size:0.64rem;line-height:1.25;margin-top:0.15rem;color:#2D5B8A;"><span style="font-weight:700;">&rarr; solutionarchitectuur:</span> bestandsvariant als overgangsroute</div>
+</div>
+</div>
+<div style="background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-top:4px solid #0F7A5C;padding:0.45rem 0.65rem;">
+<div style="font-size:0.6rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0F7A5C;">prompt 2 · koppelvlak</div>
+<div style="font-weight:700;font-size:0.8rem;color:var(--np-ink);line-height:1.25;margin:0.2rem 0 0.3rem;">Bestaande koppelingen draaien op batch; melden is nieuw</div>
+<div style="border-top:1px solid #E5E7EB;padding:0.35rem 0;">
+<div style="display:flex;align-items:center;gap:0.35rem;"><span style="padding:0 0.45rem;border-radius:999px;background:#00AF81;color:#fff;font-weight:700;font-size:0.6rem;">past</span><span style="font-weight:700;font-size:0.7rem;color:var(--np-ink);">OAuth 2.0 client credentials</span></div>
+<div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.15rem;">vandaag: zelfde, op de OOAPI v5-koppeling</div>
+<div style="font-size:0.64rem;line-height:1.25;margin-top:0.15rem;color:#00AF81;"><span style="font-weight:700;">&rarr; bevestigt ontwerp:</span> bevestigt de auth-standaard</div>
+</div><div style="border-top:1px solid #E5E7EB;padding:0.35rem 0;">
+<div style="display:flex;align-items:center;gap:0.35rem;"><span style="padding:0 0.45rem;border-radius:999px;background:#DD784B;color:#fff;font-weight:700;font-size:0.6rem;">gat</span><span style="font-weight:700;font-size:0.7rem;color:var(--np-ink);">Webhook met notify-then-pull</span></div>
+<div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.15rem;">vandaag: geen melding; afnemers vragen elk kwartier op</div>
+<div style="font-size:0.64rem;line-height:1.25;margin-top:0.15rem;color:#2D5B8A;"><span style="font-weight:700;">&rarr; solutionarchitectuur:</span> ophalen op wijzigingsdatum als terugvaloptie</div>
+</div><div style="border-top:1px solid #E5E7EB;padding:0.35rem 0;">
+<div style="display:flex;align-items:center;gap:0.35rem;"><span style="padding:0 0.45rem;border-radius:999px;background:#DD784B;color:#fff;font-weight:700;font-size:0.6rem;">gat</span><span style="font-weight:700;font-size:0.7rem;color:var(--np-ink);">POST /abonnementen met callbackUrl</span></div>
+<div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.15rem;">vandaag: geen abonnementsdienst</div>
+<div style="font-size:0.64rem;line-height:1.25;margin-top:0.15rem;color:#4A5560;"><span style="font-weight:700;">&rarr; signaal OEAPI:</span> abonnement op events hoort in de standaard</div>
+</div>
+</div>
+<div style="background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-top:4px solid #0F7A5C;padding:0.45rem 0.65rem;">
+<div style="font-size:0.6rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0F7A5C;">prompt 3 · datamodel</div>
+<div style="font-weight:700;font-size:0.8rem;color:var(--np-ink);line-height:1.25;margin:0.2rem 0 0.3rem;">Aanbod draagt geen versie; offeringVersion blijft leeg</div>
+<div style="border-top:1px solid #E5E7EB;padding:0.35rem 0;">
+<div style="display:flex;align-items:center;gap:0.35rem;"><span style="padding:0 0.45rem;border-radius:999px;background:#E0A800;color:#fff;font-weight:700;font-size:0.6rem;">deels</span><span style="font-weight:700;font-size:0.7rem;color:var(--np-ink);">person.givenName, familyName</span></div>
+<div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.15rem;">vandaag: voornamen, voorvoegsel en achternaam apart</div>
+<div style="font-size:0.64rem;line-height:1.25;margin-top:0.15rem;color:#2D5B8A;"><span style="font-weight:700;">&rarr; solutionarchitectuur:</span> veld voor het voorvoegsel in het schema</div>
+</div><div style="border-top:1px solid #E5E7EB;padding:0.35rem 0;">
+<div style="display:flex;align-items:center;gap:0.35rem;"><span style="padding:0 0.45rem;border-radius:999px;background:#DD784B;color:#fff;font-weight:700;font-size:0.6rem;">gat</span><span style="font-weight:700;font-size:0.7rem;color:var(--np-ink);">offeringId plus offeringVersion</span></div>
+<div style="font-size:0.64rem;color:var(--np-dark-gray);line-height:1.25;margin-top:0.15rem;">vandaag: opleiding als crebo plus cohort, zonder versie</div>
+<div style="font-size:0.64rem;line-height:1.25;margin-top:0.15rem;color:#874B83;"><span style="font-weight:700;">&rarr; domeinarchitectuur:</span> scenario legt vast wanneer een aanbodversie ontstaat</div>
+</div>
+</div>
+</div>
+
+<div class="np-bottomline">Elke regel krijgt een oordeel en een plek in de keten</div>
+
 </div>
 
 <!--
-Placeholder: drie uitsnedes van een verzonnen gap-fit op prompt 1, 2 en 3.
+Kernzin: Elke regel krijgt een oordeel en een plek in de keten
+Sleutelwoorden: gap-fit, past, deels, gat, domeinarchitectuur, solutionarchitectuur, signaal OEAPI
+### Pitch (Hans)
+Zo ziet dat eruit. Dit is verzonnen, maar herkenbaar: een studentinformatiesysteem dat we naast de keten van aanmelden tot start leggen. Per prompt drie of vier regels. De keuze van de student loopt via een CSV-bestand, buiten elke keten: dat is een gat, en daar passen we het scenario op aan. Koppelingen draaien op batch, en melden is nieuw: daar krijgt de interactie een terugvaloptie. En het aanbod draagt geen versie: dat is een vraag voor het scenario. Elke regel krijgt een oordeel en een plek in de keten.
+### Inhoud (Niek)
+Mock op prompt 1, 2 en 3, gemaakt door een agent tegen IS-SI-01, -02, -04 en -07 van de interactieketen student-instroom (branch 386). Leverancier A, het systeem en de instelling zijn verzonnen; geen echte antwoorden. Volledig: 12 regels, 2 past, 6 deels, 4 gat; terugkoppeling 3 domein, 5 solution, 2 signaal OEAPI, 2 bevestiging. Op de slide 7 regels.
+De keuze-regel haakt aan op de signalering in branch 386: de stroom terug van keuzesysteem naar kernregistratie hoort bij de keuzedeelketen. Ophalen op wijzigingsdatum gebruikt IS-SI-02 al met gewijzigdSinds.
+Bron: architecture/docs/leveranciersinbreng/prompt-1/2/3; architecture/docs/specificatie/interactieketen-student-instroom/ (branch 386)
 -->
 
 ---
