@@ -111,6 +111,7 @@
         "stap": {"type": "string", "description": "moet in fasen[fase].stappen staan"},
         "verdieping": {"type": "string", "description": "verdieping van de regel erboven binnen dezelfde stap; regels met dezelfde verdieping vormen een eigen blok en beeld"},
         "plaat": {"type": "string", "enum": ["informatiemodel", "onderwijsontwerp"], "default": "informatiemodel", "description": "plaat waartegen de regel wordt gecontroleerd; de conceptplaat Informatiemodel Onderwijsontwerp alleen in een verdieping"},
+        "buiten_scope": {"type": "string", "description": "een object van het informatiemodel dat in dit beeld binnen een systeem blijft en buiten de uitwisseling van OKx valt (de toetsgelegenheid die het LMS bij een les maakt): het beeld tekent het grijs, en de tekst noemt de reden"},
         "soort": {"type": "string", "enum": ["ontstaat", "verandert", "stroomt", "bestaat"], "description": "bestaat: een object dat eerder ontstond, zichtbaar in dit beeld naast wat er ontstaat; draagt herkomst"},
         "herkomst": {"type": "string", "pattern": "^F[1-8]-[CR]?[0-9]{2}$", "description": "alleen bij bestaat: het beeld van de laatste ontstaat- of verandert-regel van deze instantie voor dit beeld; de instantie staat er letterlijk zoals in die regel"},
         "wie": {"type": "string", "description": "rol uit de rollenlijst; verplicht bij ontstaat en verandert"},

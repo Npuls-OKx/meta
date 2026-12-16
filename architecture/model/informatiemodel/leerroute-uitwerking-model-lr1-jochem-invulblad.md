@@ -98,6 +98,7 @@ Hoort bij [de opleiding van Jochem in het informatiemodel](leerroute-uitwerking-
 | 4 | F4-01 | Toetsonderdeel specificatie | | | | |
 | 4 | F4-01 | Les specificatie | | | | |
 | 4 | F4-01 | Les specificatie | | | | |
+| 4 | F4-01 | Toetsgelegenheid | | | | |
 | 4 | F4-04 | Planningsgroep | | | | |
 | 4 | F4-04 | Planningsgroep | | | | |
 | 4 | F4-05 | Leergelegenheid | | | | |

@@ -46,6 +46,40 @@ def items(lijst):
             yield from items(it.get("kinderen", []))
 
 
+def los_in_eerder_ontstaan(rijen_beeld):
+    """De eerder ontstane objecten (bestaat, zonder naast) zonder relatie naar een ander object in het beeld.
+    Een relatie telt als het andere eind in het beeld staat: op type (of de generalisatie Persoon van een
+    student of medewerker) en, als de relatie een instantie noemt, op die instantie."""
+    alle = [(r["objecttype"], r["instantie"]) for r in rijen_beeld if r["soort"] != "stroomt"]
+    algemeen = {"Student": "Persoon", "Medewerker": "Persoon"}
+
+    def typen(t):
+        return {t, algemeen.get(t)}
+
+    def staat_er(t, inst, behalve):
+        return any(t in typen(a) and inst in (None, b) and (a, b) != behalve for a, b in alle)
+
+    def relaties(r):
+        return [x for x in [r.get("relatie")] + list(r.get("relaties") or []) if x]
+
+    los = []
+    for r in rijen_beeld:
+        if r["soort"] != "bestaat" or r.get("naast"):
+            continue
+        zelf = (r["objecttype"], r["instantie"])
+        eigen = any(staat_er(x["naar"] if x["van"] in typen(r["objecttype"]) else x["van"], x.get("instantie"), zelf)
+                    for x in relaties(r) if x["soort"] != "Specialization")
+        def ander_eind(o, x):
+            return x["naar"] if x["van"] in typen(o["objecttype"]) else x["van"]
+
+        naar_mij = any(x["soort"] != "Specialization" and (o["objecttype"], o["instantie"]) != zelf
+                       and ander_eind(o, x) in typen(r["objecttype"]) and x.get("instantie") in (None, r["instantie"])
+                       for o in rijen_beeld for x in relaties(o))
+        if not (eigen or naar_mij):
+            los.append(zelf)
+    return los
+
+
 class InleidingTests(unittest.TestCase):
     def fase(self, **extra):
         return {"nummer": 4, "naam": "Roosteren", "bron": "ks", "stappen": ["Roosteren"], "verwacht": ["Lesgroep"], **extra}
@@ -125,6 +159,21 @@ class GrijsDoorOverervingTests(unittest.TestCase):
         # then
         self.assertIn(tv.GRIJS, kleur)
 
+    def test_given_two_related_bestaat_objects_when_grouped_then_a_line_in_the_left_column_and_no_reference(self):
+        # given
+        r = {"regels": [
+            {"fase": 4, "stap": "S", "beeld": "B", "soort": "bestaat", "objecttype": "Onderwijseenheid aanbod", "instantie": "B1-K1", "herkomst": "F2-08", "bron": "b"},
+            {"fase": 4, "stap": "S", "beeld": "B", "soort": "bestaat", "objecttype": "Plaatsingsgroep", "instantie": "APO26-1A", "herkomst": "F3-05", "bron": "b",
+             "relatie": {"soort": "Association", "van": "Plaatsingsgroep", "naar": "Onderwijseenheid aanbod", "label": "is gepland op", "voorstel": True, "instantie": "B1-K1"}},
+            {"fase": 4, "stap": "S", "beeld": "B", "soort": "ontstaat", "wie": "planner", "objecttype": "Lesgroep", "instantie": "101-A", "bron": "b"}]}
+        # when
+        (blok,) = tv.groepeer(r)
+        # then
+        self.assertEqual(len(blok["linkslijnen"]), 1)
+        self.assertEqual(blok["linkslijnen"][0]["doel"], ("Onderwijseenheid aanbod", "B1-K1"))
+        self.assertFalse([v for v in blok["bestaand"][1]["verwijzingen"] if "is gepland op" in v])
+        self.assertIn('d="M', tv.regel_ontstaat(blok, set()))
+
 
 class FaseVierBusinessEisenTests(unittest.TestCase):
     def test_be1_given_fase_4_when_read_then_six_steps_in_order_and_each_row_on_a_step(self):
@@ -175,6 +224,36 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         # then
         self.assertTrue(lesgroepen)
         self.assertTrue(all(r.get("toestand") == "geroosterd" for r in lesgroepen))
+
+    def test_be6_given_eerder_ontstaan_in_f4_04_f4_05_f4_08_when_read_then_no_object_stands_loose(self):
+        # given
+        t = tabel()
+        for bid in ("F4-04", "F4-05", "F4-08"):
+            # when
+            los = los_in_eerder_ontstaan([r for r in t["regels"] if r["beeld_id"] == bid])
+            # then
+            self.assertEqual(los, [], bid)
+
+    def test_be6_given_a_loose_object_in_eerder_ontstaan_when_checked_then_it_is_reported(self):
+        # given
+        rijen_beeld = [r for r in tabel()["regels"] if r["beeld_id"] == "F4-04"]
+        rijen_beeld.insert(0, {"beeld_id": "F4-04", "soort": "bestaat", "objecttype": "Onderwijsvorm",
+                               "instantie": "Los", "herkomst": "F2-01"})
+        # when
+        los = los_in_eerder_ontstaan(rijen_beeld)
+        # then
+        self.assertEqual(los, [("Onderwijsvorm", "Los")])
+
+    def test_be3_given_verdelen_when_read_then_every_stroom_from_f4_09_lies_on_a_line_of_the_hoofdplaat(self):
+        # given
+        lijnen = {x["id"]: (x["van"], x["naar"]) for x in
+                  json.loads((MAP / "stromen.json").read_text(encoding="utf-8"))["stromen"]}
+        # when
+        verdeel = [r for r in fase4(tabel()) if r["soort"] == "stroomt" and int(r["beeld_id"][3:]) >= 9]
+        # then
+        self.assertEqual(sorted({r["beeld_id"] for r in verdeel}), ["F4-09", "F4-10", "F4-11", "F4-12"])
+        for r in verdeel:
+            self.assertEqual(lijnen.get(r["pijl"]), (r["van"], r["naar"]), r["beeld_id"])
 
     def test_be5_given_fijnmazig_plannen_when_read_then_each_lokaaltype_follows_the_onderwijsvorm_of_its_own_specification(self):
         # given

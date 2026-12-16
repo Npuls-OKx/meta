@@ -514,6 +514,7 @@ def wrap(W, H, body, dashed=False, titel=None):
 
 
 HERKOMST_BAAN = 10  # afstand tussen de verticale stukken van twee herkomstlijnen
+LINKS_BAAN = 10  # afstand tussen de verticale stukken van twee lijnen in de kolom links
 
 
 def _herkomstlijnen(blok, rand):
@@ -865,7 +866,8 @@ def _regel_herkomst(blok, uitzonderingen):
     else:
         lkop, lkw, lkh, lstap = "", 0, 0, None
     bw = max([_maat(it)[0] for it in blok["bestaand"]] + [0])
-    links_w = max(lkw, bw)
+    n_links = len(blok.get("linkslijnen") or [])
+    links_w = max(lkw, bw + (14 + n_links * LINKS_BAAN if n_links else 0))
     rx = lx + links_w + VLAK_RAND + goot + VLAK_RAND
     verdieping = f"verdieping: {blok['verdieping']}" if blok.get("verdieping") else None
     rkop, rkw, rkh, rstap = _rol_en_stap(rx, iy, blok["wie"], blok["stap"], verdieping)
@@ -918,7 +920,7 @@ def _regel_herkomst(blok, uitzonderingen):
     vlakken = (_vlak(12, vy, links_w + 2 * VLAK_RAND, vlak_h, links_naam, VLAK_EERDER, VLAK_EERDER_L, VLAK_EERDER_T, "vlak-eerder")
                + _vlak(rx - VLAK_RAND, vy, rechts_w + 2 * VLAK_RAND, vlak_h, f"Ontstaat hier · {blok.get('beeld_id') or ''}".rstrip(" ·"),
                        VLAK_HIER, VLAK_HIER_L, VLAK_HIER_L, "vlak-hier", dik=True))
-    herkomst = _herkomstlijnen(blok, lx + links_w)
+    herkomst = _linkslijnen(blok, lx, bw) + _herkomstlijnen(blok, lx + links_w)
     ly = vy + vlak_h + 24
     legenda, lw = _legenda_herkomst(12, ly)
     zin_y = ly + 26
@@ -1057,6 +1059,41 @@ def _zoek_bestaand(items, objecttype, instantie=None):
     return None
 
 
+def _linkslijn(blok, r, x):
+    """Een relatie tussen twee eerder ontstane objecten wordt een lijn in de kolom links, zodat de lagen
+    (specificatie, aanbod, groep) verbonden staan en geen los blok blijft. Het andere eind moet al in de
+    kolom staan. Geeft True als dat zo is."""
+    zelf = {r["objecttype"], _specialiseert(r)}
+    ander = x["naar"] if x["van"] in zelf else x["van"]
+    doel = _zoek_bestaand(blok.get("bestaand", []), ander, x.get("instantie"))
+    if doel is None:
+        return False
+    blok.setdefault("linkslijnen", []).append({"bron": (r["objecttype"], r["instantie"]),
+                                               "doel": (doel["type"], doel["instantie"]),
+                                               "soort": x["soort"], "label": _lab(x),
+                                               "naar_bron": x["naar"] in zelf})
+    return True
+
+
+def _linkslijnen(blok, lx, bw):
+    """De lijnen tussen eerder ontstane objecten: uit de rechterrand van beide vakken, elk in een eigen
+    verticale baan rechts van de kolom, binnen het vlak links."""
+    uit, labels_per_bron = "", {}
+    for k, l in enumerate(blok.get("linkslijnen") or []):
+        if l["bron"] not in POSITIES or l["doel"] not in POSITIES:
+            continue
+        bx, by, bwi = POSITIES[l["bron"]]
+        dx, dy, dwi = POSITIES[l["doel"]]
+        baan = lx + bw + 14 + k * LINKS_BAAN
+        uit += relatielijn_omweg(bx + bwi, by + 12, dx + dwi, dy + 12, baan, l["soort"], l["label"], l["naar_bron"])
+        if l["label"]:
+            # meer lijnen uit hetzelfde vak: de labels onder elkaar, zodat zij niet over elkaar vallen
+            n = labels_per_bron.get(l["bron"], 0)
+            labels_per_bron[l["bron"]] = n + 1
+            uit += text(bx + bwi + 4, by + 9 + 11 * n, l["label"], 9, fill=MUTED)
+    return uit
+
+
 def _herkomstlijn(blok, r, x):
     """Een relatie van een nieuw object naar een object in de kolom links wordt een lijn tussen de twee,
     geen verwijzing onder het object. Geeft True als dat zo is."""
@@ -1161,9 +1198,9 @@ def groepeer(regels):
             if _specialiseert(r):
                 item["specialiseert"] = _specialiseert(r)
             rel = r.get("relatie")
-            if rel and not rel.get("nesting"):
-                item["verwijzingen"].append(_verwijzing(rel, r["objecttype"]))
-            item["verwijzingen"] += [_verwijzing(x, r["objecttype"]) for x in r.get("relaties", [])]
+            for x in ([rel] if rel and not rel.get("nesting") else []) + list(r.get("relaties", [])):
+                if not _linkslijn(laatste, r, x):
+                    item["verwijzingen"].append(_verwijzing(x, r["objecttype"]))
             ouder = _zoek_bestaand(laatste["bestaand"], ouder_naam(rel)) if rel and rel.get("nesting") else None
             if ouder is not None:
                 ouder.setdefault("kinderen", []).append(item)
@@ -1191,6 +1228,9 @@ def groepeer(regels):
         laatste["objecten"] += _omweg
         item = {"type": r["objecttype"], "instantie": r["instantie"], "aanname": r.get("aanname", False),
                 "plaat": r.get("plaat", "informatiemodel"), "verwijzingen": _ver}
+        if r.get("buiten_scope"):
+            # een object van het informatiemodel dat hier binnen een systeem buiten de uitwisseling blijft
+            item["grijs"] = True
         _merk_voorstel(item, r)
         if _specialiseert(r):
             item["specialiseert"] = _specialiseert(r)
