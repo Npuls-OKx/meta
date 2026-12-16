@@ -126,9 +126,9 @@
         "de formatieve resultaatstructuur met haar toetsonderdelen",
         "de leergelegenheid als reeks, waarbinnen het LMS de losse lessen zelf invult"
       ],
-      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1.json, F4-02; onderwijscatalogus-leermanagementsysteem.md, L1 tot en met L6",
+      "bron": "../../../model/informatiemodel/leerroute-uitwerking-model-lr1-catalogus.json, F4-D02; onderwijscatalogus-leermanagementsysteem.md, L1 tot en met L6",
       "aanduiding": "IS-OA-07",
-      "beeld": "F4-02",
+      "beeld": "F4-D02",
       "status": "gespecificeerd",
       "naam": "Specificaties naar het leermanagementsysteem",
       "naam_kort": "specificaties naar het LMS"

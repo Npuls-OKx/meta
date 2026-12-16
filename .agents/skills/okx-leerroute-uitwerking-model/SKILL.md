@@ -53,7 +53,7 @@ Kop: `model` (commits waartegen is gecontroleerd), `fasen` (nummer, naam, MORA-h
 
 Het schema `leerroute-uitwerking-model-lr1.schema.json` is de woordenlijst: het staat op `additionalProperties: false` op de tabel, op een regel en op beide relatievormen, en de controle valideert de tabel ertegen. Een veld dat het schema niet kent is dus een bevinding, niet een stille toevoeging. Komt er een veld bij, dan komt het eerst in het schema. De woordenlijst van een regel staat in `$defs/regel`, zodat een variant dezelfde gebruikt.
 
-**Planningsvormen.** De basis volgt het leerroute scenario: vraaggestuurd, de student kiest op de specificatie. Een capaciteitsgestuurde of geroosterde vorm staat als eigen tabel ernaast, `leerroute-uitwerking-model-lr1-<vorm>.json` met schema `leerroute-uitwerking-model-variant.schema.json`. Een variant erft de kop van de basis, draagt per fase haar eigen stappen met een eigen bron, en zet de letter van de vorm in het beeld-ID (`F6-C01`, `F6-R01`). Wat al eerder staat, tekent een variant niet opnieuw: `voorafgegaan_door` verwijst ernaar, in de basis of in een variant die eerder in de leesvolgorde komt, zodat een traject van animo via capaciteit naar het rooster zichtbaar wordt. Onder `vervangt` staan de beelden die in haar vorm vervallen of naar die fase schuiven, zoals de plaatsing uit F4-09 bij een geroosterde keuze. De dekkingscontroles gelden alleen voor de basis, want een variant beschrijft een delta: alleen wat afwijkt. Een verdere instantie van een objecttype uit de basis draagt `nieuwe_instantie`. Lees met de [onderwijsplanner](../../personas/onderwijsplanner.md) als persona.
+**Planningsvormen.** De basis volgt het leerroute scenario: vraaggestuurd, de student kiest op de specificatie. Een capaciteitsgestuurde of geroosterde vorm staat als eigen tabel ernaast, `leerroute-uitwerking-model-lr1-<vorm>.json` met schema `leerroute-uitwerking-model-variant.schema.json`. Een variant erft de kop van de basis, draagt per fase haar eigen stappen met een eigen bron, en zet de letter van de vorm in het beeld-ID (`F6-C01`, `F6-R01`). Wat al eerder staat, tekent een variant niet opnieuw: `voorafgegaan_door` verwijst ernaar, in de basis of in een variant die eerder in de leesvolgorde komt, zodat een traject van animo via capaciteit naar het rooster zichtbaar wordt. Onder `vervangt` staan de beelden die in haar vorm vervallen of naar die fase schuiven, zoals de plaatsing uit F4-10 bij een geroosterde keuze. De dekkingscontroles gelden alleen voor de basis, want een variant beschrijft een delta: alleen wat afwijkt. Een verdere instantie van een objecttype uit de basis draagt `nieuwe_instantie`. Lees met de [onderwijsplanner](../../personas/onderwijsplanner.md) als persona.
 
 Elke regel is een fragment van een plaat bij een processtap:
 
@@ -112,6 +112,18 @@ De renderer noemt per beeld de breedte, de hoogte, het aantal banen en de hoogte
 
 Bekijk het beeld zelf voordat je het meldt: `soffice --headless --convert-to png` in de scratchpad, en zet het beeld voor de gebruiker op een branch met een GitHub-link (bestanden sturen werkt niet in de container).
 
+## Maat van een beeld
+
+Drie maten gelden voor elk beeld van de leerroute-uitwerking. `lijnmaat` in [`tools/scripts/teken-leerroute-uitwerking-model.py`](../../../tools/scripts/teken-leerroute-uitwerking-model.py) meet ze, en `LijnenTests` (BE-8) in [`tools/tests/test_leerroute_uitwerking_fase4.py`](../../../tools/tests/test_leerroute_uitwerking_fase4.py) dwingt ze af.
+
+| Maat | Grens | Bereik |
+|---|---|---|
+| Ankerpunt | elke lijn een eigen punt op het vak | alle beelden |
+| Kruisingen | hoogstens tien per beeld | alle beelden |
+| Volgorde in de breedte | specificatie, aanbod, groep, verbintenis, persoon | de kolom eerder ontstaan |
+
+Komt een beeld boven de grens, splits het dan langs het verhaal, zoals roosteren in gelegenheden (F4-09) en verbintenissen (F4-10), of zet een object dat alleen meeleest in de instantie of de zin.
+
 ## Herkomst: wat eerder ontstond, in beeld
 
 Een stap gebruikt bijna altijd iets dat eerder ontstond: het aanbod wordt gepland op de specificatie, de verbintenis hangt aan het aanbod, de lesgroep komt uit de planningsgroep. Zet dat in beeld als `bestaat`-regel met een herkomstlijn naar wat eruit ontstaat. Voorbeelden: [F2-08](../../../architecture/model/informatiemodel/img/regels/f2-08-planner-plant-opleiding-programma-eenheid-en-gelegenheid.svg) en [F6-06](../../../architecture/model/informatiemodel/img/regels/f6-06-planner-deelt-de-keuzes-in-de-capaciteitsgroep-van-k0037-in.svg).
@@ -149,7 +161,7 @@ flowchart LR
 - Plaatsingsgroepen en de eerste planningsgroepen ontstaan in de jaarplanning op de prognose (F2-08); plannen en roosteren lopen door, en op periodeniveau ontstaan nieuwe planningsgroepen.
 - Een practicum met twaalf plekken maakt van een plaatsingsgroep van 24 twee planningsgroepen, zonder dat er een keuze aan te pas komt.
 - Een planningsgroep van een keuzedeel is een capaciteitsgroep met een maximum, zo nodig meer per keuzedeel; tijdens plannen of roosteren wordt bepaald wie erin zit (F6-06).
-- Een groep van een keuzedeel gaat met de verbintenis via het studentkeuzesysteem naar het LMS; een groep die niet aan een keuze hangt gaat rechtstreeks van het roostersysteem naar het LMS (F4-10, een voorstel voor de modelronde).
+- De verdeling volgt de lijnen van de hoofdplaat: het roostersysteem meldt de verbintenissen met de planningsgroep aan het studentkeuzesysteem, en dat geeft ze door aan het LMS en het studentvolgsysteem (F4-12 tot en met F4-14). Dat geldt ook voor een groep die niet aan een keuze hangt.
 - De relaties tussen groep en aanbod staan niet op de plaat en dragen `voorstel`; de modelronde loopt in #538.
 
 ## Vragen via een issue per fase

@@ -1,0 +1,194 @@
+{
+  "basis": "leerroute-uitwerking-model-lr1.json",
+  "vorm": "catalogus",
+  "fasen": [
+    {
+      "nummer": 4,
+      "bron": "besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: variant waarin de onderwijsontwikkelaar fijnmazig uitwerkt in de catalogus, en de catalogus het fijnmazige ontwerp naar het LMS stuurt",
+      "stappen": [
+        "Fijnmazig uitwerken in de catalogus",
+        "Fijnmazig ontwerp naar het LMS sturen"
+      ],
+      "vervangt": [
+        "F4-01",
+        "F4-02"
+      ],
+      "toelichting": "In deze vorm legt de onderwijscatalogus het fijnmazige ontwerp vast: de onderwijsontwikkelaar werkt daar het leeronderdeel uit, en de catalogus stuurt het uitgewerkte leeronderdeel naar het LMS (F4-D02). De andere fasen blijven gelijk aan de basis."
+    }
+  ],
+  "regels": [
+    {
+      "beeld_id": "F4-D01",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in de catalogus",
+      "fase": 4,
+      "stap": "Fijnmazig uitwerken in de catalogus",
+      "bron": "besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: variant waarin de onderwijsontwikkelaar fijnmazig uitwerkt in de catalogus, en de catalogus het fijnmazige ontwerp naar het LMS stuurt",
+      "soort": "bestaat",
+      "objecttype": "Leeruitkomst",
+      "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)",
+      "herkomst": "F1-05"
+    },
+    {
+      "beeld_id": "F4-D01",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in de catalogus",
+      "fase": 4,
+      "stap": "Fijnmazig uitwerken in de catalogus",
+      "bron": "besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: variant waarin de onderwijsontwikkelaar fijnmazig uitwerkt in de catalogus, en de catalogus het fijnmazige ontwerp naar het LMS stuurt",
+      "soort": "bestaat",
+      "objecttype": "Onderwijseenheid specificatie",
+      "instantie": "Blok B1-K1 Biedt farmaceutische patiëntenzorg",
+      "herkomst": "F1-07"
+    },
+    {
+      "beeld_id": "F4-D01",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in de catalogus",
+      "fase": 4,
+      "stap": "Fijnmazig uitwerken in de catalogus",
+      "bron": "besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: variant waarin de onderwijsontwikkelaar fijnmazig uitwerkt in de catalogus, en de catalogus het fijnmazige ontwerp naar het LMS stuurt",
+      "soort": "bestaat",
+      "objecttype": "Leeronderdeel specificatie",
+      "instantie": "Baliegesprekken 101: simulatie in de leerapotheek, theorie ondersteunend, grofmazig",
+      "herkomst": "F1-07",
+      "relatie": {
+        "soort": "Aggregation",
+        "van": "Onderwijseenheid specificatie",
+        "naar": "Leeronderdeel specificatie",
+        "nesting": true
+      },
+      "relaties": [
+        {
+          "soort": "Association",
+          "van": "Leeronderdeel specificatie",
+          "naar": "Leeruitkomst",
+          "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)"
+        }
+      ]
+    },
+    {
+      "beeld_id": "F4-D01",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in de catalogus",
+      "fase": 4,
+      "stap": "Fijnmazig uitwerken in de catalogus",
+      "bron": "besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: variant waarin de onderwijsontwikkelaar fijnmazig uitwerkt in de catalogus, en de catalogus het fijnmazige ontwerp naar het LMS stuurt",
+      "soort": "verandert",
+      "wie": "onderwijsontwikkelaar",
+      "objecttype": "Leeronderdeel specificatie",
+      "instantie": "Baliegesprekken 101, lessenreeks Baliegesprek en triage",
+      "toestand": "fijnmazig",
+      "relatie": {
+        "soort": "Association",
+        "van": "Leeronderdeel specificatie",
+        "naar": "Leeruitkomst",
+        "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)"
+      },
+      "zin": "In deze vorm werkt de onderwijsontwikkelaar het leeronderdeel fijnmazig uit in de onderwijscatalogus, en de catalogus legt het vast. Het wordt dezelfde lessenreeks van zes weken met een formatief toetsonderdeel en een formatieve resultaatstructuur. De lessen zelf werkt hij daarna in het LMS uit, zoals in F4-02."
+    },
+    {
+      "beeld_id": "F4-D01",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in de catalogus",
+      "fase": 4,
+      "stap": "Fijnmazig uitwerken in de catalogus",
+      "bron": "besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: variant waarin de onderwijsontwikkelaar fijnmazig uitwerkt in de catalogus, en de catalogus het fijnmazige ontwerp naar het LMS stuurt",
+      "soort": "ontstaat",
+      "wie": "onderwijsontwikkelaar",
+      "objecttype": "Toetsonderdeel specificatie",
+      "instantie": "Formatieve check baliegesprek",
+      "nieuwe_instantie": true,
+      "aanname": true,
+      "relatie": {
+        "soort": "Association",
+        "van": "Toetsonderdeel specificatie",
+        "naar": "Leeruitkomst",
+        "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)"
+      }
+    },
+    {
+      "beeld_id": "F4-D01",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in de catalogus",
+      "fase": 4,
+      "stap": "Fijnmazig uitwerken in de catalogus",
+      "bron": "besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: variant waarin de onderwijsontwikkelaar fijnmazig uitwerkt in de catalogus, en de catalogus het fijnmazige ontwerp naar het LMS stuurt",
+      "soort": "ontstaat",
+      "wie": "onderwijsontwikkelaar",
+      "objecttype": "Formatieve resultaat structuur",
+      "instantie": "Formatieve voortgangsstructuur bij Baliegesprekken 101",
+      "nieuwe_instantie": true,
+      "aanname": true,
+      "relatie": {
+        "soort": "Aggregation",
+        "van": "Formatieve resultaat structuur",
+        "naar": "Toetsonderdeel specificatie",
+        "instantie": "Formatieve check baliegesprek"
+      }
+    },
+    {
+      "beeld_id": "F4-D02",
+      "beeld": "Onderwijscatalogus stuurt het fijnmazige ontwerp naar het LMS",
+      "fase": 4,
+      "stap": "Fijnmazig ontwerp naar het LMS sturen",
+      "soort": "stroomt",
+      "van": "Onderwijscatalogus",
+      "naar": "Leer management systeem (LMS)",
+      "pijl": "id-d23841b89bed4935b2aebdeb12ee2acf",
+      "koppeling": "OC-LMS",
+      "bron": "besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: variant waarin de onderwijsontwikkelaar fijnmazig uitwerkt in de catalogus, en de catalogus het fijnmazige ontwerp naar het LMS stuurt",
+      "objecttype": "Leeronderdeel specificatie",
+      "instantie": "Baliegesprekken 101, lessenreeks Baliegesprek en triage",
+      "relaties": [
+        {
+          "soort": "Association",
+          "van": "Leeronderdeel specificatie",
+          "naar": "Leeruitkomst",
+          "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)"
+        }
+      ],
+      "zin": "De onderwijscatalogus stuurt het fijnmazige ontwerp naar het LMS, op de lijn Verzoek tot fijnmazige uitwerking onderwijs specificatie: het leeronderdeel, het formatieve toetsonderdeel en de formatieve resultaatstructuur. Het LMS werkt daarop de lessen uit."
+    },
+    {
+      "beeld_id": "F4-D02",
+      "beeld": "Onderwijscatalogus stuurt het fijnmazige ontwerp naar het LMS",
+      "fase": 4,
+      "stap": "Fijnmazig ontwerp naar het LMS sturen",
+      "soort": "stroomt",
+      "van": "Onderwijscatalogus",
+      "naar": "Leer management systeem (LMS)",
+      "pijl": "id-d23841b89bed4935b2aebdeb12ee2acf",
+      "koppeling": "OC-LMS",
+      "bron": "besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: variant waarin de onderwijsontwikkelaar fijnmazig uitwerkt in de catalogus, en de catalogus het fijnmazige ontwerp naar het LMS stuurt",
+      "objecttype": "Toetsonderdeel specificatie",
+      "instantie": "Formatieve check baliegesprek",
+      "aanname": true,
+      "relaties": [
+        {
+          "soort": "Association",
+          "van": "Toetsonderdeel specificatie",
+          "naar": "Leeruitkomst",
+          "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)"
+        }
+      ]
+    },
+    {
+      "beeld_id": "F4-D02",
+      "beeld": "Onderwijscatalogus stuurt het fijnmazige ontwerp naar het LMS",
+      "fase": 4,
+      "stap": "Fijnmazig ontwerp naar het LMS sturen",
+      "soort": "stroomt",
+      "van": "Onderwijscatalogus",
+      "naar": "Leer management systeem (LMS)",
+      "pijl": "id-d23841b89bed4935b2aebdeb12ee2acf",
+      "koppeling": "OC-LMS",
+      "bron": "besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: variant waarin de onderwijsontwikkelaar fijnmazig uitwerkt in de catalogus, en de catalogus het fijnmazige ontwerp naar het LMS stuurt",
+      "objecttype": "Formatieve resultaat structuur",
+      "instantie": "Formatieve voortgangsstructuur bij Baliegesprekken 101",
+      "aanname": true,
+      "relaties": [
+        {
+          "soort": "Aggregation",
+          "van": "Formatieve resultaat structuur",
+          "naar": "Toetsonderdeel specificatie",
+          "instantie": "Formatieve check baliegesprek"
+        }
+      ]
+    }
+  ]
+}

@@ -109,6 +109,15 @@ class Kopprobleem(unittest.TestCase):
         # then
         self.assertEqual(redenen, [None] * 3)
 
+    def test_given_variant_image_heading_when_checked_then_skipped(self):
+        # given: een beeld van een variant draagt de letter van zijn vorm (#610)
+        koppen = ["F6-C02 - Planningssysteem geeft de vastgestelde groep KD-A aan het roostersysteem",
+                  "F4-D01 - Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in de catalogus"]
+        # when
+        redenen = [kc.kopprobleem(k) for k in koppen]
+        # then
+        self.assertEqual(redenen, [None] * 2)
+
     def test_given_eight_words_without_image_code_when_checked_then_still_reported(self):
         # given
         kop = "Planner plant de lesgroepen fijnmazig over alle opleidingen"

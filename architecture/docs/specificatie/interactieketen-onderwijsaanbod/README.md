@@ -93,7 +93,7 @@ Ontstaan in [F2-08](../../../model/informatiemodel/leerroute-uitwerking-model-lr
 
 ### IS-OA-07 Specificaties naar het leermanagementsysteem
 
-![Beeld F4-02: de detailspecificaties van de onderwijscatalogus naar het leermanagementsysteem, ter inrichting van de leeromgeving](../../../model/informatiemodel/img/regels/f4-02-onderwijscatalogus-stuurt-de-detailspecificaties-naar-het-lms.svg)
+![Beeld F4-D02, variant catalogus: het fijnmazige ontwerp van de onderwijscatalogus naar het leermanagementsysteem, op de lijn Verzoek tot fijnmazige uitwerking onderwijs specificatie](../../../model/informatiemodel/img/regels/f4-d02-onderwijscatalogus-stuurt-het-fijnmazige-ontwerp-naar-het-lms.svg)
 
 De leeromgeving krijgt de volledige specificatieboom plus de formatieve resultaatstructuur, en richt zich in tot op leeronderdeelniveau. Daaronder vult zij haar eigen lesniveau in, waar de catalogus buiten staat.
 

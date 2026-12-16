@@ -15,7 +15,8 @@ naar dezelfde map.
 Drie soorten regels, in de kleuren en iconen van ArchiMate:
 - ontstaat: rol (geel, rolicoon), processtap (geel, procesicoon), de objecttypen van
   de plaat (geel, business-objecticoon) met de instantie voor Jochem; "bestaat uit"
-  als nesting; een aanname gestippeld; een scope-uitzondering grijs;
+  als nesting; een aanname gestippeld; een scope-uitzondering grijs, en een
+  object van de conceptplaat dat daar onderdeel van is ook (erf_grijs);
 - verandert: als ontstaat, met de nieuwe toestand op het object;
 - stroomt: van (blauw, componenticoon), het object op een gestippelde pijl, naar, met
   de koppeling-ID en de processtap als klein label.
@@ -125,6 +126,7 @@ def element(x, y, kind, label, inst, fill=BUS, line=BUS_L, labelkleur=BUS_T, rx=
 
 
 VOORSTEL_MERK = "toe te voegen aan het informatiemodel"
+GEEN_PIJL = "geen pijl op de hoofdplaat"
 
 
 def _merk_voorstel(item, r):
@@ -392,6 +394,8 @@ def _objecten_rij(x, y, items, uitzonderingen, verbind=False):
         fill, line, lk = (GRIJS, GRIJS_L, GRIJS_T) if buiten else (BUS, BUS_L, BUS_T)
         if it.get("plaat") == "onderwijsontwerp":
             fill, line, lk = CONCEPT, CONCEPT_L, CONCEPT_T
+        if it.get("grijs"):
+            fill, line, lk = GRIJS, GRIJS_L, GRIJS_T
         if it.get("kinderen"):
             # een container toont, net als een los element, de toestand en verwijzingen onder de instantie
             extra = _extra(it.get("toestand"), it.get("verwijzing"), it.get("verwijzingen", ()))
@@ -511,6 +515,7 @@ def wrap(W, H, body, dashed=False, titel=None):
 
 
 HERKOMST_BAAN = 10  # afstand tussen de verticale stukken van twee herkomstlijnen
+LINKS_BAAN = 10  # afstand tussen de verticale stukken van twee lijnen in de kolom links
 
 
 def _herkomstlijnen(blok, rand):
@@ -518,13 +523,17 @@ def _herkomstlijnen(blok, rand):
     op de hoogte van de kop, een eigen verticale baan in de goot, en erin met het label van de plaat.
     Staan de lagen gelijk, dan is de lijn recht. De lijnen komen na de vakken, anders verdwijnt de
     pijlpunt naar een genest object onder zijn ouder."""
-    uit, gelabeld = "", set()
+    uit, gelabeld, per_eind = "", set(), {}
     for i, l in enumerate(blok.get("herkomstlijnen") or []):
         if l["bron"] not in POSITIES or l["doel"] not in POSITIES:
             continue
         bx, by, bw = POSITIES[l["bron"]]
         dx, dy, _ = POSITIES[l["doel"]]
-        x1, y1, x2, y2 = bx + bw, by + 24, dx, dy + 24
+        # elke lijn een eigen ankerpunt: een tweede lijn uit of naar hetzelfde vak schuift een stap op
+        kb = per_eind.get(("uit", l["bron"]), 0)
+        kd = per_eind.get(("in", l["doel"]), 0)
+        per_eind[("uit", l["bron"])], per_eind[("in", l["doel"])] = kb + 1, kd + 1
+        x1, y1, x2, y2 = bx + bw, by + 24 + ANKER_STAP * kb, dx, dy + 24 + ANKER_STAP * kd
         baan = rand + 16 + i * HERKOMST_BAAN
         uit += (f'<path class="herkomstlijn" d="M{x1:.0f} {y1:.0f}H{baan:.0f}V{y2:.0f}H{x2:.0f}" '
                 f'stroke="#444" stroke-width="1.3" fill="none"/>')
@@ -552,6 +561,8 @@ def _kleur(it, uitzonderingen):
     fill, line, lk = (GRIJS, GRIJS_L, GRIJS_T) if it["type"] in uitzonderingen else (BUS, BUS_L, BUS_T)
     if it.get("plaat") == "onderwijsontwerp":
         fill, line, lk = CONCEPT, CONCEPT_L, CONCEPT_T
+    if it.get("grijs"):
+        fill, line, lk = GRIJS, GRIJS_L, GRIJS_T
     return fill, line, lk
 
 
@@ -630,6 +641,7 @@ def _uitgelijnd(lx, rx, y, links, rechts, lijnen, uitzonderingen, naast=()):
     for g in naast:
         anker.setdefault(g.get("anker"), []).append(g)
     kg, geplaatst = _Kant(y), []
+    rechts_geplaatst = set()
 
     def groepen_bij(r_it, yy):
         gs = anker.pop(sleutel(r_it), [])
@@ -654,14 +666,17 @@ def _uitgelijnd(lx, rx, y, links, rechts, lijnen, uitzonderingen, naast=()):
             extra = 16 if r[2] is not None and r[1] == 0 else 0
             yy, gs = groepen_bij(r[0], max(kl.cursor, kr.cursor + extra))
             kl.plaats(l[0], l[1], yy); kr.plaats(r[0], r[1], yy)
+            rechts_geplaatst.add(sleutel(r[0]))
             plaats_groepen(gs, yy)
             i += 1; j += 1
-        elif l and paar.get(sleutel(l[0])) is None:
+        elif l and (paar.get(sleutel(l[0])) is None or paar[sleutel(l[0])] in rechts_geplaatst):
+            # geen paar, of het doel staat al naast een eerder object (twee bronnen naar een doel): links verder
             kl.sluit_tot(l[1]); kl.plaats(l[0], l[1], kl.cursor); i += 1
         elif r and sleutel(r[0]) not in doelen or (r and l is None):
             kr.sluit_tot(r[1])
             yy, gs = groepen_bij(r[0], kr.cursor + (16 if r[2] is not None and r[1] == 0 else 0))
             kr.plaats(r[0], r[1], yy); j += 1
+            rechts_geplaatst.add(sleutel(r[0]))
             plaats_groepen(gs, yy)
         else:
             return None
@@ -772,12 +787,19 @@ def _naast_groeplijnen(geplaatst):
                if (g["type"], g["instantie"]) in POSITIES)
     gelabeld = {(geplaatst[i - 1]["type"], geplaatst[i - 1]["instantie"], g["groep_rel"]["relatie"])
                 for i, g in enumerate(geplaatst) if i > 0 and g.get("groep_rel")}
-    uit = ""
+    uit, per_doel = "", {}
+    totaal = {}
+    for g in lijnen:
+        totaal[g["groep_doel"]] = totaal.get(g["groep_doel"], 0) + 1
     for k, g in enumerate(lijnen):
         bx, by, bw = POSITIES[(g["type"], g["instantie"])]
         dx, dy, dw = POSITIES[g["groep_doel"]]
         baan = rand + 16 + NAAST_BAAN * k
-        x1, y1, x2, y2 = bx + bw, by + 24, dx + dw, dy + 24 + 6
+        # elke lijn een eigen ankerpunt aan de groep: de lijn in de buitenste baan komt het hoogst binnen,
+        # zodat zij de banen binnen haar niet kruist
+        n = per_doel.get(g["groep_doel"], 0)
+        per_doel[g["groep_doel"]] = n + 1
+        x1, y1, x2, y2 = bx + bw, by + 24, dx + dw, dy + 24 + 6 + 8 * (totaal[g["groep_doel"]] - 1 - n)
         uit += (f'<path class="naastlijn-groep" d="M{x1:.0f} {y1:.0f}H{baan:.0f}V{y2:.0f}H{x2:.0f}" '
                 f'stroke="#444" stroke-width="1.3" fill="none"/>')
         rel = g["groep_doel_rel"]
@@ -856,7 +878,8 @@ def _regel_herkomst(blok, uitzonderingen):
     else:
         lkop, lkw, lkh, lstap = "", 0, 0, None
     bw = max([_maat(it)[0] for it in blok["bestaand"]] + [0])
-    links_w = max(lkw, bw)
+    n_links = len(blok.get("linkslijnen") or [])
+    links_w = max(lkw, bw + (14 + n_links * LINKS_BAAN if n_links else 0))
     rx = lx + links_w + VLAK_RAND + goot + VLAK_RAND
     verdieping = f"verdieping: {blok['verdieping']}" if blok.get("verdieping") else None
     rkop, rkw, rkh, rstap = _rol_en_stap(rx, iy, blok["wie"], blok["stap"], verdieping)
@@ -872,7 +895,11 @@ def _regel_herkomst(blok, uitzonderingen):
         POSITIES.clear()
         # de kolom links staat altijd onder elkaar: zo blijft zij binnen de breedte die het vlak al kreeg
         lsvg, bw, bh = _objecten_kolom(lx, oy, blok["bestaand"], uitzonderingen, alles_onder=True)
-        rsvg, rw, rh = objecten(rx, oy, blok["objecten"], uitzonderingen)
+        # ook rechts onder elkaar: een herkomstlijn komt van links en hoort bij haar eigen vak aan te
+        # komen, niet door het vak ernaast heen te lopen
+        rsvg, rw, rh = (_objecten_kolom(rx, oy, blok["objecten"], uitzonderingen, alles_onder=True)
+                        if lijnen and [it for it in blok["objecten"] if "type" in it]
+                        else objecten(rx, oy, blok["objecten"], uitzonderingen))
         oh = max(bh, rh)
         if naast:
             # niet uit te lijnen: de groepen als kolom ernaast, met hun relaties als verwijzing
@@ -905,7 +932,7 @@ def _regel_herkomst(blok, uitzonderingen):
     vlakken = (_vlak(12, vy, links_w + 2 * VLAK_RAND, vlak_h, links_naam, VLAK_EERDER, VLAK_EERDER_L, VLAK_EERDER_T, "vlak-eerder")
                + _vlak(rx - VLAK_RAND, vy, rechts_w + 2 * VLAK_RAND, vlak_h, f"Ontstaat hier · {blok.get('beeld_id') or ''}".rstrip(" ·"),
                        VLAK_HIER, VLAK_HIER_L, VLAK_HIER_L, "vlak-hier", dik=True))
-    herkomst = _herkomstlijnen(blok, lx + links_w)
+    herkomst = _linkslijnen(blok, lx, bw) + _herkomstlijnen(blok, lx + links_w)
     ly = vy + vlak_h + 24
     legenda, lw = _legenda_herkomst(12, ly)
     zin_y = ly + 26
@@ -918,6 +945,17 @@ def _regel_herkomst(blok, uitzonderingen):
 def regel_ontstaat(blok, uitzonderingen):
     """Bovenaan de rol en de processtap; eronder, aan een stippellijn, de objecten die ontstaan of
     veranderen, met hun relaties; te brede ketens gaan in een kolom."""
+    if blok.get("bestaand") and gelaagd(blok):
+        return _regel_gelaagd(blok, uitzonderingen)
+    if blok.get("bestaand") and blok.get("rijen"):
+        # zonder lijnen tussen de eerder ontstane objecten: de kolommen alleen als ze minder kruisingen geven
+        gewoon = _regel_herkomst(blok, uitzonderingen)
+        posities = dict(POSITIES)
+        gelaagd_svg = _regel_gelaagd(blok, uitzonderingen)
+        if lijnmaat(gelaagd_svg)[0] < lijnmaat(gewoon)[0]:
+            return gelaagd_svg
+        POSITIES.clear(); POSITIES.update(posities)
+        return gewoon
     if blok.get("bestaand"):
         return _regel_herkomst(blok, uitzonderingen)
     y0 = 10 + (KOP if blok.get("beeld") else 0)
@@ -952,7 +990,8 @@ def regel_stroomt(blok, uitzonderingen):
     koppeling-ID en de processtap; eronder, aan de lijn gehangen, de objecten die samen overgaan."""
     y0 = 10 + (KOP if blok.get("beeld") else 0)
     lijn = 34
-    idtekst = blok.get("koppeling") or ("geen pijl op de hoofdplaat" if blok.get("pijl") == "geen pijl op de hoofdplaat" else "zonder koppelingspecificatie")
+    idtekst = blok.get("koppeling") or (("voorstel: " if blok.get("voorstel") else "") + GEEN_PIJL
+                                        if blok.get("pijl") == GEEN_PIJL else "zonder koppelingspecificatie")
     idw = tw(idtekst, 12) + 16
     s = box(12, y0 + 14, idw, 19, "#ffffff", "#c8ccc9", 4) + text(20, y0 + 27, idtekst, 12, fill=MUTED)
     x = 12 + idw + 12
@@ -1044,6 +1083,41 @@ def _zoek_bestaand(items, objecttype, instantie=None):
     return None
 
 
+def _linkslijn(blok, r, x):
+    """Een relatie tussen twee eerder ontstane objecten wordt een lijn in de kolom links, zodat de lagen
+    (specificatie, aanbod, groep) verbonden staan en geen los blok blijft. Het andere eind moet al in de
+    kolom staan. Geeft True als dat zo is."""
+    zelf = {r["objecttype"], _specialiseert(r)}
+    ander = x["naar"] if x["van"] in zelf else x["van"]
+    doel = _zoek_bestaand(blok.get("bestaand", []), ander, x.get("instantie"))
+    if doel is None:
+        return False
+    blok.setdefault("linkslijnen", []).append({"bron": (r["objecttype"], r["instantie"]),
+                                               "doel": (doel["type"], doel["instantie"]),
+                                               "soort": x["soort"], "label": _lab(x),
+                                               "naar_bron": x["naar"] in zelf})
+    return True
+
+
+def _linkslijnen(blok, lx, bw):
+    """De lijnen tussen eerder ontstane objecten: uit de rechterrand van beide vakken, elk in een eigen
+    verticale baan rechts van de kolom, binnen het vlak links."""
+    uit, labels_per_bron = "", {}
+    for k, l in enumerate(blok.get("linkslijnen") or []):
+        if l["bron"] not in POSITIES or l["doel"] not in POSITIES:
+            continue
+        bx, by, bwi = POSITIES[l["bron"]]
+        dx, dy, dwi = POSITIES[l["doel"]]
+        baan = lx + bw + 14 + k * LINKS_BAAN
+        uit += relatielijn_omweg(bx + bwi, by + 12, dx + dwi, dy + 12, baan, l["soort"], l["label"], l["naar_bron"])
+        if l["label"]:
+            # meer lijnen uit hetzelfde vak: de labels onder elkaar, zodat zij niet over elkaar vallen
+            n = labels_per_bron.get(l["bron"], 0)
+            labels_per_bron[l["bron"]] = n + 1
+            uit += text(bx + bwi + 4, by + 9 + 11 * n, l["label"], 9, fill=MUTED)
+    return uit
+
+
 def _herkomstlijn(blok, r, x):
     """Een relatie van een nieuw object naar een object in de kolom links wordt een lijn tussen de twee,
     geen verwijzing onder het object. Geeft True als dat zo is."""
@@ -1061,13 +1135,21 @@ def groepeer(regels):
     """Regels met dezelfde fase, stap en soort worden één blok; ontstaat en verandert samen. Een regel met
     het veld verdieping vormt met zijn gelijken een eigen blok onder dezelfde stap."""
     blokken = []
+    # een objecttype buiten scope kan op de conceptplaat een eigen naam dragen (Les specificatie heet daar
+    # Les specificatie / toets specificatie); een onderdeel dat de conceptplaat onder die naam noemt, hangt
+    # in het beeld onder het objecttype
+    alias = {u["conceptplaat"]: u["objecttype"] for u in regels.get("scope_uitzonderingen", []) if u.get("conceptplaat")}
+    ouder_naam = lambda rel: alias.get(rel["van"], rel["van"])
     for r in regels["regels"]:
         soort = r["soort"]
         if soort == "stroomt":
             laatste = blokken[-1] if blokken else None
             item = {"type": r["objecttype"], "instantie": r["instantie"], "aanname": r.get("aanname", False),
                     "plaat": r.get("plaat", "informatiemodel"), "verwijzingen": [_verwijzing(x, r["objecttype"]) for x in r.get("relaties", [])]}
-            _merk_voorstel(item, r)
+            if r.get("pijl") != GEEN_PIJL:
+                # een stroom zonder pijl op de hoofdplaat is als lijn het voorstel; het object zelf staat al
+                # op de plaat, en dat zegt het merk "voorstel: geen pijl op de hoofdplaat" in de kop
+                _merk_voorstel(item, r)
             if _specialiseert(r):
                 item["specialiseert"] = _specialiseert(r)
             if r.get("toestand"):
@@ -1087,7 +1169,7 @@ def groepeer(regels):
                     def zoek_s(items):
                         for it in reversed(items):
                             # zoals bij ontstaan: een specialisatie erft de nesting van haar generalisatie
-                            if rel["van"] in (it.get("type"), it.get("specialiseert")):
+                            if ouder_naam(rel) in (it.get("type"), it.get("specialiseert")):
                                 return it
                             g = zoek_s(it.get("kinderen", []))
                             if g is not None:
@@ -1104,7 +1186,7 @@ def groepeer(regels):
                 item["verwijzing"] = _verwijzing(rel, r["objecttype"])
             blokken.append({"soort": "stroomt", "fase": r["fase"], "stap": r["stap"], "van": r["van"], "naar": r["naar"],
                             "beeld": r.get("beeld"), "beeld_id": r.get("beeld_id"),
-                            "koppeling": r.get("koppeling"), "pijl": r.get("pijl"), "objecten": [item], "zin": r.get("zin", "")})
+                            "koppeling": r.get("koppeling"), "pijl": r.get("pijl"), "voorstel": bool(r.get("voorstel")), "objecten": [item], "zin": r.get("zin", "")})
             continue
         laatste = blokken[-1] if blokken else None
         # een beeld is een blok en dus een bestand. Draagt een regel een beeld, dan telt de rol niet mee
@@ -1125,6 +1207,9 @@ def groepeer(regels):
                        "plaat": r.get("plaat", "informatiemodel"), "objecten": [], "zin": r.get("zin", ""),
                        "bestaand": [], "herkomstlijnen": []}
             blokken.append(laatste)
+        # de regels zelf, voor het gelaagde beeld (_regel_gelaagd)
+        laatste.setdefault("rijen", []).append(r)
+        laatste["_alias"] = alias
         if r.get("wie") and r["wie"] not in laatste["rollen"]:
             laatste["rollen"].append(r["wie"])
             laatste["wie"] = ", ".join(laatste["rollen"])
@@ -1143,10 +1228,10 @@ def groepeer(regels):
             if _specialiseert(r):
                 item["specialiseert"] = _specialiseert(r)
             rel = r.get("relatie")
-            if rel and not rel.get("nesting"):
-                item["verwijzingen"].append(_verwijzing(rel, r["objecttype"]))
-            item["verwijzingen"] += [_verwijzing(x, r["objecttype"]) for x in r.get("relaties", [])]
-            ouder = _zoek_bestaand(laatste["bestaand"], rel["van"]) if rel and rel.get("nesting") else None
+            for x in ([rel] if rel and not rel.get("nesting") else []) + list(r.get("relaties", [])):
+                if not _linkslijn(laatste, r, x):
+                    item["verwijzingen"].append(_verwijzing(x, r["objecttype"]))
+            ouder = _zoek_bestaand(laatste["bestaand"], ouder_naam(rel)) if rel and rel.get("nesting") else None
             if ouder is not None:
                 ouder.setdefault("kinderen", []).append(item)
             else:
@@ -1173,6 +1258,9 @@ def groepeer(regels):
         laatste["objecten"] += _omweg
         item = {"type": r["objecttype"], "instantie": r["instantie"], "aanname": r.get("aanname", False),
                 "plaat": r.get("plaat", "informatiemodel"), "verwijzingen": _ver}
+        if r.get("buiten_scope"):
+            # een object van het informatiemodel dat hier binnen een systeem buiten de uitwisseling blijft
+            item["grijs"] = True
         _merk_voorstel(item, r)
         if _specialiseert(r):
             item["specialiseert"] = _specialiseert(r)
@@ -1180,6 +1268,9 @@ def groepeer(regels):
             # ook een object dat al in een bepaalde rijpheid ontstaat draagt zijn toestand
             item["toestand"] = r["toestand"]
         rel = r.get("relatie")
+        if rel and not rel.get("nesting"):
+            # voor het erven van grijs: het object aan het andere eind van de relatie
+            item["_ander"] = (rel["naar"] if rel["van"] == r["objecttype"] else rel["van"], rel.get("instantie"))
         # een relatielijn loopt alleen naar het object ernaast (of een kind daarvan); een relatie naar een
         # object verder terug in het blok, of uit een eerdere stap, staat als verwijzing op het object
         buur = next((it for it in reversed(laatste["objecten"]) if "type" in it), None)
@@ -1190,7 +1281,7 @@ def groepeer(regels):
                 # zodat een tweede eenheid haar eigen leeronderdelen krijgt
                 for it in reversed(items):
                     # een specialisatie erft de nesting van haar generalisatie (Keuzedeel onder Opleidingsprogramma specificatie)
-                    if rel["van"] in (it.get("type"), it.get("specialiseert")):
+                    if ouder_naam(rel) in (it.get("type"), it.get("specialiseert")):
                         return it
                     gevonden = zoek(it.get("kinderen", []))
                     if gevonden is not None:
@@ -1225,7 +1316,56 @@ def groepeer(regels):
                 blok["objecten"].append(g)
         if blok.get("bestaand"):
             _herkomst_afronden(blok, regels["regels"])
+        erf_grijs(blok, {u["objecttype"] for u in regels.get("scope_uitzonderingen", [])})
     return blokken
+
+
+def _alle_items(items):
+    for it in items:
+        if "type" not in it:
+            continue
+        yield it
+        yield from _alle_items(it.get("kinderen", []))
+
+
+def erf_grijs(blok, uitzonderingen):
+    """Grijs door overerving (besluit opdrachtgever, 16 december 2026, #610). Een object van de conceptplaat
+    dat onderdeel is van een objecttype buiten scope, valt zelf ook buiten scope en staat grijs. Onderdeel
+    zijn betekent hier: het hangt genest onder een grijs object, of zijn relatie wijst naar een object van
+    de conceptplaat dat al grijs is (de toets bij het toetsinstrument van een les). Een object van het
+    informatiemodel houdt zijn eigen scope."""
+    def grijs(it):
+        return it["type"] in uitzonderingen or it.get("grijs", False)
+
+    def nesting(items, ouder_grijs):
+        for it in items:
+            if "type" not in it:
+                continue
+            if ouder_grijs and it.get("plaat") == "onderwijsontwerp":
+                it["grijs"] = True
+            nesting(it.get("kinderen", []), grijs(it))
+
+    for deel in ("objecten", "bestaand", "naast"):
+        nesting(blok.get(deel) or [], False)
+    alle = [it for deel in ("objecten", "bestaand", "naast") for it in _alle_items(blok.get(deel) or [])]
+    veranderd = True
+    while veranderd:
+        veranderd = False
+        for it in alle:
+            if it.get("grijs") or it.get("plaat") != "onderwijsontwerp" or not it.get("_ander"):
+                continue
+            ander, inst = it["_ander"]
+            if any(x is not it and x["type"] == ander and x.get("plaat") == "onderwijsontwerp" and x.get("grijs")
+                   and inst in (None, x["instantie"]) for x in alle):
+                it["grijs"] = True
+                veranderd = True
+        for it in alle:
+            # een kind van een object dat nu grijs werd, erft mee
+            if it.get("grijs"):
+                for k in _alle_items(it.get("kinderen", [])):
+                    if k.get("plaat") == "onderwijsontwerp" and not k.get("grijs"):
+                        k["grijs"] = True
+                        veranderd = True
 
 
 def _zoek_object(items, objecttype, instantie=None):
@@ -1294,6 +1434,545 @@ def _herkomst_afronden(blok, regels):
                 it["verwijzingen"].insert(0, f"uit {it['herkomst']}")
             chips(it.get("kinderen", []), it["herkomst"])
     chips(blok["bestaand"])
+
+
+# --- Gelaagd beeld (#610, herstelronde 2 deel 2) ----------------------------------------------------------
+# Een beeld met eerder ontstane objecten die onderling verbonden zijn, tekent elk vlak als kolommen naast
+# elkaar in de volgorde van de keten: kader, specificatie, aanbod, groepen, verbintenissen, personen. Elke
+# relatie tussen twee objecten in het beeld is een lijn; elke lijn heeft aan elk vak een eigen ankerpunt,
+# en de volgorde in een kolom volgt de buren (barycentrisch), zodat zo weinig mogelijk lijnen kruisen.
+
+IM_PAD = pathlib.Path("architecture/model/informatiemodel/informatiemodel.json")
+GROEPEN = {"Lesgroep", "Plaatsingsgroep", "Planningsgroep"}
+PERSONEN = {"Persoon", "Student", "Medewerker"}
+FAMILIE_RANG = {"Kwalificatiekader": 0, "Onderwijskundig kader instelling": 0, "Onderwijsspecificatie": 1,
+                "Resultaatstructuur": 1, "Onderwijsaanbod": 2, "Onderwijsverbintenis": 4, "Onderwijsresultaat": 6}
+KOLOM_GAT = 28      # vaste ruimte in een goot naast de banen en de labels
+LAAG_BAAN = 10      # afstand tussen twee verticale banen in een goot
+ANKER_STAP = 12     # afstand tussen twee ankerpunten op dezelfde kant van een vak
+VAKKEN = {}         # (type, instantie) -> (x, y, w, h, kop): de maat van elk getekend vak, voor de ankers
+_FAMILIE = {}
+
+
+def _familie(objecttype):
+    if not _FAMILIE:
+        pad = pathlib.Path(__file__).resolve().parents[2] / IM_PAD
+        if pad.exists():
+            _FAMILIE.update({o["naam"]: o.get("kolom") for o in json.loads(pad.read_text(encoding="utf-8"))["objecttypen"]})
+        _FAMILIE.setdefault("", None)
+    return _FAMILIE.get(objecttype)
+
+
+def rang(it, wissel=False):
+    """De plek van een object in de breedte: specificatie voor aanbod, aanbod voor groepen, groepen voor
+    verbintenissen, verbintenissen voor personen. Een objecttype van de conceptplaat staat bij de
+    specificatie, een generalisatie telt mee voor haar specialisatie."""
+    for t in (it["type"], it.get("specialiseert")):
+        if t in PERSONEN:
+            return 5
+        if t in GROEPEN:
+            return 4.5 if wissel else 3
+        if t and _familie(t) in FAMILIE_RANG:
+            return FAMILIE_RANG[_familie(t)]
+    return 1
+
+
+def _hoogte(it):
+    """De hoogte van een vak met zijn kinderen onder elkaar."""
+    _, kop, blad = _maat(it)
+    kin = [k for k in it.get("kinderen", []) if "type" in k]
+    if not kin:
+        return blad
+    return kop + sum(_hoogte(k) for k in kin) + 8 * (len(kin) - 1) + 10
+
+
+def _teken_vak(x, y, it, uitzonderingen, w):
+    """Een object op een vaste breedte, met zijn kinderen onder elkaar; legt plek en maat vast."""
+    fill, line, lk = _kleur(it, uitzonderingen)
+    _, kop, _ = _maat(it)
+    kin = [k for k in it.get("kinderen", []) if "type" in k]
+    if kin:
+        h = _hoogte(it)
+        extra = _extra(it.get("toestand"), it.get("verwijzing"), it.get("verwijzingen", ()))
+        regels = afbreken(it["instantie"], INSTANTIE_MAX_BREEDTE)
+        out = box(x, y, w, h, fill, line, 0, it.get("aanname", False))
+        out += icon("object", x + w - 22, y + 5) + text(x + 10, y + 18, it["type"], 12, fill=lk)
+        for k, regel in enumerate(regels):
+            out += text(x + 10, y + 36 + 18 * k, regel, 14, True)
+        voet = y + 36 + 18 * (len(regels) - 1)
+        for k, e in enumerate(extra):
+            out += text(x + 10, voet + 17 + 17 * k, e, 12, fill=MUTED)
+        cy = y + kop
+        for k in kin:
+            out += _teken_vak(x + 14, cy, k, uitzonderingen, w - 28)
+            cy += _hoogte(k) + 8
+    else:
+        out, w, h = element(x, y, "object", it["type"], it["instantie"], fill, line, lk, 0, it.get("aanname", False),
+                            it.get("toestand"), it.get("verwijzing"), it.get("verwijzingen", ()), w)
+        kop = h
+    POSITIES[(it["type"], it["instantie"])] = (x, y, w)
+    VAKKEN[(it["type"], it["instantie"])] = (x, y, w, h, kop)
+    return out
+
+
+def _gelaagd_model(blok):
+    """Knopen en lijnen uit de regels van het beeld. Links staat wat eerder ontstond (bestaat), rechts wat
+    hier ontstaat of verandert. Een relatie met nesting hangt een object onder zijn ouder; elke andere
+    relatie waarvan het andere eind in het beeld staat, wordt een lijn. Het andere eind wordt eerst in het
+    eigen vlak gezocht en dan links. De rest blijft een verwijzing onder het object."""
+    oud = list(_alle_items(blok.get("bestaand") or [])) + list(_alle_items(blok.get("objecten") or [])) \
+        + list(_alle_items(blok.get("naast") or []))
+    knopen, top, lijnen, wacht = [], {"links": [], "rechts": []}, [], []
+    vast = lambda v: v == VOORSTEL_MERK or v.startswith("uit F")
+    for r in blok["rijen"]:
+        kant = "links" if r["soort"] == "bestaat" else "rechts"
+        vorig = next((o for o in oud if (o["type"], o["instantie"]) == (r["objecttype"], r["instantie"])), {})
+        it = {"type": r["objecttype"], "instantie": r["instantie"], "kant": kant, "kinderen": [],
+              "verwijzingen": [v for v in vorig.get("verwijzingen", []) if vast(v)]}
+        for k in ("aanname", "plaat", "toestand", "grijs", "specialiseert", "bestaat", "herkomst"):
+            if vorig.get(k) is not None:
+                it[k] = vorig[k]
+        zelf = {r["objecttype"], _specialiseert(r)} - {None}
+        rel = r.get("relatie")
+        ouder = None
+        if rel and rel.get("nesting"):
+            ouder = _zoek_knoop(knopen, len(knopen), blok.get("_alias", {}).get(rel["van"], rel["van"]),
+                                rel.get("instantie"), [kant], it)
+        if ouder is not None:
+            ouder["kinderen"].append(it)
+            it["ouder"] = ouder
+        else:
+            top[kant].append(it)
+        knopen.append(it)
+        wacht.append((it, r, zelf, rel, ouder, kant))
+    # de lijnen pas als alle objecten er staan: een les kan naar een verbintenis wijzen die later in de
+    # tabel ontstaat
+    gezien = set()
+    for i, (it, r, zelf, rel, ouder, kant) in enumerate(wacht):
+        kanten = ["links"] if kant == "links" else ["rechts", "links"]
+        for x in ([rel] if rel and (not rel.get("nesting") or ouder is None) else []) + list(r.get("relaties", [])):
+            ander = x["naar"] if x["van"] in zelf else x["van"]
+            doel = _zoek_knoop(knopen, i, ander, x.get("instantie"), kanten, it)
+            if doel is None:
+                it["verwijzingen"].append(_verwijzing(x, r["objecttype"]))
+                continue
+            van, naar = (it, doel) if x["van"] in zelf else (doel, it)
+            sleutel = (id(van), id(naar), _lab(x))
+            if sleutel in gezien:
+                continue
+            gezien.add(sleutel)
+            lijnen.append({"van": van, "naar": naar, "soort": x["soort"], "label": _lab(x)})
+    return top, lijnen
+
+
+def _zoek_knoop(knopen, tot, ander, inst, kanten, zelf):
+    """Het andere eind van een relatie: per kant eerst het laatste object voor deze regel, dan een object
+    erna; een object erna alleen als de relatie zijn instantie noemt."""
+    for k in kanten:
+        for n in list(reversed(knopen[:tot])) + (knopen[tot:] if inst else []):
+            if n["kant"] == k and n is not zelf and ander in (n["type"], n.get("specialiseert")) \
+                    and inst in (None, n["instantie"]):
+                return n
+    return None
+
+
+def _wortel(n):
+    while n.get("ouder") is not None:
+        n = n["ouder"]
+    return n
+
+
+def _kruisingen_volgorde(kolommen, lijnen):
+    """Hoeveel paren lijnen tussen dezelfde twee kolommen van volgorde wisselen."""
+    plek = {id(n): (c, i) for c, kol in enumerate(kolommen) for i, n in enumerate(kol)}
+    paren = []
+    for l in lijnen:
+        a, b = plek[id(_wortel(l["van"]))], plek[id(_wortel(l["naar"]))]
+        if a[0] != b[0]:
+            paren.append((a, b) if a[0] < b[0] else (b, a))
+    k = 0
+    for i in range(len(paren)):
+        for j in range(i + 1, len(paren)):
+            (a1, b1), (a2, b2) = paren[i], paren[j]
+            if (a1[0], b1[0]) == (a2[0], b2[0]) and (a1[1] - a2[1]) * (b1[1] - b2[1]) < 0:
+                k += 1
+    return k
+
+
+def _orden(kolommen, lijnen):
+    """Barycentrisch ordenen: per kolom de objecten op het gemiddelde van de plekken van hun buren, heen
+    en terug, en de volgorde met de minste kruisingen blijft."""
+    beste, beste_k = [list(k) for k in kolommen], _kruisingen_volgorde(kolommen, lijnen)
+    buren = {}
+    for l in lijnen:
+        a, b = _wortel(l["van"]), _wortel(l["naar"])
+        if a is not b:
+            buren.setdefault(id(a), []).append(b)
+            buren.setdefault(id(b), []).append(a)
+    kol_van = lambda kols: {id(n): c for c, kol in enumerate(kols) for n in kol}
+    huidig = [list(k) for k in kolommen]
+    for ronde in range(6):
+        volgorde = range(1, len(huidig)) if ronde % 2 == 0 else range(len(huidig) - 2, -1, -1)
+        for c in volgorde:
+            kv = kol_van(huidig)
+            pos = {id(n): i / max(1, len(huidig[kv[id(n)]]) - 1) for kol in huidig for i, n in enumerate(kol)}
+            def bary(n, i):
+                bs = [pos[id(b)] for b in buren.get(id(n), [])
+                      if (kv[id(b)] < c if ronde % 2 == 0 else kv[id(b)] > c)]
+                return (sum(bs) / len(bs) if bs else pos[id(n)], i)
+            huidig[c] = [n for _, n in sorted(((bary(n, i), n) for i, n in enumerate(huidig[c])), key=lambda t: t[0])]
+        k = _kruisingen_volgorde(huidig, lijnen)
+        if k < beste_k:
+            beste, beste_k = [list(kol) for kol in huidig], k
+    return beste
+
+
+def _baanvolgorde(verzoeken):
+    """De volgorde van de banen in een goot, met de minste kruisingen tussen een aanloop en een baan.
+    Een verzoek: (y_min, y_max, links: [y], rechts: [y]). Geeft de indexen van links naar rechts."""
+    import itertools
+    n = len(verzoeken)
+
+    def kosten(volg):
+        k = 0
+        for p, i in enumerate(volg):
+            lo, hi, ly, ry = verzoeken[i]
+            for q, j in enumerate(volg):
+                if i == j:
+                    continue
+                lo2, hi2 = verzoeken[j][:2]
+                # een aanloop van links naar baan i kruist elke baan links ervan die hij passeert
+                k += sum(1 for y in ly if q < p and lo2 < y < hi2)
+                k += sum(1 for y in ry if q > p and lo2 < y < hi2)
+        return k
+    if n <= 6:
+        return list(min(itertools.permutations(range(n)), key=kosten))
+    volg = []
+    for i in sorted(range(n), key=lambda i: verzoeken[i][1] - verzoeken[i][0]):
+        volg = min((volg[:p] + [i] + volg[p:] for p in range(len(volg) + 1)), key=kosten)
+    # daarna twee banen verwisselen of een baan verplaatsen zolang dat kruisingen scheelt
+    beter = True
+    while beter:
+        beter = False
+        huidig = kosten(volg)
+        for p in range(n):
+            for q in range(n):
+                if p == q:
+                    continue
+                proef = volg[:p] + volg[p + 1:]
+                proef.insert(q, volg[p])
+                if kosten(proef) < huidig:
+                    volg, huidig, beter = proef, kosten(proef), True
+    return volg
+
+
+def _eindteken(x, y, o, soort, rol, label):
+    """Het teken aan een eind van een lijn; o is de richting naar buiten het vak (1 rechts, -1 links).
+    rol: 'van' of 'naar'. Ruit aan het geheel (van), open punt aan het algemene en een open pijlpunt bij
+    een gerichte associatie (naar)."""
+    if soort in ("Aggregation", "Composition") and rol == "van":
+        vulling = "#444" if soort == "Composition" else "#ffffff"
+        return f'<path d="M{x:.1f} {y:.1f}l{7*o} -5l{7*o} 5l{-7*o} 5z" fill="{vulling}" stroke="#444" stroke-width="1.3"/>'
+    if soort == "Specialization" and rol == "naar":
+        return f'<path d="M{x:.1f} {y:.1f}l{10*o} -6v12z" fill="#ffffff" stroke="#444" stroke-width="1.3"/>'
+    if soort not in ("Aggregation", "Composition", "Specialization") and label and rol == "naar":
+        return (f'<path d="M{x + 9*o:.1f} {y - 5:.1f}L{x:.1f} {y:.1f}L{x + 9*o:.1f} {y + 5:.1f}" '
+                f'fill="none" stroke="#444" stroke-width="1.3"/>')
+    return ""
+
+
+def _ankers(lijnen, kolom_van):
+    """Elke lijn krijgt aan elk vak een eigen ankerpunt: per vak en kant op volgorde van de hoogte van het
+    andere eind, verdeeld over de kop van het vak (een container) of het hele vak."""
+    per_kant = {}
+    for l in lijnen:
+        for eind, ander in (("van", "naar"), ("naar", "van")):
+            n, m = l[eind], l[ander]
+            kant = l["kant_" + eind]
+            ay = VAKKEN[(m["type"], m["instantie"])][1] + 24
+            per_kant.setdefault((id(n), kant), []).append((ay, id(l), l, eind))
+    for (nid, kant), lijst in per_kant.items():
+        lijst.sort(key=lambda t: (t[0], t[1]))
+        _, eind0 = lijst[0][2], lijst[0][3]
+        n = lijst[0][2][eind0]
+        x, y, w, h, kop = VAKKEN[(n["type"], n["instantie"])]
+        boven, onder = y + 12, (y + kop - 4 if kop < h else y + h - 8)
+        if len(lijst) > 1 and (onder - boven) / (len(lijst) - 1) < 7:
+            onder = y + h - 8
+        stap = min(ANKER_STAP, (onder - boven) / (len(lijst) - 1)) if len(lijst) > 1 else 0
+        start = y + 24 if len(lijst) == 1 else boven
+        for k, (_, _, l, eind) in enumerate(lijst):
+            l["y_" + eind] = round(start + k * stap, 1)
+            l["x_" + eind] = x + w if kant == 1 else x
+
+
+def _vrije_hoogte(vakken_tussen, y_wens, bezet, ondergrens, bovengrens=None):
+    """Een hoogte waarop een lijn dwars door de kolommen ertussen kan zonder een vak te raken, zo dicht
+    mogelijk bij de wens en niet op een hoogte die een andere lijn al gebruikt."""
+    bezet_vak = sorted((y - 8, y + h + 8) for (y, h) in vakken_tussen)
+    kandidaten = [y_wens] + [a for a, _ in bezet_vak] + [b for _, b in bezet_vak] + [ondergrens]
+    if bovengrens is not None:
+        # boven alle vakken, onder de processtap: een paar banen voor lijnen die bovenlangs korter zijn
+        kandidaten += [bovengrens - 12 - 8 * k for k in range(3)]
+    kandidaten += [k + d for k in list(kandidaten) for d in (-6, 6, -12, 12)]
+    vrij = lambda y: (all(not (a <= y <= b) for a, b in bezet_vak) and all(abs(y - u) >= 8 for u in bezet))
+    goed = [k for k in kandidaten if vrij(k) and (bovengrens is None or k >= bovengrens - 30)]
+    return min(goed, key=lambda k: abs(k - y_wens)) if goed else ondergrens + 8 * len(bezet)
+
+
+def gelaagd(blok):
+    """Een beeld met eerder ontstane objecten die onderling een relatie hebben, wordt gelaagd getekend."""
+    return bool(blok.get("linkslijnen")) and bool(blok.get("rijen"))
+
+
+def _regel_gelaagd(blok, uitzonderingen):
+    """Een beeld met eerder ontstane objecten in kolommen naar hun plek in de keten; zie het kopje hierboven.
+    De groepen staan voor de verbintenissen, of erna als dat minder kruisingen geeft; het aanbod staat
+    altijd voor de groepen."""
+    beste = None
+    for wissel in (False, True):
+        svg = _regel_gelaagd_met(blok, uitzonderingen, wissel)
+        k = lijnmaat(svg)[0]
+        if beste is None or k < beste[0]:
+            beste = (k, svg, dict(POSITIES), dict(VAKKEN))
+    POSITIES.clear(); POSITIES.update(beste[2])
+    VAKKEN.clear(); VAKKEN.update(beste[3])
+    return beste[1]
+
+
+def _polylijnen(svg):
+    """De haakse relatielijnen in een beeld: elk pad met alleen M, H, V en een boogje als brug."""
+    uit = []
+    for m in re.finditer(r'<path ([^>]*)/>', svg):
+        a = m.group(1)
+        if 'fill="none"' not in a or "stroke-dasharray" in a:
+            continue
+        d = re.search(r'd="([^"]*)"', a)
+        toks = re.findall(r"[MHVA]|-?[\d.]+", d.group(1)) if d else []
+        if not toks or toks[0] != "M" or re.search(r"[LlCcQqZz]", d.group(1)):
+            continue
+        pts, i, cmd = [], 0, None
+        while i < len(toks):
+            if toks[i] in "MHVA":
+                cmd = toks[i]; i += 1; continue
+            if cmd == "M":
+                pts.append((float(toks[i]), float(toks[i + 1]))); i += 2
+            elif cmd == "H":
+                pts.append((float(toks[i]), pts[-1][1])); i += 1
+            elif cmd == "V":
+                pts.append((pts[-1][0], float(toks[i]))); i += 1
+            else:
+                pts.append((float(toks[i + 5]), float(toks[i + 6]))); i += 7
+        lengte = sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(pts, pts[1:]))
+        if len(pts) >= 2 and lengte >= 20:
+            uit.append(pts)
+    return uit
+
+
+def lijnmaat(svg):
+    """(kruisingen, gedeelde ankerpunten) van de relatielijnen in een beeld. Een kruising is een
+    horizontaal stuk dat een verticaal stuk van een andere lijn snijdt, een brug telt mee. Een gedeeld
+    ankerpunt is een begin- of eindpunt dat twee lijnen delen."""
+    lijnen = _polylijnen(svg)
+    stukken = [list(zip(p, p[1:])) for p in lijnen]
+    k = 0
+    for a in range(len(stukken)):
+        for b in range(a + 1, len(stukken)):
+            for s in stukken[a]:
+                for u in stukken[b]:
+                    h, v = (s, u) if s[0][1] == s[1][1] else (u, s)
+                    if h[0][1] != h[1][1] or v[0][0] != v[1][0]:
+                        continue
+                    if min(h[0][0], h[1][0]) < v[0][0] < max(h[0][0], h[1][0]) and min(v[0][1], v[1][1]) < h[0][1] < max(v[0][1], v[1][1]):
+                        k += 1
+    teller = {}
+    for p in lijnen:
+        for e in (p[0], p[-1]):
+            sleutel = (round(e[0]), round(e[1]))
+            teller[sleutel] = teller.get(sleutel, 0) + 1
+    return k, sum(n for n in teller.values() if n > 1)
+
+
+def _regel_gelaagd_met(blok, uitzonderingen, wissel):
+    POSITIES.clear()
+    VAKKEN.clear()
+    top, lijnen = _gelaagd_model(blok)
+    y0 = 10 + KOP
+    kop = blok.get("herkomst_kop")
+    vy = y0 + 4
+    iy = vy + TAB_H + VLAK_RAND
+    lx = 12 + VLAK_RAND
+    # kolommen: links en rechts elk op rang
+    kolommen, kant_van = [], []
+    for kant in ("links", "rechts"):
+        rangen = sorted({rang(n, wissel) for n in top[kant]})
+        for rg in rangen:
+            kolommen.append([n for n in top[kant] if rang(n, wissel) == rg])
+            kant_van.append(kant)
+    kolommen = _orden(kolommen, lijnen)
+    kolom_van = {id(n): c for c, kol in enumerate(kolommen) for n in kol}
+    breedte = [max(_maat(n)[0] for n in kol) for kol in kolommen]
+    # koppen boven de vlakken
+    if kop:
+        lkop, lkw, lkh, lstap = _rol_en_stap(lx, iy, kop["wie"], kop["stap"])
+    else:
+        lkop, lkw, lkh, lstap = "", 0, 0, None
+    verdieping = f"verdieping: {blok['verdieping']}" if blok.get("verdieping") else None
+    # de goten: per lijn de kolommen die zij raakt, en de kant van elk eind
+    for l in lijnen:
+        ca, cb = kolom_van[id(_wortel(l["van"]))], kolom_van[id(_wortel(l["naar"]))]
+        l["ca"], l["cb"] = ca, cb
+        if ca == cb:
+            l["kant_van"] = l["kant_naar"] = 1
+        else:
+            l["kant_van"], l["kant_naar"] = (1, -1) if ca < cb else (-1, 1)
+    n_gat = len(kolommen)  # goot g ligt rechts van kolom g
+    banen_per_gat = [0] * n_gat
+    label_l, label_r = [0] * n_gat, [0] * n_gat
+    for l in lijnen:
+        lo, hi = sorted((l["ca"], l["cb"]))
+        if lo == hi:
+            banen_per_gat[lo] += 1
+        else:
+            banen_per_gat[lo] += 1
+            if hi - lo > 1:
+                banen_per_gat[hi - 1] += 1
+        if l["label"]:
+            # het label staat bij de pijlpunt (naar), op de aanloop in de goot naast dat vak
+            c, k = l["cb"], l["kant_naar"]
+            if k == 1:
+                label_l[c] = max(label_l[c], tw(l["label"], 9) + 18)
+            else:
+                label_r[c - 1] = max(label_r[c - 1], tw(l["label"], 9) + 18)
+    # x per kolom; de goot tussen de vlakken ligt tussen de twee randen in
+    xs, x = [], lx
+    eerste_rechts = kant_van.index("rechts") if "rechts" in kant_van else len(kolommen)
+    gatbreedte = [KOLOM_GAT + label_l[c] + banen_per_gat[c] * LAAG_BAAN + label_r[c] for c in range(n_gat)]
+    baan_start = []
+    links_eind = lx + lkw
+    for c in range(len(kolommen)):
+        if c == eerste_rechts:
+            # het vlak rechts begint voorbij het vlak links en de goot ertussen
+            gat_x = links_eind + VLAK_RAND
+            if c > 0:
+                baan_start[c - 1] = gat_x + KOLOM_GAT / 2 + label_l[c - 1]
+            x = gat_x + gatbreedte[c - 1] + VLAK_RAND if c > 0 else x
+        xs.append(x)
+        baan_start.append(x + breedte[c] + KOLOM_GAT / 2 + label_l[c])
+        if c < eerste_rechts:
+            links_eind = max(links_eind, x + breedte[c])
+        x += breedte[c] + gatbreedte[c]
+    rx = xs[eerste_rechts] if eerste_rechts < len(kolommen) else links_eind + 2 * VLAK_RAND + KOLOM_GAT
+    rkop, rkw, rkh, rstap = _rol_en_stap(rx, iy, blok["wie"], blok["stap"], verdieping)
+    oy = iy + max(lkh, rkh) + 24
+    # hoogte per object: gestapeld, en uitgelijnd met de buren in de kolommen links ervan
+    plek_y = {}
+    buren_links = {}
+    for l in lijnen:
+        a, b = _wortel(l["van"]), _wortel(l["naar"])
+        ca, cb = kolom_van[id(a)], kolom_van[id(b)]
+        if ca < cb:
+            buren_links.setdefault(id(b), []).append(a)
+        elif cb < ca:
+            buren_links.setdefault(id(a), []).append(b)
+    svg_vakken = ""
+    for c, kol in enumerate(kolommen):
+        cursor = oy
+        for n in kol:
+            wens = [plek_y[id(b)] for b in buren_links.get(id(n), []) if id(b) in plek_y]
+            y = max(cursor, min(wens)) if wens else cursor
+            plek_y[id(n)] = y
+            svg_vakken += _teken_vak(xs[c], y, n, uitzonderingen, breedte[c])
+            cursor = y + _hoogte(n) + 24
+    bodem = max([plek_y[id(n)] + _hoogte(n) for kol in kolommen for n in kol] + [oy])
+    _ankers(lijnen, kolom_van)
+    # banen per goot: elk verzoek is een verticaal stuk met zijn aanlopen
+    verzoeken = {g: [] for g in range(n_gat)}
+    bezet = []
+    for l in lijnen:
+        ca, cb = l["ca"], l["cb"]
+        (ya, yb) = (l["y_van"], l["y_naar"])
+        if ca == cb:
+            verzoeken[ca].append((l, "enkel", min(ya, yb), max(ya, yb), [ya, yb], []))
+            continue
+        (cl, yl), (cr, yr) = ((ca, ya), (cb, yb)) if ca < cb else ((cb, yb), (ca, ya))
+        if cr - cl == 1:
+            verzoeken[cl].append((l, "enkel", min(yl, yr), max(yl, yr), [yl], [yr]))
+        else:
+            vakken_tussen = [(plek_y[id(n)], _hoogte(n)) for c in range(cl + 1, cr) for n in kolommen[c]]
+            yc = _vrije_hoogte(vakken_tussen, (yl + yr) / 2, bezet, bodem + 16, oy)
+            bezet.append(yc)
+            l["yc"] = yc
+            bodem = max(bodem, yc)
+            verzoeken[cl].append((l, "heen", min(yl, yc), max(yl, yc), [yl], [yc]))
+            verzoeken[cr - 1].append((l, "terug", min(yc, yr), max(yc, yr), [yc], [yr]))
+    baan_x = {}
+    for g, vs in verzoeken.items():
+        if not vs:
+            continue
+        volg = _baanvolgorde([(v[2], v[3], v[4], v[5]) for v in vs])
+        start = baan_start[g]
+        for p, i in enumerate(volg):
+            baan_x[(id(vs[i][0]), vs[i][1])] = start + p * LAAG_BAAN
+    lijn_svg, labels = "", ""
+    for l in lijnen:
+        ca, cb = l["ca"], l["cb"]
+        xa, ya, xb, yb = l["x_van"], l["y_van"], l["x_naar"], l["y_naar"]
+        if ca == cb or abs(ca - cb) == 1:
+            bx = baan_x[(id(l), "enkel")]
+            d = f"M{xa:.1f} {ya:.1f}H{bx:.1f}V{yb:.1f}H{xb:.1f}"
+        else:
+            links_eerst = ca < cb
+            (x1, y1, x2, y2) = (xa, ya, xb, yb) if links_eerst else (xb, yb, xa, ya)
+            b1, b2 = baan_x[(id(l), "heen")], baan_x[(id(l), "terug")]
+            d = f"M{x1:.1f} {y1:.1f}H{b1:.1f}V{l['yc']:.1f}H{b2:.1f}V{y2:.1f}H{x2:.1f}"
+        klasse = "herkomstlijn" if kant_van[min(ca, cb)] != kant_van[max(ca, cb)] else "relatielijn-laag"
+        lijn_svg += f'<path class="{klasse}" d="{d}" stroke="#444" stroke-width="1.3" fill="none"/>'
+        lijn_svg += _eindteken(xa, ya, l["kant_van"], l["soort"], "van", l["label"])
+        lijn_svg += _eindteken(xb, yb, l["kant_naar"], l["soort"], "naar", l["label"])
+        if l["label"]:
+            if l["kant_naar"] == 1:
+                labels += text(xb + 14, yb - 3, l["label"], 9, fill=MUTED)
+            else:
+                labels += text(xb - 14, yb - 3, l["label"], 9, fill=MUTED, anchor="end")
+    # vlakken
+    links_kol = [c for c in range(len(kolommen)) if kant_van[c] == "links"]
+    links_w = max(lkw, max([xs[c] + breedte[c] for c in links_kol] + [lx]) - lx)
+    rechts_eind = max([xs[c] + breedte[c] for c in range(eerste_rechts, len(kolommen))] + [rx + rkw])
+    if eerste_rechts < len(kolommen):
+        laatste = len(kolommen) - 1
+        if verzoeken[laatste]:
+            rechts_eind = max(rechts_eind, xs[laatste] + breedte[laatste] + gatbreedte[laatste] - KOLOM_GAT / 2)
+    rechts_w = rechts_eind - rx
+    eerste = lambda items: min((plek_y[id(n)] for n in items), default=oy)
+    haken = ""
+    for stapvak, items in ((lstap, top["links"]), (rstap, top["rechts"])):
+        if not stapvak:
+            continue
+        hx, boven = stapvak[0] + 60, stapvak[1] + stapvak[3]
+        doel = eerste([n for n in items if xs[kolom_van[id(n)]] <= hx <= xs[kolom_van[id(n)]] + breedte[kolom_van[id(n)]]]) \
+            if items else oy
+        haken += (f'<path d="M{hx} {boven} V{doel - 4}" stroke="{BUS_L}" stroke-width="1.5" stroke-dasharray="3 3"/>'
+                  f'<path d="M{hx - 5} {doel - 10} l5 6 5 -6" fill="none" stroke="{BUS_L}" stroke-width="1.5"/>')
+    trigger = ""
+    if lstap:
+        ty = lstap[1] + lstap[3] / 2
+        x1, x2 = lstap[0] + lstap[2], rstap[0]
+        trigger = (f'<path class="trigger" d="M{x1:.0f} {ty:.0f}H{x2:.0f}" stroke="#444" stroke-width="1.5" fill="none"/>'
+                   f'<path d="M{x2:.0f} {ty:.0f}l-10 -5v10z" fill="#444"/>')
+    vlak_h = bodem + VLAK_RAND + 6 - vy
+    links_naam = f"Eerder ontstaan · {kop['beeld_id']}" if kop else "Eerder ontstaan"
+    vlakken = (_vlak(12, vy, links_w + 2 * VLAK_RAND, vlak_h, links_naam, VLAK_EERDER, VLAK_EERDER_L, VLAK_EERDER_T, "vlak-eerder")
+               + _vlak(rx - VLAK_RAND, vy, rechts_w + 2 * VLAK_RAND, vlak_h, f"Ontstaat hier · {blok.get('beeld_id') or ''}".rstrip(" ·"),
+                       VLAK_HIER, VLAK_HIER_L, VLAK_HIER_L, "vlak-hier", dik=True))
+    ly = vy + vlak_h + 24
+    legenda, lw = _legenda_herkomst(12, ly)
+    zin_y = ly + 26
+    zin, zw, zh = alinea(12, zin_y, blok.get("zin", ""), 14, min(ZIN_MAX_BREEDTE, max(360, rx + rechts_w - 12)))
+    W = max(rx + rechts_w + VLAK_RAND + 12, 12 + lw + 12, 12 + zw + 12)
+    H = zin_y + zh + 12
+    return wrap(W, H, vlakken + lkop + rkop + haken + trigger + svg_vakken + lijn_svg + labels + legenda + zin,
+                titel=beeldtitel(blok))
 
 
 def beeldtitel(blok):

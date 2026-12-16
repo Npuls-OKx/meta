@@ -15,10 +15,12 @@ import json
 import pathlib
 import sys
 
-# de leesvolgorde in het document, en de letter in het beeld-ID; de basis is de vraaggestuurde vorm.
-# Een vorm erbij gaat mee in leerroute-uitwerking-model-variant.schema.json (enum van vorm, en [CR] in de patronen)
+# de leesvolgorde in het document, en de letter in het beeld-ID; de basis is de vraaggestuurde vorm. De vorm
+# catalogus (D, detailleren in de catalogus) is een ontwerpvorm: de onderwijsontwikkelaar legt het fijnmazige
+# ontwerp vast in de onderwijscatalogus in plaats van in het LMS (#610).
+# Een vorm erbij gaat mee in leerroute-uitwerking-model-variant.schema.json (enum van vorm, en [CDR] in de patronen)
 # en in het patroon van beeld_id in $defs/regel van leerroute-uitwerking-model-lr1.schema.json.
-VORMEN = {"capaciteitsgestuurd": "C", "geroosterd": "R"}
+VORMEN = {"capaciteitsgestuurd": "C", "geroosterd": "R", "catalogus": "D"}
 KOP = ("model", "rollen", "toestanden", "scope_uitzonderingen", "koppelingen", "thema_toelichting")
 # wat een fase van de basis over een volledige reis zegt, en dus niet voor een delta geldt
 ALLEEN_BASIS = ("verwacht", "uitwisselingen", "dekking")
