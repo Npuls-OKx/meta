@@ -11,7 +11,7 @@
     },
     {
       "id": "AC-3",
-      "tekst": "Geen vrijstelling. Elk issue heeft een eisenmap met ten minste een testbestand, ook een kleine taak."
+      "tekst": "Geen stille vrijstelling. Een issue op de zware route houdt zijn eisenmap en testbestand; de lichte route zonder regel Eisen: komt uit #614."
     },
     {
       "id": "AC-4",
@@ -134,22 +134,35 @@
     {
       "id": "BE-11",
       "laag": "business",
-      "moscow": "Must",
+      "moscow": "Won't",
       "tekst": "Elk issue doorloopt de poort met een eisenmap en ten minste een testbestand, ook een typefout of andere kleine taak.",
       "herleid": [
         "AC-3"
       ],
-      "maker": "business-analist"
+      "maker": "business-analist",
+      "vervallen": "door #614: een issue zonder regel Eisen: volgt de lichte route"
     },
     {
       "id": "BE-12",
       "laag": "business",
-      "moscow": "Must",
+      "moscow": "Won't",
       "tekst": "De poort geldt vanaf de merge voor alle issues: een open issue zonder koppeling faalt bij zijn volgende aftekening.",
       "herleid": [
         "AC-3"
       ],
-      "maker": "business-analist"
+      "maker": "business-analist",
+      "vervallen": "door #614: een issue zonder regel Eisen: volgt de lichte route"
+    },
+    {
+      "id": "BE-38",
+      "laag": "business",
+      "moscow": "Must",
+      "tekst": "Een issue waarvan de eisenmap in de commit staat, doorloopt de poort ook als de regel Eisen: ontbreekt of afwijkt; zo blijft de zware route zichtbaar in de aftekening.",
+      "herleid": [
+        "AC-3"
+      ],
+      "maker": "business-analist",
+      "toegevoegd": "door #614"
     },
     {
       "id": "BE-13",
@@ -501,12 +514,12 @@
     {
       "id": "FE-11",
       "laag": "functioneel",
-      "tekst": "De controle kent geen vrijstelling: geen lichte vorm, geen datum of issuenummer waaronder een issue wordt overgeslagen en geen markering in het issue die haar uitzet. Een open issue zonder regel met de eisenmap faalt bij zijn eerstvolgende aftekening.",
+      "tekst": "De controle kent geen markering die haar uitzet: een regel die met Eisen: begint en niet in het patroon past, of een eisenmap van het issue zonder regel, faalt met stap 1. Een issue zonder regel en zonder eisenmap volgt de lichte route (#614).",
       "herleid": [
-        "BE-11",
-        "BE-12"
+        "BE-38"
       ],
-      "maker": "architect"
+      "maker": "architect",
+      "gewijzigd": "door #614"
     },
     {
       "id": "FE-12",
@@ -849,11 +862,12 @@
     {
       "id": "TE-15",
       "laag": "technisch",
-      "tekst": "`testgevallen.py` zal geen vrijstelling kennen: een regel `Testgevallen: geen (lichte vorm)`, `Eisen: geen` of een laag issuenummer geeft dezelfde melding met `stap 1` als een ontbrekende regel.",
+      "tekst": "`testgevallen.py` zal een regel `Eisen: geen` of een markering voor de lichte vorm laten falen met `stap 1` zolang de eisenmap van het issue in de commit staat; een oud issue zonder regel en zonder eisenmap volgt de lichte route.",
       "herleid": [
         "FE-11"
       ],
-      "maker": "test engineer"
+      "maker": "test engineer",
+      "gewijzigd": "door #614"
     },
     {
       "id": "TE-16",

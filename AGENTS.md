@@ -34,7 +34,7 @@ De werkafspraken zijn levend; wijzigen via PR.
 2. **Installaties alleen in de dev-container**, nooit op de host ([.agents/rules/dev-omgeving.md](.agents/rules/dev-omgeving.md); een controlescript (hook) bewaakt dit).
 3. **1 issue = 1 branch = 1 PR**, feature-branches vanaf `dev`, alleen het OKx-team merget ([CONTRIBUTING.md](CONTRIBUTING.md)).
 4. **Een agent merget nooit zelfstandig, en op `Npuls-OKx/Public` merget een agent nooit.** Zie [Mergen](#mergen).
-5. **Deliverables volgen de product-flow**: story met gebruiker en waarde, acceptatiecriteria in het issue, plan met tegenlezing, uitwerking met onafhankelijke review, waardevalidatie. Twee stopmomenten, beide bij de opdrachtgever: akkoord op de criteria, en groen licht op het plan. Zie [hieronder](#product-flow-samenvatting).
+5. **Deliverables volgen de product-flow**: story met gebruiker en waarde, acceptatiecriteria en business-eisen in het issue, plan met tegenlezing, uitwerking met onafhankelijke review, waardevalidatie. Twee stopmomenten, beide bij de opdrachtgever: akkoord op de criteria, en groen licht op het plan. Bij het akkoord op de criteria kiest de opdrachtgever de route: licht als standaard, of zwaar met de eisenketen en vergrendelde testgevallen. Zie [hieronder](#product-flow-samenvatting).
 6. Markdown-deliverables halen de voorcontrole: `python3 tools/scripts/validate-docs.py <pad>`. Voor een pull request tekent de maker lokaal af met `python3 tools/scripts/aftekenen.py`; zie [Controles](.agents/README.md#controles).
 7. **Specificeren bovenop OEAPI gaat via een submodule, nooit via een fork.** De OEAPI-specificatie komt binnen als git-submodule op een vastgezet versielabel; het OKx-werk ligt daar als overlay bovenop. Zie [Specificeren bovenop OEAPI](#specificeren-bovenop-oeapi).
 
@@ -160,7 +160,7 @@ Elk deliverable doorloopt de keten uit [.agents/skills/okx-product-flow/SKILL.md
 | Stap | Wat er gebeurt |
 |---|---|
 | 0 | **Story**: als `<gebruiker>` wil ik `<X>` met als doel dat `<waarde>`. Zonder benoemde gebruiker en waarde begint het werk niet |
-| 1 | **Acceptatiecriteria** in gesprek scherp gemaakt en vastgelegd in het issue, met per criterium een testgeval. *Stopmoment: akkoord van de opdrachtgever* |
+| 1 | **Acceptatiecriteria** in gesprek scherp gemaakt en vastgelegd in het issue, met business-eisen `BE-n` en hun prioriteit volgens MoSCoW (Must, Should, Could, Won't). *Stopmoment: akkoord van de opdrachtgever, met de keuze van de route: licht, of zwaar via de skill [okx-eisenketen](.agents/skills/okx-eisenketen/SKILL.md)* |
 | 2 | **Implementatieplan**, autonoom, met een wargame: perspectief van de ontvanger, frictie, aard van de informatie, een alternatieve route en een terugvaloptie |
 | 3 | **Tegenlezing van het plan** door een onafhankelijke agent in een verse context, die afkeurt op vijf gronden, waaronder een plan zonder alternatieve route of terugvaloptie |
 | 4 | *Stopmoment: groen licht van de opdrachtgever* |

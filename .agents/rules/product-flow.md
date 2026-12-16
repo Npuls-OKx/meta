@@ -24,4 +24,9 @@ Elk nieuw of substantieel gewijzigd deliverable (requirements-document, payload-
   beweringen als "getest" zonder naloopbare gevallen tellen niet als verificatie. Testgevallen
   worden opgesteld en beoordeeld met de persona `.agents/skills/okx-test-persona/SKILL.md`.
 
-**Lichte vorm.** Een kleine taak volstaat met twee regels criteria zonder gespreksronde, zonder plan en zonder tegenlezing: geen deliverable, hoogstens een enkel bestand, geen keuze in de oplossingsrichting. Een typefout, een dode verwijzing, een losse naamswijziging. Alles daarbuiten volgt de zware vorm; sla die niet over "omdat het klein is".
+**Twee routes.** Bij het akkoord op de criteria kiest de opdrachtgever de route; wanneer de agent welke voorstelt, staat in `.agents/skills/okx-eisenketen/SKILL.md`.
+
+- Licht, de standaard: story, criteria met akkoord, business-eisen `BE-n` met een prioriteit volgens MoSCoW (Must, Should, Could, Won't) in het issue, en tests per business-eis bij een script, met de BE-id in de testnaam.
+- Zwaar, op keuze: de eisenketen uit `okx-eisenketen`, met de regel `Eisen: eisen/<nr>-<naam>/` in het issue.
+
+Een document of deck toetst de reviewer rechtstreeks aan de criteria. In de review toetst de tester ook de gewijzigde tests. Een correctie zonder keuze in de oplossingsrichting, hoogstens een enkel bestand, volstaat met een criterium en een business-eis.

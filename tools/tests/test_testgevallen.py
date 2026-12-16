@@ -1062,8 +1062,8 @@ class PoortPerIssue(unittest.TestCase):
         self.assertEqual(code, 0, uit)
         self.assertTrue(gh.gevraagd, "de issuetekst en de comments komen van GitHub")
 
-    def test_given_issue_without_requirements_line_when_checked_then_exit_one_with_issue_and_step(self):
-        """TE-5, TE-6: een issue zonder regel met de eisenmap faalt; de melding noemt het issue en stap 1."""
+    def test_given_issue_without_line_but_folder_in_commit_when_checked_then_exit_one_with_issue_and_step(self):
+        """TE-5, TE-6: een issue zonder regel terwijl zijn eisenmap in de commit staat, faalt met stap 1 (#614)."""
         # given
         repo = Repo(self)
         gh = NepGitHub(issues={700: "## Story\n\nGeen regel.\n"}, comments={700: akkoord(repo.hash())})
@@ -1239,7 +1239,7 @@ class PoortPerIssue(unittest.TestCase):
         """TE-14: elk issue doorloopt de controle apart, en de poort slaagt alleen als elk issue slaagt."""
         # given
         repo = Repo(self)
-        gh = NepGitHub(issues={700: body(), 7001: "Geen regel."},
+        gh = NepGitHub(issues={700: body(), 7001: "Eisen: geen."},
                        comments={700: akkoord(repo.hash()), 7001: []})
         # when
         code, uit = poort(repo, gh, 700, 7001)
@@ -1271,8 +1271,8 @@ class PoortPerIssue(unittest.TestCase):
 
 class GeenVrijstelling(unittest.TestCase):
 
-    def test_given_light_form_marker_when_checked_then_fails_like_a_missing_line(self):
-        """TE-15: een markering voor de lichte vorm zet de controle niet uit."""
+    def test_given_light_form_marker_and_folder_in_commit_when_checked_then_fails_at_step_one(self):
+        """TE-15: een markering voor de lichte vorm zet de controle niet uit zolang de eisenmap er staat (#614)."""
         # given
         repo = Repo(self)
         for tekst in ("Testgevallen: geen (lichte vorm)\n", "Eisen: geen (lichte vorm)\n",
@@ -1285,8 +1285,8 @@ class GeenVrijstelling(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertTrue(heeft_regel(uit, "#700", "stap 1"), uit)
 
-    def test_given_old_low_numbered_issue_without_line_when_checked_then_fails(self):
-        """TE-15: geen datum of issuenummer waaronder een issue wordt overgeslagen."""
+    def test_given_old_low_numbered_issue_without_line_when_checked_then_light_route(self):
+        """TE-15: een oud issue zonder regel volgt de lichte route, net als een nieuw (gewijzigd door #614)."""
         # given
         repo = Repo(self)
         for nummer in (1, 12, 280, 612):
@@ -1295,8 +1295,8 @@ class GeenVrijstelling(unittest.TestCase):
             code, uit = poort(repo, gh, nummer)
             # then
             with self.subTest(nummer=nummer):
-                self.assertEqual(code, 1)
-                self.assertTrue(heeft_regel(uit, f"#{nummer}", "stap 1"), uit)
+                self.assertEqual(code, 0, uit)
+                self.assertTrue(heeft_regel(uit, f"#{nummer}", "lichte route"), uit)
 
 
 # ---------------------------------------------------------------- leesoverzicht bij --vingerafdruk

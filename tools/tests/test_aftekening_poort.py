@@ -665,14 +665,16 @@ class Flowtekst(unittest.TestCase):
 
 class Issuesjabloon(unittest.TestCase):
 
-    def test_given_issue_template_when_read_then_it_carries_the_requirements_line(self):
-        """TE-2: het issuesjabloon draagt de vaste regel naar de eisenmap."""
+    def test_given_issue_template_when_read_then_it_explains_the_requirements_line_for_the_heavy_route(self):
+        """TE-2: het sjabloon noemt de regel naar de eisenmap als keuze voor de zware route (gewijzigd door #614)."""
         # given
         tekst = (WORTEL / ".github" / "ISSUE_TEMPLATE" / "okx-issue.md").read_text(encoding="utf-8")
         # when
-        regels = [r for r in tekst.splitlines() if r.startswith("Eisen: eisen/")]
+        regels = [r for r in tekst.splitlines() if re.match(r"^\s*Eisen\s*:", r)]
         # then
-        self.assertEqual(len(regels), 1, regels)
+        self.assertEqual(regels, [], "een regel die met Eisen: begint, zet een nieuw issue op de zware route")
+        self.assertIn("`Eisen: eisen/<nr>-<naam>/`", tekst)
+        self.assertIn("zware route", tekst)
 
 
 if __name__ == "__main__":
