@@ -34,8 +34,9 @@ FENCE = re.compile(r"^\s*(```|~~~)")
 NUMMERING = re.compile(r"^\s*\d+(\.\d+)*\.?\s+")
 # Een beeldkop opent met de code van een beeld, zoals F4-07 of LR1-03, gevolgd door de naam van de
 # processtap uit de regeltabel. Die naam is een gegeven en wordt getoetst bij de review van de
-# regeltabel; de kopcontrole slaat een beeldkop daarom over (#607).
-BEELDCODE = re.compile(r"^[A-Z]{1,3}\d*-\d+[a-z]?\b")
+# regeltabel; de kopcontrole slaat een beeldkop daarom over (#607). Een beeld van een variant draagt de
+# letter van zijn vorm voor het volgnummer, zoals F6-C02 of F4-D01 (#610).
+BEELDCODE = re.compile(r"^[A-Z]{1,3}\d*-[A-Z]?\d+[a-z]?\b")
 LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 OPMAAK = re.compile(r"[`*_\[\]]")
 
