@@ -6307,6 +6307,28 @@
       "fase": 4,
       "stap": "Conceptrooster",
       "soort": "bestaat",
+      "objecttype": "Planningsgroep",
+      "instantie": "Baliegesprekken 101-A: APO26-1A, 24 geplaatste studenten, past in de simulatieruimte",
+      "herkomst": "F4-05",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (vraag 9): de docent hangt aan de lesgroep zoals de studenten, in het conceptrooster als prognose, bij roosteren als docent 4711, en reist met de lesgroep mee naar studentkeuzesysteem en LMS"
+    },
+    {
+      "beeld_id": "F4-08",
+      "beeld": "Roosteraar toetst de planning in een conceptrooster",
+      "fase": 4,
+      "stap": "Conceptrooster",
+      "soort": "bestaat",
+      "objecttype": "Expertise of functieprofiel",
+      "instantie": "Docent farmacie met baliepraktijk, drie beschikbaar in periode 1",
+      "herkomst": "F4-06",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (vraag 9): de docent hangt aan de lesgroep zoals de studenten, in het conceptrooster als prognose, bij roosteren als docent 4711, en reist met de lesgroep mee naar studentkeuzesysteem en LMS"
+    },
+    {
+      "beeld_id": "F4-08",
+      "beeld": "Roosteraar toetst de planning in een conceptrooster",
+      "fase": 4,
+      "stap": "Conceptrooster",
+      "soort": "bestaat",
       "objecttype": "Lesgroep",
       "instantie": "Baliegesprekken 101-A: de 24 studenten van APO26-1A, nog zonder namen",
       "herkomst": "F4-06",
@@ -6334,7 +6356,25 @@
       "instantie": "Baliegesprekken 101-A: past in het conceptrooster, zonder overlap van studenten of docenten",
       "toestand": "conceptrooster",
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: tussen fijnmazig plannen en roosteren draait de roosterautomaat een conceptrooster over alle opleidingen, met geprognosticeerde studenten en docenten, om te zien of de planning in de tijd rond te krijgen is; het conceptrooster blijft in het roostersysteem (ontwerpkeuze)",
-      "zin": "De roosteraar laat de roosterautomaat de lesgroepen van alle opleidingen in de tijd leggen, met geprognosticeerde studenten en docenten. Zo blijkt of het rond te krijgen is: geen student in twee lessen tegelijk, geen docent op drie plekken. Het conceptrooster blijft in het roostersysteem. Wat niet past, gaat terug naar de planner, die bijstelt, waarna het conceptrooster opnieuw draait. Die terugkoppeling is een processtap binnen het roostersysteem en de planning."
+      "zin": "De roosteraar laat de roosterautomaat de lesgroepen van alle opleidingen in de tijd leggen, met geprognosticeerde studenten en docenten. Zo blijkt of het rond te krijgen is: geen student in twee lessen tegelijk, geen docent op drie plekken. Aan de lesgroep hangen de geprognosticeerde studenten, via de planningsgroep, en de geprognosticeerde docent, als expertise; bij roosteren worden dat Jochem en zijn groepsgenoten en docent 4711 (F4-09, F4-10). Het conceptrooster blijft in het roostersysteem. Wat niet past, gaat terug naar de planner, die bijstelt, waarna het conceptrooster opnieuw draait. Die terugkoppeling is een processtap binnen het roostersysteem en de planning.",
+      "relaties": [
+        {
+          "soort": "Association",
+          "van": "Planningsgroep",
+          "naar": "Lesgroep",
+          "label": "vormt",
+          "voorstel": true,
+          "instantie": "Baliegesprekken 101-A: APO26-1A, 24 geplaatste studenten, past in de simulatieruimte"
+        },
+        {
+          "soort": "Association",
+          "van": "Lesgroep",
+          "naar": "Expertise of functieprofiel",
+          "label": "vraagt om",
+          "voorstel": true,
+          "instantie": "Docent farmacie met baliepraktijk, drie beschikbaar in periode 1"
+        }
+      ]
     },
     {
       "beeld_id": "F4-08",
@@ -6770,7 +6810,7 @@
         "naar": "Onderwijseenheid aanbod verbintenis",
         "instantie": "B1-K1, leerjaar 1, periode 1 tot 4"
       },
-      "zin": "De roosteraar maakt de verbintenissen. Jochem krijgt er een op de onderwijseenheid, op de leergelegenheid en op les 1; docent 4711 een op de leergelegenheid, als docent van lesgroep 101-A, en op les 1. Elke verbintenis hangt aan haar aanbod en aan haar persoon, en de leergelegenheidverbintenis groepeert tot de lesgroep. De andere 23 studenten van 101-A en de lesgroepen B tot en met D krijgen hun verbintenissen op dezelfde manier, elk bij hun eigen docent. De stand van het programma volgt uit de verbintenissen eronder (afgeleid), zodat de hele structuur niet mee hoeft te veranderen. Het informatiemodel legt de relatie Groepeert tot vast tussen de verbintenis en de lesgroep. De vorm daarvan, bijvoorbeeld een groepstabel met sleutels naar de verbintenissen, kiest het logisch of technisch gegevensmodel."
+      "zin": "De roosteraar maakt de verbintenissen. Jochem krijgt er een op de onderwijseenheid, op de leergelegenheid en op les 1; docent 4711 een op de leergelegenheid, als docent van lesgroep 101-A, en op les 1. Elke verbintenis hangt aan haar aanbod en aan haar persoon, en beide leergelegenheidverbintenissen groeperen tot lesgroep 101-A: de docent hangt aan de lesgroep zoals de studenten. De andere 23 studenten van 101-A en de lesgroepen B tot en met D krijgen hun verbintenissen op dezelfde manier, elk bij hun eigen docent. De stand van het programma volgt uit de verbintenissen eronder (afgeleid), zodat de hele structuur niet mee hoeft te veranderen. Het informatiemodel legt de relatie Groepeert tot vast tussen de verbintenis en de lesgroep. De vorm daarvan, bijvoorbeeld een groepstabel met sleutels naar de verbintenissen, kiest het logisch of technisch gegevensmodel."
     },
     {
       "beeld_id": "F4-10",
@@ -6862,6 +6902,13 @@
           "van": "Leergelegenheid",
           "naar": "Leergelegenheid verbintenis",
           "instantie": "Baliegesprekken 101, periode 1: geroosterd in vier lesgroepen"
+        },
+        {
+          "soort": "Association",
+          "van": "Leergelegenheid verbintenis",
+          "naar": "Lesgroep",
+          "label": "Groepeert tot",
+          "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711"
         }
       ]
     },
@@ -7009,7 +7056,7 @@
         "van": "Student",
         "naar": "Persoon"
       },
-      "zin": "Na het roosteren meldt het roostersysteem het studentkeuzesysteem op welke eenheid Jochem staat, en in welke planningsgroep. De verbintenis op het programma kent het studentkeuzesysteem al uit de kernregistratie (F3-08). Het studentkeuzesysteem verdeelt dat verder naar het LMS (F4-13) en het studentvolgsysteem (F4-14)."
+      "zin": "Na het roosteren meldt het roostersysteem het studentkeuzesysteem op welke eenheid Jochem staat, in welke planningsgroep, en welke docent lesgroep 101-A geeft: docent 4711 hangt met zijn verbintenis aan de lesgroep, zoals de studenten. De verbintenis op het programma kent het studentkeuzesysteem al uit de kernregistratie (F3-08). Het studentkeuzesysteem verdeelt dat verder naar het LMS (F4-13) en het studentvolgsysteem (F4-14)."
     },
     {
       "beeld_id": "F4-12",
@@ -7038,6 +7085,60 @@
       "objecttype": "Planningsgroep",
       "instantie": "Baliegesprekken 101-A: APO26-1A, 24 geplaatste studenten, past in de simulatieruimte",
       "bron": "hoofdplaat, stroom Roostersysteem naar Student Keuze Systeem (SKS): Student Opleidingsprogramma- en onderwijseenheid verbintenis (+ planningsgroep); feedback opdrachtgever op #631, 16 december 2026: de verdeling volgt de lijnen van de hoofdplaat"
+    },
+    {
+      "beeld_id": "F4-12",
+      "beeld": "Roostersysteem stuurt de verbintenissen met de planningsgroep naar het studentkeuzesysteem",
+      "fase": 4,
+      "stap": "Verdelen",
+      "van": "Roostersysteem",
+      "naar": "Student Keuze Systeem (SKS)",
+      "pijl": "id-7a7e0a17557f487a86fd347ad8569f24",
+      "koppeling": null,
+      "soort": "stroomt",
+      "objecttype": "Lesgroep",
+      "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (vraag 9): de docent hangt aan de lesgroep zoals de studenten, in het conceptrooster als prognose, bij roosteren als docent 4711, en reist met de lesgroep mee naar studentkeuzesysteem en LMS"
+    },
+    {
+      "beeld_id": "F4-12",
+      "beeld": "Roostersysteem stuurt de verbintenissen met de planningsgroep naar het studentkeuzesysteem",
+      "fase": 4,
+      "stap": "Verdelen",
+      "van": "Roostersysteem",
+      "naar": "Student Keuze Systeem (SKS)",
+      "pijl": "id-7a7e0a17557f487a86fd347ad8569f24",
+      "koppeling": null,
+      "soort": "stroomt",
+      "objecttype": "Leergelegenheid verbintenis",
+      "instantie": "Docent 4711 op Baliegesprekken 101, periode 1, als docent van lesgroep 101-A",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (vraag 9): de docent hangt aan de lesgroep zoals de studenten, in het conceptrooster als prognose, bij roosteren als docent 4711, en reist met de lesgroep mee naar studentkeuzesysteem en LMS",
+      "relatie": {
+        "soort": "Association",
+        "van": "Leergelegenheid verbintenis",
+        "naar": "Lesgroep",
+        "label": "Groepeert tot",
+        "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711"
+      }
+    },
+    {
+      "beeld_id": "F4-12",
+      "beeld": "Roostersysteem stuurt de verbintenissen met de planningsgroep naar het studentkeuzesysteem",
+      "fase": 4,
+      "stap": "Verdelen",
+      "van": "Roostersysteem",
+      "naar": "Student Keuze Systeem (SKS)",
+      "pijl": "id-7a7e0a17557f487a86fd347ad8569f24",
+      "koppeling": null,
+      "soort": "stroomt",
+      "objecttype": "Medewerker",
+      "instantie": "Docent 4711, apothekersassistent-docent",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (vraag 9): de docent hangt aan de lesgroep zoals de studenten, in het conceptrooster als prognose, bij roosteren als docent 4711, en reist met de lesgroep mee naar studentkeuzesysteem en LMS",
+      "relatie": {
+        "soort": "Specialization",
+        "van": "Medewerker",
+        "naar": "Persoon"
+      }
     },
     {
       "beeld_id": "F4-13",
@@ -7052,7 +7153,7 @@
       "objecttype": "Opleidingsprogramma aanbod verbintenis",
       "instantie": "Jochem op Regulier BOL 2026",
       "bron": "hoofdplaat, stroom Student Keuze Systeem (SKS) naar Leer management systeem (LMS): Opleidingsprogramma-, onderwijseenheid verbintenis, planningsgroep; feedback opdrachtgever op #631, 16 december 2026: de verdeling volgt de lijnen van de hoofdplaat",
-      "zin": "Het LMS krijgt van het studentkeuzesysteem de verbintenissen op programma en eenheid met de planningsgroep, zodat Jochem eind augustus toegang heeft tot zijn onderwijs, in zijn eigen groep."
+      "zin": "Het LMS krijgt van het studentkeuzesysteem de verbintenissen op programma en eenheid met de planningsgroep, zodat Jochem eind augustus toegang heeft tot zijn onderwijs, in zijn eigen groep. Met de lesgroep komt ook docent 4711 mee, zodat het LMS weet wie de groep begeleidt."
     },
     {
       "beeld_id": "F4-13",
@@ -7081,6 +7182,60 @@
       "objecttype": "Planningsgroep",
       "instantie": "Baliegesprekken 101-A: APO26-1A, 24 geplaatste studenten, past in de simulatieruimte",
       "bron": "hoofdplaat, stroom Student Keuze Systeem (SKS) naar Leer management systeem (LMS): Opleidingsprogramma-, onderwijseenheid verbintenis, planningsgroep; feedback opdrachtgever op #631, 16 december 2026: de verdeling volgt de lijnen van de hoofdplaat"
+    },
+    {
+      "beeld_id": "F4-13",
+      "beeld": "Studentkeuzesysteem stuurt de verbintenissen met de planningsgroep naar het LMS",
+      "fase": 4,
+      "stap": "Verdelen",
+      "van": "Student Keuze Systeem (SKS)",
+      "naar": "Leer management systeem (LMS)",
+      "pijl": "id-926ba88e5d2d41788005699e8eedf6bb",
+      "koppeling": null,
+      "soort": "stroomt",
+      "objecttype": "Lesgroep",
+      "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (vraag 9): de docent hangt aan de lesgroep zoals de studenten, in het conceptrooster als prognose, bij roosteren als docent 4711, en reist met de lesgroep mee naar studentkeuzesysteem en LMS"
+    },
+    {
+      "beeld_id": "F4-13",
+      "beeld": "Studentkeuzesysteem stuurt de verbintenissen met de planningsgroep naar het LMS",
+      "fase": 4,
+      "stap": "Verdelen",
+      "van": "Student Keuze Systeem (SKS)",
+      "naar": "Leer management systeem (LMS)",
+      "pijl": "id-926ba88e5d2d41788005699e8eedf6bb",
+      "koppeling": null,
+      "soort": "stroomt",
+      "objecttype": "Leergelegenheid verbintenis",
+      "instantie": "Docent 4711 op Baliegesprekken 101, periode 1, als docent van lesgroep 101-A",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (vraag 9): de docent hangt aan de lesgroep zoals de studenten, in het conceptrooster als prognose, bij roosteren als docent 4711, en reist met de lesgroep mee naar studentkeuzesysteem en LMS",
+      "relatie": {
+        "soort": "Association",
+        "van": "Leergelegenheid verbintenis",
+        "naar": "Lesgroep",
+        "label": "Groepeert tot",
+        "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711"
+      }
+    },
+    {
+      "beeld_id": "F4-13",
+      "beeld": "Studentkeuzesysteem stuurt de verbintenissen met de planningsgroep naar het LMS",
+      "fase": 4,
+      "stap": "Verdelen",
+      "van": "Student Keuze Systeem (SKS)",
+      "naar": "Leer management systeem (LMS)",
+      "pijl": "id-926ba88e5d2d41788005699e8eedf6bb",
+      "koppeling": null,
+      "soort": "stroomt",
+      "objecttype": "Medewerker",
+      "instantie": "Docent 4711, apothekersassistent-docent",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (vraag 9): de docent hangt aan de lesgroep zoals de studenten, in het conceptrooster als prognose, bij roosteren als docent 4711, en reist met de lesgroep mee naar studentkeuzesysteem en LMS",
+      "relatie": {
+        "soort": "Specialization",
+        "van": "Medewerker",
+        "naar": "Persoon"
+      }
     },
     {
       "beeld_id": "F4-14",

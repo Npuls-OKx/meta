@@ -80,7 +80,7 @@ Leveren gaat via [`tools/scripts/keur-plaat.py`](../../../tools/scripts/keur-pla
 python3 tools/scripts/keur-plaat.py <plaat>.svg --max-kruisingen <het aantal van nu>
 ```
 
-Zet het aantal kruisingen van vandaag vast met `--max-kruisingen`, zodat een latere wijziging het niet stilletjes erger maakt. Laat de generator zelf ook haar aantallen afdrukken (componenten, lijnen, schuine segmenten, kruisingen), zodat de winst van een wijziging navolgbaar is.
+Zet het aantal kruisingen van vandaag vast met `--max-kruisingen`, zodat een latere wijziging het niet stilletjes erger maakt. Voor de beelden van de leerroute-uitwerking ligt de maat vast: een eigen ankerpunt per lijn en hoogstens tien kruisingen per beeld; zie [okx-leerroute-uitwerking-model](../okx-leerroute-uitwerking-model/SKILL.md), sectie Maat van een beeld. Laat de generator zelf ook haar aantallen afdrukken (componenten, lijnen, schuine segmenten, kruisingen), zodat de winst van een wijziging navolgbaar is.
 
 Daarnaast geldt de vaste werkafspraak: **bekijk de plaat in de vorm waarin de lezer haar krijgt**, dus gerenderd op de slide, niet als XML. Een SVG wordt een PNG met `npx svgexport <plaat>.svg <plaat>.png 2000:`, en een deck levert per slide een beeld met `presentaties/deck <naam> beelden`; zie [okx-presentatie](../okx-presentatie/SKILL.md).
 

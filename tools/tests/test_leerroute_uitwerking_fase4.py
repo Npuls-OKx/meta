@@ -2,7 +2,8 @@
 
 Vier soorten: de inleiding per fase in de generator, grijs door overerving in de tekenaar,
 per business-eis (BE-1 tot en met BE-7) een toets op de echte regeltabel, en de lijnen in de
-beelden (BE-8: eigen ankerpunten, de keten in de breedte, hoogstens tien kruisingen per beeld).
+beelden (BE-8, over alle beelden van de leerroute-uitwerking: eigen ankerpunten, de keten in de breedte,
+hoogstens tien kruisingen per beeld).
 
 BE-7 (Must): elk eerder ontstaan object hangt aan zijn keten; een persoon is via zijn verbintenis
 herleidbaar tot het aanbod. BE-8 (Must): geen gedeeld ankerpunt, de keten in de breedte op volgorde
@@ -231,7 +232,7 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         self.assertTrue(lesgroepen)
         self.assertTrue(all(r.get("toestand") == "geroosterd" for r in lesgroepen))
 
-    def test_be7_given_eerder_ontstaan_in_f4_04_f4_05_f4_08_f4_09_when_read_then_no_object_stands_loose(self):
+    def test_be7_given_eerder_ontstaan_in_f4_05_f4_06_f4_09_f4_10_when_read_then_no_object_stands_loose(self):
         # given
         t = tabel()
         for bid in ("F4-05", "F4-06", "F4-09", "F4-10"):
@@ -250,7 +251,7 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         # then
         self.assertEqual(los, [("Onderwijsvorm", "Los")])
 
-    def test_be3_given_verdelen_when_read_then_every_stroom_from_f4_10_lies_on_a_line_of_the_hoofdplaat(self):
+    def test_be3_given_verdelen_when_read_then_every_stroom_from_f4_11_lies_on_a_line_of_the_hoofdplaat(self):
         # given
         lijnen = {x["id"]: (x["van"], x["naar"]) for x in
                   json.loads((MAP / "stromen.json").read_text(encoding="utf-8"))["stromen"]}
@@ -347,6 +348,32 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         self.assertEqual({r["objecttype"] for r in terug}, {"Leeronderdeel specificatie"})
         self.assertIn("identificatie", next(r["zin"] for r in terug if r.get("zin")))
 
+    def test_be7_given_the_docent_when_read_then_he_hangs_on_the_lesgroep_like_the_students_and_travels_with_it(self):
+        # given
+        regels = tabel()["regels"]
+        rij = lambda bid, typ: [r for r in regels if r["beeld_id"] == bid and r["objecttype"] == typ]
+        rel = lambda r: [r.get("relatie") or {}] + list(r.get("relaties") or [])
+        # when
+        concept = [x for r in rij("F4-08", "Lesgroep") for x in rel(r) if x.get("naar") == "Expertise of functieprofiel"]
+        groepeert = [r["instantie"] for r in rij("F4-10", "Leergelegenheid verbintenis")
+                     if any(x.get("label") == "Groepeert tot" for x in rel(r))]
+        reist = {bid: {r["objecttype"] for r in regels if r["beeld_id"] == bid} for bid in ("F4-12", "F4-13")}
+        # then
+        self.assertTrue(concept and all(x.get("voorstel") for x in concept))
+        self.assertEqual(len(groepeert), 2)
+        self.assertTrue(any(i.startswith("Docent 4711") for i in groepeert))
+        for bid, typen in reist.items():
+            self.assertTrue({"Lesgroep", "Medewerker", "Leergelegenheid verbintenis"} <= typen, bid)
+
+    def test_be3_given_the_docent_sent_to_the_lms_without_passing_the_studentkeuzesysteem_when_checked_then_it_is_reported(self):
+        # given
+        regels = [r for r in tabel()["regels"] if not (r["beeld_id"] == "F4-12" and r["objecttype"] != "Student")]
+        # when
+        fout = {(b, typ) for b, _, typ, _ in zender_kent_niet(regels)}
+        # then
+        self.assertIn(("F4-13", "Lesgroep"), fout)
+        self.assertIn(("F4-13", "Leergelegenheid verbintenis"), fout)
+
     def test_be3_given_a_stroom_in_fase_4_when_read_then_the_sender_received_or_made_every_object(self):
         # given
         regels = tabel()["regels"]
@@ -389,7 +416,7 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         # then
         self.assertEqual(mist, [])
 
-    def test_be7_given_roosteren_in_f4_08_and_f4_09_when_read_then_nothing_floats_on_either_side(self):
+    def test_be7_given_roosteren_in_f4_09_and_f4_10_when_read_then_nothing_floats_on_either_side(self):
         for bid in ("F4-09", "F4-10"):
             # given
             rijen = [r for r in tabel()["regels"] if r["beeld_id"] == bid]
@@ -399,7 +426,7 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
             self.assertEqual(los, [], bid)
             self.assertFalse(any(r.get("naast") for r in rijen), bid)
 
-    def test_be7_given_roosteren_when_split_then_f4_08_holds_the_gelegenheden_and_f4_09_the_verbintenissen(self):
+    def test_be7_given_roosteren_when_split_then_f4_09_holds_the_gelegenheden_and_f4_10_the_verbintenissen(self):
         # given
         rijen = tabel()["regels"]
         # when
@@ -413,7 +440,7 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         self.assertTrue({"Student", "Medewerker", "Leergelegenheid verbintenis"} <= typen["F4-10"])
         self.assertFalse(typen["F4-10"] & {"Onderwijslocatie", "Onderwijslocatie type", "Planningsgroep"})
 
-    def test_be7_given_f4_09_when_read_then_each_person_hangs_on_a_verbintenis_and_each_verbintenis_on_its_aanbod(self):
+    def test_be7_given_f4_10_when_read_then_each_person_hangs_on_a_verbintenis_and_each_verbintenis_on_its_aanbod(self):
         # given
         rijen = [r for r in tabel()["regels"] if r["beeld_id"] == "F4-10"]
         relaties = [(x["van"], x["naar"], x.get("instantie"), r["objecttype"], r["instantie"])
@@ -548,9 +575,9 @@ class LijnenTests(unittest.TestCase):
         self.assertTrue(beelden)
         self.assertEqual(gedeeld, [])
 
-    def test_be8_given_fase_4_when_drawn_then_no_beeld_has_more_than_ten_crossings(self):
+    def test_be8_given_every_beeld_when_drawn_then_none_has_more_than_ten_crossings(self):
         # given
-        beelden = sorted((MAP / "img/regels").glob("f4-*.svg"))
+        beelden = sorted((MAP / "img/regels").glob("*.svg"))
         # when
         druk = {b.name: k for b in beelden if (k := tv.lijnmaat(b.read_text(encoding="utf-8"))[0]) > 10}
         # then
@@ -566,17 +593,50 @@ class LijnenTests(unittest.TestCase):
         # then
         self.assertGreater(kruisingen, 10)
 
-    def test_be8_given_f4_05_when_drawn_then_specificatie_before_aanbod_before_groep_in_the_width(self):
+    def test_be8_given_every_beeld_with_eerder_ontstaan_when_drawn_then_the_chain_runs_in_order_in_the_width(self):
         # given
-        blok = next(b for b in tv.groepeer(tabel()) if b.get("beeld_id") == "F4-06")
-        uitz = {u["objecttype"] for u in tabel().get("scope_uitzonderingen", [])}
+        t = tabel()
+        uitz = {u["objecttype"] for u in t.get("scope_uitzonderingen", [])}
+        blokken = [b for b in tv.groepeer(t) if b["soort"] != "stroomt" and b.get("bestaand")]
         # when
-        tv.regel_ontstaat(blok, uitz)
-        x = lambda t: min(p[0] for (typ, _), p in tv.POSITIES.items() if typ == t)
+        fout = {}
+        for blok in blokken:
+            tv.POSITIES.clear()
+            tv.regel_ontstaat(blok, uitz)
+            if (f := volgorde_fouten(blok["bestaand"], tv.POSITIES)):
+                fout[blok["beeld_id"]] = f
         # then
-        self.assertLess(x("Onderwijseenheid specificatie"), x("Onderwijseenheid aanbod"))
-        self.assertLess(x("Onderwijseenheid aanbod"), x("Plaatsingsgroep"))
+        self.assertGreaterEqual(len(blokken), 10)
+        self.assertEqual(fout, {})
 
+    def test_be8_given_a_person_left_of_a_specificatie_when_checked_then_it_is_reported(self):
+        # given
+        links = [{"type": "Student", "instantie": "Jochem"}, {"type": "Onderwijseenheid specificatie", "instantie": "B1-K1"}]
+        posities = {("Student", "Jochem"): (10, 0, 100), ("Onderwijseenheid specificatie", "B1-K1"): (200, 0, 100)}
+        # when
+        fout = volgorde_fouten(links, posities)
+        # then
+        self.assertEqual(fout, [("Onderwijseenheid specificatie", "Student")])
+
+
+# de keten in de breedte (BE-8): specificatie, aanbod, groep, verbintenis, persoon
+KETEN = {"Onderwijsspecificatie": 1, "Resultaatstructuur": 1, "Onderwijsaanbod": 2, "Onderwijsverbintenis": 4}
+
+
+def schakel(objecttype):
+    if objecttype in tv.PERSONEN:
+        return 5
+    if objecttype in tv.GROEPEN:
+        return 3
+    kolom = {o["naam"]: o.get("kolom") for o in json.loads(MODEL.read_text(encoding="utf-8"))["objecttypen"]}
+    return KETEN.get(kolom.get(objecttype))
+
+
+def volgorde_fouten(links, posities):
+    """De paren in de kolom eerder ontstaan waarvan de latere schakel links van de eerdere staat."""
+    punten = [(posities[(it["type"], it["instantie"])][0], schakel(it["type"]), it["type"]) for it in links
+              if (it["type"], it["instantie"]) in posities and schakel(it["type"])]
+    return sorted({(a[2], b[2]) for a in punten for b in punten if a[1] < b[1] and a[0] > b[0]})
 
 if __name__ == "__main__":
     unittest.main()

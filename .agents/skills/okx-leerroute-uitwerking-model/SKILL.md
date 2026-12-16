@@ -112,6 +112,18 @@ De renderer noemt per beeld de breedte, de hoogte, het aantal banen en de hoogte
 
 Bekijk het beeld zelf voordat je het meldt: `soffice --headless --convert-to png` in de scratchpad, en zet het beeld voor de gebruiker op een branch met een GitHub-link (bestanden sturen werkt niet in de container).
 
+## Maat van een beeld
+
+Drie maten gelden voor elk beeld van de leerroute-uitwerking. `lijnmaat` in [`tools/scripts/teken-leerroute-uitwerking-model.py`](../../../tools/scripts/teken-leerroute-uitwerking-model.py) meet ze, en `LijnenTests` (BE-8) in [`tools/tests/test_leerroute_uitwerking_fase4.py`](../../../tools/tests/test_leerroute_uitwerking_fase4.py) dwingt ze af.
+
+| Maat | Grens | Bereik |
+|---|---|---|
+| Ankerpunt | elke lijn een eigen punt op het vak | alle beelden |
+| Kruisingen | hoogstens tien per beeld | alle beelden |
+| Volgorde in de breedte | specificatie, aanbod, groep, verbintenis, persoon | de kolom eerder ontstaan |
+
+Komt een beeld boven de grens, splits het dan langs het verhaal, zoals roosteren in gelegenheden (F4-09) en verbintenissen (F4-10), of zet een object dat alleen meeleest in de instantie of de zin.
+
 ## Herkomst: wat eerder ontstond, in beeld
 
 Een stap gebruikt bijna altijd iets dat eerder ontstond: het aanbod wordt gepland op de specificatie, de verbintenis hangt aan het aanbod, de lesgroep komt uit de planningsgroep. Zet dat in beeld als `bestaat`-regel met een herkomstlijn naar wat eruit ontstaat. Voorbeelden: [F2-08](../../../architecture/model/informatiemodel/img/regels/f2-08-planner-plant-opleiding-programma-eenheid-en-gelegenheid.svg) en [F6-06](../../../architecture/model/informatiemodel/img/regels/f6-06-planner-deelt-de-keuzes-in-de-capaciteitsgroep-van-k0037-in.svg).
