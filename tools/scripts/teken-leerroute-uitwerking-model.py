@@ -15,7 +15,8 @@ naar dezelfde map.
 Drie soorten regels, in de kleuren en iconen van ArchiMate:
 - ontstaat: rol (geel, rolicoon), processtap (geel, procesicoon), de objecttypen van
   de plaat (geel, business-objecticoon) met de instantie voor Jochem; "bestaat uit"
-  als nesting; een aanname gestippeld; een scope-uitzondering grijs;
+  als nesting; een aanname gestippeld; een scope-uitzondering grijs, en een
+  object van de conceptplaat dat daar onderdeel van is ook (erf_grijs);
 - verandert: als ontstaat, met de nieuwe toestand op het object;
 - stroomt: van (blauw, componenticoon), het object op een gestippelde pijl, naar, met
   de koppeling-ID en de processtap als klein label.
@@ -392,6 +393,8 @@ def _objecten_rij(x, y, items, uitzonderingen, verbind=False):
         fill, line, lk = (GRIJS, GRIJS_L, GRIJS_T) if buiten else (BUS, BUS_L, BUS_T)
         if it.get("plaat") == "onderwijsontwerp":
             fill, line, lk = CONCEPT, CONCEPT_L, CONCEPT_T
+        if it.get("grijs"):
+            fill, line, lk = GRIJS, GRIJS_L, GRIJS_T
         if it.get("kinderen"):
             # een container toont, net als een los element, de toestand en verwijzingen onder de instantie
             extra = _extra(it.get("toestand"), it.get("verwijzing"), it.get("verwijzingen", ()))
@@ -552,6 +555,8 @@ def _kleur(it, uitzonderingen):
     fill, line, lk = (GRIJS, GRIJS_L, GRIJS_T) if it["type"] in uitzonderingen else (BUS, BUS_L, BUS_T)
     if it.get("plaat") == "onderwijsontwerp":
         fill, line, lk = CONCEPT, CONCEPT_L, CONCEPT_T
+    if it.get("grijs"):
+        fill, line, lk = GRIJS, GRIJS_L, GRIJS_T
     return fill, line, lk
 
 
@@ -1069,6 +1074,11 @@ def groepeer(regels):
     """Regels met dezelfde fase, stap en soort worden één blok; ontstaat en verandert samen. Een regel met
     het veld verdieping vormt met zijn gelijken een eigen blok onder dezelfde stap."""
     blokken = []
+    # een objecttype buiten scope kan op de conceptplaat een eigen naam dragen (Les specificatie heet daar
+    # Les specificatie / toets specificatie); een onderdeel dat de conceptplaat onder die naam noemt, hangt
+    # in het beeld onder het objecttype
+    alias = {u["conceptplaat"]: u["objecttype"] for u in regels.get("scope_uitzonderingen", []) if u.get("conceptplaat")}
+    ouder_naam = lambda rel: alias.get(rel["van"], rel["van"])
     for r in regels["regels"]:
         soort = r["soort"]
         if soort == "stroomt":
@@ -1095,7 +1105,7 @@ def groepeer(regels):
                     def zoek_s(items):
                         for it in reversed(items):
                             # zoals bij ontstaan: een specialisatie erft de nesting van haar generalisatie
-                            if rel["van"] in (it.get("type"), it.get("specialiseert")):
+                            if ouder_naam(rel) in (it.get("type"), it.get("specialiseert")):
                                 return it
                             g = zoek_s(it.get("kinderen", []))
                             if g is not None:
@@ -1154,7 +1164,7 @@ def groepeer(regels):
             if rel and not rel.get("nesting"):
                 item["verwijzingen"].append(_verwijzing(rel, r["objecttype"]))
             item["verwijzingen"] += [_verwijzing(x, r["objecttype"]) for x in r.get("relaties", [])]
-            ouder = _zoek_bestaand(laatste["bestaand"], rel["van"]) if rel and rel.get("nesting") else None
+            ouder = _zoek_bestaand(laatste["bestaand"], ouder_naam(rel)) if rel and rel.get("nesting") else None
             if ouder is not None:
                 ouder.setdefault("kinderen", []).append(item)
             else:
@@ -1188,6 +1198,9 @@ def groepeer(regels):
             # ook een object dat al in een bepaalde rijpheid ontstaat draagt zijn toestand
             item["toestand"] = r["toestand"]
         rel = r.get("relatie")
+        if rel and not rel.get("nesting"):
+            # voor het erven van grijs: het object aan het andere eind van de relatie
+            item["_ander"] = (rel["naar"] if rel["van"] == r["objecttype"] else rel["van"], rel.get("instantie"))
         # een relatielijn loopt alleen naar het object ernaast (of een kind daarvan); een relatie naar een
         # object verder terug in het blok, of uit een eerdere stap, staat als verwijzing op het object
         buur = next((it for it in reversed(laatste["objecten"]) if "type" in it), None)
@@ -1198,7 +1211,7 @@ def groepeer(regels):
                 # zodat een tweede eenheid haar eigen leeronderdelen krijgt
                 for it in reversed(items):
                     # een specialisatie erft de nesting van haar generalisatie (Keuzedeel onder Opleidingsprogramma specificatie)
-                    if rel["van"] in (it.get("type"), it.get("specialiseert")):
+                    if ouder_naam(rel) in (it.get("type"), it.get("specialiseert")):
                         return it
                     gevonden = zoek(it.get("kinderen", []))
                     if gevonden is not None:
@@ -1233,7 +1246,56 @@ def groepeer(regels):
                 blok["objecten"].append(g)
         if blok.get("bestaand"):
             _herkomst_afronden(blok, regels["regels"])
+        erf_grijs(blok, {u["objecttype"] for u in regels.get("scope_uitzonderingen", [])})
     return blokken
+
+
+def _alle_items(items):
+    for it in items:
+        if "type" not in it:
+            continue
+        yield it
+        yield from _alle_items(it.get("kinderen", []))
+
+
+def erf_grijs(blok, uitzonderingen):
+    """Grijs door overerving (besluit opdrachtgever, 16 december 2026, #610). Een object van de conceptplaat
+    dat onderdeel is van een objecttype buiten scope, valt zelf ook buiten scope en staat grijs. Onderdeel
+    zijn betekent hier: het hangt genest onder een grijs object, of zijn relatie wijst naar een object van
+    de conceptplaat dat al grijs is (de toets bij het toetsinstrument van een les). Een object van het
+    informatiemodel houdt zijn eigen scope."""
+    def grijs(it):
+        return it["type"] in uitzonderingen or it.get("grijs", False)
+
+    def nesting(items, ouder_grijs):
+        for it in items:
+            if "type" not in it:
+                continue
+            if ouder_grijs and it.get("plaat") == "onderwijsontwerp":
+                it["grijs"] = True
+            nesting(it.get("kinderen", []), grijs(it))
+
+    for deel in ("objecten", "bestaand", "naast"):
+        nesting(blok.get(deel) or [], False)
+    alle = [it for deel in ("objecten", "bestaand", "naast") for it in _alle_items(blok.get(deel) or [])]
+    veranderd = True
+    while veranderd:
+        veranderd = False
+        for it in alle:
+            if it.get("grijs") or it.get("plaat") != "onderwijsontwerp" or not it.get("_ander"):
+                continue
+            ander, inst = it["_ander"]
+            if any(x is not it and x["type"] == ander and x.get("plaat") == "onderwijsontwerp" and x.get("grijs")
+                   and inst in (None, x["instantie"]) for x in alle):
+                it["grijs"] = True
+                veranderd = True
+        for it in alle:
+            # een kind van een object dat nu grijs werd, erft mee
+            if it.get("grijs"):
+                for k in _alle_items(it.get("kinderen", [])):
+                    if k.get("plaat") == "onderwijsontwerp" and not k.get("grijs"):
+                        k["grijs"] = True
+                        veranderd = True
 
 
 def _zoek_object(items, objecttype, instantie=None):

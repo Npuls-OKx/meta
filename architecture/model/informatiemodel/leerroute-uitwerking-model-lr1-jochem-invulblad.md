@@ -95,27 +95,36 @@ Hoort bij [de opleiding van Jochem in het informatiemodel](leerroute-uitwerking-
 | 4 | F4-01 | Leeronderdeel specificatie | | | | |
 | 4 | F4-01 | Les specificatie | | | | |
 | 4 | F4-01 | Les specificatie | | | | |
-| 4 | F4-07 | Onderwijseenheid aanbod verbintenis | | | | |
-| 4 | F4-07 | Leergelegenheid | | | | |
-| 4 | F4-07 | Onderwijslocatie type | | | | |
-| 4 | F4-07 | Leergelegenheid | | | | |
-| 4 | F4-07 | Onderwijslocatie type | | | | |
-| 4 | F4-07 | Expertise of functieprofiel | | | | |
+| 4 | F4-01 | Onderwijsvorm | | | | |
+| 4 | F4-04 | Planningsgroep | | | | |
+| 4 | F4-04 | Planningsgroep | | | | |
+| 4 | F4-05 | Onderwijseenheid aanbod verbintenis | | | | |
+| 4 | F4-05 | Leergelegenheid | | | | |
+| 4 | F4-05 | Onderwijslocatie type | | | | |
+| 4 | F4-05 | Leergelegenheid | | | | |
+| 4 | F4-05 | Onderwijslocatie type | | | | |
+| 4 | F4-05 | Expertise of functieprofiel | | | | |
+| 4 | F4-05 | Lesgroep | | | | |
+| 4 | F4-05 | Lesgroep | | | | |
+| 4 | F4-05 | Lesgroep | | | | |
+| 4 | F4-05 | Lesgroep | | | | |
+| 4 | F4-05 | Lesgroep | | | | |
 | 4 | F4-07 | Lesgroep | | | | |
-| 4 | F4-07 | Lesgroep | | | | |
-| 4 | F4-07 | Lesgroep | | | | |
-| 4 | F4-07 | Lesgroep | | | | |
-| 4 | F4-07 | Lesgroep | | | | |
-| 4 | F4-09 | Lesgroep | | | | |
-| 4 | F4-09 | Lesgelegenheid | | | | |
-| 4 | F4-11 | Leergelegenheid | | | | |
-| 4 | F4-11 | Lesgelegenheid | | | | |
-| 4 | F4-11 | Onderwijslocatie | | | | |
-| 4 | F4-11 | Lesgroep | | | | |
-| 4 | F4-11 | Leergelegenheid verbintenis | | | | |
-| 4 | F4-11 | Lesgelegenheid verbintenis | | | | |
-| 4 | F4-11 | Leergelegenheid verbintenis | | | | |
-| 4 | F4-11 | Lesgelegenheid verbintenis | | | | |
+| 4 | F4-07 | Lesgelegenheid | | | | |
+| 4 | F4-08 | Leergelegenheid | | | | |
+| 4 | F4-08 | Lesgelegenheid | | | | |
+| 4 | F4-08 | Onderwijslocatie | | | | |
+| 4 | F4-08 | Lesgroep | | | | |
+| 4 | F4-08 | Leergelegenheid verbintenis | | | | |
+| 4 | F4-08 | Lesgelegenheid verbintenis | | | | |
+| 4 | F4-08 | Leergelegenheid verbintenis | | | | |
+| 4 | F4-08 | Lesgelegenheid verbintenis | | | | |
+| 4 | F4-08 | Lesgroep | | | | |
+| 4 | F4-08 | Leergelegenheid | | | | |
+| 4 | F4-08 | Onderwijslocatie | | | | |
+| 4 | F4-08 | Lesgroep | | | | |
+| 4 | F4-08 | Lesgroep | | | | |
+| 4 | F4-08 | Lesgroep | | | | |
 | 5 | F5-01 | Lesgelegenheid verbintenis | | | | |
 | 5 | F5-01 | Aanwezigheid | | | | |
 | 5 | F5-01 | Lesgelegenheid resultaat | | | | |

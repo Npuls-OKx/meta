@@ -23,6 +23,7 @@
         "properties": {
           "nummer": {"type": "integer", "minimum": 1, "maximum": 8},
           "naam": {"type": "string"},
+          "inleiding": {"type": "string", "description": "markdown onder de fasekop, voor de beelden: wat de fase doet, de stappen en wat zich herhaalt. Optioneel; zonder inleiding volgen de beelden direct"},
           "mora_hoofdproces": {"type": "string"},
           "bron": {"type": "string", "description": "bestand en regel of sectiekop"},
           "stappen": {"type": "array", "items": {"type": "string"}, "minItems": 1},
@@ -53,7 +54,7 @@
     "toestanden": {"type": "array", "items": {"type": "object", "required": ["naam", "bron"], "properties": {"naam": {"type": "string"}, "bron": {"type": "string"}}}},
     "scope_uitzonderingen": {
       "type": "array",
-      "items": {"type": "object", "required": ["objecttype", "motivering"], "properties": {"objecttype": {"type": "string"}, "motivering": {"type": "string"}}},
+      "items": {"type": "object", "required": ["objecttype", "motivering"], "properties": {"objecttype": {"type": "string"}, "motivering": {"type": "string"}, "conceptplaat": {"type": "string", "description": "de naam van hetzelfde begrip op de conceptplaat, zoals Les specificatie / toets specificatie bij Les specificatie. Een object van de conceptplaat dat daar onderdeel van is, hangt in het beeld onder dit objecttype en erft het grijs"}}},
       "description": "objecttypen met scope buiten die het voorbeeld toch meeneemt, met motivering"
     },
     "koppelingen": {
