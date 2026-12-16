@@ -101,33 +101,33 @@ Hoort bij [de opleiding van Jochem in het informatiemodel](leerroute-uitwerking-
 | 4 | F4-02 | Toetsgelegenheid | | | | |
 | 4 | F4-04 | Planningsgroep | | | | |
 | 4 | F4-04 | Planningsgroep | | | | |
-| 4 | F4-05 | Leergelegenheid | | | | |
-| 4 | F4-05 | Onderwijslocatie type | | | | |
-| 4 | F4-05 | Leergelegenheid | | | | |
-| 4 | F4-05 | Onderwijslocatie type | | | | |
 | 4 | F4-05 | Expertise of functieprofiel | | | | |
+| 4 | F4-05 | Leergelegenheid | | | | |
+| 4 | F4-05 | Leergelegenheid | | | | |
 | 4 | F4-05 | Lesgroep | | | | |
 | 4 | F4-05 | Lesgroep | | | | |
 | 4 | F4-05 | Lesgroep | | | | |
 | 4 | F4-05 | Lesgroep | | | | |
 | 4 | F4-05 | Lesgroep | | | | |
+| 4 | F4-05 | Onderwijslocatie type | | | | |
+| 4 | F4-05 | Onderwijslocatie type | | | | |
 | 4 | F4-07 | Lesgroep | | | | |
 | 4 | F4-07 | Lesgelegenheid | | | | |
 | 4 | F4-08 | Leergelegenheid | | | | |
 | 4 | F4-08 | Lesgelegenheid | | | | |
-| 4 | F4-08 | Onderwijseenheid aanbod verbintenis | | | | |
 | 4 | F4-08 | Onderwijslocatie | | | | |
 | 4 | F4-08 | Lesgroep | | | | |
-| 4 | F4-08 | Leergelegenheid verbintenis | | | | |
-| 4 | F4-08 | Lesgelegenheid verbintenis | | | | |
-| 4 | F4-08 | Leergelegenheid verbintenis | | | | |
-| 4 | F4-08 | Lesgelegenheid verbintenis | | | | |
 | 4 | F4-08 | Lesgroep | | | | |
 | 4 | F4-08 | Leergelegenheid | | | | |
 | 4 | F4-08 | Onderwijslocatie | | | | |
 | 4 | F4-08 | Lesgroep | | | | |
 | 4 | F4-08 | Lesgroep | | | | |
 | 4 | F4-08 | Lesgroep | | | | |
+| 4 | F4-09 | Onderwijseenheid aanbod verbintenis | | | | |
+| 4 | F4-09 | Leergelegenheid verbintenis | | | | |
+| 4 | F4-09 | Lesgelegenheid verbintenis | | | | |
+| 4 | F4-09 | Leergelegenheid verbintenis | | | | |
+| 4 | F4-09 | Lesgelegenheid verbintenis | | | | |
 | 5 | F5-01 | Lesgelegenheid verbintenis | | | | |
 | 5 | F5-01 | Aanwezigheid | | | | |
 | 5 | F5-01 | Lesgelegenheid resultaat | | | | |

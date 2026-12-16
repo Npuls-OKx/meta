@@ -149,7 +149,7 @@ flowchart LR
 - Plaatsingsgroepen en de eerste planningsgroepen ontstaan in de jaarplanning op de prognose (F2-08); plannen en roosteren lopen door, en op periodeniveau ontstaan nieuwe planningsgroepen.
 - Een practicum met twaalf plekken maakt van een plaatsingsgroep van 24 twee planningsgroepen, zonder dat er een keuze aan te pas komt.
 - Een planningsgroep van een keuzedeel is een capaciteitsgroep met een maximum, zo nodig meer per keuzedeel; tijdens plannen of roosteren wordt bepaald wie erin zit (F6-06).
-- De verdeling volgt de lijnen van de hoofdplaat: het roostersysteem meldt de verbintenissen met de planningsgroep aan het studentkeuzesysteem, en dat geeft ze door aan het LMS en het studentvolgsysteem (F4-10 tot en met F4-12). Dat geldt ook voor een groep die niet aan een keuze hangt.
+- De verdeling volgt de lijnen van de hoofdplaat: het roostersysteem meldt de verbintenissen met de planningsgroep aan het studentkeuzesysteem, en dat geeft ze door aan het LMS en het studentvolgsysteem (F4-11 tot en met F4-13). Dat geldt ook voor een groep die niet aan een keuze hangt.
 - De relaties tussen groep en aanbod staan niet op de plaat en dragen `voorstel`; de modelronde loopt in #538.
 
 ## Vragen via een issue per fase

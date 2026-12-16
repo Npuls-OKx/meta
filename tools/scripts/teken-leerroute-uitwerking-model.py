@@ -946,6 +946,15 @@ def regel_ontstaat(blok, uitzonderingen):
     veranderen, met hun relaties; te brede ketens gaan in een kolom."""
     if blok.get("bestaand") and gelaagd(blok):
         return _regel_gelaagd(blok, uitzonderingen)
+    if blok.get("bestaand") and blok.get("rijen"):
+        # zonder lijnen tussen de eerder ontstane objecten: de kolommen alleen als ze minder kruisingen geven
+        gewoon = _regel_herkomst(blok, uitzonderingen)
+        posities = dict(POSITIES)
+        gelaagd_svg = _regel_gelaagd(blok, uitzonderingen)
+        if lijnmaat(gelaagd_svg)[0] < lijnmaat(gewoon)[0]:
+            return gelaagd_svg
+        POSITIES.clear(); POSITIES.update(posities)
+        return gewoon
     if blok.get("bestaand"):
         return _regel_herkomst(blok, uitzonderingen)
     y0 = 10 + (KOP if blok.get("beeld") else 0)
@@ -1636,6 +1645,19 @@ def _baanvolgorde(verzoeken):
     volg = []
     for i in sorted(range(n), key=lambda i: verzoeken[i][1] - verzoeken[i][0]):
         volg = min((volg[:p] + [i] + volg[p:] for p in range(len(volg) + 1)), key=kosten)
+    # daarna twee banen verwisselen of een baan verplaatsen zolang dat kruisingen scheelt
+    beter = True
+    while beter:
+        beter = False
+        huidig = kosten(volg)
+        for p in range(n):
+            for q in range(n):
+                if p == q:
+                    continue
+                proef = volg[:p] + volg[p + 1:]
+                proef.insert(q, volg[p])
+                if kosten(proef) < huidig:
+                    volg, huidig, beter = proef, kosten(proef), True
     return volg
 
 

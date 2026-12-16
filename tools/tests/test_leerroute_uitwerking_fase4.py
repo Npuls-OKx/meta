@@ -227,10 +227,10 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         self.assertTrue(lesgroepen)
         self.assertTrue(all(r.get("toestand") == "geroosterd" for r in lesgroepen))
 
-    def test_be6_given_eerder_ontstaan_in_f4_04_f4_05_f4_08_when_read_then_no_object_stands_loose(self):
+    def test_be6_given_eerder_ontstaan_in_f4_04_f4_05_f4_08_f4_09_when_read_then_no_object_stands_loose(self):
         # given
         t = tabel()
-        for bid in ("F4-04", "F4-05", "F4-08"):
+        for bid in ("F4-04", "F4-05", "F4-08", "F4-09"):
             # when
             los = los_in_eerder_ontstaan([r for r in t["regels"] if r["beeld_id"] == bid])
             # then
@@ -246,14 +246,14 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         # then
         self.assertEqual(los, [("Onderwijsvorm", "Los")])
 
-    def test_be3_given_verdelen_when_read_then_every_stroom_from_f4_09_lies_on_a_line_of_the_hoofdplaat(self):
+    def test_be3_given_verdelen_when_read_then_every_stroom_from_f4_10_lies_on_a_line_of_the_hoofdplaat(self):
         # given
         lijnen = {x["id"]: (x["van"], x["naar"]) for x in
                   json.loads((MAP / "stromen.json").read_text(encoding="utf-8"))["stromen"]}
         # when
         verdeel = [r for r in fase4(tabel()) if r["soort"] == "stroomt" and int(r["beeld_id"][3:]) >= 9]
         # then
-        self.assertEqual(sorted({r["beeld_id"] for r in verdeel}), ["F4-09", "F4-10", "F4-11", "F4-12"])
+        self.assertEqual(sorted({r["beeld_id"] for r in verdeel}), ["F4-10", "F4-11", "F4-12", "F4-13"])
         for r in verdeel:
             self.assertEqual(lijnen.get(r["pijl"]), (r["van"], r["naar"]), r["beeld_id"])
 
@@ -286,7 +286,7 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         ontstaat = [r["beeld_id"] for r in t["regels"] if r["objecttype"] == "Onderwijseenheid aanbod verbintenis"
                     and r["soort"] == "ontstaat" and not r.get("nieuwe_instantie")]
         # then
-        self.assertEqual(ontstaat, ["F4-08"])
+        self.assertEqual(ontstaat, ["F4-09"])
 
     def test_be5_given_fase_4_when_read_then_every_type_exists_on_a_plate_and_no_planninggroep(self):
         # given
@@ -351,18 +351,33 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         # then
         self.assertEqual(mist, [])
 
-    def test_be6_given_f4_08_when_read_then_nothing_floats_on_either_side(self):
-        # given
-        rijen = [r for r in tabel()["regels"] if r["beeld_id"] == "F4-08"]
-        # when
-        los = los_in_eerder_ontstaan(rijen, ("bestaat", "ontstaat", "verandert"))
-        # then
-        self.assertEqual(los, [])
-        self.assertFalse(any(r.get("naast") for r in rijen))
+    def test_be6_given_roosteren_in_f4_08_and_f4_09_when_read_then_nothing_floats_on_either_side(self):
+        for bid in ("F4-08", "F4-09"):
+            # given
+            rijen = [r for r in tabel()["regels"] if r["beeld_id"] == bid]
+            # when
+            los = los_in_eerder_ontstaan(rijen, ("bestaat", "ontstaat", "verandert"))
+            # then
+            self.assertEqual(los, [], bid)
+            self.assertFalse(any(r.get("naast") for r in rijen), bid)
 
-    def test_be6_given_f4_08_when_read_then_each_person_hangs_on_a_verbintenis_and_each_verbintenis_on_its_aanbod(self):
+    def test_be6_given_roosteren_when_split_then_f4_08_holds_the_gelegenheden_and_f4_09_the_verbintenissen(self):
         # given
-        rijen = [r for r in tabel()["regels"] if r["beeld_id"] == "F4-08"]
+        rijen = tabel()["regels"]
+        # when
+        typen = {bid: {r["objecttype"] for r in rijen if r["beeld_id"] == bid} for bid in ("F4-08", "F4-09")}
+        stap = {r["stap"] for r in rijen if r["beeld_id"] in ("F4-08", "F4-09")}
+        # then
+        self.assertEqual(stap, {"Roosteren"})
+        self.assertFalse({t for t in typen["F4-08"] if t.endswith("verbintenis")})
+        self.assertFalse(typen["F4-08"] & {"Student", "Medewerker"})
+        self.assertTrue({"Lesgelegenheid", "Onderwijslocatie", "Lesgroep"} <= typen["F4-08"])
+        self.assertTrue({"Student", "Medewerker", "Leergelegenheid verbintenis"} <= typen["F4-09"])
+        self.assertFalse(typen["F4-09"] & {"Onderwijslocatie", "Onderwijslocatie type", "Planningsgroep"})
+
+    def test_be6_given_f4_09_when_read_then_each_person_hangs_on_a_verbintenis_and_each_verbintenis_on_its_aanbod(self):
+        # given
+        rijen = [r for r in tabel()["regels"] if r["beeld_id"] == "F4-09"]
         relaties = [(x["van"], x["naar"], x.get("instantie"), r["objecttype"], r["instantie"])
                     for r in rijen for x in [r.get("relatie")] + list(r.get("relaties") or []) if x]
         aanbod = {"Onderwijseenheid aanbod", "Leergelegenheid", "Lesgelegenheid"}
@@ -387,8 +402,8 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
 
     def test_be6_given_a_verbintenis_without_aanbod_when_checked_then_it_is_reported(self):
         # given
-        rijen = [r for r in tabel()["regels"] if r["beeld_id"] == "F4-08"]
-        rijen.append({"beeld_id": "F4-08", "soort": "ontstaat", "objecttype": "Leergelegenheid verbintenis", "instantie": "Los"})
+        rijen = [r for r in tabel()["regels"] if r["beeld_id"] == "F4-09"]
+        rijen.append({"beeld_id": "F4-09", "soort": "ontstaat", "objecttype": "Leergelegenheid verbintenis", "instantie": "Los"})
         # when
         los = los_in_eerder_ontstaan(rijen, ("ontstaat",))
         # then
@@ -461,6 +476,24 @@ class LijnenTests(unittest.TestCase):
         # then
         self.assertTrue(beelden)
         self.assertEqual(gedeeld, [])
+
+    def test_c_given_fase_4_when_drawn_then_no_beeld_has_more_than_ten_crossings(self):
+        # given
+        beelden = sorted((MAP / "img/regels").glob("f4-*.svg"))
+        # when
+        druk = {b.name: k for b in beelden if (k := tv.lijnmaat(b.read_text(encoding="utf-8"))[0]) > 10}
+        # then
+        self.assertTrue(beelden)
+        self.assertEqual(druk, {})
+
+    def test_c_given_eleven_crossings_when_measured_then_above_the_limit(self):
+        # given
+        svg = '<path d="M0 20H300" stroke="#444" fill="none"/>' + "".join(
+            f'<path d="M{10 + 20 * i} 0V40" stroke="#444" fill="none"/>' for i in range(11))
+        # when
+        kruisingen, _ = tv.lijnmaat(svg)
+        # then
+        self.assertGreater(kruisingen, 10)
 
     def test_c_given_f4_05_when_drawn_then_specificatie_before_aanbod_before_groep_in_the_width(self):
         # given
