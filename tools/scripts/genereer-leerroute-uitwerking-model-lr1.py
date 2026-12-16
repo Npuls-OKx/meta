@@ -175,7 +175,7 @@ Een **verdieping** (zelfde rol en stap, met "verdieping" op de processtap) zoomt
 
 Koppeling-ID's op hoofdplaat 1.7.2: {mapping}. Een pijl die op de hoofdplaat staat maar geen koppelingspecificatie heeft, staat als "zonder koppelingspecificatie"; een stroom uit het kaderscenario zonder pijl op de hoofdplaat staat als "geen pijl op de hoofdplaat".
 
-De fasenamen zijn de sectiekoppen "Fase 1" tot "Fase 8" van het kaderscenario. Fase 4 volgt de treden uit de sessies van november en december 2026; haar inleiding noemt de naam in het kaderscenario. Het kaderscenario noemt fase 3 in de fasenlijst "Instroom, afstemming en plaatsing" en in de sectiekop "Instroom, intake en plaatsing"; hier geldt de sectiekop.
+De fasenamen zijn de sectiekoppen "Fase 1" tot "Fase 8" van het kaderscenario. Fase 4 draagt de namen van haar treden; haar inleiding noemt de naam in het kaderscenario. Het kaderscenario noemt fase 3 in de fasenlijst "Instroom, afstemming en plaatsing" en in de sectiekop "Instroom, intake en plaatsing"; hier geldt de sectiekop.
 
 Wat hier staat is feedback, geen commitment: het voorbeeld beslist niets over het model. Per objecttype staan in de bijlage twee lege kolommen, "heet bij u" en "hangt bij u onder", voor wie het naast het eigen model legt.
 """

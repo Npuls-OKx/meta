@@ -63,7 +63,9 @@ Hoort bij [de opleiding van Jochem in het informatiemodel](leerroute-uitwerking-
 | 2 | F2-01 | Opleidingsprogramma specificatie | | | | |
 | 2 | F2-01 | Onderwijseenheid specificatie | | | | |
 | 2 | F2-01 | Leeronderdeel specificatie | | | | |
+| 2 | F2-01 | Onderwijsvorm | | | | |
 | 2 | F2-01 | Leeronderdeel specificatie | | | | |
+| 2 | F2-01 | Onderwijsvorm | | | | |
 | 2 | F2-02 | Verzoek tot Aanbod / Intekening op specificatie | | | | |
 | 2 | F2-05 | Medewerker | | | | |
 | 2 | F2-05 | Prognose | | | | |
@@ -93,12 +95,11 @@ Hoort bij [de opleiding van Jochem in het informatiemodel](leerroute-uitwerking-
 | 3 | F3-06 | Opleiding aanbod verbintenis | | | | |
 | 3 | F3-06 | Opleidingsprogramma aanbod verbintenis | | | | |
 | 4 | F4-01 | Leeronderdeel specificatie | | | | |
+| 4 | F4-01 | Toetsonderdeel specificatie | | | | |
 | 4 | F4-01 | Les specificatie | | | | |
 | 4 | F4-01 | Les specificatie | | | | |
-| 4 | F4-01 | Onderwijsvorm | | | | |
 | 4 | F4-04 | Planningsgroep | | | | |
 | 4 | F4-04 | Planningsgroep | | | | |
-| 4 | F4-05 | Onderwijseenheid aanbod verbintenis | | | | |
 | 4 | F4-05 | Leergelegenheid | | | | |
 | 4 | F4-05 | Onderwijslocatie type | | | | |
 | 4 | F4-05 | Leergelegenheid | | | | |
@@ -113,6 +114,7 @@ Hoort bij [de opleiding van Jochem in het informatiemodel](leerroute-uitwerking-
 | 4 | F4-07 | Lesgelegenheid | | | | |
 | 4 | F4-08 | Leergelegenheid | | | | |
 | 4 | F4-08 | Lesgelegenheid | | | | |
+| 4 | F4-08 | Onderwijseenheid aanbod verbintenis | | | | |
 | 4 | F4-08 | Onderwijslocatie | | | | |
 | 4 | F4-08 | Lesgroep | | | | |
 | 4 | F4-08 | Leergelegenheid verbintenis | | | | |

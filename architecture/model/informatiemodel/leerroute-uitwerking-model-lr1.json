@@ -84,7 +84,8 @@
         "Keuzedeel aanbod",
         "Planningsgroep",
         "Plaatsingsgroep",
-        "Medewerker"
+        "Medewerker",
+        "Onderwijsvorm"
       ],
       "uitwisselingen": [
         {
@@ -164,7 +165,7 @@
     {
       "nummer": 4,
       "naam": "Detailleren, plannen en roosteren",
-      "inleiding": "Na fase 3 zijn de studenten geplaatst en ingeschreven. Fase 4 maakt het onderwijs logistiek uitvoerbaar: aan het eind staat alles klaar, is iedereen geroosterd en kan het onderwijs beginnen. Het grofmazig plannen gebeurde in fase 2; hier volgen de andere treden.\n\n| Stap | Systeem | Wat de planning bepaalt | Beelden |\n|---|---|---|---|\n| Detailleren | onderwijscatalogus, LMS | het ontwerp uit fase 1, per leeronderdeel | F4-01, F4-02 |\n| Groepen bijwerken | kernregistratie, planningssysteem | de geplaatste studenten in de groepen uit F2-08 | F4-03, F4-04 |\n| Fijnmazig plannen | planningssysteem | het lokaaltype met zijn capaciteit, het aantal docenten per expertise en het aantal studenten | F4-05, F4-06 |\n| Conceptrooster | roostersysteem | of het in de tijd past, zonder overlap van studenten en docenten | F4-07 |\n| Roosteren | roostersysteem | per lesgroep een lokaal, een tijd, een docent en de studenten | F4-08 |\n| Verdelen | roostersysteem, kernregistratie | wie toegang krijgt tot het LMS, en waarop het studentvolgsysteem resultaten vastlegt | F4-09 tot en met F4-11 |\n\nGroepen bijwerken, fijnmazig plannen en het conceptrooster herhalen zich. Bestaande en doorstromende studenten staan er vroeg in, nieuwe inschrijvingen komen er later bij. Enkele weken voor de start wordt het rooster definitief, en dan volgen roosteren en verdelen. Hoe vaak de cyclus draait, verschilt per instelling. Het kaderscenario noemt deze fase \"Detailleren, roosteren en inschrijven\"; de naam hier volgt de treden uit de sessies van november en december 2026.",
+      "inleiding": "Na fase 3 zijn de studenten geplaatst en ingeschreven. Fase 4 maakt het onderwijs logistiek uitvoerbaar: aan het eind staat alles klaar, is iedereen geroosterd en kan het onderwijs beginnen. Het grofmazig plannen gebeurde in fase 2; hier volgen de andere treden.\n\n| Stap | Systeem | Wat de planning bepaalt | Beelden |\n|---|---|---|---|\n| Detailleren | onderwijscatalogus, LMS | het ontwerp uit fase 1, per leeronderdeel | F4-01, F4-02 |\n| Groepen bijwerken | kernregistratie, planningssysteem | de geplaatste studenten in de groepen uit F2-08 | F4-03, F4-04 |\n| Fijnmazig plannen | planningssysteem | het lokaaltype met zijn capaciteit, het aantal docenten per expertise en het aantal studenten | F4-05, F4-06 |\n| Conceptrooster | roostersysteem | of het in de tijd past, zonder overlap van studenten en docenten | F4-07 |\n| Roosteren | roostersysteem | per lesgroep een lokaal, een tijd, een docent en de studenten | F4-08 |\n| Verdelen | roostersysteem, kernregistratie | wie toegang krijgt tot het LMS, en waarop het studentvolgsysteem resultaten vastlegt | F4-09 tot en met F4-11 |\n\nGroepen bijwerken, fijnmazig plannen en het conceptrooster herhalen zich. Bestaande en doorstromende studenten staan er vroeg in, nieuwe inschrijvingen komen er later bij. Enkele weken voor de start wordt het rooster definitief, en dan volgen roosteren en verdelen. Hoe vaak de cyclus draait, verschilt per instelling. Het kaderscenario noemt deze fase \"Detailleren, roosteren en inschrijven\".",
       "mora_hoofdproces": "Plannen en roosteren",
       "bron": "leerroute-1-regulier.md, Fase 4: onderwijsontwikkelaars werken leeronderdeel- en toetsonderdeel-specificaties fijnmazig uit; OC naar LMS levert die ter inrichting; het Planningssysteem definieert plaatsings- en planningsgroepen, koppelt die in KRS aan Persoon en geeft te roosteren specificaties aan het Roostersysteem; dat maakt leer-, les- en toetsgelegenheden en deelt verwachte deelnemers",
       "stappen": [
@@ -184,8 +185,7 @@
         "Lesgroep",
         "Onderwijslocatie",
         "Onderwijslocatie type",
-        "Expertise of functieprofiel",
-        "Onderwijsvorm"
+        "Expertise of functieprofiel"
       ],
       "uitwisselingen": [
         {
@@ -581,20 +581,8 @@
   "scope_uitzonderingen": [
     {
       "objecttype": "Les specificatie",
-      "motivering": "Besluit modelleur 17 september 2026: de leslaag doet mee; hoofdplaat v1.7 wisselt lesgelegenheden uit van Roostersysteem naar KRS en het kaderscenario roostert tot lesniveau. Ontwerpkeuze 8 wordt na 30 september herzien.",
+      "motivering": "Besluit opdrachtgever, 16 december 2026 (#610): de lesspecificatie valt buiten scope en staat in beeld voor de samenhang. De onderdelen ervan uit de conceptplaat erven het grijs.",
       "conceptplaat": "Les specificatie / toets specificatie"
-    },
-    {
-      "objecttype": "Lesgelegenheid",
-      "motivering": "Zie Les specificatie."
-    },
-    {
-      "objecttype": "Lesgelegenheid verbintenis",
-      "motivering": "Zie Les specificatie."
-    },
-    {
-      "objecttype": "Lesgelegenheid resultaat",
-      "motivering": "Zie Les specificatie."
     },
     {
       "objecttype": "Examenplan",
@@ -2969,7 +2957,7 @@
       "instantie": "BOL voltijd, planbaar: tijdvensters en capaciteit",
       "toestand": "planbaar",
       "bron": "leerroute-1-regulier.md, Fase 2: aangevuld tot planbare specificatie",
-      "zin": "Planbaar is een rijpheidskenmerk van de specificatie, geen apart object. Het programma draagt tijdvensters en capaciteit, de eenheid haar plek in de opleidingsduur. Op het niveau eronder draagt de gewenste leergelegenheid dat kenmerk, en het losse leeronderdeel niet: de catalogus clustert leeronderdelen inhoudelijk tot logistieke eenheden met dezelfde vorm en opbouwende fase, en draagt daarbij de organiseerbaarheidswaarden. Planning clusteert daarna logistiek: kleine lesgroepen bundelen, of leergelegenheden met verschillende inhoud en verschillende studenten gelijktijdig laten plaatsvinden bij dezelfde docent in hetzelfde lokaaltype. Wat planning nodig heeft is de begeleide onderwijstijd, het ruimtetype en de docentexpertise. De studiebelasting en de onbegeleide onderwijstijd horen bij het curriculumontwerp en gaan niet mee in de planopgave."
+      "zin": "Planbaar is een rijpheidskenmerk van de specificatie, geen apart object. Het programma draagt tijdvensters en capaciteit, de eenheid haar plek in de opleidingsduur. Op het niveau eronder draagt de gewenste leergelegenheid dat kenmerk, en het losse leeronderdeel niet: de catalogus clustert leeronderdelen inhoudelijk tot logistieke eenheden met dezelfde vorm en opbouwende fase, en draagt daarbij de organiseerbaarheidswaarden. Planning clusteert daarna logistiek: kleine lesgroepen bundelen, of leergelegenheden met verschillende inhoud en verschillende studenten gelijktijdig laten plaatsvinden bij dezelfde docent in hetzelfde lokaaltype. Wat planning nodig heeft is de begeleide onderwijstijd, het ruimtetype en de docentexpertise. De studiebelasting en de onbegeleide onderwijstijd horen bij het curriculumontwerp en gaan niet mee in de planopgave. Bij elk leeronderdeel beschrijft de catalogus de onderwijsvorm, zoals praktijkles met rollenspel of practicum in de leerapotheek; daaruit volgt later het lokaaltype (F4-05)."
     },
     {
       "beeld_id": "F2-01",
@@ -3013,6 +3001,24 @@
       "beeld": "Onderwijsontwerper maakt de specificatie planbaar",
       "fase": 2,
       "stap": "Specificatie aanvullen tot planbare specificatie",
+      "soort": "ontstaat",
+      "wie": "onderwijsontwerper",
+      "objecttype": "Onderwijsvorm",
+      "instantie": "Praktijkles in een praktijkruimte, met rollenspel",
+      "bron": "informatiemodel.json: Leeronderdeel specificatie beschrijft Onderwijsvorm, en Onderwijsvorm geeft een indicatie voor het gebruik van Onderwijslocatie type; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 1: de onderwijsvorm hoort bij de specificatie in de catalogus, waar de planner haar nodig heeft",
+      "relatie": {
+        "soort": "Association",
+        "van": "Leeronderdeel specificatie",
+        "naar": "Onderwijsvorm",
+        "label": "beschrijft",
+        "instantie": "Baliegesprekken 101: BOT 50 uur, praktijkruimte, docent farmacie"
+      }
+    },
+    {
+      "beeld_id": "F2-01",
+      "beeld": "Onderwijsontwerper maakt de specificatie planbaar",
+      "fase": 2,
+      "stap": "Specificatie aanvullen tot planbare specificatie",
       "soort": "verandert",
       "wie": "onderwijsontwerper",
       "objecttype": "Leeronderdeel specificatie",
@@ -3025,6 +3031,25 @@
         "naar": "Leeronderdeel specificatie",
         "nesting": true
       }
+    },
+    {
+      "beeld_id": "F2-01",
+      "beeld": "Onderwijsontwerper maakt de specificatie planbaar",
+      "fase": 2,
+      "stap": "Specificatie aanvullen tot planbare specificatie",
+      "soort": "ontstaat",
+      "wie": "onderwijsontwerper",
+      "objecttype": "Onderwijsvorm",
+      "instantie": "Practicum in de leerapotheek, aan twaalf werkplekken",
+      "bron": "informatiemodel.json: Leeronderdeel specificatie beschrijft Onderwijsvorm, en Onderwijsvorm geeft een indicatie voor het gebruik van Onderwijslocatie type; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 1: de onderwijsvorm hoort bij de specificatie in de catalogus, waar de planner haar nodig heeft",
+      "relatie": {
+        "soort": "Association",
+        "van": "Leeronderdeel specificatie",
+        "naar": "Onderwijsvorm",
+        "label": "beschrijft",
+        "instantie": "Medicatiebewaking in de leerapotheek: BOT 30 uur, praktijkruimte, docent farmacie"
+      },
+      "nieuwe_instantie": true
     },
     {
       "beeld_id": "F2-02",
@@ -4695,7 +4720,7 @@
         "van": "Student",
         "naar": "Persoon"
       },
-      "zin": "De SLB'er voert de intake uit en plaatst Jochem in een plaatsingsgroep. Een keuzedeelvoorkeur legt zij hier nog niet vast: dat is bij de intake niet gebruikelijk, en de definitieve keuze valt pas minimaal een periode voor de keuzedeelruimte in het programma. De plaatsingsgroep stond al als verwachting in de jaarplanning (F2-08), gevuld met een prognose; nu komen de echte studenten erin. De SLB'er bepaalt bij wie Jochem hoort, de kernregistratie legt de groep vast nadat de intake is afgerond."
+      "zin": "De SLB'er voert de intake uit en plaatst Jochem in een plaatsingsgroep. Een keuzedeelvoorkeur legt zij hier nog niet vast: dat is bij de intake niet gebruikelijk, en de definitieve keuze valt pas minimaal een periode voor de keuzedeelruimte in het programma. De plaatsingsgroep stond al als verwachting in de jaarplanning (F2-08), gevuld met een prognose; nu komen de echte studenten erin. De SLB'er bepaalt bij wie Jochem hoort. De plaatsingsgroep wordt in de kernregistratie gevormd nadat de intake is afgerond, en gaat van daaruit naar het keuzesysteem (F3-08) en naar planning (F4-03)."
     },
     {
       "beeld_id": "F3-05",
@@ -5010,7 +5035,7 @@
         "naar": "Leeruitkomst",
         "instantie": "Voert baliegesprek en triage uit (werkprocesniveau)"
       },
-      "zin": "De onderwijsontwikkelaar werkt het leeronderdeel uit fase 1 fijnmazig uit tot een lessenreeks van zes weken, met de onderwijsvorm erbij en de praktijktoets als richtpunt. Dat gebeurt het hele jaar door en over meerdere jaren, steeds per leeronderdeel. Elk afgerond leeronderdeel gaat naar het LMS (F4-02). Daar werkt de onderwijsontwikkelaar de lessen uit op basis van het ontwerp uit de catalogus: lesspecificaties met leervorm, opdracht en deadline, lesplanning, leermateriaal, toets en toetsmoment. Dat deel staat grijs: het hoort bij de lesspecificatie, die buiten de uitwisseling van OKx valt, en toont de samenhang. Zo ontstaat in het LMS alleen wat de catalogus kent.",
+      "zin": "De onderwijsontwikkelaar werkt het leeronderdeel uit fase 1 fijnmazig uit in de curriculumontwerptool, die het via de onderwijscatalogus publiceert, zoals in F1-13. Het wordt een lessenreeks van zes weken met een formatief toetsonderdeel, en de praktijktoets als richtpunt. Dat gebeurt het hele jaar door en over meerdere jaren, steeds per leeronderdeel. Elk afgerond leeronderdeel gaat naar het LMS (F4-02). Daar werkt de onderwijsontwikkelaar de lessen uit op basis van het ontwerp uit de catalogus: lesspecificaties met leervorm, opdracht en deadline, lesplanning, leermateriaal, toets en toetsmoment. Dat deel staat grijs: het hoort bij de lesspecificatie, die buiten de uitwisseling van OKx valt, en toont de samenhang. Zo ontstaat in het LMS alleen wat de catalogus kent.",
       "toestand": "fijnmazig",
       "verdieping": "wat in het LMS ontstaat, grijs",
       "relaties": [
@@ -5021,6 +5046,26 @@
           "instantie": "Blok B1-K1 Biedt farmaceutische patiëntenzorg"
         }
       ]
+    },
+    {
+      "beeld_id": "F4-01",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "fase": 4,
+      "stap": "Detailleren",
+      "verdieping": "wat in het LMS ontstaat, grijs",
+      "soort": "ontstaat",
+      "wie": "onderwijsontwikkelaar",
+      "objecttype": "Toetsonderdeel specificatie",
+      "instantie": "Formatieve check baliegesprek",
+      "aanname": true,
+      "nieuwe_instantie": true,
+      "bron": "informatiemodel.json: Toetsonderdeel specificatie naar Leeruitkomst; leerroute-1-regulier.md, r955; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 1: het toetsonderdeel ontstaat in de catalogus, bij het fijnmazige leeronderdeel",
+      "relatie": {
+        "soort": "Association",
+        "van": "Toetsonderdeel specificatie",
+        "naar": "Leeruitkomst",
+        "instantie": "Voert baliegesprek en triage uit (werkprocesniveau)"
+      }
     },
     {
       "beeld_id": "F4-01",
@@ -5203,25 +5248,6 @@
       "fase": 4,
       "stap": "Detailleren",
       "verdieping": "wat in het LMS ontstaat, grijs",
-      "soort": "ontstaat",
-      "wie": "onderwijsontwikkelaar",
-      "objecttype": "Onderwijsvorm",
-      "instantie": "Praktijkles in een praktijkruimte, met rollenspel",
-      "bron": "informatiemodel.json: Leeronderdeel specificatie beschrijft Onderwijsvorm; leerroute-1-regulier.md, r1086 tot 1110 (lessenreeks met rollenspel in de simulatieruimte)",
-      "relatie": {
-        "soort": "Association",
-        "van": "Leeronderdeel specificatie",
-        "naar": "Onderwijsvorm",
-        "label": "beschrijft",
-        "instantie": "Baliegesprekken 101, lessenreeks Baliegesprek en triage"
-      }
-    },
-    {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
-      "fase": 4,
-      "stap": "Detailleren",
-      "verdieping": "wat in het LMS ontstaat, grijs",
       "plaat": "onderwijsontwerp",
       "wie": "onderwijsontwikkelaar",
       "aanname": true,
@@ -5269,7 +5295,7 @@
       "objecttype": "Leeronderdeel specificatie",
       "instantie": "Baliegesprekken 101, lessenreeks Baliegesprek en triage",
       "bron": "leerroute-1-regulier.md, Fase 4: OC naar LMS (leeronderdeel-specificaties ter detaillering); besluit opdrachtgever, 16 december 2026 (#610), vraag 2",
-      "zin": "De onderwijscatalogus stuurt elk afgerond leeronderdeel opnieuw naar het LMS, met de specificatieboom eromheen en de formatieve resultaatstructuur. De onderwijsontwikkelaar werkt in het LMS verder op basis van dat ontwerp, zodat alles wat het LMS toont terug te vinden is in de catalogus. Zo kan het beschrijven later van plek wisselen zonder dat er iets los komt te staan.",
+      "zin": "De onderwijscatalogus stuurt elk afgerond leeronderdeel opnieuw naar het LMS, met de onderwijsspecificatiestructuur eromheen en de formatieve resultaatstructuur. De onderwijsontwikkelaar werkt in het LMS verder op basis van dat ontwerp, zodat alles wat het LMS toont terug te vinden is in de catalogus. Zo kan het beschrijven later van plek wisselen zonder dat er iets los komt te staan.",
       "relaties": [
         {
           "soort": "Association",
@@ -5289,9 +5315,8 @@
       "naar": "Leer management systeem (LMS)",
       "pijl": "id-d23841b89bed4935b2aebdeb12ee2acf",
       "objecttype": "Toetsonderdeel specificatie",
-      "instantie": "Formatieve check baliegesprek, les 1",
+      "instantie": "Formatieve check baliegesprek",
       "koppeling": "OC-LMS",
-      "nieuwe_instantie": true,
       "aanname": true,
       "bron": "informatiemodel.json: Toetsonderdeel specificatie naar Leeruitkomst; leerroute-1-regulier.md, r886 (het LMS detailleert de leeronderdeelspecificatie en eventueel de lesspecificaties) en r955",
       "relaties": [
@@ -5463,32 +5488,11 @@
       "fase": 4,
       "stap": "Fijnmazig plannen",
       "soort": "bestaat",
-      "objecttype": "Onderwijseenheid aanbod",
-      "instantie": "B1-K1, leerjaar 1, periode 1 tot 4",
-      "herkomst": "F2-08",
-      "bron": "aanwijzing van de opdrachtgever, 26 november 2026"
-    },
-    {
-      "beeld_id": "F4-05",
-      "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
-      "fase": 4,
-      "stap": "Fijnmazig plannen",
-      "soort": "bestaat",
-      "objecttype": "Plaatsingsgroep",
-      "instantie": "APO26-1A: Jochem en 23 andere studenten geplaatst",
-      "herkomst": "F3-05",
-      "bron": "aanwijzing van de opdrachtgever, 26 november 2026"
-    },
-    {
-      "beeld_id": "F4-05",
-      "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
-      "fase": 4,
-      "stap": "Fijnmazig plannen",
-      "soort": "bestaat",
       "objecttype": "Planningsgroep",
       "instantie": "Baliegesprekken 101-A: APO26-1A, 24 geplaatste studenten, past in de simulatieruimte",
       "herkomst": "F4-04",
-      "bron": "aanwijzing van de opdrachtgever, 26 november 2026"
+      "bron": "aanwijzing van de opdrachtgever, 26 november 2026",
+      "zin": "De planner plant periode 1 fijnmazig in het planningssysteem, over alle opleidingen van de instelling tegelijk. Hij verdeelt de plaatsingsgroepen over planningsgroepen: meerdere plaatsingsgroepen samen in een collegezaal, of een plaatsingsgroep gesplitst voor een praktijkruimte. Uit die planningsgroepen maakt hij meteen de lesgroepen. Wat dat bepaalt, is de capaciteit van het lokaaltype en het aantal docenten per expertise. Het lokaaltype volgt uit de specificatie: die beschrijft de onderwijsvorm, en de onderwijsvorm wijst het lokaaltype aan. Voor de 96 studenten van Apothekersassistent zijn dat vier lesgroepen van 24 in de simulatieruimte en acht van 12 in de leerapotheek, met drie docenten farmacie met baliepraktijk."
     },
     {
       "beeld_id": "F4-05",
@@ -5520,8 +5524,8 @@
       "soort": "bestaat",
       "objecttype": "Onderwijsvorm",
       "instantie": "Praktijkles in een praktijkruimte, met rollenspel",
-      "herkomst": "F4-01",
-      "bron": "informatiemodel.json: Leeronderdeel specificatie beschrijft Onderwijsvorm, en Onderwijsvorm geeft een indicatie voor het gebruik van Onderwijslocatie type",
+      "herkomst": "F2-01",
+      "bron": "informatiemodel.json: Leeronderdeel specificatie beschrijft Onderwijsvorm, en Onderwijsvorm geeft een indicatie voor het gebruik van Onderwijslocatie type; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 1: de onderwijsvorm hoort bij de specificatie in de catalogus, waar de planner haar nodig heeft",
       "relatie": {
         "soort": "Association",
         "van": "Leeronderdeel specificatie",
@@ -5568,26 +5572,19 @@
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
-      "soort": "ontstaat",
-      "wie": "planner",
-      "objecttype": "Onderwijseenheid aanbod verbintenis",
-      "instantie": "Jochem op B1-K1, leerjaar 1",
-      "bron": "aanwijzing van de opdrachtgever, 26 november 2026: de planner zet de studenten van de plaatsingsgroep op de onderwijseenheid, voordat het rooster de verbintenissen op leergelegenheid en les legt",
+      "soort": "bestaat",
+      "objecttype": "Onderwijsvorm",
+      "instantie": "Practicum in de leerapotheek, aan twaalf werkplekken",
+      "herkomst": "F2-01",
+      "bron": "informatiemodel.json: Leeronderdeel specificatie beschrijft Onderwijsvorm, en Onderwijsvorm geeft een indicatie voor het gebruik van Onderwijslocatie type; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 1: de onderwijsvorm hoort bij de specificatie in de catalogus, waar de planner haar nodig heeft",
       "relatie": {
         "soort": "Association",
-        "van": "Onderwijseenheid aanbod",
-        "naar": "Onderwijseenheid aanbod verbintenis",
-        "instantie": "B1-K1, leerjaar 1, periode 1 tot 4"
+        "van": "Leeronderdeel specificatie",
+        "naar": "Onderwijsvorm",
+        "label": "beschrijft",
+        "instantie": "Medicatiebewaking in de leerapotheek: BOT 30 uur, praktijkruimte, docent farmacie"
       },
-      "relaties": [
-        {
-          "soort": "Association",
-          "van": "Plaatsingsgroep",
-          "naar": "Onderwijseenheid aanbod verbintenis",
-          "instantie": "APO26-1A: Jochem en 23 andere studenten geplaatst"
-        }
-      ],
-      "zin": "De planner plant periode 1 fijnmazig in het planningssysteem, over alle opleidingen van de instelling tegelijk. Hij verdeelt de plaatsingsgroepen over planningsgroepen: meerdere plaatsingsgroepen samen in een collegezaal, of een plaatsingsgroep gesplitst voor een praktijkruimte. Uit die planningsgroepen maakt hij meteen de lesgroepen. Wat dat bepaalt, is de capaciteit van het lokaaltype en het aantal docenten per expertise. Het lokaaltype volgt uit de specificatie: die beschrijft de onderwijsvorm, en de onderwijsvorm wijst het lokaaltype aan. Voor de 96 studenten van Apothekersassistent zijn dat vier lesgroepen van 24 in de simulatieruimte en acht van 12 in de leerapotheek, met drie docenten farmacie met baliepraktijk."
+      "nieuwe_instantie": true
     },
     {
       "beeld_id": "F4-05",
@@ -5667,7 +5664,7 @@
         "van": "Onderwijsvorm",
         "naar": "Onderwijslocatie type",
         "label": "Indicatie voor gebruik van",
-        "instantie": "Praktijkles in een praktijkruimte, met rollenspel"
+        "instantie": "Practicum in de leerapotheek, aan twaalf werkplekken"
       }
     },
     {
@@ -5833,7 +5830,7 @@
       "objecttype": "Leergelegenheid",
       "instantie": "Baliegesprekken 101, periode 1: simulatieruimte, docenten farmacie",
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: planning geeft het rooster de leergelegenheden met lokaaltype en docentexpertise, de geplande lesgroepen en de plaatsingsgroep met haar studenten; hoofdplaat 1.7.2 noemt op deze lijn 'Ontsluiten van planningsgroepen'",
-      "zin": "Planning geeft het rooster wat het nodig heeft: per leergelegenheid het lokaaltype met capaciteit en de docentexpertise met het aantal beschikbaar, de geplande lesgroepen met hun grootte, de plaatsingsgroep met haar studenten, en hun verbintenis op de onderwijseenheid."
+      "zin": "Planning geeft het rooster wat het nodig heeft: per leergelegenheid het lokaaltype met capaciteit en de docentexpertise met het aantal beschikbaar, de geplande lesgroepen met hun grootte, en de plaatsingsgroep met haar studenten."
     },
     {
       "beeld_id": "F4-06",
@@ -5974,25 +5971,6 @@
       "naar": "Roostersysteem",
       "pijl": "id-08467fe302794db6b935ff685e83efe0",
       "koppeling": null,
-      "objecttype": "Onderwijseenheid aanbod verbintenis",
-      "instantie": "Jochem op B1-K1, leerjaar 1",
-      "bron": "aanwijzing van de opdrachtgever, 26 november 2026: planning geeft het rooster de leergelegenheden met lokaaltype en docentexpertise, de geplande lesgroepen en de plaatsingsgroep met haar studenten; hoofdplaat 1.7.2 noemt op deze lijn 'Ontsluiten van planningsgroepen'",
-      "relatie": {
-        "soort": "Association",
-        "van": "Plaatsingsgroep",
-        "naar": "Onderwijseenheid aanbod verbintenis"
-      }
-    },
-    {
-      "beeld_id": "F4-06",
-      "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
-      "fase": 4,
-      "stap": "Fijnmazig plannen",
-      "soort": "stroomt",
-      "van": "Planningssysteem",
-      "naar": "Roostersysteem",
-      "pijl": "id-08467fe302794db6b935ff685e83efe0",
-      "koppeling": null,
       "objecttype": "Toetsgelegenheid",
       "instantie": "Praktijktoets baliegesprek (OSCE), einde periode 1",
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: planning geeft het rooster de leergelegenheden met lokaaltype en docentexpertise, de geplande lesgroepen en de plaatsingsgroep met haar studenten; hoofdplaat 1.7.2 noemt op deze lijn 'Ontsluiten van planningsgroepen'"
@@ -6052,7 +6030,7 @@
       "instantie": "Baliegesprekken 101-A: past in het conceptrooster, zonder overlap van studenten of docenten",
       "toestand": "conceptrooster",
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: tussen fijnmazig plannen en roosteren draait de roosterautomaat een conceptrooster over alle opleidingen, met geprognosticeerde studenten en docenten, om te zien of de planning in de tijd rond te krijgen is; het conceptrooster blijft in het roostersysteem (ontwerpkeuze)",
-      "zin": "De roosteraar laat de roosterautomaat de lesgroepen van alle opleidingen in de tijd leggen, met geprognosticeerde studenten en docenten. Zo blijkt of het rond te krijgen is: geen student in twee lessen tegelijk, geen docent op drie plekken. Het conceptrooster blijft in het roostersysteem. Wat niet past, gaat terug naar de planner, die bijstelt, waarna het conceptrooster opnieuw draait. Die terugkoppeling is een ontwerpkeuze van dit voorbeeld: zij is een processtap en krijgt geen eigen uitwisseling."
+      "zin": "De roosteraar laat de roosterautomaat de lesgroepen van alle opleidingen in de tijd leggen, met geprognosticeerde studenten en docenten. Zo blijkt of het rond te krijgen is: geen student in twee lessen tegelijk, geen docent op drie plekken. Het conceptrooster blijft in het roostersysteem. Wat niet past, gaat terug naar de planner, die bijstelt, waarna het conceptrooster opnieuw draait. Die terugkoppeling is een processtap binnen het roostersysteem en de planning."
     },
     {
       "beeld_id": "F4-07",
@@ -6071,6 +6049,28 @@
         "naar": "Lesgelegenheid",
         "instantie": "Baliegesprekken 101, periode 1: simulatieruimte, docenten farmacie"
       }
+    },
+    {
+      "beeld_id": "F4-08",
+      "beeld": "Roosteraar roostert de lesgroep met studenten, lokaal en docent",
+      "fase": 4,
+      "stap": "Roosteren",
+      "soort": "bestaat",
+      "objecttype": "Onderwijseenheid aanbod",
+      "instantie": "B1-K1, leerjaar 1, periode 1 tot 4",
+      "herkomst": "F2-08",
+      "bron": "aanwijzing van de opdrachtgever, 26 november 2026"
+    },
+    {
+      "beeld_id": "F4-08",
+      "beeld": "Roosteraar roostert de lesgroep met studenten, lokaal en docent",
+      "fase": 4,
+      "stap": "Roosteren",
+      "soort": "bestaat",
+      "objecttype": "Plaatsingsgroep",
+      "instantie": "APO26-1A: Jochem en 23 andere studenten geplaatst",
+      "herkomst": "F3-05",
+      "bron": "aanwijzing van de opdrachtgever, 26 november 2026"
     },
     {
       "beeld_id": "F4-08",
@@ -6111,17 +6111,6 @@
       "fase": 4,
       "stap": "Roosteren",
       "soort": "bestaat",
-      "objecttype": "Onderwijseenheid aanbod verbintenis",
-      "instantie": "Jochem op B1-K1, leerjaar 1",
-      "herkomst": "F4-05",
-      "bron": "aanwijzing van de opdrachtgever, 26 november 2026"
-    },
-    {
-      "beeld_id": "F4-08",
-      "beeld": "Roosteraar roostert de lesgroep met studenten, lokaal en docent",
-      "fase": 4,
-      "stap": "Roosteren",
-      "soort": "bestaat",
       "objecttype": "Planningsgroep",
       "instantie": "Medicatiebewaking 1A: APO26-1A, 24 geplaatste studenten, vraagt twee keer twaalf werkplekken",
       "herkomst": "F4-04",
@@ -6149,16 +6138,7 @@
       "instantie": "Baliegesprekken 101, periode 1: geroosterd in vier lesgroepen",
       "toestand": "geroosterd",
       "bron": "scenario-1.1-regulier-happyflow.md, r80: roosteraar roostert alleen periode 1",
-      "zin": "De roosteraar maakt het rooster concreet. De geplande lesgroep krijgt Jochem en de 23 andere studenten van APO26-1A, het lokaaltype wordt lokaal 2.14, de expertise wordt docent 4711, en het tijdvenster wordt maandag 1 september 09:00. Zo gaat het met elke lesgroep, ook die van het practicum: de twee groepen van twaalf krijgen de leerapotheek in lokaal 1.05 op dinsdag. Tijdens het roosteren ontstaan de verbintenissen op leergelegenheid en les: een voor Jochem, die hier voor alle 24 staat, en een voor de docent. Beide hangen via de lesgroep aan de leergelegenheid. Of het programma van Jochem geroosterd is, volgt uit de verbintenissen eronder; de verbintenis op het programma krijgt daarvoor geen eigen stand. Dat is een ontwerpkeuze: zo hoeft de hele boom niet mee te veranderen, en loopt hij niet uit de pas.",
-      "relaties": [
-        {
-          "soort": "Association",
-          "van": "Leergelegenheid",
-          "naar": "Onderwijslocatie",
-          "label": "wordt gegeven op",
-          "instantie": "Lokaal 2.14, simulatieruimte, gebouw C, Campus Zuid (locatie A)"
-        }
-      ]
+      "zin": "De roosteraar maakt het rooster concreet. De geplande lesgroep krijgt Jochem en de 23 andere studenten van APO26-1A, het lokaaltype wordt lokaal 2.14, de expertise wordt docent 4711, en het tijdvenster wordt maandag 1 september 09:00. Zo gaat het met elke lesgroep, ook die van het practicum: de twee groepen van twaalf krijgen de leerapotheek in lokaal 1.05 op dinsdag. Tijdens het roosteren ontstaan de verbintenissen: op de onderwijseenheid, en op leergelegenheid en les, een voor Jochem, die hier voor alle 24 staat, en een voor de docent. Beide hangen via de lesgroep aan de leergelegenheid. De stand van het programma volgt uit de verbintenissen eronder (afgeleid), zodat de hele structuur niet mee hoeft te veranderen. De OSCE aan het eind van periode 1 krijgt haar lokaal en tijd in fase 8, waar de toets wordt geroosterd."
     },
     {
       "beeld_id": "F4-08",
@@ -6199,6 +6179,31 @@
       "stap": "Roosteren",
       "soort": "ontstaat",
       "wie": "roosteraar",
+      "objecttype": "Onderwijseenheid aanbod verbintenis",
+      "instantie": "Jochem op B1-K1, leerjaar 1",
+      "bron": "aanwijzing van de opdrachtgever, 26 november 2026: de verbintenissen ontstaan tijdens het roosteren; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 1",
+      "relatie": {
+        "soort": "Association",
+        "van": "Onderwijseenheid aanbod",
+        "naar": "Onderwijseenheid aanbod verbintenis",
+        "instantie": "B1-K1, leerjaar 1, periode 1 tot 4"
+      },
+      "relaties": [
+        {
+          "soort": "Association",
+          "van": "Plaatsingsgroep",
+          "naar": "Onderwijseenheid aanbod verbintenis",
+          "instantie": "APO26-1A: Jochem en 23 andere studenten geplaatst"
+        }
+      ]
+    },
+    {
+      "beeld_id": "F4-08",
+      "beeld": "Roosteraar roostert de lesgroep met studenten, lokaal en docent",
+      "fase": 4,
+      "stap": "Roosteren",
+      "soort": "ontstaat",
+      "wie": "roosteraar",
       "objecttype": "Onderwijslocatie",
       "instantie": "Lokaal 2.14, simulatieruimte, gebouw C, Campus Zuid (locatie A)",
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: roosteren maakt de geplande lesgroep concreet: het lokaaltype wordt een lokaal, de expertise een docent, het aantal de studenten; tijdens het roosteren ontstaan de verbintenissen tussen personen en aanbod; de locatie volgt het voorstel in OEAPI #635 (campus, gebouw, lokaal)",
@@ -6206,7 +6211,8 @@
         "soort": "Association",
         "van": "Lesgelegenheid",
         "naar": "Onderwijslocatie",
-        "label": "wordt gegeven op"
+        "label": "wordt gegeven op",
+        "instantie": "Les 1, maandag 1 september 09:00, simulatieruimte 2.14"
       },
       "relaties": [
         {
@@ -6728,7 +6734,7 @@
         "van": "Student",
         "naar": "Persoon"
       },
-      "zin": "Het studentvolgsysteem houdt de voortgang bij per verbintenis, en moet daarvoor weten waarop Jochem is ingeschreven: op de opleiding, het programma, de eenheid en de leergelegenheid. Die verbintenissen komen uit de kernregistratie, die er master van is."
+      "zin": "Het studentvolgsysteem houdt de voortgang bij per verbintenis, en moet daarvoor weten waarop Jochem is ingeschreven: op de opleiding, het programma, de eenheid en de leergelegenheid. Die verbintenissen komen uit de kernregistratie, die er master van is. Deze lijn staat als voorstel voor de modelronde (#579, vraag 5)."
     },
     {
       "beeld_id": "F4-11",

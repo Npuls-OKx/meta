@@ -176,6 +176,37 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         self.assertTrue(lesgroepen)
         self.assertTrue(all(r.get("toestand") == "geroosterd" for r in lesgroepen))
 
+    def test_be5_given_fijnmazig_plannen_when_read_then_each_lokaaltype_follows_the_onderwijsvorm_of_its_own_specification(self):
+        # given
+        rijen = [r for r in fase4(tabel()) if r["beeld_id"] == "F4-05"]
+        vormen = {r["instantie"]: r for r in rijen if r["objecttype"] == "Onderwijsvorm"}
+        specificaties = {r["instantie"] for r in rijen if r["objecttype"] == "Leeronderdeel specificatie"}
+        # when
+        lokaaltypen = [r for r in rijen if r["objecttype"] == "Onderwijslocatie type"]
+        # then
+        self.assertEqual(len(lokaaltypen), 2)
+        gebruikt = [r["relatie"]["instantie"] for r in lokaaltypen]
+        self.assertEqual(len(set(gebruikt)), len(lokaaltypen), "elk lokaaltype hangt aan een eigen onderwijsvorm")
+        for lt in lokaaltypen:
+            vorm = vormen[lt["relatie"]["instantie"]]
+            self.assertEqual(vorm["herkomst"], "F2-01")
+            self.assertIn(vorm["relatie"]["instantie"], specificaties)
+        # het practicum in de leerapotheek hoort bij medicatiebewaking, de simulatieruimte bij de baliegesprekken
+        verwacht = {"Simulatieruimte": "Baliegesprekken", "Leerapotheek": "Medicatiebewaking"}
+        for lt in lokaaltypen:
+            sleutel = next(k for k in verwacht if lt["instantie"].startswith(k))
+            self.assertTrue(vormen[lt["relatie"]["instantie"]]["relatie"]["instantie"].startswith(verwacht[sleutel]),
+                            lt["instantie"])
+
+    def test_be2_given_roosteren_when_read_then_the_verbintenis_op_de_eenheid_arises_there(self):
+        # given
+        t = tabel()
+        # when
+        ontstaat = [r["beeld_id"] for r in t["regels"] if r["objecttype"] == "Onderwijseenheid aanbod verbintenis"
+                    and r["soort"] == "ontstaat" and not r.get("nieuwe_instantie")]
+        # then
+        self.assertEqual(ontstaat, ["F4-08"])
+
     def test_be5_given_fase_4_when_read_then_every_type_exists_on_a_plate_and_no_planninggroep(self):
         # given
         t = tabel()
