@@ -5506,7 +5506,7 @@
       "objecttype": "Opleidingsprogramma aanbod",
       "instantie": "Regulier BOL 2026: tot 96 studenten",
       "herkomst": "F2-08",
-      "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen",
+      "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen; voorbeeldpayloads.md, aanbodInstanties[1] (8c494250); leerroute-1-regulier.md, r738 (aanbod is minimaal gepland zodra perioden en capaciteit vastliggen) en r1021 (stadium 2a, nog zonder lokalen en docenten); scenario-1.1-regulier-happyflow.md, blok D (maatvoering uit de review van 29 september 2026)",
       "relatie": {
         "soort": "Association",
         "van": "Opleidingsprogramma specificatie",
