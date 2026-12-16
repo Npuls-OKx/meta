@@ -9,24 +9,14 @@
         "Keuzedeelaanbod plannen op inzetbare capaciteit en prognose",
         "Gepland keuzedeelaanbod terugleveren aan de onderwijscatalogus"
       ],
-      "toelichting": "Het basisvoorbeeld plant een groep op de prognose en heroverweegt die na de keuzes; deze variant legt vooraf twee groepen vast op de inzetbare capaciteit, zoals docenten met de juiste expertise en lokaaltypen. Voor K0037 vervangt F2-C01 het beeld F2-08. Fase 1, 3, 5 en 8 blijven gelijk."
-    },
-    {
-      "nummer": 4,
-      "bron": "instellingspraktijk: capaciteitsgestuurd plannen (#402)",
-      "stappen": [
-        "Keuzedeelgroep met vaste capaciteit aan het roostersysteem geven"
-      ],
-      "voorafgegaan_door": [
-        "F2-C01"
-      ],
-      "toelichting": "Het keuzedeel wordt pas geroosterd na de toewijzing in fase 6; dan ligt ook het weekmoment vast."
+      "toelichting": "Het basisvoorbeeld plant een groep op de prognose en heroverweegt die na de keuzes; deze variant legt vooraf twee groepen vast op de inzetbare capaciteit, zoals docenten met de juiste expertise en lokaaltypen. Voor K0037 vervangt F2-C01 het beeld F2-08. Fase 1, 3, 4, 5 en 8 blijven gelijk."
     },
     {
       "nummer": 6,
       "bron": "instellingspraktijk: capaciteitsgestuurd plannen (#402)",
       "stappen": [
         "Capaciteitsplanning toetsen aan de animo",
+        "Vastgestelde groep aan het roostersysteem geven",
         "Plek kiezen binnen de vastgestelde groep",
         "Toewijzen binnen de capaciteit"
       ],
@@ -41,7 +31,7 @@
         "F6-06",
         "F6-09"
       ],
-      "toelichting": "In deze vorm is de capaciteit vooraf gepland op de meerjarencapaciteitsplanning (F2-C01). De keuze in F6-04 geldt hier als animo, en de animocheck (F6-C01) toetst die capaciteitsplanning. De keuze valt op de onderwijseenheid, net als in de basis. F6-07 neemt de uitkomst van de animocheck mee, en F6-08 geldt ook hier."
+      "toelichting": "In deze vorm liggen de groepen KD-A en KD-B sinds F2-C01 vast op capaciteit. De keuze in F6-04 geldt hier als animo, en de animocheck (F6-C01) toetst de capaciteitsplanning. De groep die blijft, gaat naar het roostersysteem (F6-C02), en de studenten kiezen er een plek in (F6-C03). De keuze valt op de onderwijseenheid, net als in de basis. F6-07 neemt de uitkomst van de animocheck mee, en F6-08 geldt ook hier."
     },
     {
       "nummer": 7,
@@ -196,21 +186,6 @@
       "bron": "instellingspraktijk: capaciteitsgestuurd plannen (#402)"
     },
     {
-      "beeld_id": "F4-C01",
-      "beeld": "Planningssysteem stuurt de keuzedeelgroep met vaste capaciteit naar het roostersysteem",
-      "fase": 4,
-      "stap": "Keuzedeelgroep met vaste capaciteit aan het roostersysteem geven",
-      "soort": "stroomt",
-      "van": "Planningssysteem",
-      "naar": "Roostersysteem",
-      "pijl": "id-08467fe302794db6b935ff685e83efe0",
-      "koppeling": null,
-      "objecttype": "Leergelegenheid",
-      "instantie": "K0037 Farmaceutische Patientenzorg, periode 7, planningsgroep KD-A, 24 plaatsen; het weekmoment volgt bij het roosteren",
-      "bron": "instellingspraktijk: capaciteitsgestuurd plannen (#402)",
-      "zin": "Het keuzedeel wordt pas geroosterd na de toewijzing in fase 6. De planningsgroep en de capaciteit liggen dan vast; het weekmoment volgt bij het roosteren."
-    },
-    {
       "beeld_id": "F6-C01",
       "beeld": "Planner toetst de capaciteitsplanning aan de animo",
       "fase": 6,
@@ -238,6 +213,45 @@
     },
     {
       "beeld_id": "F6-C02",
+      "beeld": "Planningssysteem geeft de vastgestelde groep KD-A aan het roostersysteem",
+      "fase": 6,
+      "stap": "Vastgestelde groep aan het roostersysteem geven",
+      "soort": "stroomt",
+      "van": "Planningssysteem",
+      "naar": "Roostersysteem",
+      "pijl": "id-08467fe302794db6b935ff685e83efe0",
+      "koppeling": null,
+      "bron": "instellingspraktijk: capaciteitsgestuurd plannen (#402); besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: de vaste groepen gaan in fase 6 naar het roostersysteem, en de studenten kiezen erin",
+      "objecttype": "Leergelegenheid",
+      "instantie": "K0037 Farmaceutische Patientenzorg, periode 7, planningsgroep KD-A: 19 aanmeldingen bij de animo tegen een prognose van 30, één groep van 24 blijft",
+      "zin": "In deze vorm liggen de groepen KD-A en KD-B sinds F2-C01 vast op capaciteit. Na de animocheck in F6-C01 blijft KD-A staan, en het planningssysteem geeft die groep met haar capaciteit aan het roostersysteem. Daarna kiezen de studenten er een plek in (F6-C03)."
+    },
+    {
+      "beeld_id": "F6-C02",
+      "beeld": "Planningssysteem geeft de vastgestelde groep KD-A aan het roostersysteem",
+      "fase": 6,
+      "stap": "Vastgestelde groep aan het roostersysteem geven",
+      "soort": "stroomt",
+      "van": "Planningssysteem",
+      "naar": "Roostersysteem",
+      "pijl": "id-08467fe302794db6b935ff685e83efe0",
+      "koppeling": null,
+      "bron": "instellingspraktijk: capaciteitsgestuurd plannen (#402); besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: de vaste groepen gaan in fase 6 naar het roostersysteem, en de studenten kiezen erin",
+      "objecttype": "Planningsgroep",
+      "instantie": "K0037 periode 7, planningsgroep KD-A: maximaal 24 studenten",
+      "relaties": [
+        {
+          "soort": "Association",
+          "van": "Planningsgroep",
+          "naar": "Leergelegenheid",
+          "label": "is gepland op",
+          "voorstel": true,
+          "instantie": "K0037 Farmaceutische Patientenzorg, periode 7, planningsgroep KD-A: 19 aanmeldingen bij de animo tegen een prognose van 30, één groep van 24 blijft"
+        }
+      ]
+    },
+    {
+      "beeld_id": "F6-C03",
       "beeld": "Jochem kiest een plek in de vastgestelde groep",
       "fase": 6,
       "stap": "Plek kiezen binnen de vastgestelde groep",
@@ -257,7 +271,7 @@
       "zin": "Jochem kiest nu een plek in de groep die na de animo is blijven staan. Zijn keuze in F6-04 gaf de animo; zijn verbintenis op de onderwijseenheid krijgt hier de groep KD-A."
     },
     {
-      "beeld_id": "F6-C02",
+      "beeld_id": "F6-C03",
       "beeld": "Jochem kiest een plek in de vastgestelde groep",
       "fase": 6,
       "stap": "Plek kiezen binnen de vastgestelde groep",
@@ -283,7 +297,7 @@
       ]
     },
     {
-      "beeld_id": "F6-C03",
+      "beeld_id": "F6-C04",
       "beeld": "Planner wijst Jochem toe binnen de capaciteit",
       "fase": 6,
       "stap": "Toewijzen binnen de capaciteit",
@@ -303,7 +317,7 @@
       "zin": "De planner wijst Jochem toe binnen de capaciteit. Deze inschrijving op het keuzedeel vervangt die uit F6-09: ook de verbintenis op het keuzedeelaanbod staat daarmee op ingeschreven."
     },
     {
-      "beeld_id": "F6-C03",
+      "beeld_id": "F6-C04",
       "beeld": "Planner wijst Jochem toe binnen de capaciteit",
       "fase": 6,
       "stap": "Toewijzen binnen de capaciteit",

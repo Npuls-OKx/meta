@@ -125,19 +125,6 @@
 <rect x="282" y="522" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
 <g transform="translate(290,526.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
 <text x="310" y="537" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Opleidingsprogramma aanbod</text>
-<text x="286" y="569" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#5b6663" text-anchor="start" font-weight="600">IS-OA-07 specificaties naar het LMS</text>
-<rect x="282" y="577" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
-<g transform="translate(290,581.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
-<text x="310" y="592" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Formatieve resultaat structuur</text>
-<rect x="282" y="604" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
-<g transform="translate(290,608.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
-<text x="310" y="619" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Leeronderdeel specificatie</text>
-<rect x="282" y="631" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
-<g transform="translate(290,635.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
-<text x="310" y="646" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Les specificatie</text>
-<rect x="282" y="658" width="236" height="22" rx="3" fill="#ffffb5" stroke="#a8a85a" stroke-width="1"/>
-<g transform="translate(290,662.0)" fill="none" stroke="#5a5a2a" stroke-width="1.2"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12"/></g>
-<text x="310" y="673" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a5a2a" text-anchor="start">Toetsonderdeel specificatie</text>
 <rect x="536" y="56" width="236" height="46" rx="3" fill="#b5ffff" stroke="#5aa8a8" stroke-width="1"/>
 <g transform="translate(546,65)" fill="none" stroke="#2a5a5a" stroke-width="1.2"><rect x="4" y="2" width="10" height="12"/><rect x="2" y="4" width="4" height="2.5"/><rect x="2" y="8.5" width="4" height="2.5"/></g>
 <text x="568" y="76" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2a5a5a" text-anchor="start" font-weight="600">Planningssysteem</text>

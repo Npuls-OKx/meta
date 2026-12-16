@@ -94,11 +94,11 @@ Hoort bij [de opleiding van Jochem in het informatiemodel](leerroute-uitwerking-
 | 3 | F3-06 | Inschrijving | | | | |
 | 3 | F3-06 | Opleiding aanbod verbintenis | | | | |
 | 3 | F3-06 | Opleidingsprogramma aanbod verbintenis | | | | |
-| 4 | F4-01 | Leeronderdeel specificatie | | | | |
-| 4 | F4-01 | Toetsonderdeel specificatie | | | | |
-| 4 | F4-01 | Les specificatie | | | | |
-| 4 | F4-01 | Les specificatie | | | | |
-| 4 | F4-01 | Toetsgelegenheid | | | | |
+| 4 | F4-02 | Leeronderdeel specificatie | | | | |
+| 4 | F4-02 | Toetsonderdeel specificatie | | | | |
+| 4 | F4-02 | Les specificatie | | | | |
+| 4 | F4-02 | Les specificatie | | | | |
+| 4 | F4-02 | Toetsgelegenheid | | | | |
 | 4 | F4-04 | Planningsgroep | | | | |
 | 4 | F4-04 | Planningsgroep | | | | |
 | 4 | F4-05 | Leergelegenheid | | | | |

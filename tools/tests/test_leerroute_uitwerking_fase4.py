@@ -1,7 +1,8 @@
 """Testgevallen voor fase 4 van de leerroute-uitwerking van Jochem (issue #610).
 
-Drie soorten: de inleiding per fase in de generator, grijs door overerving in de tekenaar,
-en per business-eis (BE-1 tot en met BE-5) een toets op de echte regeltabel.
+Vier soorten: de inleiding per fase in de generator, grijs door overerving in de tekenaar,
+per business-eis (BE-1 tot en met BE-6) een toets op de echte regeltabel, en de lijnen in de
+beelden (herstelronde 2: eigen ankerpunten, de keten in de breedte).
 """
 
 import importlib.util
@@ -46,8 +47,9 @@ def items(lijst):
             yield from items(it.get("kinderen", []))
 
 
-def los_in_eerder_ontstaan(rijen_beeld):
-    """De eerder ontstane objecten (bestaat, zonder naast) zonder relatie naar een ander object in het beeld.
+def los_in_eerder_ontstaan(rijen_beeld, soorten=("bestaat",)):
+    """De objecten van de gegeven soorten (standaard eerder ontstaan, zonder naast) zonder relatie naar een
+    ander object in het beeld.
     Een relatie telt als het andere eind in het beeld staat: op type (of de generalisatie Persoon van een
     student of medewerker) en, als de relatie een instantie noemt, op die instantie."""
     alle = [(r["objecttype"], r["instantie"]) for r in rijen_beeld if r["soort"] != "stroomt"]
@@ -64,7 +66,7 @@ def los_in_eerder_ontstaan(rijen_beeld):
 
     los = []
     for r in rijen_beeld:
-        if r["soort"] != "bestaat" or r.get("naast"):
+        if r["soort"] not in soorten or r.get("naast"):
             continue
         zelf = (r["objecttype"], r["instantie"])
         eigen = any(staat_er(x["naar"] if x["van"] in typen(r["objecttype"]) else x["van"], x.get("instantie"), zelf)
@@ -190,7 +192,7 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         # given
         t = tabel()
         # when
-        herkomst = {r["herkomst"] for r in fase4(t) if r["beeld_id"] == "F4-01" and r["soort"] == "bestaat"}
+        herkomst = {r["herkomst"] for r in fase4(t) if r["beeld_id"] == "F4-02" and r["soort"] == "bestaat"}
         # then
         self.assertTrue(herkomst)
         self.assertTrue(all(h.startswith("F1-") for h in herkomst), herkomst)
@@ -298,6 +300,178 @@ class FaseVierBusinessEisenTests(unittest.TestCase):
         # then
         self.assertEqual(onbekend, set())
         self.assertNotIn("planninggroep", REGELS.read_text(encoding="utf-8").lower())
+
+
+    def test_be2_given_detailleren_when_read_then_f4_01_sends_the_grofmazige_specificaties_before_the_lms_works_them_out(self):
+        # given
+        t = tabel()
+        lijnen = {x["id"]: x for x in json.loads((MAP / "stromen.json").read_text(encoding="utf-8"))["stromen"]
+                  if x["naar"] == "Leer management systeem (LMS)"}
+        # when
+        f401 = [r for r in fase4(t) if r["beeld_id"] == "F4-01"]
+        f402 = [r for r in fase4(t) if r["beeld_id"] == "F4-02"]
+        # then
+        self.assertTrue(f401 and all(r["soort"] == "stroomt" for r in f401))
+        self.assertEqual({lijnen[r["pijl"]]["label"] for r in f401}, {"Onderwijs specificatie"})
+        self.assertTrue(all(r["objecttype"].endswith("specificatie") for r in f401))
+        self.assertIn("grofmazig", " ".join(r["instantie"] for r in f401))
+        self.assertTrue(any(r["soort"] == "verandert" and r.get("wie") == "onderwijsontwikkelaar" for r in f402))
+        self.assertFalse(any(r.get("pijl") == "id-d23841b89bed4935b2aebdeb12ee2acf" for r in fase4(t)))
+
+    def test_be3_given_a_stroom_in_fase_4_when_read_then_every_sent_object_arose_earlier(self):
+        # given
+        regels = tabel()["regels"]
+        # when
+        zonder = []
+        for i, r in enumerate(regels):
+            if r["fase"] == 4 and r["soort"] == "stroomt":
+                if not any(q["soort"] in ("ontstaat", "verandert") and (q["objecttype"], q["instantie"]) == (r["objecttype"], r["instantie"])
+                           for q in regels[:i]):
+                    zonder.append((r["beeld_id"], r["objecttype"], r["instantie"]))
+        # then
+        self.assertEqual(zonder, [])
+
+    def test_be3_given_a_stroom_in_fase_4_when_read_then_every_object_the_label_names_is_sent(self):
+        # given
+        t = tabel()
+        lijnen = {x["id"] + x["van"] + x["naar"]: x["label"].lower()
+                  for x in json.loads((MAP / "stromen.json").read_text(encoding="utf-8"))["stromen"]}
+        # een woord uit het label van de hoofdplaat, en de objecttypen die het noemt
+        noemt = {"plaatsingsgroep": {"Plaatsingsgroep"}, "planningsgroep": {"Planningsgroep"}, "student": {"Student"},
+                 "specificatie": {"Onderwijseenheid specificatie", "Leeronderdeel specificatie", "Toetsonderdeel specificatie"},
+                 "leergelegenheid": {"Leergelegenheid"}, "opleidingsprogramma": {"Opleidingsprogramma aanbod verbintenis"},
+                 "onderwijseenheid verbintenis": {"Onderwijseenheid aanbod verbintenis"}}
+        per_beeld = {}
+        for r in fase4(t):
+            if r["soort"] == "stroomt":
+                per_beeld.setdefault(r["beeld_id"], (lijnen[r["pijl"] + r["van"] + r["naar"]], set()))[1].add(r["objecttype"])
+        # when
+        mist = [(b, woord) for b, (label, typen) in per_beeld.items() for woord, moet in noemt.items()
+                if woord in label and not (typen & moet)]
+        # then
+        self.assertEqual(mist, [])
+
+    def test_be6_given_f4_08_when_read_then_nothing_floats_on_either_side(self):
+        # given
+        rijen = [r for r in tabel()["regels"] if r["beeld_id"] == "F4-08"]
+        # when
+        los = los_in_eerder_ontstaan(rijen, ("bestaat", "ontstaat", "verandert"))
+        # then
+        self.assertEqual(los, [])
+        self.assertFalse(any(r.get("naast") for r in rijen))
+
+    def test_be6_given_f4_08_when_read_then_each_person_hangs_on_a_verbintenis_and_each_verbintenis_on_its_aanbod(self):
+        # given
+        rijen = [r for r in tabel()["regels"] if r["beeld_id"] == "F4-08"]
+        relaties = [(x["van"], x["naar"], x.get("instantie"), r["objecttype"], r["instantie"])
+                    for r in rijen for x in [r.get("relatie")] + list(r.get("relaties") or []) if x]
+        aanbod = {"Onderwijseenheid aanbod", "Leergelegenheid", "Lesgelegenheid"}
+
+        def raakt(rij, andere):
+            # een relatie tussen deze rij en een object van een van de andere typen, op een van beide rijen
+            zelf = (rij["objecttype"], rij["instantie"])
+            for van, naar, inst, t_rij, i_rij in relaties:
+                eind = {van, naar}
+                if (t_rij, i_rij) == zelf and eind & andere:
+                    return True
+                if rij["objecttype"] in eind and inst in (None, rij["instantie"]) and t_rij in andere:
+                    return True
+            return False
+        # when
+        personen = [r["instantie"] for r in rijen if r["objecttype"] in ("Student", "Medewerker")
+                    and not raakt(r, {t for t in cv_types() if t.endswith("verbintenis")})]
+        verbintenissen = [r["instantie"] for r in rijen if r["objecttype"].endswith("verbintenis") and not raakt(r, aanbod)]
+        # then
+        self.assertEqual(personen, [])
+        self.assertEqual(verbintenissen, [])
+
+    def test_be6_given_a_verbintenis_without_aanbod_when_checked_then_it_is_reported(self):
+        # given
+        rijen = [r for r in tabel()["regels"] if r["beeld_id"] == "F4-08"]
+        rijen.append({"beeld_id": "F4-08", "soort": "ontstaat", "objecttype": "Leergelegenheid verbintenis", "instantie": "Los"})
+        # when
+        los = los_in_eerder_ontstaan(rijen, ("ontstaat",))
+        # then
+        self.assertEqual(los, [("Leergelegenheid verbintenis", "Los")])
+
+
+def cv_types():
+    return {o["naam"] for o in json.loads(MODEL.read_text(encoding="utf-8"))["objecttypen"]}
+
+
+class VariantenFaseVierTests(unittest.TestCase):
+    """Besluit A en B van de opdrachtgever, 16 december 2026 (#610)."""
+
+    def variant(self, vorm):
+        return json.loads((MAP / f"leerroute-uitwerking-model-lr1-{vorm}.json").read_text(encoding="utf-8"))
+
+    def test_be2_given_variant_catalogus_when_read_then_the_catalogus_sends_the_fijnmazige_ontwerp_on_its_own_line(self):
+        # given
+        v = self.variant("catalogus")
+        # when
+        stroom = [r for r in v["regels"] if r["soort"] == "stroomt"]
+        fase = v["fasen"][0]
+        # then
+        self.assertEqual({r["pijl"] for r in stroom}, {"id-d23841b89bed4935b2aebdeb12ee2acf"})
+        self.assertEqual({(r["van"], r["naar"]) for r in stroom}, {("Onderwijscatalogus", "Leer management systeem (LMS)")})
+        self.assertEqual(fase["vervangt"], ["F4-01", "F4-02"])
+        self.assertTrue(any(r["soort"] == "verandert" and r["beeld_id"] == "F4-D01" for r in v["regels"]))
+
+    def test_be2_given_variant_capaciteitsgestuurd_when_read_then_the_group_goes_to_rooster_in_fase_6_before_the_choice(self):
+        # given
+        v = self.variant("capaciteitsgestuurd")
+        # when
+        ids = [r["beeld_id"] for r in v["regels"]]
+        naar_rooster = [r for r in v["regels"] if r.get("naar") == "Roostersysteem"]
+        tekst = json.dumps(v, ensure_ascii=False)
+        # then
+        self.assertFalse(any(i.startswith("F4-") for i in ids))
+        self.assertEqual({r["beeld_id"] for r in naar_rooster}, {"F6-C02"})
+        self.assertLess(ids.index("F6-C02"), ids.index("F6-C03"))
+        self.assertNotIn("pas geroosterd na de toewijzing", tekst)
+        self.assertNotIn(4, [f["nummer"] for f in v["fasen"]])
+
+
+class LijnenTests(unittest.TestCase):
+    """C: geen twee lijnen delen een ankerpunt, en de keten staat in de breedte op volgorde."""
+
+    def test_c_given_two_lines_with_one_endpoint_when_measured_then_a_shared_anchor(self):
+        # given
+        svg = ('<path d="M0 0H50V40H100" stroke="#444" fill="none"/>'
+               '<path d="M0 0H60V-40H100" stroke="#444" fill="none"/>')
+        # when
+        _, gedeeld = tv.lijnmaat(svg)
+        # then
+        self.assertEqual(gedeeld, 2)
+
+    def test_c_given_a_horizontal_through_a_vertical_when_measured_then_one_crossing(self):
+        # given
+        svg = ('<path d="M0 20H100" stroke="#444" fill="none"/>'
+               '<path d="M50 0V40" stroke="#444" fill="none"/>')
+        # when
+        kruisingen, _ = tv.lijnmaat(svg)
+        # then
+        self.assertEqual(kruisingen, 1)
+
+    def test_c_given_every_beeld_when_drawn_then_no_two_lines_share_an_anchor(self):
+        # given
+        beelden = sorted((MAP / "img/regels").glob("*.svg"))
+        # when
+        gedeeld = [b.name for b in beelden if tv.lijnmaat(b.read_text(encoding="utf-8"))[1]]
+        # then
+        self.assertTrue(beelden)
+        self.assertEqual(gedeeld, [])
+
+    def test_c_given_f4_05_when_drawn_then_specificatie_before_aanbod_before_groep_in_the_width(self):
+        # given
+        blok = next(b for b in tv.groepeer(tabel()) if b.get("beeld_id") == "F4-05")
+        uitz = {u["objecttype"] for u in tabel().get("scope_uitzonderingen", [])}
+        # when
+        tv.regel_ontstaat(blok, uitz)
+        x = lambda t: min(p[0] for (typ, _), p in tv.POSITIES.items() if typ == t)
+        # then
+        self.assertLess(x("Onderwijseenheid specificatie"), x("Onderwijseenheid aanbod"))
+        self.assertLess(x("Onderwijseenheid aanbod"), x("Plaatsingsgroep"))
 
 
 if __name__ == "__main__":

@@ -49,10 +49,12 @@ BLIJVEND = {
 # Een map die nog opgeruimd moet worden: het issue dat dat doet, en hoeveel bestanden er nu los
 # staan. Dat tweede getal houdt de map tegen om erger te worden terwijl zij wacht.
 WACHT = {
-    # Vijftien: dertien sinds PR 539 de capaciteitsgestuurde variant-regeltabel naast de
-    # basis zette, en twee erbij doordat het informatiemodel als 0.3.0 is uitgebracht. De
-    # zes platen en de regeltabellen verhuizen samen met #542 naar bron en gegenereerd.
-    "architecture/model/informatiemodel": (542, 15),
+    # Zestien: dertien sinds PR 539 de capaciteitsgestuurde variant-regeltabel naast de
+    # basis zette, twee erbij doordat het informatiemodel als 0.3.0 is uitgebracht, en een
+    # erbij voor de variant catalogus (#610); een variant moet naast de basis staan, want
+    # leerroute-uitwerking-model-varianten.py zoekt haar daar. De zes platen en de
+    # regeltabellen verhuizen samen met #542 naar bron en gegenereerd.
+    "architecture/model/informatiemodel": (542, 16),
     "architecture/docs/specificatie/begrippen": (543, 3),
     "project": (543, 1),
     "project/img/visueel": (543, 17),

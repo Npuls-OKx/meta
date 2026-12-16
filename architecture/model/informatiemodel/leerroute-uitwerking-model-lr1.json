@@ -4979,39 +4979,40 @@
     },
     {
       "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld": "Onderwijscatalogus stuurt de grofmazige specificaties naar het LMS",
       "fase": 4,
       "stap": "Detailleren",
-      "verdieping": "wat in het LMS ontstaat, grijs",
-      "soort": "bestaat",
-      "objecttype": "Leeruitkomst",
-      "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)",
-      "herkomst": "F1-05",
-      "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen"
-    },
-    {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
-      "fase": 4,
-      "stap": "Detailleren",
-      "verdieping": "wat in het LMS ontstaat, grijs",
-      "soort": "bestaat",
+      "soort": "stroomt",
+      "van": "Onderwijscatalogus",
+      "naar": "Leer management systeem (LMS)",
+      "pijl": "id-e2755a76b8244373bd7e8da4ccb7c3f6",
+      "koppeling": "OC-LMS",
       "objecttype": "Onderwijseenheid specificatie",
       "instantie": "Blok B1-K1 Biedt farmaceutische patiëntenzorg",
-      "herkomst": "F1-07",
-      "bron": "#503: de specificatiestructuur uit fase 1 is de invoer van het fijnmazig uitwerken; besluit opdrachtgever, 16 december 2026 (#610)"
+      "bron": "leerroute-1-regulier.md, Fase 4: OC naar LMS (leeronderdeel-specificaties ter detaillering); besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
+      "zin": "De onderwijscatalogus stuurt de grofmazige specificaties uit fase 1 naar het LMS: de onderwijseenheid met haar leeronderdeel en het toetsonderdeel. Daarmee begint de onderwijsontwikkelaar in het LMS bij het ontwerp dat de catalogus kent.",
+      "relaties": [
+        {
+          "soort": "Association",
+          "van": "Onderwijseenheid specificatie",
+          "naar": "Leeruitkomst",
+          "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)"
+        }
+      ]
     },
     {
       "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld": "Onderwijscatalogus stuurt de grofmazige specificaties naar het LMS",
       "fase": 4,
       "stap": "Detailleren",
-      "verdieping": "wat in het LMS ontstaat, grijs",
-      "soort": "bestaat",
+      "soort": "stroomt",
+      "van": "Onderwijscatalogus",
+      "naar": "Leer management systeem (LMS)",
+      "pijl": "id-e2755a76b8244373bd7e8da4ccb7c3f6",
+      "koppeling": "OC-LMS",
       "objecttype": "Leeronderdeel specificatie",
       "instantie": "Baliegesprekken 101: simulatie in de leerapotheek, theorie ondersteunend, grofmazig",
-      "herkomst": "F1-07",
-      "bron": "#503: de specificatiestructuur uit fase 1 is de invoer van het fijnmazig uitwerken; besluit opdrachtgever, 16 december 2026 (#610)",
+      "bron": "leerroute-1-regulier.md, Fase 4: OC naar LMS (leeronderdeel-specificaties ter detaillering); besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Aggregation",
         "van": "Onderwijseenheid specificatie",
@@ -5029,15 +5030,17 @@
     },
     {
       "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld": "Onderwijscatalogus stuurt de grofmazige specificaties naar het LMS",
       "fase": 4,
       "stap": "Detailleren",
-      "verdieping": "wat in het LMS ontstaat, grijs",
-      "soort": "bestaat",
+      "soort": "stroomt",
+      "van": "Onderwijscatalogus",
+      "naar": "Leer management systeem (LMS)",
+      "pijl": "id-e2755a76b8244373bd7e8da4ccb7c3f6",
+      "koppeling": "OC-LMS",
       "objecttype": "Toetsonderdeel specificatie",
       "instantie": "Praktijktoets baliegesprek (OSCE), summatief: schaal 1,0 tot 10,0 met een decimaal, afname in de simulatieapotheek, 30 minuten, geen hulpmiddelen, twee pogingen",
-      "herkomst": "F1-09",
-      "bron": "#503: de specificatiestructuur uit fase 1 is de invoer van het fijnmazig uitwerken; besluit opdrachtgever, 16 december 2026 (#610)",
+      "bron": "leerroute-1-regulier.md, Fase 4: OC naar LMS (leeronderdeel-specificaties ter detaillering); besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relaties": [
         {
           "soort": "Association",
@@ -5048,22 +5051,92 @@
       ]
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
+      "fase": 4,
+      "stap": "Detailleren",
+      "verdieping": "wat in het LMS ontstaat, grijs",
+      "soort": "bestaat",
+      "objecttype": "Leeruitkomst",
+      "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)",
+      "herkomst": "F1-05",
+      "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit"
+    },
+    {
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
+      "fase": 4,
+      "stap": "Detailleren",
+      "verdieping": "wat in het LMS ontstaat, grijs",
+      "soort": "bestaat",
+      "objecttype": "Onderwijseenheid specificatie",
+      "instantie": "Blok B1-K1 Biedt farmaceutische patiëntenzorg",
+      "herkomst": "F1-07",
+      "bron": "#503: de specificatiestructuur uit fase 1 is de invoer van het fijnmazig uitwerken; besluit opdrachtgever, 16 december 2026 (#610); besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit"
+    },
+    {
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
+      "fase": 4,
+      "stap": "Detailleren",
+      "verdieping": "wat in het LMS ontstaat, grijs",
+      "soort": "bestaat",
+      "objecttype": "Leeronderdeel specificatie",
+      "instantie": "Baliegesprekken 101: simulatie in de leerapotheek, theorie ondersteunend, grofmazig",
+      "herkomst": "F1-07",
+      "bron": "#503: de specificatiestructuur uit fase 1 is de invoer van het fijnmazig uitwerken; besluit opdrachtgever, 16 december 2026 (#610); besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
+      "relatie": {
+        "soort": "Aggregation",
+        "van": "Onderwijseenheid specificatie",
+        "naar": "Leeronderdeel specificatie",
+        "nesting": true
+      },
+      "relaties": [
+        {
+          "soort": "Association",
+          "van": "Leeronderdeel specificatie",
+          "naar": "Leeruitkomst",
+          "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)"
+        }
+      ]
+    },
+    {
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
+      "fase": 4,
+      "stap": "Detailleren",
+      "verdieping": "wat in het LMS ontstaat, grijs",
+      "soort": "bestaat",
+      "objecttype": "Toetsonderdeel specificatie",
+      "instantie": "Praktijktoets baliegesprek (OSCE), summatief: schaal 1,0 tot 10,0 met een decimaal, afname in de simulatieapotheek, 30 minuten, geen hulpmiddelen, twee pogingen",
+      "herkomst": "F1-09",
+      "bron": "#503: de specificatiestructuur uit fase 1 is de invoer van het fijnmazig uitwerken; besluit opdrachtgever, 16 december 2026 (#610); besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
+      "relaties": [
+        {
+          "soort": "Association",
+          "van": "Toetsonderdeel specificatie",
+          "naar": "Leeruitkomst",
+          "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)"
+        }
+      ]
+    },
+    {
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "soort": "verandert",
       "wie": "onderwijsontwikkelaar",
       "objecttype": "Leeronderdeel specificatie",
       "instantie": "Baliegesprekken 101, lessenreeks Baliegesprek en triage",
-      "bron": "leerroute-1-regulier.md, r1086 tot 1110: lessenreeks 6 weken x 1 dagdeel; #503: de specificatiestructuur uit fase 1 is de invoer van het fijnmazig uitwerken; besluit opdrachtgever, 16 december 2026 (#610)",
+      "bron": "leerroute-1-regulier.md, r1086 tot 1110: lessenreeks 6 weken x 1 dagdeel; #503: de specificatiestructuur uit fase 1 is de invoer van het fijnmazig uitwerken; besluit opdrachtgever, 16 december 2026 (#610); besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Association",
         "van": "Leeronderdeel specificatie",
         "naar": "Leeruitkomst",
         "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)"
       },
-      "zin": "De onderwijsontwikkelaar werkt het leeronderdeel uit fase 1 fijnmazig uit in de curriculumontwerptool, die het via de onderwijscatalogus publiceert, zoals in F1-13. Het wordt een lessenreeks van zes weken met een formatief toetsonderdeel, en de praktijktoets als richtpunt. Dat gebeurt het hele jaar door en over meerdere jaren, steeds per leeronderdeel. Elk afgerond leeronderdeel gaat naar het LMS (F4-02). Daar werkt de onderwijsontwikkelaar de lessen uit op basis van het ontwerp uit de catalogus: lesspecificaties met leervorm, opdracht en deadline, lesplanning, leermateriaal, toets en toetsmoment. Dat deel staat grijs: het hoort bij de lesspecificatie, die buiten de uitwisseling van OKx valt, en toont de samenhang. Zo ontstaat in het LMS alleen wat de catalogus kent. Het toetsmoment aan het eind van les 1 hoort bij het formatieve toetsonderdeel, en leidt via de lesplanning tot een toetsgelegenheid. Ook die blijft in het LMS en staat grijs.",
+      "zin": "De onderwijsontwikkelaar werkt het leeronderdeel uit F4-01 fijnmazig uit in het LMS, en het LMS legt het vast. Het wordt een lessenreeks van zes weken met een formatief toetsonderdeel, en de praktijktoets als richtpunt. Dat gebeurt het hele jaar door en over meerdere jaren, steeds per leeronderdeel. In het LMS ontstaan ook de lessen: lesspecificaties met leervorm, opdracht en deadline, lesplanning, leermateriaal, toets en toetsmoment. Dat deel staat grijs: het hoort bij de lesspecificatie, die buiten de uitwisseling van OKx valt, en toont de samenhang. Het toetsmoment aan het eind van les 1 hoort bij het formatieve toetsonderdeel, en leidt via de lesplanning tot een toetsgelegenheid. Ook die blijft in het LMS en staat grijs. Legt een instelling het fijnmazige ontwerp in de catalogus vast, dan volgt zij de variant catalogus.",
       "toestand": "fijnmazig",
       "verdieping": "wat in het LMS ontstaat, grijs",
       "relaties": [
@@ -5076,8 +5149,8 @@
       ]
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "verdieping": "wat in het LMS ontstaat, grijs",
@@ -5087,7 +5160,7 @@
       "instantie": "Formatieve check baliegesprek",
       "aanname": true,
       "nieuwe_instantie": true,
-      "bron": "informatiemodel.json: Toetsonderdeel specificatie naar Leeruitkomst; leerroute-1-regulier.md, r955; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 1: het toetsonderdeel ontstaat in de catalogus, bij het fijnmazige leeronderdeel",
+      "bron": "informatiemodel.json: Toetsonderdeel specificatie naar Leeruitkomst; leerroute-1-regulier.md, r955; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 1: het toetsonderdeel ontstaat in de catalogus, bij het fijnmazige leeronderdeel; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Association",
         "van": "Toetsonderdeel specificatie",
@@ -5096,15 +5169,15 @@
       }
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "soort": "ontstaat",
       "wie": "onderwijsontwikkelaar",
       "objecttype": "Les specificatie",
       "instantie": "Les 1 Introductie WHAM-vragen en triage",
-      "bron": "leerroute-1-regulier.md, r1094 tot 1100: lesspecificatie les 1",
+      "bron": "leerroute-1-regulier.md, r1094 tot 1100: lesspecificatie les 1; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Aggregation",
         "van": "Leeronderdeel specificatie",
@@ -5123,8 +5196,8 @@
       "eindpunt": "de lesspecificatie blijft in het LMS, waar zij op basis van het ontwerp uit de catalogus ontstaat; zij valt buiten de uitwisseling"
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "verdieping": "wat in het LMS ontstaat, grijs",
@@ -5134,7 +5207,7 @@
       "soort": "ontstaat",
       "objecttype": "(Didactische) Leervorm",
       "instantie": "Instructie, daarna rollenspel in tweetallen",
-      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar (Didactische) Leervorm; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope",
+      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar (Didactische) Leervorm; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Aggregation",
         "van": "Les specificatie / toets specificatie",
@@ -5143,8 +5216,8 @@
       }
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "verdieping": "wat in het LMS ontstaat, grijs",
@@ -5154,7 +5227,7 @@
       "soort": "ontstaat",
       "objecttype": "Leeropdracht",
       "instantie": "Vijf baliegesprekken opnemen, inleveren vrijdag week 1",
-      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar Leeropdracht; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope",
+      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar Leeropdracht; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Aggregation",
         "van": "Les specificatie / toets specificatie",
@@ -5163,8 +5236,8 @@
       }
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "verdieping": "wat in het LMS ontstaat, grijs",
@@ -5174,7 +5247,7 @@
       "soort": "ontstaat",
       "objecttype": "Lesplanning",
       "instantie": "Week 1, maandag, 90 minuten in de simulatieruimte",
-      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar Lesplanning; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope",
+      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar Lesplanning; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Aggregation",
         "van": "Les specificatie / toets specificatie",
@@ -5183,8 +5256,8 @@
       }
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "verdieping": "wat in het LMS ontstaat, grijs",
@@ -5194,7 +5267,7 @@
       "soort": "ontstaat",
       "objecttype": "Leermiddelgroep",
       "instantie": "Rolkaarten balie, casusboek WHAM-vragen",
-      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar Leermiddelgroep; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope",
+      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar Leermiddelgroep; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Aggregation",
         "van": "Les specificatie / toets specificatie",
@@ -5203,8 +5276,8 @@
       }
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "verdieping": "wat in het LMS ontstaat, grijs",
@@ -5214,7 +5287,7 @@
       "soort": "ontstaat",
       "objecttype": "Toetsvorm",
       "instantie": "Formatieve check: observatie met rubric",
-      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar Toetsvorm; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope",
+      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar Toetsvorm; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Aggregation",
         "van": "Les specificatie / toets specificatie",
@@ -5223,8 +5296,8 @@
       }
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "verdieping": "wat in het LMS ontstaat, grijs",
@@ -5234,7 +5307,7 @@
       "soort": "ontstaat",
       "objecttype": "Toetsinstrument",
       "instantie": "Observatieformulier WHAM-vragen",
-      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar Toetsinstrument; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope",
+      "bron": "conceptplaat-onderwijsontwerp.json: Les specificatie / toets specificatie naar Toetsinstrument; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Aggregation",
         "van": "Les specificatie / toets specificatie",
@@ -5243,15 +5316,15 @@
       }
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "soort": "ontstaat",
       "wie": "onderwijsontwikkelaar",
       "objecttype": "Les specificatie",
       "instantie": "Les 2 Baliegesprek oefenen met rollenspel",
-      "bron": "leerroute-1-regulier.md, r626 (Leeronderdeel-specificatie 0..* Lesspecificatie) en r604 (de lesspecificatie is het kleinste geplande leermoment binnen een leeronderdeel); de les blijft buiten de uitwisseling, ontwerpkeuze 8",
+      "bron": "leerroute-1-regulier.md, r626 (Leeronderdeel-specificatie 0..* Lesspecificatie) en r604 (de lesspecificatie is het kleinste geplande leermoment binnen een leeronderdeel); de les blijft buiten de uitwisseling, ontwerpkeuze 8; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Aggregation",
         "van": "Leeronderdeel specificatie",
@@ -5271,8 +5344,8 @@
       "eindpunt": "de lesspecificatie blijft in het LMS, waar zij op basis van het ontwerp uit de catalogus ontstaat; zij valt buiten de uitwisseling"
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "verdieping": "wat in het LMS ontstaat, grijs",
@@ -5282,7 +5355,7 @@
       "soort": "ontstaat",
       "objecttype": "Toets",
       "instantie": "Formatieve check baliegesprek: observatie in les 1, feedback binnen een week",
-      "bron": "conceptplaat-onderwijsontwerp.json: Toets naar Toetsinstrument; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope",
+      "bron": "conceptplaat-onderwijsontwerp.json: Toets naar Toetsinstrument; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Association",
         "van": "Toets",
@@ -5291,8 +5364,8 @@
       }
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "verdieping": "wat in het LMS ontstaat, grijs",
@@ -5302,7 +5375,7 @@
       "soort": "ontstaat",
       "objecttype": "Toetsmoment",
       "instantie": "Les 1, de laatste twintig minuten",
-      "bron": "conceptplaat-onderwijsontwerp.json: Toetsinstrument naar Toetsmoment; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope",
+      "bron": "conceptplaat-onderwijsontwerp.json: Toetsinstrument naar Toetsmoment; besluit opdrachtgever, 16 december 2026 (#610): de onderwijsontwikkelaar werkt in het LMS op basis van het ontwerp uit de catalogus; wat daar ontstaat, staat grijs als buiten scope; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Association",
         "van": "Toetsinstrument",
@@ -5321,8 +5394,8 @@
       ]
     },
     {
-      "beeld_id": "F4-01",
-      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit",
+      "beeld_id": "F4-02",
+      "beeld": "Onderwijsontwikkelaar werkt het leeronderdeel fijnmazig uit in het LMS",
       "fase": 4,
       "stap": "Detailleren",
       "verdieping": "wat in het LMS ontstaat, grijs",
@@ -5333,7 +5406,7 @@
       "nieuwe_instantie": true,
       "aanname": true,
       "buiten_scope": "de toetsgelegenheid bij een les ontstaat in het LMS en blijft daar",
-      "bron": "informatiemodel.json: Toetsonderdeel specificatie naar Toetsgelegenheid; feedback opdrachtgever op #631, 16 december 2026: het toetsmoment leidt via de lesplanning tot een toetsgelegenheid, die binnen het LMS blijft",
+      "bron": "informatiemodel.json: Toetsonderdeel specificatie naar Toetsgelegenheid; feedback opdrachtgever op #631, 16 december 2026: het toetsmoment leidt via de lesplanning tot een toetsgelegenheid, die binnen het LMS blijft; besluit opdrachtgever, 16 december 2026 (#610), herstelronde 2: eerst gaan de grofmazige specificaties naar het LMS, daarna werkt de onderwijsontwikkelaar ze daar fijnmazig uit",
       "relatie": {
         "soort": "Association",
         "van": "Toetsonderdeel specificatie",
@@ -5360,68 +5433,6 @@
       ]
     },
     {
-      "beeld_id": "F4-02",
-      "beeld": "Onderwijscatalogus stuurt de detailspecificaties naar het LMS",
-      "fase": 4,
-      "stap": "Detailleren",
-      "soort": "stroomt",
-      "van": "Onderwijscatalogus",
-      "naar": "Leer management systeem (LMS)",
-      "pijl": "id-d23841b89bed4935b2aebdeb12ee2acf",
-      "koppeling": "OC-LMS",
-      "objecttype": "Leeronderdeel specificatie",
-      "instantie": "Baliegesprekken 101, lessenreeks Baliegesprek en triage",
-      "bron": "leerroute-1-regulier.md, Fase 4: OC naar LMS (leeronderdeel-specificaties ter detaillering); besluit opdrachtgever, 16 december 2026 (#610), vraag 2",
-      "zin": "De onderwijscatalogus stuurt elk afgerond leeronderdeel opnieuw naar het LMS, met de onderwijsspecificatiestructuur eromheen en de formatieve resultaatstructuur. De onderwijsontwikkelaar werkt in het LMS verder op basis van dat ontwerp, zodat alles wat het LMS toont terug te vinden is in de catalogus. Zo kan het beschrijven later van plek wisselen zonder dat er iets los komt te staan.",
-      "relaties": [
-        {
-          "soort": "Association",
-          "van": "Leeronderdeel specificatie",
-          "naar": "Leeruitkomst",
-          "instantie": "Voert baliegesprek en triage uit (werkprocesniveau)"
-        }
-      ]
-    },
-    {
-      "beeld_id": "F4-02",
-      "beeld": "Onderwijscatalogus stuurt de detailspecificaties naar het LMS",
-      "fase": 4,
-      "stap": "Detailleren",
-      "soort": "stroomt",
-      "van": "Onderwijscatalogus",
-      "naar": "Leer management systeem (LMS)",
-      "pijl": "id-d23841b89bed4935b2aebdeb12ee2acf",
-      "objecttype": "Toetsonderdeel specificatie",
-      "instantie": "Formatieve check baliegesprek",
-      "koppeling": "OC-LMS",
-      "aanname": true,
-      "bron": "informatiemodel.json: Toetsonderdeel specificatie naar Leeruitkomst; leerroute-1-regulier.md, r886 (het LMS detailleert de leeronderdeelspecificatie en eventueel de lesspecificaties) en r955",
-      "relaties": [
-        {
-          "soort": "Association",
-          "van": "Toetsonderdeel specificatie",
-          "naar": "Leeruitkomst",
-          "instantie": "Voert baliegesprek en triage uit (werkprocesniveau)"
-        }
-      ]
-    },
-    {
-      "beeld_id": "F4-02",
-      "beeld": "Onderwijscatalogus stuurt de detailspecificaties naar het LMS",
-      "fase": 4,
-      "stap": "Detailleren",
-      "soort": "stroomt",
-      "van": "Onderwijscatalogus",
-      "naar": "Leer management systeem (LMS)",
-      "pijl": "id-d23841b89bed4935b2aebdeb12ee2acf",
-      "objecttype": "Formatieve resultaat structuur",
-      "instantie": "Formatieve voortgangsstructuur bij Baliegesprekken 101",
-      "koppeling": "OC-LMS",
-      "nieuwe_instantie": true,
-      "aanname": true,
-      "bron": "review Niels van Duin op PR 252: het LMS heeft baat bij de volledige specificatieboom en de formatieve structuur"
-    },
-    {
       "beeld_id": "F4-03",
       "beeld": "Kernregistratie stuurt de plaatsingsgroepen met de geplaatste studenten naar het planningssysteem",
       "fase": 4,
@@ -5432,8 +5443,8 @@
       "pijl": "id-97010c562d8841f9b908e72b1d2b3f9a",
       "koppeling": null,
       "objecttype": "Plaatsingsgroep",
-      "instantie": "APO26-1A",
-      "bron": "leerroute-1-regulier.md, Fase 4: Planning en KRS (groepen en persoon); #506 en Niels van Duin, 1 december 2026: de kernregistratie is formeel de bron",
+      "instantie": "APO26-1A: Jochem en 23 andere studenten geplaatst",
+      "bron": "leerroute-1-regulier.md, Fase 4: Planning en KRS (groepen en persoon); #506 en Niels van Duin, 1 december 2026: de kernregistratie is formeel de bron; herstelronde 2 (#610): elk object dat een stroom draagt, ontstond eerder, en elk object dat het label van de hoofdplaat noemt, gaat mee",
       "zin": "De plaatsing gebeurde in de kernregistratie (F3-05), en die is de formele bron. Zij stuurt de plaatsingsgroep met de geplaatste studenten naar planning, zodat die weet wie er werkelijk komt.",
       "relaties": [
         {
@@ -5459,27 +5470,6 @@
       "objecttype": "Student",
       "instantie": "Jochem, cohort 2026",
       "bron": "informatiemodel.json: Persoon naar Plaatsingsgroep (Worden gegroepeerd via), Student is een Persoon",
-      "relatie": {
-        "soort": "Specialization",
-        "van": "Student",
-        "naar": "Persoon"
-      }
-    },
-    {
-      "beeld_id": "F4-03",
-      "beeld": "Kernregistratie stuurt de plaatsingsgroepen met de geplaatste studenten naar het planningssysteem",
-      "fase": 4,
-      "stap": "Groepen bijwerken",
-      "soort": "stroomt",
-      "van": "Kernregistratie systeem studenten (KRS)",
-      "naar": "Planningssysteem",
-      "pijl": "id-97010c562d8841f9b908e72b1d2b3f9a",
-      "koppeling": null,
-      "objecttype": "Student",
-      "instantie": "23 andere studenten in dezelfde groep",
-      "bron": "informatiemodel.json: Persoon naar Plaatsingsgroep (Worden gegroepeerd via), Student is een Persoon",
-      "nieuwe_instantie": true,
-      "aanname": true,
       "relatie": {
         "soort": "Specialization",
         "van": "Student",
@@ -6566,7 +6556,6 @@
       "objecttype": "Lesgroep",
       "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711",
       "toestand": "geroosterd",
-      "naast": true,
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: roosteren maakt de geplande lesgroep concreet: het lokaaltype wordt een lokaal, de expertise een docent, het aantal de studenten; tijdens het roosteren ontstaan de verbintenissen tussen personen en aanbod; antwoord van Niels van Duin op #579, 25 november 2026, vraag 1",
       "relatie": {
         "soort": "Association",
@@ -6596,16 +6585,7 @@
       "objecttype": "Student",
       "instantie": "Jochem, cohort 2026",
       "herkomst": "F3-05",
-      "naast": true,
-      "bron": "aanwijzing van de opdrachtgever, 27 november 2026: de personen hangen aan de lesgroep, zoals aan de plaatsingsgroep (Worden gegroepeerd via); de relatie Groepeert tot vanuit de verbintenis vervalt",
-      "relatie": {
-        "soort": "Association",
-        "van": "Student",
-        "naar": "Lesgroep",
-        "label": "Worden gegroepeerd via",
-        "voorstel": true,
-        "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711"
-      }
+      "bron": "aanwijzing van de opdrachtgever, 27 november 2026: de personen hangen aan de lesgroep, zoals aan de plaatsingsgroep (Worden gegroepeerd via); de relatie Groepeert tot vanuit de verbintenis vervalt"
     },
     {
       "beeld_id": "F4-08",
@@ -6616,8 +6596,7 @@
       "wie": "roosteraar",
       "objecttype": "Leergelegenheid verbintenis",
       "instantie": "Jochem op Baliegesprekken 101, periode 1",
-      "naast": true,
-      "bron": "aanwijzing van de opdrachtgever, 26 november 2026: roosteren maakt de geplande lesgroep concreet: het lokaaltype wordt een lokaal, de expertise een docent, het aantal de studenten; tijdens het roosteren ontstaan de verbintenissen tussen personen en aanbod; aanwijzing van de opdrachtgever, 26 november 2026: een aparte verbintenis op de leergelegenheid voor Jochem en voor de docent, elk via de lesgroep aan de leergelegenheid",
+      "bron": "aanwijzing van de opdrachtgever, 26 november 2026: roosteren maakt de geplande lesgroep concreet: het lokaaltype wordt een lokaal, de expertise een docent, het aantal de studenten; tijdens het roosteren ontstaan de verbintenissen tussen personen en aanbod; aanwijzing van de opdrachtgever, 26 november 2026: een aparte verbintenis op de leergelegenheid voor Jochem en voor de docent, elk via de lesgroep aan de leergelegenheid; informatiemodel.json: Leergelegenheid naar Leergelegenheid verbintenis, en Leergelegenheid verbintenis Groepeert tot Lesgroep; feedback opdrachtgever op #631, 16 december 2026: elke verbintenis hangt aan haar aanbod",
       "relatie": {
         "soort": "Association",
         "van": "Leergelegenheid verbintenis",
@@ -6632,6 +6611,19 @@
           "van": "Onderwijseenheid aanbod verbintenis",
           "naar": "Leergelegenheid verbintenis",
           "instantie": "Jochem op B1-K1, leerjaar 1"
+        },
+        {
+          "soort": "Association",
+          "van": "Leergelegenheid",
+          "naar": "Leergelegenheid verbintenis",
+          "instantie": "Baliegesprekken 101, periode 1: geroosterd in vier lesgroepen"
+        },
+        {
+          "soort": "Association",
+          "van": "Leergelegenheid verbintenis",
+          "naar": "Lesgroep",
+          "label": "Groepeert tot",
+          "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711"
         }
       ]
     },
@@ -6650,8 +6642,7 @@
         "van": "Leergelegenheid verbintenis",
         "naar": "Lesgelegenheid verbintenis",
         "instantie": "Jochem op Baliegesprekken 101, periode 1"
-      },
-      "naast": true
+      }
     },
     {
       "beeld_id": "F4-08",
@@ -6662,16 +6653,7 @@
       "objecttype": "Medewerker",
       "instantie": "Docent 4711, apothekersassistent-docent",
       "herkomst": "F2-05",
-      "naast": true,
-      "bron": "aanwijzing van de opdrachtgever, 27 november 2026: de roosteraar wijst een docent toe met de gevraagde expertise; de docent hangt aan de lesgroep en krijgt een eigen verbintenis",
-      "relatie": {
-        "soort": "Association",
-        "van": "Medewerker",
-        "naar": "Lesgroep",
-        "label": "Worden gegroepeerd via",
-        "voorstel": true,
-        "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711"
-      }
+      "bron": "aanwijzing van de opdrachtgever, 27 november 2026: de roosteraar wijst een docent toe met de gevraagde expertise; de docent hangt aan de lesgroep en krijgt een eigen verbintenis"
     },
     {
       "beeld_id": "F4-08",
@@ -6683,8 +6665,7 @@
       "objecttype": "Leergelegenheid verbintenis",
       "instantie": "Docent 4711 op Baliegesprekken 101, periode 1, als docent van lesgroep 101-A",
       "nieuwe_instantie": true,
-      "naast": true,
-      "bron": "aanwijzing van de opdrachtgever, 26 november 2026: een aparte verbintenis op de leergelegenheid voor Jochem en voor de docent, elk via de lesgroep aan de leergelegenheid",
+      "bron": "aanwijzing van de opdrachtgever, 26 november 2026: een aparte verbintenis op de leergelegenheid voor Jochem en voor de docent, elk via de lesgroep aan de leergelegenheid; informatiemodel.json: Leergelegenheid naar Leergelegenheid verbintenis, en Leergelegenheid verbintenis Groepeert tot Lesgroep; feedback opdrachtgever op #631, 16 december 2026: elke verbintenis hangt aan haar aanbod",
       "relatie": {
         "soort": "Association",
         "van": "Leergelegenheid verbintenis",
@@ -6692,7 +6673,22 @@
         "label": "wordt aangemaakt voor",
         "voorstel": true,
         "instantie": "Docent 4711, apothekersassistent-docent"
-      }
+      },
+      "relaties": [
+        {
+          "soort": "Association",
+          "van": "Leergelegenheid",
+          "naar": "Leergelegenheid verbintenis",
+          "instantie": "Baliegesprekken 101, periode 1: geroosterd in vier lesgroepen"
+        },
+        {
+          "soort": "Association",
+          "van": "Leergelegenheid verbintenis",
+          "naar": "Lesgroep",
+          "label": "Groepeert tot",
+          "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711"
+        }
+      ]
     },
     {
       "beeld_id": "F4-08",
@@ -6710,7 +6706,6 @@
         "naar": "Lesgelegenheid verbintenis",
         "instantie": "Docent 4711 op Baliegesprekken 101, periode 1, als docent van lesgroep 101-A"
       },
-      "naast": true,
       "nieuwe_instantie": true
     },
     {
@@ -6722,7 +6717,6 @@
       "wie": "roosteraar",
       "objecttype": "Lesgroep",
       "toestand": "geroosterd",
-      "naast": true,
       "instantie": "Baliegesprekken 101-B tot en met D: elk een eigen simulatieruimte, tijd en docent",
       "bron": "aanwijzing van de opdrachtgever, 24 en 26 november 2026: roosteren maakt elke geplande lesgroep concreet, ook die van het practicum: een lokaal, een tijd, een locatie en een docent",
       "relatie": {
@@ -6782,7 +6776,6 @@
       "wie": "roosteraar",
       "objecttype": "Lesgroep",
       "toestand": "geroosterd",
-      "naast": true,
       "instantie": "Medicatiebewaking 1A-1: 12 studenten van APO26-1A met Jochem, lokaal 1.05, dinsdag 09:00, docent 4711",
       "bron": "aanwijzing van de opdrachtgever, 24 en 26 november 2026: roosteren maakt elke geplande lesgroep concreet, ook die van het practicum: een lokaal, een tijd, een locatie en een docent",
       "relatie": {
@@ -6813,7 +6806,6 @@
       "wie": "roosteraar",
       "objecttype": "Lesgroep",
       "toestand": "geroosterd",
-      "naast": true,
       "instantie": "Medicatiebewaking 1A-2: de andere 12 studenten van APO26-1A, lokaal 1.05, dinsdag 13:00, docent 4711",
       "bron": "aanwijzing van de opdrachtgever, 24 en 26 november 2026: roosteren maakt elke geplande lesgroep concreet, ook die van het practicum: een lokaal, een tijd, een locatie en een docent",
       "relatie": {
@@ -6844,7 +6836,6 @@
       "wie": "roosteraar",
       "objecttype": "Lesgroep",
       "toestand": "geroosterd",
-      "naast": true,
       "instantie": "Medicatiebewaking 1B-1 tot en met 1D-2: elk de leerapotheek, een tijd en een docent",
       "bron": "aanwijzing van de opdrachtgever, 24 en 26 november 2026: roosteren maakt elke geplande lesgroep concreet, ook die van het practicum: een lokaal, een tijd, een locatie en een docent",
       "relatie": {
@@ -6912,6 +6903,49 @@
       "objecttype": "Onderwijseenheid aanbod verbintenis",
       "instantie": "Jochem op B1-K1, leerjaar 1",
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: de lesgroep met haar studenten en hun verbintenissen gaan van het rooster naar de kernregistratie, langs 'Ontsluiten planningsgroepen met studenten' op hoofdplaat 1.7.2"
+    },
+    {
+      "beeld_id": "F4-09",
+      "beeld": "Roostersysteem stuurt de lesgroep met studenten naar de kernregistratie",
+      "fase": 4,
+      "stap": "Verdelen",
+      "soort": "stroomt",
+      "van": "Roostersysteem",
+      "naar": "Kernregistratie systeem studenten (KRS)",
+      "pijl": "id-70bdd7dbcb234951ad2c1c719f19c543",
+      "koppeling": null,
+      "objecttype": "Planningsgroep",
+      "instantie": "Baliegesprekken 101-A: APO26-1A, 24 geplaatste studenten, past in de simulatieruimte",
+      "bron": "herstelronde 2 (#610): elk object dat een stroom draagt, ontstond eerder, en elk object dat het label van de hoofdplaat noemt, gaat mee",
+      "relaties": [
+        {
+          "soort": "Association",
+          "van": "Planningsgroep",
+          "naar": "Lesgroep",
+          "label": "vormt",
+          "voorstel": true,
+          "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711"
+        }
+      ]
+    },
+    {
+      "beeld_id": "F4-09",
+      "beeld": "Roostersysteem stuurt de lesgroep met studenten naar de kernregistratie",
+      "fase": 4,
+      "stap": "Verdelen",
+      "soort": "stroomt",
+      "van": "Roostersysteem",
+      "naar": "Kernregistratie systeem studenten (KRS)",
+      "pijl": "id-70bdd7dbcb234951ad2c1c719f19c543",
+      "koppeling": null,
+      "objecttype": "Student",
+      "instantie": "Jochem, cohort 2026",
+      "bron": "herstelronde 2 (#610): elk object dat een stroom draagt, ontstond eerder, en elk object dat het label van de hoofdplaat noemt, gaat mee",
+      "relatie": {
+        "soort": "Specialization",
+        "van": "Student",
+        "naar": "Persoon"
+      }
     },
     {
       "beeld_id": "F4-10",
