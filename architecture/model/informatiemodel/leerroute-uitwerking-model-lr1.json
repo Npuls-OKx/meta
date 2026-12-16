@@ -165,7 +165,7 @@
     {
       "nummer": 4,
       "naam": "Detailleren, plannen en roosteren",
-      "inleiding": "Na fase 3 zijn de studenten geplaatst en ingeschreven. Fase 4 maakt het onderwijs logistiek uitvoerbaar: aan het eind staat alles klaar, is iedereen geroosterd en kan het onderwijs beginnen. Het grofmazig plannen gebeurde in fase 2; hier volgen de andere treden.\n\n| Stap | Systeem | Wat de planning bepaalt | Beelden |\n|---|---|---|---|\n| Detailleren | onderwijscatalogus, LMS | het ontwerp uit fase 1, per leeronderdeel | F4-01, F4-02 |\n| Groepen bijwerken | kernregistratie, planningssysteem | de geplaatste studenten in de groepen uit F2-08 | F4-03, F4-04 |\n| Fijnmazig plannen | planningssysteem | het lokaaltype met zijn capaciteit, het aantal docenten per expertise en het aantal studenten | F4-05, F4-06 |\n| Conceptrooster | roostersysteem | of het in de tijd past, zonder overlap van studenten en docenten | F4-07 |\n| Roosteren | roostersysteem | per lesgroep een lokaal, een tijd, een docent en de studenten | F4-08, F4-09 |\n| Verdelen | roostersysteem, kernregistratie, studentkeuzesysteem | wie toegang krijgt tot het LMS, en waarop het studentvolgsysteem resultaten vastlegt | F4-10 tot en met F4-13 |\n\nGroepen bijwerken, fijnmazig plannen en het conceptrooster herhalen zich. Bestaande en doorstromende studenten staan er vroeg in, nieuwe inschrijvingen komen er later bij. Enkele weken voor de start wordt het rooster definitief, en dan volgen roosteren en verdelen. Hoe vaak de cyclus draait, verschilt per instelling. Het kaderscenario noemt deze fase \"Detailleren, roosteren en inschrijven\".",
+      "inleiding": "Na fase 3 zijn de studenten geplaatst en ingeschreven. Fase 4 maakt het onderwijs logistiek uitvoerbaar: aan het eind staat alles klaar, is iedereen geroosterd en kan het onderwijs beginnen. Het grofmazig plannen gebeurde in fase 2; hier volgen de andere treden.\n\n| Stap | Systeem | Wat de planning bepaalt | Beelden |\n|---|---|---|---|\n| Detailleren | onderwijscatalogus, LMS | het ontwerp uit fase 1, per leeronderdeel | F4-01 tot en met F4-03 |\n| Groepen bijwerken | kernregistratie, planningssysteem | de geplaatste studenten in de groepen uit F2-08 | F4-04, F4-05 |\n| Fijnmazig plannen | planningssysteem | het lokaaltype met zijn capaciteit, het aantal docenten per expertise en het aantal studenten | F4-06, F4-07 |\n| Conceptrooster | roostersysteem | of het in de tijd past, zonder overlap van studenten en docenten | F4-08 |\n| Roosteren | roostersysteem | per lesgroep een lokaal, een tijd, een docent en de studenten | F4-09, F4-10 |\n| Verdelen | roostersysteem, kernregistratie, studentkeuzesysteem | wie toegang krijgt tot het LMS, en waarop het studentvolgsysteem resultaten vastlegt | F4-11 tot en met F4-14 |\n\nOntwerpkeuze bij detailleren: het LMS legt het fijnmazige ontwerp vast, en de onderwijscatalogus houdt het ontwerp op hoofdlijn met een identificatie van de uitwerking (F4-03). Het fijnmazige ontwerp is de vrijheid van de docent en wijzigt vaak; de catalogus hoeft het daarom niet te kennen.\n\nGroepen bijwerken, fijnmazig plannen en het conceptrooster herhalen zich. Bestaande en doorstromende studenten staan er vroeg in, nieuwe inschrijvingen komen er later bij. Enkele weken voor de start wordt het rooster definitief, en dan volgen roosteren en verdelen. Hoe vaak de cyclus draait, verschilt per instelling. Het kaderscenario noemt deze fase \"Detailleren, roosteren en inschrijven\".",
       "mora_hoofdproces": "Plannen en roosteren",
       "bron": "leerroute-1-regulier.md, Fase 4: onderwijsontwikkelaars werken leeronderdeel- en toetsonderdeel-specificaties fijnmazig uit; OC naar LMS levert die ter inrichting; het Planningssysteem definieert plaatsings- en planningsgroepen, koppelt die in KRS aan Persoon en geeft te roosteren specificaties aan het Roostersysteem; dat maakt leer-, les- en toetsgelegenheden en deelt verwachte deelnemers",
       "stappen": [
@@ -204,7 +204,7 @@
             "planningsgroep"
           ],
           "bron": "leerroute-1-regulier.md, Procesfasen, interacties op de plaat en informatie, Fase 4: Wat licht op in de plaat",
-          "afwijking": "hoofdplaat v1.7 kent alleen de lijn van de kernregistratie naar planning (Ontsluiten plaatsingsgroepen met studenten), en het voorbeeld volgt de plaat: de plaatsingsgroep gaat in F4-03 van de kernregistratie naar planning. Of een groep die de planner zelf vormt terug hoort naar de kernregistratie staat als vraag bij F4-03"
+          "afwijking": "hoofdplaat v1.7 kent alleen de lijn van de kernregistratie naar planning (Ontsluiten plaatsingsgroepen met studenten), en het voorbeeld volgt de plaat: de plaatsingsgroep gaat in F4-04 van de kernregistratie naar planning. Of een groep die de planner zelf vormt terug hoort naar de kernregistratie staat als vraag bij F4-04"
         },
         {
           "van": "Kernregistratie systeem studenten (KRS)",
@@ -241,7 +241,7 @@
             "Persoon"
           ],
           "bron": "leerroute-1-regulier.md, Procesfasen, interacties op de plaat en informatie, Fase 4: Wat licht op in de plaat; bron gecorrigeerd in de sparsessie PR 314, deel 2, 4 november 2026",
-          "afwijking": "hoofdplaat 1.7.2 kent geen lijn van het roostersysteem naar het LMS, en het voorbeeld volgt de plaat: de verbintenissen en de planningsgroep gaan van het roostersysteem naar het studentkeuzesysteem (F4-11) en van daar naar het LMS (F4-12); feedback opdrachtgever op #631, 16 december 2026"
+          "afwijking": "hoofdplaat 1.7.2 kent geen lijn van het roostersysteem naar het LMS, en het voorbeeld volgt de plaat: de verbintenissen en de planningsgroep gaan van het roostersysteem naar het studentkeuzesysteem (F4-12) en van daar naar het LMS (F4-13); feedback opdrachtgever op #631, 16 december 2026"
         }
       ],
       "dekking": "volledig",
@@ -2957,7 +2957,7 @@
       "instantie": "BOL voltijd, planbaar: tijdvensters en capaciteit",
       "toestand": "planbaar",
       "bron": "leerroute-1-regulier.md, Fase 2: aangevuld tot planbare specificatie",
-      "zin": "Planbaar is een rijpheidskenmerk van de specificatie, geen apart object. Het programma draagt tijdvensters en capaciteit, de eenheid haar plek in de opleidingsduur. Op het niveau eronder draagt de gewenste leergelegenheid dat kenmerk, en het losse leeronderdeel niet: de catalogus clustert leeronderdelen inhoudelijk tot logistieke eenheden met dezelfde vorm en opbouwende fase, en draagt daarbij de organiseerbaarheidswaarden. Planning clusteert daarna logistiek: kleine lesgroepen bundelen, of leergelegenheden met verschillende inhoud en verschillende studenten gelijktijdig laten plaatsvinden bij dezelfde docent in hetzelfde lokaaltype. Wat planning nodig heeft is de begeleide onderwijstijd, het ruimtetype en de docentexpertise. De studiebelasting en de onbegeleide onderwijstijd horen bij het curriculumontwerp en gaan niet mee in de planopgave. Bij elk leeronderdeel beschrijft de catalogus de onderwijsvorm, zoals praktijkles met rollenspel of practicum in de leerapotheek; daaruit volgt later het lokaaltype (F4-05)."
+      "zin": "Planbaar is een rijpheidskenmerk van de specificatie, geen apart object. Het programma draagt tijdvensters en capaciteit, de eenheid haar plek in de opleidingsduur. Op het niveau eronder draagt de gewenste leergelegenheid dat kenmerk, en het losse leeronderdeel niet: de catalogus clustert leeronderdelen inhoudelijk tot logistieke eenheden met dezelfde vorm en opbouwende fase, en draagt daarbij de organiseerbaarheidswaarden. Planning clusteert daarna logistiek: kleine lesgroepen bundelen, of leergelegenheden met verschillende inhoud en verschillende studenten gelijktijdig laten plaatsvinden bij dezelfde docent in hetzelfde lokaaltype. Wat planning nodig heeft is de begeleide onderwijstijd, het ruimtetype en de docentexpertise. De studiebelasting en de onbegeleide onderwijstijd horen bij het curriculumontwerp en gaan niet mee in de planopgave. Bij elk leeronderdeel beschrijft de catalogus de onderwijsvorm, zoals praktijkles met rollenspel of practicum in de leerapotheek; daaruit volgt later het lokaaltype (F4-06)."
     },
     {
       "beeld_id": "F2-01",
@@ -3473,7 +3473,7 @@
       "aanname": true,
       "objecttype": "Medewerker",
       "instantie": "Docent 4711, apothekersassistent-docent",
-      "bron": "model.archimate, view Informatiemodel Onderwijsontwerp (conceptplaat): Medewerker naar Schaartste van mensen; aanwijzing van de opdrachtgever, 26 november 2026: de medewerker ontstaat hier als object van het informatiemodel, het rooster wijst hem later toe (F4-09); de relatie naar de schaarste staat alleen op de conceptplaat",
+      "bron": "model.archimate, view Informatiemodel Onderwijsontwerp (conceptplaat): Medewerker naar Schaartste van mensen; aanwijzing van de opdrachtgever, 26 november 2026: de medewerker ontstaat hier als object van het informatiemodel, het rooster wijst hem later toe (F4-10); de relatie naar de schaarste staat alleen op de conceptplaat",
       "relatie": {
         "soort": "Association",
         "van": "Medewerker",
@@ -3776,7 +3776,7 @@
       "instantie": "ROC Leren Zonder Drempels: ambitie en verwachte instroom voor cohort 2026",
       "aanname": true,
       "bron": "geen bron, keuze van het voorbeeld: het objecttype heeft geen instantie in het kaderscenario; leerroute-1-regulier.md, r657 (drie stadia van onderwijsaanbod, parallel aan meerjaren-, jaar- en periodeplanning)",
-      "zin": "De planner plant het aanbod op de planbare specificatie, met perioden en capaciteit, en zet er de groepen naast: vier plaatsingsgroepen van 24 uit de prognose van 96 (F2-05). Met studenten erin is zo'n groep ook planningsgroep, voor de onderwijseenheid, de balie-simulatie en de toets. Het practicum in de leerapotheek heeft twaalf werkplekken; dat de groep daar twee keer moet, blijkt hier al, en de split in lesgroepen volgt bij het fijnmazig plannen (F4-05). Een groep volgt uit capaciteit en planning. Een lesgroep is de definitieve planningsgroep en ontstaat bij het roosteren. K0037 krijgt een capaciteitsgroep tot 24 op de prognose. Lokalen en docenten volgen later; in de meerjarenplanning stond alleen de intentie.",
+      "zin": "De planner plant het aanbod op de planbare specificatie, met perioden en capaciteit, en zet er de groepen naast: vier plaatsingsgroepen van 24 uit de prognose van 96 (F2-05). Met studenten erin is zo'n groep ook planningsgroep, voor de onderwijseenheid, de balie-simulatie en de toets. Het practicum in de leerapotheek heeft twaalf werkplekken; dat de groep daar twee keer moet, blijkt hier al, en de split in lesgroepen volgt bij het fijnmazig plannen (F4-06). Een groep volgt uit capaciteit en planning. Een lesgroep is de definitieve planningsgroep en ontstaat bij het roosteren. K0037 krijgt een capaciteitsgroep tot 24 op de prognose. Lokalen en docenten volgen later; in de meerjarenplanning stond alleen de intentie.",
       "toestand": "intentie"
     },
     {
@@ -4099,7 +4099,7 @@
       "objecttype": "Planningsgroep",
       "instantie": "Medicatiebewaking 1A: APO26-1A, 24 studenten, vraagt twee keer twaalf werkplekken",
       "naast": true,
-      "bron": "aanwijzing van de opdrachtgever, 25 november 2026: in de jaarplanning vult de planner het aanbod met groepen op de prognose, zodat een eerste roosteriteratie de haalbaarheid toetst; sparsessie Niels van Duin en Niek Derksen, 25 november 2026: een groep hangt altijd aan capaciteit en planning, niet aan alle studenten met dezelfde verbintenis; antwoord van Niels van Duin op #579, 25 november 2026, vraag 8: plaatsingsgroepen en de eerste planningsgroepen ontstaan in de jaarplanning op de prognose; sparsessie Niels van Duin en Niek Derksen, 25 november 2026: bij het grofmazig plannen blijkt dat de plaatsingsgroep in de leerapotheek twee keer twaalf werkplekken vraagt; de split in lesgroepen volgt bij het fijnmazig plannen (F4-05)",
+      "bron": "aanwijzing van de opdrachtgever, 25 november 2026: in de jaarplanning vult de planner het aanbod met groepen op de prognose, zodat een eerste roosteriteratie de haalbaarheid toetst; sparsessie Niels van Duin en Niek Derksen, 25 november 2026: een groep hangt altijd aan capaciteit en planning, niet aan alle studenten met dezelfde verbintenis; antwoord van Niels van Duin op #579, 25 november 2026, vraag 8: plaatsingsgroepen en de eerste planningsgroepen ontstaan in de jaarplanning op de prognose; sparsessie Niels van Duin en Niek Derksen, 25 november 2026: bij het grofmazig plannen blijkt dat de plaatsingsgroep in de leerapotheek twee keer twaalf werkplekken vraagt; de split in lesgroepen volgt bij het fijnmazig plannen (F4-06)",
       "relatie": {
         "soort": "Association",
         "van": "Planningsgroep",
@@ -4720,7 +4720,7 @@
         "van": "Student",
         "naar": "Persoon"
       },
-      "zin": "De SLB'er voert de intake uit en plaatst Jochem in een plaatsingsgroep. Een keuzedeelvoorkeur legt zij hier nog niet vast: dat is bij de intake niet gebruikelijk, en de definitieve keuze valt pas minimaal een periode voor de keuzedeelruimte in het programma. De plaatsingsgroep stond al als verwachting in de jaarplanning (F2-08), gevuld met een prognose; nu komen de echte studenten erin. De SLB'er bepaalt bij wie Jochem hoort. De plaatsingsgroep wordt in de kernregistratie gevormd nadat de intake is afgerond, en gaat van daaruit naar het keuzesysteem (F3-08) en naar planning (F4-03)."
+      "zin": "De SLB'er voert de intake uit en plaatst Jochem in een plaatsingsgroep. Een keuzedeelvoorkeur legt zij hier nog niet vast: dat is bij de intake niet gebruikelijk, en de definitieve keuze valt pas minimaal een periode voor de keuzedeelruimte in het programma. De plaatsingsgroep stond al als verwachting in de jaarplanning (F2-08), gevuld met een prognose; nu komen de echte studenten erin. De SLB'er bepaalt bij wie Jochem hoort. De plaatsingsgroep wordt in de kernregistratie gevormd nadat de intake is afgerond, en gaat van daaruit naar het keuzesysteem (F3-08) en naar planning (F4-04)."
     },
     {
       "beeld_id": "F3-05",
@@ -4801,7 +4801,7 @@
       "objecttype": "Inschrijving",
       "instantie": "Juni 2026",
       "bron": "leerroute-1-regulier.md, r860 en r882, r945 en r949; hoofdplaat 1.7.2, stroom Persoon(Student) Opleidingprogramma verbintenis van de Voorziening Centraal Aanmelden naar de kernregistratie; gecorrigeerd op aanwijzing van de opdrachtgever, 6 november 2026",
-      "zin": "Bij een positieve uitkomst van de intake wordt de aanmelding een inschrijving, en de voorziening voor centraal aanmelden draagt die over aan de kernregistratie, samen met de persoon en de verbintenissen die daarmee op ingeschreven staan. Dat is de lijn die hoofdplaat 1.7.2 kent: Persoon(Student) Opleidingprogramma verbintenis loopt rechtstreeks van de voorziening naar de kernregistratie. Vanaf dat moment is de kernregistratie de bron voor persoon en plaatsing, en registreert zij later de definitieve keuze. Het rijpen van die keuze gebeurt in het studentkeuzesysteem. De plaatsingsgroep zit hier niet bij: zij wordt in de kernregistratie gevormd nadat de intake is afgerond, en gaat van daaruit naar het keuzesysteem (F3-08) en naar planning (F4-03).",
+      "zin": "Bij een positieve uitkomst van de intake wordt de aanmelding een inschrijving, en de voorziening voor centraal aanmelden draagt die over aan de kernregistratie, samen met de persoon en de verbintenissen die daarmee op ingeschreven staan. Dat is de lijn die hoofdplaat 1.7.2 kent: Persoon(Student) Opleidingprogramma verbintenis loopt rechtstreeks van de voorziening naar de kernregistratie. Vanaf dat moment is de kernregistratie de bron voor persoon en plaatsing, en registreert zij later de definitieve keuze. Het rijpen van die keuze gebeurt in het studentkeuzesysteem. De plaatsingsgroep zit hier niet bij: zij wordt in de kernregistratie gevormd nadat de intake is afgerond, en gaat van daaruit naar het keuzesysteem (F3-08) en naar planning (F4-04).",
       "relaties": [
         {
           "soort": "Association",
@@ -4927,7 +4927,7 @@
       "pijl": "id-865f297e8c1f4371aa143aa225fe4b7f",
       "koppeling": null,
       "objecttype": "Opleidingsprogramma aanbod verbintenis",
-      "instantie": "Jochem op Regulier BOL 2026, ingeschreven",
+      "instantie": "Jochem op Regulier BOL 2026",
       "bron": "leerroute-1-regulier.md, r850 (het studentkeuzesysteem krijgt van de kernregistratie student, verbintenis en groepen) en r860 (het intakesysteem draagt de uitkomst over aan de kernregistratie)",
       "relatie": {
         "soort": "Association",
@@ -5136,7 +5136,7 @@
         "naar": "Leeruitkomst",
         "instantie": "Voert een baliegesprek met triage uit, volgens het triageprotocol en met een onderbouwd advies of doorverwijzing, in de simulatieapotheek (apothekersassistent NLQF 4, werkproces B1-K1-W1)"
       },
-      "zin": "De onderwijsontwikkelaar werkt het leeronderdeel uit F4-01 fijnmazig uit in het LMS, en het LMS legt het vast. Het wordt een lessenreeks van zes weken met een formatief toetsonderdeel, en de praktijktoets als richtpunt. Dat gebeurt het hele jaar door en over meerdere jaren, steeds per leeronderdeel. In het LMS ontstaan ook de lessen: lesspecificaties met leervorm, opdracht en deadline, lesplanning, leermateriaal, toets en toetsmoment. Dat deel staat grijs: het hoort bij de lesspecificatie, die buiten de uitwisseling van OKx valt, en toont de samenhang. Het toetsmoment aan het eind van les 1 hoort bij het formatieve toetsonderdeel, en leidt via de lesplanning tot een toetsgelegenheid. Ook die blijft in het LMS en staat grijs. Legt een instelling het fijnmazige ontwerp in de catalogus vast, dan volgt zij de variant catalogus.",
+      "zin": "De onderwijsontwikkelaar werkt het leeronderdeel uit F4-01 fijnmazig uit in het LMS, en het LMS legt het vast. Het wordt een lessenreeks van zes weken met een formatief toetsonderdeel, en de praktijktoets als richtpunt. Dat gebeurt het hele jaar door en over meerdere jaren, steeds per leeronderdeel. In het LMS ontstaan ook de lessen: lesspecificaties met leervorm, opdracht en deadline, lesplanning, leermateriaal, toets en toetsmoment. Dat deel staat grijs: het hoort bij de lesspecificatie, die buiten de uitwisseling van OKx valt, en toont de samenhang. Het toetsmoment aan het eind van les 1 hoort bij het formatieve toetsonderdeel, en leidt via de lesplanning tot een toetsgelegenheid. Die toetsgelegenheid staat grijs: zij ontstaat en blijft in het LMS, bij de les, en gaat over geen lijn van de hoofdplaat. De summatieve toetsgelegenheid, de OSCE, gaat wel mee: via planning en rooster (F4-07) en in fase 8. Legt een instelling het fijnmazige ontwerp in de catalogus vast, dan volgt zij de variant catalogus.",
       "toestand": "fijnmazig",
       "verdieping": "wat in het LMS ontstaat, grijs",
       "relaties": [
@@ -5434,6 +5434,22 @@
     },
     {
       "beeld_id": "F4-03",
+      "beeld": "LMS meldt de vindplaats van de uitwerking aan de onderwijscatalogus",
+      "fase": 4,
+      "stap": "Detailleren",
+      "soort": "stroomt",
+      "van": "Leer management systeem (LMS)",
+      "naar": "Onderwijscatalogus",
+      "pijl": "geen pijl op de hoofdplaat",
+      "koppeling": null,
+      "voorstel": true,
+      "objecttype": "Leeronderdeel specificatie",
+      "instantie": "Baliegesprekken 101, lessenreeks Baliegesprek en triage",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (7a): het LMS legt het fijnmazige ontwerp vast en meldt alleen de identificatie terug aan de onderwijscatalogus; hoofdplaat 1.7.2 kent geen lijn van het LMS naar de catalogus",
+      "zin": "Het LMS meldt de onderwijscatalogus alleen de identificatie van de uitwerking: hier vind je haar. De catalogus houdt het ontwerp op hoofdlijn en hoeft het fijnmazige ontwerp niet te kennen, want dat is de vrijheid van de docent en het wijzigt vaak. Deze terugmelding is een voorstel: de hoofdplaat kent deze lijn nog niet."
+    },
+    {
+      "beeld_id": "F4-04",
       "beeld": "Kernregistratie stuurt de plaatsingsgroepen met de geplaatste studenten naar het planningssysteem",
       "fase": 4,
       "stap": "Groepen bijwerken",
@@ -5458,7 +5474,7 @@
       "vraag": "Het kaderscenario zet groepen in twee richtingen tussen planning en de kernregistratie, en hoofdplaat v1.7 kent alleen de lijn van de kernregistratie naar planning. Een planningsgroep die de planner om logistieke redenen vormt, hoort die terug naar de kernregistratie als nieuwe plaatsingsgroep, en mist de plaat dan een stroom?"
     },
     {
-      "beeld_id": "F4-03",
+      "beeld_id": "F4-04",
       "beeld": "Kernregistratie stuurt de plaatsingsgroepen met de geplaatste studenten naar het planningssysteem",
       "fase": 4,
       "stap": "Groepen bijwerken",
@@ -5477,7 +5493,7 @@
       }
     },
     {
-      "beeld_id": "F4-04",
+      "beeld_id": "F4-05",
       "beeld": "Planner werkt de groepen uit F2-08 bij met de geplaatste studenten",
       "fase": 4,
       "stap": "Groepen bijwerken",
@@ -5488,7 +5504,7 @@
       "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen"
     },
     {
-      "beeld_id": "F4-04",
+      "beeld_id": "F4-05",
       "beeld": "Planner werkt de groepen uit F2-08 bij met de geplaatste studenten",
       "fase": 4,
       "stap": "Groepen bijwerken",
@@ -5506,7 +5522,7 @@
       }
     },
     {
-      "beeld_id": "F4-04",
+      "beeld_id": "F4-05",
       "beeld": "Planner werkt de groepen uit F2-08 bij met de geplaatste studenten",
       "fase": 4,
       "stap": "Groepen bijwerken",
@@ -5522,7 +5538,7 @@
       }
     },
     {
-      "beeld_id": "F4-04",
+      "beeld_id": "F4-05",
       "beeld": "Planner werkt de groepen uit F2-08 bij met de geplaatste studenten",
       "fase": 4,
       "stap": "Groepen bijwerken",
@@ -5550,7 +5566,7 @@
       ]
     },
     {
-      "beeld_id": "F4-04",
+      "beeld_id": "F4-05",
       "beeld": "Planner werkt de groepen uit F2-08 bij met de geplaatste studenten",
       "fase": 4,
       "stap": "Groepen bijwerken",
@@ -5569,7 +5585,7 @@
       "zin": "Na de intake weet planning wie er echt komt. De planner zet de geplaatste studenten in de groepen die in F2-08 op de prognose ontstonden: APO26-1A blijft dezelfde plaatsingsgroep, en haar planningsgroepen gaan van 24 verwachte naar 24 geplaatste studenten. Er ontstaan hier geen nieuwe groepen. Komt er later een student bij, dan herhaalt deze stap zich."
     },
     {
-      "beeld_id": "F4-04",
+      "beeld_id": "F4-05",
       "beeld": "Planner werkt de groepen uit F2-08 bij met de geplaatste studenten",
       "fase": 4,
       "stap": "Groepen bijwerken",
@@ -5587,7 +5603,7 @@
       }
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5599,7 +5615,7 @@
       "zin": "De planner plant periode 1 fijnmazig in het planningssysteem, over alle opleidingen van de instelling tegelijk. Hij verdeelt de plaatsingsgroepen over planningsgroepen: meerdere plaatsingsgroepen samen in een collegezaal, of een plaatsingsgroep gesplitst voor een praktijkruimte. Uit die planningsgroepen maakt hij meteen de lesgroepen. Wat dat bepaalt, is de capaciteit van het lokaaltype en het aantal docenten per expertise. Het lokaaltype volgt uit de specificatie: die beschrijft de onderwijsvorm, en de onderwijsvorm wijst het lokaaltype aan. Voor de 96 studenten van Apothekersassistent zijn dat vier lesgroepen van 24 in de simulatieruimte en acht van 12 in de leerapotheek, met drie docenten farmacie met baliepraktijk."
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5616,7 +5632,7 @@
       }
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5633,7 +5649,7 @@
       }
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5651,7 +5667,7 @@
       }
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5669,7 +5685,7 @@
       }
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5687,7 +5703,7 @@
       }
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5713,7 +5729,7 @@
       ]
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5739,7 +5755,7 @@
       ]
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5758,14 +5774,14 @@
       }
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
       "soort": "bestaat",
       "objecttype": "Planningsgroep",
       "instantie": "Baliegesprekken 101-A: APO26-1A, 24 geplaatste studenten, past in de simulatieruimte",
-      "herkomst": "F4-04",
+      "herkomst": "F4-05",
       "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen",
       "relatie": {
         "soort": "Composition",
@@ -5785,14 +5801,14 @@
       ]
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
       "soort": "bestaat",
       "objecttype": "Planningsgroep",
       "instantie": "Medicatiebewaking 1A: APO26-1A, 24 geplaatste studenten, vraagt twee keer twaalf werkplekken",
-      "herkomst": "F4-04",
+      "herkomst": "F4-05",
       "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen",
       "relatie": {
         "soort": "Composition",
@@ -5812,7 +5828,7 @@
       ]
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5823,7 +5839,7 @@
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: fijnmazig plannen legt over alle opleidingen de lesgroepen vast op de capaciteit van het lokaaltype en het aantal docenten per expertise, met de aantallen uit de plaatsingsgroepen en nog zonder namen; roosteren maakt ze daarna concreet; leerroute-1-regulier.md, r726 (gedetailleerd planbaar); drie docenten met baliepraktijk uit F2-05"
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5845,14 +5861,14 @@
       ]
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
       "soort": "verandert",
       "wie": "planner",
       "objecttype": "Leergelegenheid",
-      "instantie": "Medicatiebewaking, periode 1: leerapotheek, docent farmacie",
+      "instantie": "Medicatiebewaking in de leerapotheek, periode 1: twaalf werkplekken, docent farmacie",
       "toestand": "fijnmazig gepland",
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: fijnmazig plannen legt over alle opleidingen de lesgroepen vast op de capaciteit van het lokaaltype en het aantal docenten per expertise, met de aantallen uit de plaatsingsgroepen en nog zonder namen; roosteren maakt ze daarna concreet; leerroute-1-regulier.md, r726 (gedetailleerd planbaar)",
       "relaties": [
@@ -5867,7 +5883,7 @@
       ]
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5898,7 +5914,7 @@
       ]
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5920,7 +5936,7 @@
       }
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5938,7 +5954,7 @@
         "naar": "Leergelegenheid",
         "label": "is gepland op",
         "voorstel": true,
-        "instantie": "Medicatiebewaking, periode 1: leerapotheek, docent farmacie"
+        "instantie": "Medicatiebewaking in de leerapotheek, periode 1: twaalf werkplekken, docent farmacie"
       },
       "relaties": [
         {
@@ -5952,7 +5968,7 @@
       ]
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -5970,7 +5986,7 @@
         "naar": "Leergelegenheid",
         "label": "is gepland op",
         "voorstel": true,
-        "instantie": "Medicatiebewaking, periode 1: leerapotheek, docent farmacie"
+        "instantie": "Medicatiebewaking in de leerapotheek, periode 1: twaalf werkplekken, docent farmacie"
       },
       "relaties": [
         {
@@ -5984,7 +6000,7 @@
       ]
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6002,11 +6018,11 @@
         "naar": "Leergelegenheid",
         "label": "is gepland op",
         "voorstel": true,
-        "instantie": "Medicatiebewaking, periode 1: leerapotheek, docent farmacie"
+        "instantie": "Medicatiebewaking in de leerapotheek, periode 1: twaalf werkplekken, docent farmacie"
       }
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6024,7 +6040,7 @@
       }
     },
     {
-      "beeld_id": "F4-05",
+      "beeld_id": "F4-06",
       "beeld": "Planner plant de lesgroepen fijnmazig over alle opleidingen",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6043,7 +6059,7 @@
       }
     },
     {
-      "beeld_id": "F4-06",
+      "beeld_id": "F4-07",
       "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6058,7 +6074,7 @@
       "zin": "Planning geeft het rooster wat het nodig heeft: per leergelegenheid het lokaaltype met capaciteit en de docentexpertise met het aantal beschikbaar, de geplande lesgroepen met hun grootte, en de plaatsingsgroep met haar studenten."
     },
     {
-      "beeld_id": "F4-06",
+      "beeld_id": "F4-07",
       "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6079,7 +6095,7 @@
       }
     },
     {
-      "beeld_id": "F4-06",
+      "beeld_id": "F4-07",
       "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6093,7 +6109,7 @@
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: planning geeft het rooster de leergelegenheden met lokaaltype en docentexpertise, de geplande lesgroepen en de plaatsingsgroep met haar studenten; hoofdplaat 1.7.2 noemt op deze lijn 'Ontsluiten van planningsgroepen'"
     },
     {
-      "beeld_id": "F4-06",
+      "beeld_id": "F4-07",
       "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6115,7 +6131,7 @@
       }
     },
     {
-      "beeld_id": "F4-06",
+      "beeld_id": "F4-07",
       "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6125,11 +6141,11 @@
       "pijl": "id-08467fe302794db6b935ff685e83efe0",
       "koppeling": null,
       "objecttype": "Leergelegenheid",
-      "instantie": "Medicatiebewaking, periode 1: leerapotheek, docent farmacie",
+      "instantie": "Medicatiebewaking in de leerapotheek, periode 1: twaalf werkplekken, docent farmacie",
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: planning geeft het rooster de leergelegenheden met lokaaltype en docentexpertise, de geplande lesgroepen en de plaatsingsgroep met haar studenten; hoofdplaat 1.7.2 noemt op deze lijn 'Ontsluiten van planningsgroepen'"
     },
     {
-      "beeld_id": "F4-06",
+      "beeld_id": "F4-07",
       "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6151,7 +6167,7 @@
       }
     },
     {
-      "beeld_id": "F4-06",
+      "beeld_id": "F4-07",
       "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6173,7 +6189,7 @@
       }
     },
     {
-      "beeld_id": "F4-06",
+      "beeld_id": "F4-07",
       "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6187,7 +6203,70 @@
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: planning geeft het rooster de leergelegenheden met lokaaltype en docentexpertise, de geplande lesgroepen en de plaatsingsgroep met haar studenten; hoofdplaat 1.7.2 noemt op deze lijn 'Ontsluiten van planningsgroepen'"
     },
     {
-      "beeld_id": "F4-06",
+      "beeld_id": "F4-07",
+      "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
+      "fase": 4,
+      "stap": "Fijnmazig plannen",
+      "soort": "stroomt",
+      "van": "Planningssysteem",
+      "naar": "Roostersysteem",
+      "pijl": "id-08467fe302794db6b935ff685e83efe0",
+      "koppeling": null,
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (B1): het roostersysteem stuurt in F4-11 en F4-12 alleen wat het ontving of zelf maakte; daarom stuurt planning de planningsgroepen met hun studenten mee op 'Ontsluiten van planningsgroepen'",
+      "objecttype": "Planningsgroep",
+      "instantie": "Baliegesprekken 101-A: APO26-1A, 24 geplaatste studenten, past in de simulatieruimte",
+      "relatie": {
+        "soort": "Association",
+        "van": "Planningsgroep",
+        "naar": "Lesgroep",
+        "label": "vormt",
+        "voorstel": true,
+        "instantie": "Baliegesprekken 101-A: de 24 studenten van APO26-1A, nog zonder namen"
+      }
+    },
+    {
+      "beeld_id": "F4-07",
+      "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
+      "fase": 4,
+      "stap": "Fijnmazig plannen",
+      "soort": "stroomt",
+      "van": "Planningssysteem",
+      "naar": "Roostersysteem",
+      "pijl": "id-08467fe302794db6b935ff685e83efe0",
+      "koppeling": null,
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (B1): het roostersysteem stuurt in F4-11 en F4-12 alleen wat het ontving of zelf maakte; daarom stuurt planning de planningsgroepen met hun studenten mee op 'Ontsluiten van planningsgroepen'",
+      "objecttype": "Planningsgroep",
+      "instantie": "Medicatiebewaking 1A: APO26-1A, 24 geplaatste studenten, vraagt twee keer twaalf werkplekken",
+      "relatie": {
+        "soort": "Association",
+        "van": "Planningsgroep",
+        "naar": "Lesgroep",
+        "label": "vormt",
+        "voorstel": true,
+        "instantie": "Medicatiebewaking 1A-1: 12 studenten van APO26-1A, nog zonder namen"
+      }
+    },
+    {
+      "beeld_id": "F4-07",
+      "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
+      "fase": 4,
+      "stap": "Fijnmazig plannen",
+      "soort": "stroomt",
+      "van": "Planningssysteem",
+      "naar": "Roostersysteem",
+      "pijl": "id-08467fe302794db6b935ff685e83efe0",
+      "koppeling": null,
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026 (B1): het roostersysteem stuurt in F4-11 en F4-12 alleen wat het ontving of zelf maakte; daarom stuurt planning de planningsgroepen met hun studenten mee op 'Ontsluiten van planningsgroepen'",
+      "objecttype": "Student",
+      "instantie": "Jochem, cohort 2026",
+      "relatie": {
+        "soort": "Specialization",
+        "van": "Student",
+        "naar": "Persoon"
+      }
+    },
+    {
+      "beeld_id": "F4-07",
       "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6201,7 +6280,7 @@
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: planning geeft het rooster de leergelegenheden met lokaaltype en docentexpertise, de geplande lesgroepen en de plaatsingsgroep met haar studenten; hoofdplaat 1.7.2 noemt op deze lijn 'Ontsluiten van planningsgroepen'"
     },
     {
-      "beeld_id": "F4-06",
+      "beeld_id": "F4-07",
       "beeld": "Planningssysteem stuurt leergelegenheden en geplande lesgroepen naar het roostersysteem",
       "fase": 4,
       "stap": "Fijnmazig plannen",
@@ -6223,29 +6302,29 @@
       }
     },
     {
-      "beeld_id": "F4-07",
+      "beeld_id": "F4-08",
       "beeld": "Roosteraar toetst de planning in een conceptrooster",
       "fase": 4,
       "stap": "Conceptrooster",
       "soort": "bestaat",
       "objecttype": "Lesgroep",
       "instantie": "Baliegesprekken 101-A: de 24 studenten van APO26-1A, nog zonder namen",
-      "herkomst": "F4-05",
+      "herkomst": "F4-06",
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026"
     },
     {
-      "beeld_id": "F4-07",
+      "beeld_id": "F4-08",
       "beeld": "Roosteraar toetst de planning in een conceptrooster",
       "fase": 4,
       "stap": "Conceptrooster",
       "soort": "bestaat",
       "objecttype": "Leergelegenheid",
       "instantie": "Baliegesprekken 101, periode 1: simulatieruimte, docenten farmacie",
-      "herkomst": "F4-05",
+      "herkomst": "F4-06",
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026"
     },
     {
-      "beeld_id": "F4-07",
+      "beeld_id": "F4-08",
       "beeld": "Roosteraar toetst de planning in een conceptrooster",
       "fase": 4,
       "stap": "Conceptrooster",
@@ -6258,7 +6337,7 @@
       "zin": "De roosteraar laat de roosterautomaat de lesgroepen van alle opleidingen in de tijd leggen, met geprognosticeerde studenten en docenten. Zo blijkt of het rond te krijgen is: geen student in twee lessen tegelijk, geen docent op drie plekken. Het conceptrooster blijft in het roostersysteem. Wat niet past, gaat terug naar de planner, die bijstelt, waarna het conceptrooster opnieuw draait. Die terugkoppeling is een processtap binnen het roostersysteem en de planning."
     },
     {
-      "beeld_id": "F4-07",
+      "beeld_id": "F4-08",
       "beeld": "Roosteraar toetst de planning in een conceptrooster",
       "fase": 4,
       "stap": "Conceptrooster",
@@ -6276,36 +6355,36 @@
       }
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
       "soort": "bestaat",
       "objecttype": "Leergelegenheid",
       "instantie": "Baliegesprekken 101, periode 1: simulatieruimte, docenten farmacie",
-      "herkomst": "F4-05",
+      "herkomst": "F4-06",
       "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen"
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
       "soort": "bestaat",
       "objecttype": "Leergelegenheid",
-      "instantie": "Medicatiebewaking, periode 1: leerapotheek, docent farmacie",
-      "herkomst": "F4-05",
+      "instantie": "Medicatiebewaking in de leerapotheek, periode 1: twaalf werkplekken, docent farmacie",
+      "herkomst": "F4-06",
       "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen"
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
       "soort": "bestaat",
       "objecttype": "Planningsgroep",
       "instantie": "Baliegesprekken 101-A: APO26-1A, 24 geplaatste studenten, past in de simulatieruimte",
-      "herkomst": "F4-04",
+      "herkomst": "F4-05",
       "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen",
       "relaties": [
         {
@@ -6319,14 +6398,14 @@
       ]
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
       "soort": "bestaat",
       "objecttype": "Planningsgroep",
       "instantie": "Medicatiebewaking 1A: APO26-1A, 24 geplaatste studenten, vraagt twee keer twaalf werkplekken",
-      "herkomst": "F4-04",
+      "herkomst": "F4-05",
       "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen",
       "relaties": [
         {
@@ -6335,19 +6414,19 @@
           "naar": "Leergelegenheid",
           "label": "is gepland op",
           "voorstel": true,
-          "instantie": "Medicatiebewaking, periode 1: leerapotheek, docent farmacie"
+          "instantie": "Medicatiebewaking in de leerapotheek, periode 1: twaalf werkplekken, docent farmacie"
         }
       ]
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
       "soort": "bestaat",
       "objecttype": "Onderwijslocatie type",
       "instantie": "Simulatieruimte apotheekbalie, 24 plaatsen",
-      "herkomst": "F4-05",
+      "herkomst": "F4-06",
       "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen",
       "relatie": {
         "soort": "Association",
@@ -6359,14 +6438,14 @@
       }
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
       "soort": "bestaat",
       "objecttype": "Onderwijslocatie type",
       "instantie": "Leerapotheek, twaalf werkplekken",
-      "herkomst": "F4-05",
+      "herkomst": "F4-06",
       "bron": "informatiemodel.json: de relaties tussen specificatie, aanbod en groep; feedback opdrachtgever op #631, 16 december 2026: de eerder ontstane objecten staan verbonden in hun lagen",
       "relatie": {
         "soort": "Association",
@@ -6374,11 +6453,11 @@
         "naar": "Onderwijslocatie type",
         "label": "vraagt om",
         "voorstel": true,
-        "instantie": "Medicatiebewaking, periode 1: leerapotheek, docent farmacie"
+        "instantie": "Medicatiebewaking in de leerapotheek, periode 1: twaalf werkplekken, docent farmacie"
       }
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
@@ -6388,10 +6467,10 @@
       "instantie": "Baliegesprekken 101, periode 1: geroosterd in vier lesgroepen",
       "toestand": "geroosterd",
       "bron": "scenario-1.1-regulier-happyflow.md, r80: roosteraar roostert alleen periode 1",
-      "zin": "De roosteraar maakt het rooster concreet. De geplande lesgroep krijgt Jochem en de 23 andere studenten van APO26-1A, het lokaaltype wordt lokaal 2.14, de expertise wordt docent 4711, en het tijdvenster wordt maandag 1 september 09:00. Zo gaat het met elke lesgroep, ook die van het practicum: de twee groepen van twaalf krijgen de leerapotheek in lokaal 1.05 op dinsdag. Met het rooster ontstaan ook de verbintenissen; die staan in F4-09. De OSCE aan het eind van periode 1 krijgt haar lokaal en tijd in fase 8, waar de toets wordt geroosterd."
+      "zin": "De roosteraar maakt het rooster concreet. De geplande lesgroep krijgt Jochem en de 23 andere studenten van APO26-1A, het lokaaltype wordt lokaal 2.14, de expertise wordt docent 4711, en het tijdvenster wordt maandag 1 september 09:00. Zo gaat het met elke lesgroep, ook die van het practicum: de twee groepen van twaalf krijgen de leerapotheek in lokaal 1.05 op dinsdag. Met het rooster ontstaan ook de verbintenissen; die staan in F4-10. De OSCE aan het eind van periode 1 krijgt haar lokaal en tijd in fase 8, waar de toets wordt geroosterd."
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
@@ -6409,7 +6488,7 @@
       }
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
@@ -6435,7 +6514,7 @@
       ]
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
@@ -6465,7 +6544,7 @@
       ]
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
@@ -6485,7 +6564,7 @@
       }
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
@@ -6493,11 +6572,11 @@
       "wie": "roosteraar",
       "objecttype": "Leergelegenheid",
       "toestand": "geroosterd",
-      "instantie": "Medicatiebewaking, periode 1: geroosterd in acht lesgroepen van 12",
+      "instantie": "Medicatiebewaking in de leerapotheek, periode 1: geroosterd in acht lesgroepen van 12",
       "bron": "aanwijzing van de opdrachtgever, 24 en 26 november 2026: roosteren maakt elke geplande lesgroep concreet, ook die van het practicum: een lokaal, een tijd, een locatie en een docent"
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
@@ -6512,7 +6591,7 @@
         "van": "Leergelegenheid",
         "naar": "Onderwijslocatie",
         "label": "wordt gegeven op",
-        "instantie": "Medicatiebewaking, periode 1: geroosterd in acht lesgroepen van 12"
+        "instantie": "Medicatiebewaking in de leerapotheek, periode 1: geroosterd in acht lesgroepen van 12"
       },
       "relaties": [
         {
@@ -6524,7 +6603,7 @@
       ]
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
@@ -6540,7 +6619,7 @@
         "naar": "Leergelegenheid",
         "label": "is geroosterd op",
         "voorstel": true,
-        "instantie": "Medicatiebewaking, periode 1: geroosterd in acht lesgroepen van 12"
+        "instantie": "Medicatiebewaking in de leerapotheek, periode 1: geroosterd in acht lesgroepen van 12"
       },
       "relaties": [
         {
@@ -6554,7 +6633,7 @@
       ]
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
@@ -6570,7 +6649,7 @@
         "naar": "Leergelegenheid",
         "label": "is geroosterd op",
         "voorstel": true,
-        "instantie": "Medicatiebewaking, periode 1: geroosterd in acht lesgroepen van 12"
+        "instantie": "Medicatiebewaking in de leerapotheek, periode 1: geroosterd in acht lesgroepen van 12"
       },
       "relaties": [
         {
@@ -6584,7 +6663,7 @@
       ]
     },
     {
-      "beeld_id": "F4-08",
+      "beeld_id": "F4-09",
       "beeld": "Roosteraar roostert de lesgroepen met lokaal en tijd",
       "fase": 4,
       "stap": "Roosteren",
@@ -6600,11 +6679,11 @@
         "naar": "Leergelegenheid",
         "label": "is geroosterd op",
         "voorstel": true,
-        "instantie": "Medicatiebewaking, periode 1: geroosterd in acht lesgroepen van 12"
+        "instantie": "Medicatiebewaking in de leerapotheek, periode 1: geroosterd in acht lesgroepen van 12"
       }
     },
     {
-      "beeld_id": "F4-09",
+      "beeld_id": "F4-10",
       "beeld": "Roosteraar maakt de verbintenissen van Jochem en docent 4711",
       "fase": 4,
       "stap": "Roosteren",
@@ -6615,25 +6694,25 @@
       "bron": "feedback opdrachtgever op #631, 16 december 2026: het roosteren in twee beelden, eerst de gelegenheden, dan de verbintenissen; het beeld toont alleen de eerder ontstane objecten die het gebruikt"
     },
     {
-      "beeld_id": "F4-09",
+      "beeld_id": "F4-10",
       "beeld": "Roosteraar maakt de verbintenissen van Jochem en docent 4711",
       "fase": 4,
       "stap": "Roosteren",
       "soort": "bestaat",
       "objecttype": "Leergelegenheid",
       "instantie": "Baliegesprekken 101, periode 1: geroosterd in vier lesgroepen",
-      "herkomst": "F4-08",
+      "herkomst": "F4-09",
       "bron": "feedback opdrachtgever op #631, 16 december 2026: het roosteren in twee beelden, eerst de gelegenheden, dan de verbintenissen; het beeld toont alleen de eerder ontstane objecten die het gebruikt"
     },
     {
-      "beeld_id": "F4-09",
+      "beeld_id": "F4-10",
       "beeld": "Roosteraar maakt de verbintenissen van Jochem en docent 4711",
       "fase": 4,
       "stap": "Roosteren",
       "soort": "bestaat",
       "objecttype": "Lesgelegenheid",
       "instantie": "Les 1, maandag 1 september 09:00, simulatieruimte 2.14",
-      "herkomst": "F4-08",
+      "herkomst": "F4-09",
       "relatie": {
         "soort": "Aggregation",
         "van": "Leergelegenheid",
@@ -6643,18 +6722,18 @@
       "bron": "feedback opdrachtgever op #631, 16 december 2026: het roosteren in twee beelden, eerst de gelegenheden, dan de verbintenissen; het beeld toont alleen de eerder ontstane objecten die het gebruikt"
     },
     {
-      "beeld_id": "F4-09",
+      "beeld_id": "F4-10",
       "beeld": "Roosteraar maakt de verbintenissen van Jochem en docent 4711",
       "fase": 4,
       "stap": "Roosteren",
       "soort": "bestaat",
       "objecttype": "Lesgroep",
       "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711",
-      "herkomst": "F4-08",
+      "herkomst": "F4-09",
       "bron": "feedback opdrachtgever op #631, 16 december 2026: het roosteren in twee beelden, eerst de gelegenheden, dan de verbintenissen; het beeld toont alleen de eerder ontstane objecten die het gebruikt"
     },
     {
-      "beeld_id": "F4-09",
+      "beeld_id": "F4-10",
       "beeld": "Roosteraar maakt de verbintenissen van Jochem en docent 4711",
       "fase": 4,
       "stap": "Roosteren",
@@ -6665,7 +6744,7 @@
       "bron": "aanwijzing van de opdrachtgever, 27 november 2026: de personen hangen aan de lesgroep, zoals aan de plaatsingsgroep (Worden gegroepeerd via); de relatie Groepeert tot vanuit de verbintenis vervalt"
     },
     {
-      "beeld_id": "F4-09",
+      "beeld_id": "F4-10",
       "beeld": "Roosteraar maakt de verbintenissen van Jochem en docent 4711",
       "fase": 4,
       "stap": "Roosteren",
@@ -6676,7 +6755,7 @@
       "bron": "aanwijzing van de opdrachtgever, 27 november 2026: de roosteraar wijst een docent toe met de gevraagde expertise; de docent hangt aan de lesgroep en krijgt een eigen verbintenis"
     },
     {
-      "beeld_id": "F4-09",
+      "beeld_id": "F4-10",
       "beeld": "Roosteraar maakt de verbintenissen van Jochem en docent 4711",
       "fase": 4,
       "stap": "Roosteren",
@@ -6691,10 +6770,10 @@
         "naar": "Onderwijseenheid aanbod verbintenis",
         "instantie": "B1-K1, leerjaar 1, periode 1 tot 4"
       },
-      "zin": "De roosteraar maakt de verbintenissen. Jochem krijgt er een op de onderwijseenheid, op de leergelegenheid en op les 1; docent 4711 een op de leergelegenheid, als docent van lesgroep 101-A, en op les 1. Elke verbintenis hangt aan haar aanbod en aan haar persoon, en de leergelegenheidverbintenis groepeert tot de lesgroep. De andere 23 studenten van 101-A en de lesgroepen B tot en met D krijgen hun verbintenissen op dezelfde manier, elk bij hun eigen docent. De stand van het programma volgt uit de verbintenissen eronder (afgeleid), zodat de hele structuur niet mee hoeft te veranderen."
+      "zin": "De roosteraar maakt de verbintenissen. Jochem krijgt er een op de onderwijseenheid, op de leergelegenheid en op les 1; docent 4711 een op de leergelegenheid, als docent van lesgroep 101-A, en op les 1. Elke verbintenis hangt aan haar aanbod en aan haar persoon, en de leergelegenheidverbintenis groepeert tot de lesgroep. De andere 23 studenten van 101-A en de lesgroepen B tot en met D krijgen hun verbintenissen op dezelfde manier, elk bij hun eigen docent. De stand van het programma volgt uit de verbintenissen eronder (afgeleid), zodat de hele structuur niet mee hoeft te veranderen. Het informatiemodel legt de relatie Groepeert tot vast tussen de verbintenis en de lesgroep. De vorm daarvan, bijvoorbeeld een groepstabel met sleutels naar de verbintenissen, kiest het logisch of technisch gegevensmodel."
     },
     {
-      "beeld_id": "F4-09",
+      "beeld_id": "F4-10",
       "beeld": "Roosteraar maakt de verbintenissen van Jochem en docent 4711",
       "fase": 4,
       "stap": "Roosteren",
@@ -6734,7 +6813,7 @@
       ]
     },
     {
-      "beeld_id": "F4-09",
+      "beeld_id": "F4-10",
       "beeld": "Roosteraar maakt de verbintenissen van Jochem en docent 4711",
       "fase": 4,
       "stap": "Roosteren",
@@ -6759,7 +6838,7 @@
       ]
     },
     {
-      "beeld_id": "F4-09",
+      "beeld_id": "F4-10",
       "beeld": "Roosteraar maakt de verbintenissen van Jochem en docent 4711",
       "fase": 4,
       "stap": "Roosteren",
@@ -6787,7 +6866,7 @@
       ]
     },
     {
-      "beeld_id": "F4-09",
+      "beeld_id": "F4-10",
       "beeld": "Roosteraar maakt de verbintenissen van Jochem en docent 4711",
       "fase": 4,
       "stap": "Roosteren",
@@ -6813,7 +6892,7 @@
       ]
     },
     {
-      "beeld_id": "F4-10",
+      "beeld_id": "F4-11",
       "beeld": "Roostersysteem stuurt de lesgroep met studenten naar de kernregistratie",
       "fase": 4,
       "stap": "Verdelen",
@@ -6825,10 +6904,10 @@
       "objecttype": "Lesgroep",
       "instantie": "Baliegesprekken 101-A: Jochem en 23 andere studenten van APO26-1A, docent 4711",
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: de lesgroep met haar studenten en hun verbintenissen gaan van het rooster naar de kernregistratie, langs 'Ontsluiten planningsgroepen met studenten' op hoofdplaat 1.7.2",
-      "zin": "Het roostersysteem meldt de kernregistratie de geroosterde lesgroep met haar studenten en hun verbintenissen op de onderwijseenheid, de leergelegenheid en de les. De verbintenissen gaan daarna via het studentkeuzesysteem naar het LMS en het studentvolgsysteem (F4-11 tot en met F4-13)."
+      "zin": "Het roostersysteem meldt de kernregistratie de geroosterde lesgroep met haar studenten en hun verbintenissen op de onderwijseenheid, de leergelegenheid en de les. De verbintenissen gaan daarna via het studentkeuzesysteem naar het LMS en het studentvolgsysteem (F4-12 tot en met F4-14)."
     },
     {
-      "beeld_id": "F4-10",
+      "beeld_id": "F4-11",
       "beeld": "Roostersysteem stuurt de lesgroep met studenten naar de kernregistratie",
       "fase": 4,
       "stap": "Verdelen",
@@ -6842,7 +6921,7 @@
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: de lesgroep met haar studenten en hun verbintenissen gaan van het rooster naar de kernregistratie, langs 'Ontsluiten planningsgroepen met studenten' op hoofdplaat 1.7.2"
     },
     {
-      "beeld_id": "F4-10",
+      "beeld_id": "F4-11",
       "beeld": "Roostersysteem stuurt de lesgroep met studenten naar de kernregistratie",
       "fase": 4,
       "stap": "Verdelen",
@@ -6856,7 +6935,7 @@
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: de lesgroep met haar studenten en hun verbintenissen gaan van het rooster naar de kernregistratie, langs 'Ontsluiten planningsgroepen met studenten' op hoofdplaat 1.7.2"
     },
     {
-      "beeld_id": "F4-10",
+      "beeld_id": "F4-11",
       "beeld": "Roostersysteem stuurt de lesgroep met studenten naar de kernregistratie",
       "fase": 4,
       "stap": "Verdelen",
@@ -6870,7 +6949,7 @@
       "bron": "aanwijzing van de opdrachtgever, 26 november 2026: de lesgroep met haar studenten en hun verbintenissen gaan van het rooster naar de kernregistratie, langs 'Ontsluiten planningsgroepen met studenten' op hoofdplaat 1.7.2"
     },
     {
-      "beeld_id": "F4-10",
+      "beeld_id": "F4-11",
       "beeld": "Roostersysteem stuurt de lesgroep met studenten naar de kernregistratie",
       "fase": 4,
       "stap": "Verdelen",
@@ -6894,7 +6973,7 @@
       ]
     },
     {
-      "beeld_id": "F4-10",
+      "beeld_id": "F4-11",
       "beeld": "Roostersysteem stuurt de lesgroep met studenten naar de kernregistratie",
       "fase": 4,
       "stap": "Verdelen",
@@ -6913,7 +6992,7 @@
       }
     },
     {
-      "beeld_id": "F4-11",
+      "beeld_id": "F4-12",
       "beeld": "Roostersysteem stuurt de verbintenissen met de planningsgroep naar het studentkeuzesysteem",
       "fase": 4,
       "stap": "Verdelen",
@@ -6930,24 +7009,10 @@
         "van": "Student",
         "naar": "Persoon"
       },
-      "zin": "Na het roosteren meldt het roostersysteem het studentkeuzesysteem op welk programma en welke eenheid Jochem staat, en in welke planningsgroep. Het studentkeuzesysteem verdeelt dat verder naar het LMS (F4-12) en het studentvolgsysteem (F4-13)."
+      "zin": "Na het roosteren meldt het roostersysteem het studentkeuzesysteem op welke eenheid Jochem staat, en in welke planningsgroep. De verbintenis op het programma kent het studentkeuzesysteem al uit de kernregistratie (F3-08). Het studentkeuzesysteem verdeelt dat verder naar het LMS (F4-13) en het studentvolgsysteem (F4-14)."
     },
     {
-      "beeld_id": "F4-11",
-      "beeld": "Roostersysteem stuurt de verbintenissen met de planningsgroep naar het studentkeuzesysteem",
-      "fase": 4,
-      "stap": "Verdelen",
-      "soort": "stroomt",
-      "van": "Roostersysteem",
-      "naar": "Student Keuze Systeem (SKS)",
-      "pijl": "id-7a7e0a17557f487a86fd347ad8569f24",
-      "koppeling": null,
-      "objecttype": "Opleidingsprogramma aanbod verbintenis",
-      "instantie": "Jochem op Regulier BOL 2026",
-      "bron": "hoofdplaat, stroom Roostersysteem naar Student Keuze Systeem (SKS): Student Opleidingsprogramma- en onderwijseenheid verbintenis (+ planningsgroep); feedback opdrachtgever op #631, 16 december 2026: de verdeling volgt de lijnen van de hoofdplaat"
-    },
-    {
-      "beeld_id": "F4-11",
+      "beeld_id": "F4-12",
       "beeld": "Roostersysteem stuurt de verbintenissen met de planningsgroep naar het studentkeuzesysteem",
       "fase": 4,
       "stap": "Verdelen",
@@ -6961,7 +7026,7 @@
       "bron": "hoofdplaat, stroom Roostersysteem naar Student Keuze Systeem (SKS): Student Opleidingsprogramma- en onderwijseenheid verbintenis (+ planningsgroep); feedback opdrachtgever op #631, 16 december 2026: de verdeling volgt de lijnen van de hoofdplaat"
     },
     {
-      "beeld_id": "F4-11",
+      "beeld_id": "F4-12",
       "beeld": "Roostersysteem stuurt de verbintenissen met de planningsgroep naar het studentkeuzesysteem",
       "fase": 4,
       "stap": "Verdelen",
@@ -6975,7 +7040,7 @@
       "bron": "hoofdplaat, stroom Roostersysteem naar Student Keuze Systeem (SKS): Student Opleidingsprogramma- en onderwijseenheid verbintenis (+ planningsgroep); feedback opdrachtgever op #631, 16 december 2026: de verdeling volgt de lijnen van de hoofdplaat"
     },
     {
-      "beeld_id": "F4-12",
+      "beeld_id": "F4-13",
       "beeld": "Studentkeuzesysteem stuurt de verbintenissen met de planningsgroep naar het LMS",
       "fase": 4,
       "stap": "Verdelen",
@@ -6990,7 +7055,7 @@
       "zin": "Het LMS krijgt van het studentkeuzesysteem de verbintenissen op programma en eenheid met de planningsgroep, zodat Jochem eind augustus toegang heeft tot zijn onderwijs, in zijn eigen groep."
     },
     {
-      "beeld_id": "F4-12",
+      "beeld_id": "F4-13",
       "beeld": "Studentkeuzesysteem stuurt de verbintenissen met de planningsgroep naar het LMS",
       "fase": 4,
       "stap": "Verdelen",
@@ -7004,7 +7069,7 @@
       "bron": "hoofdplaat, stroom Student Keuze Systeem (SKS) naar Leer management systeem (LMS): Opleidingsprogramma-, onderwijseenheid verbintenis, planningsgroep; feedback opdrachtgever op #631, 16 december 2026: de verdeling volgt de lijnen van de hoofdplaat"
     },
     {
-      "beeld_id": "F4-12",
+      "beeld_id": "F4-13",
       "beeld": "Studentkeuzesysteem stuurt de verbintenissen met de planningsgroep naar het LMS",
       "fase": 4,
       "stap": "Verdelen",
@@ -7018,7 +7083,7 @@
       "bron": "hoofdplaat, stroom Student Keuze Systeem (SKS) naar Leer management systeem (LMS): Opleidingsprogramma-, onderwijseenheid verbintenis, planningsgroep; feedback opdrachtgever op #631, 16 december 2026: de verdeling volgt de lijnen van de hoofdplaat"
     },
     {
-      "beeld_id": "F4-13",
+      "beeld_id": "F4-14",
       "beeld": "Studentkeuzesysteem stuurt de verbintenissen naar het studentvolgsysteem",
       "fase": 4,
       "stap": "Verdelen",
@@ -7038,7 +7103,7 @@
       "zin": "Het studentvolgsysteem houdt de voortgang bij per verbintenis, en krijgt van het studentkeuzesysteem waarop Jochem staat: het programma en de eenheid."
     },
     {
-      "beeld_id": "F4-13",
+      "beeld_id": "F4-14",
       "beeld": "Studentkeuzesysteem stuurt de verbintenissen naar het studentvolgsysteem",
       "fase": 4,
       "stap": "Verdelen",
@@ -7052,7 +7117,7 @@
       "bron": "hoofdplaat, stroom Student Keuze Systeem (SKS) naar Student volg systeem (SVS): Student Opleidingsprogramma- en onderwijseenheid verbintenis; feedback opdrachtgever op #631, 16 december 2026: de verdeling volgt de lijnen van de hoofdplaat"
     },
     {
-      "beeld_id": "F4-13",
+      "beeld_id": "F4-14",
       "beeld": "Studentkeuzesysteem stuurt de verbintenissen naar het studentvolgsysteem",
       "fase": 4,
       "stap": "Verdelen",
@@ -7141,6 +7206,28 @@
       "beeld": "Docent houdt de formatieve voortgang bij",
       "fase": 5,
       "stap": "Formatieve voortgang bijhouden",
+      "soort": "bestaat",
+      "objecttype": "Leergelegenheid verbintenis",
+      "instantie": "Jochem op Baliegesprekken 101, periode 1",
+      "herkomst": "F4-10",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026: het resultaat hangt aan de verbintenis die in F4-10 ontstond"
+    },
+    {
+      "beeld_id": "F5-03",
+      "beeld": "Docent houdt de formatieve voortgang bij",
+      "fase": 5,
+      "stap": "Formatieve voortgang bijhouden",
+      "soort": "bestaat",
+      "objecttype": "Toetsgelegenheid verbintenis",
+      "instantie": "Jochem op de OSCE, einde periode 1, via zijn plaatsingsgroep",
+      "herkomst": "F5-02",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026: het resultaat hangt aan de verbintenis die eerder ontstond"
+    },
+    {
+      "beeld_id": "F5-03",
+      "beeld": "Docent houdt de formatieve voortgang bij",
+      "fase": 5,
+      "stap": "Formatieve voortgang bijhouden",
       "soort": "ontstaat",
       "wie": "docent",
       "objecttype": "Formatieve resultaat structuur",
@@ -7188,7 +7275,8 @@
       "relatie": {
         "soort": "Association",
         "van": "Toetsgelegenheid verbintenis",
-        "naar": "Toetsgelegenheid resultaat"
+        "naar": "Toetsgelegenheid resultaat",
+        "instantie": "Jochem op de OSCE, einde periode 1, via zijn plaatsingsgroep"
       }
     },
     {
@@ -7314,6 +7402,17 @@
       "beeld": "SLB'er volgt het studiebeeld van Jochem",
       "fase": 5,
       "stap": "Studiebeeld volgen in het studentvolgsysteem",
+      "soort": "bestaat",
+      "objecttype": "Onderwijseenheid aanbod verbintenis",
+      "instantie": "Jochem op B1-K1, leerjaar 1",
+      "herkomst": "F4-10",
+      "bron": "besluit opdrachtgever reviewronde 3 op #631, 16 december 2026: het resultaat hangt aan de verbintenis die in F4-10 ontstond"
+    },
+    {
+      "beeld_id": "F5-05",
+      "beeld": "SLB'er volgt het studiebeeld van Jochem",
+      "fase": 5,
+      "stap": "Studiebeeld volgen in het studentvolgsysteem",
       "soort": "ontstaat",
       "wie": "SLB'er",
       "objecttype": "Onderwijseenheid resultaat",
@@ -7322,7 +7421,8 @@
       "relatie": {
         "soort": "Association",
         "van": "Onderwijseenheid aanbod verbintenis",
-        "naar": "Onderwijseenheid resultaat"
+        "naar": "Onderwijseenheid resultaat",
+        "instantie": "Jochem op B1-K1, leerjaar 1"
       },
       "zin": "De SLB'er legt de nominale route naast wat Jochem tot nu toe heeft behaald: het geplande aanbod per periode tegenover de resultaten op zijn verbintenissen. Daaruit volgt of hij voor of achter loopt op de route die bij zijn cohort hoort, en of bijsturen nodig is."
     },
@@ -8894,7 +8994,7 @@
       "koppeling": null,
       "objecttype": "Student",
       "instantie": "Jochem, cohort 2026",
-      "bron": "aanwijzing van de opdrachtgever, 24 november 2026: het roostersysteem meldt het studentkeuzesysteem met wie en in welke groep de student is ingeroosterd, en het studentkeuzesysteem geeft dat door aan het LMS; antwoord van Niels van Duin op #579, 25 november 2026, vraag 2: voor een keuzedeel heeft het LMS de planningsgroep met de verbintenis als geheel nodig, en dat komt zuiverder uit het studentkeuzesysteem; groepen die niet aan een keuze hangen gaan rechtstreeks van het roostersysteem naar het LMS (fase 4 volgt sinds 16 december 2026 de hoofdplaat: via het studentkeuzesysteem, F4-11 en F4-12)",
+      "bron": "aanwijzing van de opdrachtgever, 24 november 2026: het roostersysteem meldt het studentkeuzesysteem met wie en in welke groep de student is ingeroosterd, en het studentkeuzesysteem geeft dat door aan het LMS; antwoord van Niels van Duin op #579, 25 november 2026, vraag 2: voor een keuzedeel heeft het LMS de planningsgroep met de verbintenis als geheel nodig, en dat komt zuiverder uit het studentkeuzesysteem; groepen die niet aan een keuze hangen gaan rechtstreeks van het roostersysteem naar het LMS (fase 4 volgt sinds 16 december 2026 de hoofdplaat: via het studentkeuzesysteem, F4-12 en F4-13)",
       "relatie": {
         "soort": "Specialization",
         "van": "Student",
@@ -9059,7 +9159,7 @@
       "koppeling": null,
       "objecttype": "Leergelegenheid",
       "instantie": "Receptverwerking in de praktijk, periode 5: lokaaltype leerapotheek, docentexpertise farmacie met baliepraktijk, een groep van 18",
-      "bron": "leerroute-1-regulier.md, Fase 7: Planning naar Rooster (nieuw rooster); de vaste kenmerken naar analogie van F4-06, want roosteren heeft ze hier net zo nodig (review 29 september 2026)",
+      "bron": "leerroute-1-regulier.md, Fase 7: Planning naar Rooster (nieuw rooster); de vaste kenmerken naar analogie van F4-07, want roosteren heeft ze hier net zo nodig (review 29 september 2026)",
       "relaties": [
         {
           "soort": "Aggregation",

@@ -126,6 +126,7 @@ def element(x, y, kind, label, inst, fill=BUS, line=BUS_L, labelkleur=BUS_T, rx=
 
 
 VOORSTEL_MERK = "toe te voegen aan het informatiemodel"
+GEEN_PIJL = "geen pijl op de hoofdplaat"
 
 
 def _merk_voorstel(item, r):
@@ -989,7 +990,8 @@ def regel_stroomt(blok, uitzonderingen):
     koppeling-ID en de processtap; eronder, aan de lijn gehangen, de objecten die samen overgaan."""
     y0 = 10 + (KOP if blok.get("beeld") else 0)
     lijn = 34
-    idtekst = blok.get("koppeling") or ("geen pijl op de hoofdplaat" if blok.get("pijl") == "geen pijl op de hoofdplaat" else "zonder koppelingspecificatie")
+    idtekst = blok.get("koppeling") or (("voorstel: " if blok.get("voorstel") else "") + GEEN_PIJL
+                                        if blok.get("pijl") == GEEN_PIJL else "zonder koppelingspecificatie")
     idw = tw(idtekst, 12) + 16
     s = box(12, y0 + 14, idw, 19, "#ffffff", "#c8ccc9", 4) + text(20, y0 + 27, idtekst, 12, fill=MUTED)
     x = 12 + idw + 12
@@ -1144,7 +1146,10 @@ def groepeer(regels):
             laatste = blokken[-1] if blokken else None
             item = {"type": r["objecttype"], "instantie": r["instantie"], "aanname": r.get("aanname", False),
                     "plaat": r.get("plaat", "informatiemodel"), "verwijzingen": [_verwijzing(x, r["objecttype"]) for x in r.get("relaties", [])]}
-            _merk_voorstel(item, r)
+            if r.get("pijl") != GEEN_PIJL:
+                # een stroom zonder pijl op de hoofdplaat is als lijn het voorstel; het object zelf staat al
+                # op de plaat, en dat zegt het merk "voorstel: geen pijl op de hoofdplaat" in de kop
+                _merk_voorstel(item, r)
             if _specialiseert(r):
                 item["specialiseert"] = _specialiseert(r)
             if r.get("toestand"):
@@ -1181,7 +1186,7 @@ def groepeer(regels):
                 item["verwijzing"] = _verwijzing(rel, r["objecttype"])
             blokken.append({"soort": "stroomt", "fase": r["fase"], "stap": r["stap"], "van": r["van"], "naar": r["naar"],
                             "beeld": r.get("beeld"), "beeld_id": r.get("beeld_id"),
-                            "koppeling": r.get("koppeling"), "pijl": r.get("pijl"), "objecten": [item], "zin": r.get("zin", "")})
+                            "koppeling": r.get("koppeling"), "pijl": r.get("pijl"), "voorstel": bool(r.get("voorstel")), "objecten": [item], "zin": r.get("zin", "")})
             continue
         laatste = blokken[-1] if blokken else None
         # een beeld is een blok en dus een bestand. Draagt een regel een beeld, dan telt de rol niet mee
