@@ -30,7 +30,7 @@ De vorm verraadt zich in de werkwoorden. Links hoort in het verslag, rechts in h
 | "Dit verslag raadt aan om eerst X te doen, omdat Y" | "Wij doen eerst X" |
 | "Hier kan dit verslag niets over zeggen, want Z is niet uitgezocht" | "Z valt buiten dit besluit" |
 
-Kopteksten volgen dezelfde regel. `Advies`, `Suggesties` en `Open punten` horen bij een verslag. `Besluit`, `Besluitvoorstel` en `Gevolgen` horen in een ADR.
+Kopteksten volgen dezelfde regel. `Advies`, `Suggesties` en `Open punten` horen bij een verslag. `Besluit`, `Besluitvoorstel` en `Impact` horen in een ADR.
 
 Een kop is een label en geen zin, net als overal in OKx. De val bij een verslag zit in de koppen die het oordeel dragen.
 
